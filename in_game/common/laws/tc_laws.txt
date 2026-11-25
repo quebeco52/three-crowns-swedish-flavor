@@ -128,7 +128,7 @@ INJECT:distribution_of_power_law = {
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.2
-			global_estate_max_tax = 0.1
+			global_estate_max_tax = 0.05
 			peasants_estate_agenda_impact = 0.2
 			burghers_estate_agenda_impact = 0.1
 			monthly_political_influence_gain_modifier = -0.1

@@ -17,7 +17,7 @@
  swe_rikes_lag_decision.a_tt: "[ShowPolicyName('swe_landslag')] gains a bonus to [legislative_efficiency|e]."
 
  swe_riddarhuset: "Riddarhusordningen"
- swe_riddarhuset_desc: "The nobility meet in their own house in [ShowLocationName('stockholm')], divided into three classes: the counts and barons, the knights whose forefathers sat on the Council of the Realm, and the rest. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
+ swe_riddarhuset_desc: "The nobility meet in their own house in [ShowLocationName('stockholm')] in three classes. The counts and barons sit in the first, the knights whose forefathers sat on the Council of the Realm in the second, and the rest in the third. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
 
  swe_riddarhusordningen_decision.title: "The House of Nobility"
  swe_riddarhusordningen_decision.desc: "The [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] no longer elect the king, and many of the old families resent it. An ordinance for the nobility could give them something in return: a house of their own at the Riksdag, a fixed order of rank, and a register of every noble family. In exchange, the nobility would be bound more closely to the service of the Crown."
@@ -26,7 +26,7 @@
  swe_riddarhusordningen_decision.a: "Give the nobility its house."
 
  swe_riksdagsordningen: "Riksdagsordningen"
- swe_riksdagsordningen_desc: "The Riksdag meets in four estates: the nobles, the clergy, the burghers and the [ShowEstateTypeName('peasants_estate')]. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
+ swe_riksdagsordningen_desc: "The nobles, the clergy, the burghers and the [ShowEstateTypeName('peasants_estate')] meet in the Riksdag as four estates. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
  swe_riksdagsordningen_liberty_bonus: "Under $swe_age_of_freedom$, the Secret Committee of the nobles, clergy and burghers decides what matters most:"
 
  swe_tryckfrihet: "Tryckfrihetsförordningen"
