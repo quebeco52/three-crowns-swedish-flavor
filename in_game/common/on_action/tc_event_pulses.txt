@@ -70,6 +70,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_ostergotland_3
 		tc_pulse_russia_2
 		tc_pulse_scania_7
+		tc_pulse_scania_8
 		tc_pulse_stockholm_3
 		tc_pulse_stockholm_4
 		tc_pulse_stockholm_5
@@ -728,6 +729,18 @@ tc_pulse_scania_7 = {
 	random_events = {
 		chance_to_happen = 3
 		100 = swe_scania.7
+	}
+}
+
+# Higher chance (5%) to fire before flavor_dan_skane_war.1, whose chain can end the fiefdom
+tc_pulse_scania_8 = {
+	trigger = {
+		current_date >= 1338.1.1
+		current_date < 1360.12.31
+	}
+	random_events = {
+		chance_to_happen = 5
+		100 = swe_scania.8
 	}
 }
 

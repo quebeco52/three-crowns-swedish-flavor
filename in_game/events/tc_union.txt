@@ -44,6 +44,9 @@ swe_union.1 = {
 				is_female = no
 				is_heir = no
 				is_ruler = no
+				owner ?= root
+				NOT = { has_estate = estate_type:clergy_estate }
+				modifier:blocked_from_being_ruler = no
 			}
 		}
 	}
@@ -55,17 +58,20 @@ swe_union.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-		c:NOR = { save_scope_as = swe_norway }
+		c:NOR ?= { save_scope_as = swe_norway }
 		# The eldest son who is nobody's heir, as in the trigger
-		ruler = {
+		ruler ?= {
 			ordered_child = {
 				limit = {
 					is_alive = yes
 					is_female = no
 					is_heir = no
 					is_ruler = no
+					owner ?= root
+					NOT = { has_estate = estate_type:clergy_estate }
+					modifier:blocked_from_being_ruler = no
 				}
-				order_by = age_in_years
+				order_by = age_in_days
 				max = 1
 				check_range_bounds = no
 				save_scope_as = swe_nor_prince
@@ -80,16 +86,22 @@ swe_union.1 = {
 			base = 75
 		}
 
-		scope:swe_norway = {
-			set_new_ruler = scope:swe_nor_prince
+		if = {
+			limit = { exists = scope:swe_nor_prince }
+			c:NOR ?= {
+				set_new_ruler = scope:swe_nor_prince
+			}
 		}
 		custom_tooltip = swe_union.1.a_tt
-		create_relation = {
-			first = root
-			second = scope:swe_norway
-			type = relation_type:alliance
+		if = {
+			limit = { c:NOR ?= { country_exists = this } }
+			create_relation = {
+				first = root
+				second = c:NOR
+				type = relation_type:alliance
+			}
 		}
-		scope:swe_norway = {
+		c:NOR ?= {
 			add_opinion = { target = root modifier = swe_nor_own_king_granted }
 		}
 		# The king stays at home
@@ -102,7 +114,7 @@ swe_union.1 = {
 			base = 25
 		}
 
-		scope:swe_norway = {
+		c:NOR ?= {
 			add_opinion = { target = root modifier = swe_nor_own_king_refused }
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		}

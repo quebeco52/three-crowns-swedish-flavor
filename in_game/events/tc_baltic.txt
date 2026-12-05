@@ -153,7 +153,10 @@ swe_baltic.2 = {
 			}
 		}
 		location:riga = {
-			add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+			if = {
+				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
+				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
@@ -180,7 +183,10 @@ swe_baltic.2 = {
 			}
 		}
 		location:riga = {
-			add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+			if = {
+				limit = { NOT = { has_location_modifier = swe_riga_licent } }
+				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
@@ -275,7 +281,7 @@ swe_baltic.4 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-		# The same "Russia" as swe_russian_port_trigger
+		# Picks Novgorod's owner outside our realm, otherwise Moscow's, for the event text
 		if = {
 			limit = {
 				location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
@@ -573,15 +579,9 @@ swe_baltic.6 = {
 		change_gold_effect = { scale = -2 }
 		location:narva = {
 			add_location_modifier = { modifier = swe_julfa_factory years = 30 }
-			# Burghers added to a rural settlement mostly vanish within a month, so the merchants only settle in a town
+			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
 			if = {
-				limit = {
-					OR = {
-						location_rank = location_rank:town
-						location_rank = location_rank:city
-						location_rank = location_rank:megalopolis
-					}
-				}
+				limit = { swe_is_urban_trigger = yes }
 				custom_tooltip = {
 					text = swe_baltic.6.a_tt
 					add_pop = {

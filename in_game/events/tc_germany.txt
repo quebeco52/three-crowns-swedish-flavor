@@ -85,7 +85,17 @@ swe_germany.1 = {
 swe_germany.2 = {
 	type = country_event
 	title = swe_germany.2.title
-	desc = swe_germany.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { owns = location:bamberg }
+				desc = swe_germany.2.desc
+			}
+			triggered_desc = {
+				desc = swe_germany.2.desc_wurzburg
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_germany.2.historical_info
 

@@ -21,26 +21,42 @@ swe_grant_market = {
 	}
 }
 
-# Craftsmen ordered into a town: laborers move from one of our locations to another, about a quarter of a pop
-# in all. Laborers, since rural locations hold almost no burghers. add_migration's owner is the source's owner,
-# so only from a location we own. Country scope; $from$ and $to$ are locations. Used by swe_gotaland.13 and .15.
-swe_craftsmen_move_in = {
+# Moves town/craft pops from one of our locations to another: burghers when both ends are urban (town+),
+# otherwise laborers, since rural tiles hold almost no burghers and burghers sent there vanish within a month.
+# Country scope; $from$ and $to$ are locations. Used by swe_towns.1, swe_gotaland.11, .13, .15 and swe_scania.7.
+swe_move_town_pops = {
 	if = {
 		limit = { owns = $from$ }
-		add_migration = {
-			owner = $from$.owner
-			from_location = $from$
-			to_location = $to$
-			type = pop_type:laborers
-			amount = 0.01
-			months = 24
+		if = {
+			limit = {
+				$from$ = { swe_is_urban_trigger = yes }
+				$to$ = { swe_is_urban_trigger = yes }
+			}
+			add_migration = {
+				owner = $from$.owner
+				from_location = $from$
+				to_location = $to$
+				type = pop_type:burghers
+				amount = $amount$
+				months = $months$
+			}
+		}
+		else = {
+			add_migration = {
+				owner = $from$.owner
+				from_location = $from$
+				to_location = $to$
+				type = pop_type:laborers
+				amount = $amount$
+				months = $months$
+			}
 		}
 	}
 }
 
 # Changes the satisfaction of one pop type in one location, if we own it, so that anger stays where it belongs. Country
 # scope; $location$ is a location, $type$ a pop type key, $value$ a pop satisfaction value. Used by swe_gotaland.6, .13-15,
-# swe_towns.1, swe_finland_west.5 and swe_germany.1.
+# swe_finland_west.5 and swe_germany.1.
 swe_pop_satisfaction_in = {
 	$location$ = {
 		if = {
@@ -53,15 +69,25 @@ swe_pop_satisfaction_in = {
 	}
 }
 
-# Changes the satisfaction of every pop in one location, if we own it: for a whole town ordered to move, since a rural
-# location holds almost no burghers. Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by
-# swe_finland_west.7, swe_lappmark.8 and swe_scania.7.
-swe_all_pops_satisfaction_in = {
+# Changes satisfaction of burghers when the location is urban (town+), or laborers when rural, if we own it.
+# Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by swe_towns.1, swe_scania.7,
+# swe_finland_west.7, swe_lappmark.8 and swe_finland_east.8.
+swe_town_pop_satisfaction_in = {
 	$location$ = {
 		if = {
 			limit = { owner ?= root }
-			every_pop = {
-				add_pop_satisfaction = $value$
+			if = {
+				limit = { swe_is_urban_trigger = yes }
+				every_pop = {
+					limit = { pop_type = pop_type:burghers }
+					add_pop_satisfaction = $value$
+				}
+			}
+			else = {
+				every_pop = {
+					limit = { pop_type = pop_type:laborers }
+					add_pop_satisfaction = $value$
+				}
 			}
 		}
 	}

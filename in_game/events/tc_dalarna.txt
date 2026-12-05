@@ -23,7 +23,6 @@ swe_dalarna.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		has_ruler = yes
 		owns = location:falun
 		owns = location:leksand
 		owns = location:stora_tuna
@@ -134,7 +133,12 @@ swe_dalarna.2 = {
 			text = swe_dalarna.2.b_tt
 			location:falun = {
 				every_pop = {
-					limit = { pop_type = pop_type:peasants }
+					limit = {
+						OR = {
+							pop_type = pop_type:peasants
+							pop_type = pop_type:laborers
+						}
+					}
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}

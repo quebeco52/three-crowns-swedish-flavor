@@ -395,9 +395,10 @@ swe_gotaland.6 = {
 	}
 }
 
-# Jonas Alströmer's manufactories at Alingsås, privileged in 1724 and refused renewal in 1765-66 (SBL). Needs a town,
-# since the cloth bonus needs a town building and rural locations hold almost no burghers. Vanilla's flavor_swe.34 is
-# the national version. His workers came from abroad, London among other places (vastsverige.com), hence the migration.
+# Jonas Alströmer's manufactories at Alingsås, privileged in 1724 and refused renewal in 1765-66 (SBL). If Alingsås is
+# a town or city it gets swe_alingsas_manufaktur and English burghers; if rural, it gets swe_alingsas_manufaktur_rural
+# and English labourers. Vanilla's flavor_swe.34 is the national version. His workers came from abroad, London among
+# other places (vastsverige.com), hence the migration.
 swe_gotaland.7 = {
 	type = country_event
 	title = swe_gotaland.7.title
@@ -417,13 +418,6 @@ swe_gotaland.7 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:allingsas
-		location:allingsas = {
-			OR = {
-				location_rank = location_rank:town
-				location_rank = location_rank:city
-				location_rank = location_rank:megalopolis
-			}
-		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_cloth.dds"
@@ -436,25 +430,52 @@ swe_gotaland.7 = {
 		}
 
 		change_gold_effect = { scale = -4 }
-		location:allingsas = {
-			add_location_modifier = { modifier = swe_alingsas_manufaktur years = 40 }
-		}
 		if = {
 			limit = {
-				location:london = {
-					has_owner = yes
-					dominant_culture ?= culture:english
+				location:allingsas = { swe_is_urban_trigger = yes }
+			}
+			location:allingsas = {
+				add_location_modifier = { modifier = swe_alingsas_manufaktur years = 40 }
+			}
+			if = {
+				limit = {
+					location:london = {
+						has_owner = yes
+						dominant_culture ?= culture:english
+					}
+				}
+				add_migration = {
+					# The source's owner, since owner = this creates nothing from a location we don't own
+					owner = location:london.owner
+					from = location:london.province_definition
+					to_location = location:allingsas
+					culture = culture:english
+					type = pop_type:burghers
+					amount = 0.02 # Per month
+					months = 24
 				}
 			}
-			add_migration = {
-				# The source's owner, since owner = this creates nothing from a location we don't own
-				owner = location:london.owner
-				from = location:london.province_definition
-				to_location = location:allingsas
-				culture = culture:english
-				type = pop_type:burghers
-				amount = 0.02 # Per month
-				months = 24
+		}
+		else = {
+			location:allingsas = {
+				add_location_modifier = { modifier = swe_alingsas_manufaktur_rural years = 40 }
+			}
+			if = {
+				limit = {
+					location:london = {
+						has_owner = yes
+						dominant_culture ?= culture:english
+					}
+				}
+				add_migration = {
+					owner = location:london.owner
+					from = location:london.province_definition
+					to_location = location:allingsas
+					culture = culture:english
+					type = pop_type:laborers
+					amount = 0.02 # Per month
+					months = 24
+				}
 			}
 		}
 	}
@@ -540,11 +561,7 @@ swe_gotaland.9 = {
 		has_or_had_tag = SWE
 		owns = location:kalmar
 		location:kalmar = {
-			OR = {
-				location_rank = location_rank:town
-				location_rank = location_rank:city
-				location_rank = location_rank:megalopolis
-			}
+			swe_is_urban_trigger = yes
 		}
 	}
 
@@ -724,15 +741,8 @@ swe_gotaland.11 = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
-		# The burghers of old Lödöse were ordered to move. Laborers, since rural Lödöse holds almost no burghers
-		add_migration = {
-			owner = this
-			from_location = location:lodose
-			to_location = location:utlandet
-			type = pop_type:laborers
-			amount = 0.02
-			months = 24
-		}
+		# The burghers of old Lödöse were ordered to move: burghers if both are urban, otherwise laborers
+		swe_move_town_pops = { from = location:lodose to = location:utlandet amount = 0.02 months = 24 }
 	}
 
 	option = {
@@ -857,9 +867,9 @@ swe_gotaland.13 = {
 			swe_grant_market = yes
 			add_location_modifier = { modifier = swe_vaxjo_bishops_town years = 50 }
 		}
-		swe_craftsmen_move_in = { from = location:albo to = location:vaxjo }
-		swe_craftsmen_move_in = { from = location:konga to = location:vaxjo }
-		swe_craftsmen_move_in = { from = location:uppvidinge to = location:vaxjo }
+		swe_move_town_pops = { from = location:albo to = location:vaxjo amount = 0.01 months = 24 }
+		swe_move_town_pops = { from = location:konga to = location:vaxjo amount = 0.01 months = 24 }
+		swe_move_town_pops = { from = location:uppvidinge to = location:vaxjo amount = 0.01 months = 24 }
 		custom_tooltip = {
 			text = swe_gotaland.13.varend_tt
 			swe_pop_satisfaction_in = { location = location:albo type = peasants value = pop_satisfaction_weak_penalty }
@@ -879,9 +889,9 @@ swe_gotaland.13 = {
 			swe_grant_market = yes
 			add_location_modifier = { modifier = swe_vaxjo_bailiff years = 50 }
 		}
-		swe_craftsmen_move_in = { from = location:albo to = location:vaxjo }
-		swe_craftsmen_move_in = { from = location:konga to = location:vaxjo }
-		swe_craftsmen_move_in = { from = location:uppvidinge to = location:vaxjo }
+		swe_move_town_pops = { from = location:albo to = location:vaxjo amount = 0.01 months = 24 }
+		swe_move_town_pops = { from = location:konga to = location:vaxjo amount = 0.01 months = 24 }
+		swe_move_town_pops = { from = location:uppvidinge to = location:vaxjo amount = 0.01 months = 24 }
 		custom_tooltip = {
 			text = swe_gotaland.13.varend_tt
 			swe_pop_satisfaction_in = { location = location:albo type = peasants value = pop_satisfaction_weak_penalty }
@@ -986,8 +996,9 @@ swe_gotaland.15 = {
 		has_or_had_tag = SWE
 		owns = location:kalmar
 		owns = location:handbord
+		owns = location:sevede
 		location:kalmar = {
-			NOT = { location_rank = location_rank:rural_settlement }
+			swe_is_urban_trigger = yes
 		}
 	}
 
@@ -1010,8 +1021,8 @@ swe_gotaland.15 = {
 		location:kalmar = {
 			add_location_modifier = { modifier = swe_kalmar_staple years = 20 }
 		}
-		swe_craftsmen_move_in = { from = location:handbord to = location:kalmar }
-		swe_craftsmen_move_in = { from = location:sevede to = location:kalmar }
+		swe_move_town_pops = { from = location:handbord to = location:kalmar amount = 0.01 months = 24 }
+		swe_move_town_pops = { from = location:sevede to = location:kalmar amount = 0.01 months = 24 }
 		custom_tooltip = {
 			text = swe_gotaland.15.a_tt
 			swe_pop_satisfaction_in = { location = location:handbord type = peasants value = pop_satisfaction_weak_penalty }

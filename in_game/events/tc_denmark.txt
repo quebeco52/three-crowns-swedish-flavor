@@ -25,7 +25,7 @@ swe_denmark.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:kobenhavn
-		location:kobenhavn = { dominant_culture = culture:danish }
+		location:kobenhavn = { dominant_culture ?= culture:danish }
 	}
 
 	illustration_tags = {
@@ -51,7 +51,7 @@ swe_denmark.1 = {
 			every_owned_location = {
 				limit = {
 					province_definition = province_definition:zealand_province
-					dominant_culture = culture:danish
+					dominant_culture ?= culture:danish
 					NOT = { has_location_modifier = swe_forsvenskning }
 				}
 				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
@@ -180,7 +180,7 @@ swe_denmark.2 = {
 		custom_tooltip = {
 			text = swe_denmark.2.danes_angry_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -205,7 +205,7 @@ swe_denmark.2 = {
 		custom_tooltip = {
 			text = swe_denmark.2.danes_angry_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -232,7 +232,7 @@ swe_denmark.2 = {
 		custom_tooltip = {
 			text = swe_denmark.2.c_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_bonus

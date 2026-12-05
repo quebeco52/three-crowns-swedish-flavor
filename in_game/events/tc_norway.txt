@@ -191,7 +191,7 @@ swe_norway.3 = {
 			every_owned_location = {
 				limit = {
 					swe_norway_trigger = yes
-					dominant_culture = culture:norwegian
+					dominant_culture ?= culture:norwegian
 					NOT = { has_location_modifier = swe_forsvenskning }
 				}
 				add_location_modifier = { modifier = swe_forsvenskning years = 20 }

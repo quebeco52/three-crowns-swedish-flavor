@@ -26,4 +26,4 @@
  swe_dalarna.2.a.entry: "The miners of Kopparberget were granted their letter of rights."
  swe_dalarna.2.b: "Our bailiff will manage the mine."
  swe_dalarna.2.b.entry: "Kopparberget stayed under the Crown's bailiff alone."
- swe_dalarna.2.b_tt: "The peasant [pops|e] in [ShowLocationName('falun')] lose 5% [pop_satisfaction|e]."
+ swe_dalarna.2.b_tt: "The peasant and labourer [pops|e] in [ShowLocationName('falun')] lose 5% [pop_satisfaction|e]."

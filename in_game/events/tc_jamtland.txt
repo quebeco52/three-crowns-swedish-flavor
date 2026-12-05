@@ -65,7 +65,7 @@ swe_jamtland.1 = {
 		# Härnösand, the new superintendency for Jämtland and the Bothnian coast
 		location:harnosand ?= {
 			if = {
-				limit = { owner = root }
+				limit = { owner ?= root }
 				change_development = development_mild_bonus
 			}
 		}
@@ -181,6 +181,16 @@ swe_jamtland.2 = {
 			base = 50
 		}
 
+		# If they already held their old tings, yielding again under fire costs prestige
+		if = {
+			limit = {
+				any_owned_location = {
+					swe_jamtland_lands_trigger = yes
+					has_location_modifier = swe_jamtland_tings
+				}
+			}
+			add_prestige = prestige_weak_penalty
+		}
 		custom_tooltip = {
 			text = swe_jamtland.2.b_tt
 			every_owned_location = {
@@ -201,7 +211,7 @@ swe_jamtland.2 = {
 		location:froso = {
 			if = {
 				limit = {
-					owner = root
+					owner ?= root
 					NOT = { has_location_modifier = swe_jamtmarknaden }
 				}
 				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
@@ -219,11 +229,11 @@ swe_jamtland.2 = {
 		custom_tooltip = {
 			text = swe_jamtland.2.c_tt
 			every_owned_location = {
-				limit = {
-					swe_jamtland_lands_trigger = yes
-					has_location_modifier = swe_jamtland_tings
+				limit = { swe_jamtland_lands_trigger = yes }
+				if = {
+					limit = { has_location_modifier = swe_jamtland_tings }
+					remove_location_modifier = swe_jamtland_tings
 				}
-				remove_location_modifier = swe_jamtland_tings
 			}
 		}
 		location:froso = {

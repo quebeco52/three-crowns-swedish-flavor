@@ -51,6 +51,7 @@
  swe_baltic.4.desc_tallinn: "[ShowLocationName('tallinn')], whose merchants have traded with Novgorod for centuries"
  swe_baltic.4.historical_info: "At the Treaty of Stolbovo in 1617 Russia ceded Ingria and Kexholm to Sweden and lost its last foothold on the Baltic. Gustav II Adolf told the Riksdag that the Russians could no longer launch a single boat on the Baltic without Sweden's leave. The Swedish government hoped to draw Russia's trade with the West through its own ports, where the Crown could toll it: Narva above all, but also Reval and Nyen, the new town beside the fortress of Nyenskans at the mouth of the Neva. Narva grew rich on Russian hemp, flax and leather, and its Baroque old town was built in these years. Yet much of Russia's trade still went by Archangel on the White Sea, beyond Sweden's reach. In 1703 Peter the Great took Nyenskans and founded S:t Petersburg nearby, and in 1704 he stormed Narva."
  swe_baltic.4.transit_tt: "[ShowLocationName('narva')], [ShowLocationName('neva')] and [ShowLocationName('tallinn')] gain [ShowModifier('swe_russian_transit')] for 50 years if we own them."
+ swe_russia_shut_out_tt: "Whoever holds [ShowLocationName('novgorod')] or [ShowLocationName('moscow')] outside our realm holds no port on the Baltic Sea."
  swe_baltic.4.a: "Make [ShowLocationNameWithNoTooltip('narva')] the staple."
  swe_baltic.4.a.entry: "Narva became the staple of the Russian trade."
  swe_baltic.4.b: "Make [ShowLocationNameWithNoTooltip('neva')] the staple."

@@ -1,6 +1,11 @@
 ﻿# Province groups used in more than one place, kept here so every copy stays the same.
 # All are location scope unless noted. No vanilla area matches them (norrland_area mixes them all).
 
+# Location scope. Town, city or megalopolis (any rank above rural settlement).
+swe_is_urban_trigger = {
+	NOT = { location_rank = location_rank:rural_settlement }
+}
+
 # The valleys and lappmarks of the Birkarl trade (swe_birkarl_rights, swe_bottniska_handelstvanget)
 swe_birkarl_lands_trigger = {
 	OR = {

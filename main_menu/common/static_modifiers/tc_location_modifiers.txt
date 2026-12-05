@@ -730,6 +730,18 @@ swe_rademacher_forges = {
 	local_build_buildings_efficiency = 0.2
 }
 
+# Rural counterpart of swe_rademacher_forges (swe_svealand.3), when Strängnäs is not yet a town: skilled smiths
+# train local labourers and speed building instead of boosting town tools buildings. Scaled below the town
+# modifier; building efficiency from nor_rebuilding_oslo, promotion from swe_boras_privileges.
+swe_rademacher_forges_rural = {
+	game_data = {
+		category = location
+	}
+	local_build_buildings_efficiency = 0.15
+	local_migration_attraction = 0.1
+	local_pop_promotion_speed_modifier = 0.1
+}
+
 # Added for 10 years by swe_dalarna.1 to Sweden's locations in Dalarna when the bells are taken. Unrest from
 # vanilla's lack_of_conciliar_justice.
 swe_klockskatt = {
@@ -841,6 +853,17 @@ swe_alingsas_manufaktur = {
 	local_cloth_output_modifier = 0.1
 	local_migration_attraction = 0.2
 	local_burghers_estate_power = 0.1
+}
+
+# Rural counterpart of swe_alingsas_manufaktur (swe_gotaland.7), when Alingsås is not yet a town: foreign weavers
+# train local labourers instead of boosting town cloth buildings. Scaled below the town modifier; promotion and
+# migration from swe_boras_privileges.
+swe_alingsas_manufaktur_rural = {
+	game_data = {
+		category = location
+	}
+	local_migration_attraction = 0.15
+	local_pop_promotion_speed_modifier = 0.1
 }
 
 # Added to konghalla for 19 years by swe_gotaland.8. Market access and merchant capacity from vanilla's

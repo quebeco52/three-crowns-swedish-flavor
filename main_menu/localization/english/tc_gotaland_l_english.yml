@@ -83,6 +83,8 @@
 
  STATIC_MODIFIER_NAME_swe_alingsas_manufaktur: "The Alingsås Manufactories"
  STATIC_MODIFIER_DESC_swe_alingsas_manufaktur: "Foreign weavers and the Swedes they train work here under royal privilege and on state money. A good deal of what they make is still in the warehouse."
+ STATIC_MODIFIER_NAME_swe_alingsas_manufaktur_rural: "The Alingsås Workshops"
+ STATIC_MODIFIER_DESC_swe_alingsas_manufaktur_rural: "Foreign weavers train local labourers in workshops built on royal privilege and state money. Much of what they make still waits for a buyer."
 
  swe_gotaland.7.title: "The Consul's Proposal"
  swe_gotaland.7.entry: "$swe_gotaland.7.title$"
@@ -173,7 +175,7 @@
  swe_gotaland.13.a.entry: "Växjö was made a town under its bishop."
  swe_gotaland.13.b: "The fines are the Crown's."
  swe_gotaland.13.b.entry: "Växjö was made a town under a royal bailiff."
- swe_gotaland.13.varend_tt: "The peasant [pops|e] of [ShowLocationName('albo')], [ShowLocationName('konga')] and [ShowLocationName('uppvidinge')] lose 5% [pop_satisfaction|e]."
+ swe_gotaland.13.varend_tt: "The peasant [pops|e] of [ShowLocationName('albo')], [ShowLocationName('konga')] and [ShowLocationName('uppvidinge')], if we own them, lose 5% [pop_satisfaction|e]."
 
  STATIC_MODIFIER_NAME_swe_fair_forbidden: "The Fair Forbidden"
  STATIC_MODIFIER_DESC_swe_fair_forbidden: "The country fair here has been forbidden and its trade sent to the town. The goods of anyone caught trading are forfeit."

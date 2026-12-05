@@ -9,3 +9,5 @@
  swe_eriksgata.1.a.entry: "Our new monarch rode the Eriksgata through the lands of the realm."
  swe_eriksgata.1.b: "The business of the realm cannot wait."
  swe_eriksgata.1.b.entry: "Our new monarch did not ride the Eriksgata."
+ swe_eriksgata.1.b_blocked: "The road is closed."
+ swe_eriksgata.1.b_blocked.entry: "$swe_eriksgata.1.b.entry$"

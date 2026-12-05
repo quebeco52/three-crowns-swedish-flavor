@@ -21,11 +21,7 @@ swe_bottniska_handelstvanget_decision = {
 			text = swe_bottniska_handelstvanget_decision.town_tt
 			any_owned_location = {
 				swe_bothnian_coast_trigger = yes
-				OR = {
-					location_rank = location_rank:town
-					location_rank = location_rank:city
-					location_rank = location_rank:megalopolis
-				}
+				swe_is_urban_trigger = yes
 			}
 		}
 	}

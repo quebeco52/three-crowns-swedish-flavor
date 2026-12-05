@@ -72,8 +72,8 @@
  swe_finland_west.5.a.entry: "The Crown enforced the ban on peasant sailing."
  swe_finland_west.5.b: "Look the other way."
  swe_finland_west.5.b.entry: "The peasant skippers kept sailing, whatever the law said."
- swe_finland_west.5.a_tt: "The burgher [pops|e] of [ShowLocationName('abo')] gain 10% [pop_satisfaction|e], and the peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')] lose 10%."
- swe_finland_west.5.b_tt: "The peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')] gain 10% [pop_satisfaction|e], and the burgher [pops|e] of [ShowLocationName('abo')] lose 5%."
+ swe_finland_west.5.a_tt: "The burgher [pops|e] of [ShowLocationName('abo')] gain 10% [pop_satisfaction|e], and the peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')], if we own them, lose 10%."
+ swe_finland_west.5.b_tt: "The peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')], if we own them, gain 10% [pop_satisfaction|e], and the burgher [pops|e] of [ShowLocationName('abo')] lose 5%."
 
  swe_finland_west.6.title: "Finland's Bergslag"
  swe_finland_west.6.entry: "$swe_finland_west.6.title$"
@@ -93,5 +93,5 @@
  swe_finland_west.7.a.entry: "A new town was built nearer the sea."
  swe_finland_west.7.b: "Ulvsby stays."
  swe_finland_west.7.b.entry: "Ulvsby stayed on its river."
- swe_finland_west.7.a_tt: "All [pops|e] in [ShowLocationName('bjorneborg')] lose 5% [pop_satisfaction|e]."
- swe_finland_west.7.b_tt: "All [pops|e] in [ShowLocationName('bjorneborg')] gain 5% [pop_satisfaction|e]."
+ swe_finland_west.7.a_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('bjorneborg')] lose 5% [pop_satisfaction|e]."
+ swe_finland_west.7.b_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('bjorneborg')] gain 5% [pop_satisfaction|e]."

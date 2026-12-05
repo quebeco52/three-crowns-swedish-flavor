@@ -85,7 +85,7 @@ swe_select_vasa_candidate = {
 			character:swe_gustav_vasa = {
 				is_alive = yes
 				is_ruler = no
-				owner = root
+				owner ?= root
 				age_in_years >= 25
 			}
 		}
@@ -97,7 +97,7 @@ swe_select_vasa_candidate = {
 			limit = {
 				any_character = {
 					is_alive = yes
-					owner = root
+					owner ?= root
 					dynasty ?= scope:swe_vasa_house
 					is_female = no
 					is_ruler = no
@@ -107,7 +107,7 @@ swe_select_vasa_candidate = {
 			ordered_character = {
 				limit = {
 					is_alive = yes
-					owner = root
+					owner ?= root
 					dynasty ?= scope:swe_vasa_house
 					is_female = no
 					is_ruler = no

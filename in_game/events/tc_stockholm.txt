@@ -378,6 +378,12 @@ swe_stockholm.6 = {
 		government_type = government_type:monarchy
 		has_ruler = yes
 		owns = location:stockholm
+		# Not while another member's throne rules Sweden
+		NOT = {
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+		}
 		# If that monarch has already died, the next one is asked instead
 		trigger_if = {
 			limit = { exists = scope:new_ruler }

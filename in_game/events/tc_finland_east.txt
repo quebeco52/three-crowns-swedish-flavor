@@ -173,6 +173,10 @@ swe_finland_east.3 = {
 			text = swe_finland_east.3.a_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:vyborg_province }
+				if = {
+					limit = { has_location_modifier = swe_viborg_lady }
+					remove_location_modifier = swe_viborg_lady
+				}
 				add_location_modifier = { modifier = swe_viborg_royal_governor years = 50 }
 			}
 		}
@@ -313,11 +317,16 @@ swe_finland_east.4 = {
 				}
 			}
 		}
-		# The hunting families' anger stays in the land claimed
+		# The hunting families' anger stays in the wilderness and the Tavastian parishes that claimed it
 		custom_tooltip = {
 			text = swe_finland_east.4.a_peasants_tt
 			every_owned_location = {
-				limit = { swe_crown_wilderness_lands_trigger = yes }
+				limit = {
+					OR = {
+						swe_crown_wilderness_lands_trigger = yes
+						province_definition = province_definition:tavastland_province
+					}
+				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
 					add_pop_satisfaction = pop_satisfaction_mild_penalty
@@ -335,7 +344,12 @@ swe_finland_east.4 = {
 		custom_tooltip = {
 			text = swe_finland_east.4.b_tt
 			every_owned_location = {
-				limit = { swe_crown_wilderness_lands_trigger = yes }
+				limit = {
+					OR = {
+						swe_crown_wilderness_lands_trigger = yes
+						province_definition = province_definition:tavastland_province
+					}
+				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
 					add_pop_satisfaction = pop_satisfaction_weak_bonus
@@ -577,13 +591,10 @@ swe_finland_east.8 = {
 		change_gold_effect = { scale = -2 }
 		location:vyborg = {
 			add_location_modifier = { modifier = swe_gymnasium_wiburgense years = 50 }
-			custom_tooltip = {
-				text = swe_finland_east.8.a_tt
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
-				}
-			}
+		}
+		custom_tooltip = {
+			text = swe_finland_east.8.a_tt
+			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_penalty }
 		}
 	}
 
@@ -593,14 +604,9 @@ swe_finland_east.8 = {
 			base = 25
 		}
 
-		location:vyborg = {
-			custom_tooltip = {
-				text = swe_finland_east.8.b_tt
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
-				}
-			}
+		custom_tooltip = {
+			text = swe_finland_east.8.b_tt
+			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_bonus }
 		}
 	}
 }

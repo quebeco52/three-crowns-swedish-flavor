@@ -38,7 +38,7 @@ swe_ingria.1 = {
 		any_owned_location = {
 			count >= 3
 			swe_kexholm_ingria_trigger = yes
-			dominant_religion = religion:orthodox
+			dominant_religion ?= religion:orthodox
 		}
 	}
 
@@ -63,7 +63,7 @@ swe_ingria.1 = {
 			every_owned_location = {
 				limit = {
 					swe_kexholm_ingria_trigger = yes
-					dominant_religion = religion:orthodox
+					dominant_religion ?= religion:orthodox
 				}
 				add_location_modifier = { modifier = swe_lutheran_parishes years = 20 }
 			}

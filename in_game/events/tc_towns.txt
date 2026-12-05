@@ -72,65 +72,19 @@ swe_towns.1 = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
-		# Ekenäs and Borgå (Nyland), Raumo and Ulvsby (in bjorneborg, Satakunta). The trigger needs only one of the
-		# four, so each move checks its own town. Only into a town or city, since burghers sent to a rural location
-		# vanish within a month.
-		if = {
-			limit = {
-				location:helsinge = { NOT = { location_rank = location_rank:rural_settlement } }
-			}
-			if = {
-				limit = { owns = location:ekenas }
-				add_migration = {
-					owner = this
-					from_location = location:ekenas
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:porvoo }
-				add_migration = {
-					owner = this
-					from_location = location:porvoo
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:raumo }
-				add_migration = {
-					owner = this
-					from_location = location:raumo
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:bjorneborg }
-				add_migration = {
-					owner = this
-					from_location = location:bjorneborg
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-		}
-		# The anger stays with the burghers ordered to move
+		# Ekenäs and Borgå (Nyland), Raumo and Ulvsby (in bjorneborg, Satakunta). Burghers move when both ends are urban
+		# (town+), otherwise laborers, since rural locations hold almost no burghers and burghers sent there melt.
+		swe_move_town_pops = { from = location:ekenas to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:porvoo to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:raumo to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:bjorneborg to = location:helsinge amount = 0.02 months = 24 }
+		# The anger stays with the burghers (in towns) or laborers (where rural) ordered to move
 		custom_tooltip = {
 			text = swe_towns.1.a_tt
-			swe_pop_satisfaction_in = { location = location:ekenas type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:porvoo type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:raumo type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:bjorneborg type = burghers value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_severe_penalty }
 		}
 	}
 
@@ -142,10 +96,10 @@ swe_towns.1 = {
 
 		custom_tooltip = {
 			text = swe_towns.1.b_tt
-			swe_pop_satisfaction_in = { location = location:ekenas type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:porvoo type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:raumo type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:bjorneborg type = burghers value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
 		}
 	}
 }
@@ -625,6 +579,19 @@ swe_towns.8 = {
 			swe_grant_market = yes
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
+		}
+		location:bogesund = {
+			if = {
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_knallar }
+					remove_location_modifier = swe_knallar
+				}
+				if = {
+					limit = { has_location_modifier = swe_town_monopoly_enforced }
+					remove_location_modifier = swe_town_monopoly_enforced
+				}
+			}
 		}
 		custom_tooltip = {
 			text = swe_towns.8.a_tt

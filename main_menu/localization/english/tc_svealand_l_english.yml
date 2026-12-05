@@ -7,6 +7,8 @@
  STATIC_MODIFIER_DESC_swe_sodertalje_cut: "A channel dug through the neck of land lets boats pass between the lake and the sea, for as long as anyone keeps it up."
  STATIC_MODIFIER_NAME_swe_rademacher_forges: "The Fine Smiths"
  STATIC_MODIFIER_DESC_swe_rademacher_forges: "A royal manufactory draws foreign smiths here to make knives, scissors, needles, locks and nails under a monopoly on fine work."
+ STATIC_MODIFIER_NAME_swe_rademacher_forges_rural: "The Fine Smiths"
+ STATIC_MODIFIER_DESC_swe_rademacher_forges_rural: "Foreign smiths work here under royal privilege, training local labourers in fine metalworking and helping build up the settlement."
 
  swe_svealand.1.title: "The Market on the Ice"
  swe_svealand.1.entry: "$swe_svealand.1.title$"
@@ -34,6 +36,7 @@
  swe_svealand.3.historical_info: "Karl X Gustav persuaded Reinhold Rademacher (1609-1668), a merchant of Riga with a fine-smithing works at Kirkholm, to move it to Eskilstuna, and his privileges are dated 21 July 1654. Jean de la Vallée drew up the plan for 120 forges. The first was finished in 1659, the year Eskilstuna received town privileges as Carl Gustafs stad. Most of the workers were immigrants, mainly German smiths, who owned neither their forges nor their tools nor what they made. Funding largely stopped when the king died in 1660, and only 20 forges were ever built, of wood. Rademacher's widow, Maria Wittmacher, ran the works after his death. In 1771 the Riksdag founded a free town on roughly the same land, where small metalworkers could operate without tax or customs duties."
  swe_svealand.3.a: "Bring him here."
  swe_svealand.3.a.entry: "The smith from Riga was invited to build his forges."
+ swe_svealand.3.a_rural_tt: "A small community of [ShowCultureName('german_baltic')] labourers settles in [ShowLocationName('strangnas')]."
  swe_svealand.3.b: "Our own smiths will do."
  swe_svealand.3.b.entry: "The smith from Riga stayed where he was."
 

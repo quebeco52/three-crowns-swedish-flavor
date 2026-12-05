@@ -103,8 +103,8 @@ swe_russia.1 = {
 		}
 		custom_tooltip = {
 			text = swe_russia.1.a_prosperity_tt
-			scope:swe_moscow_province = {
-				every_location_in_province = {
+			province_definition:moscow_province = {
+				every_location_in_province_definition = {
 					limit = {
 						owner ?= { swe_is_swedish_realm_trigger = yes }
 					}
@@ -224,11 +224,15 @@ swe_russia.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		is_subject = no
 		location:novgorod = { is_capital = no }
 		location:novgorod.owner ?= {
 			NOT = { this = root }
+			is_subject = no
 			NOT = { is_subject_of = root }
+			NOT = { is_allied_with = { target = root } }
+			NOT = { in_union_with = root }
 			government_type = government_type:monarchy
 			culture ?= { has_culture_group = culture_group:russian_group }
 			is_neighbor_of = root
@@ -240,7 +244,7 @@ swe_russia.2 = {
 	immediate = {
 		# Our ruler first, then theirs: two portraits
 		ruler_or_regent ?= { save_scope_as = target_character }
-		location:novgorod.owner = {
+		location:novgorod.owner ?= {
 			save_scope_as = swe_tsar
 			ruler_or_regent ?= { save_scope_as = swe_tsar_ruler }
 		}
@@ -254,13 +258,16 @@ swe_russia.2 = {
 			base = 60
 		}
 
-		add_truce_with = {
-			target = scope:swe_tsar
-			mutual = yes
-			years = 10
+		if = {
+			limit = { exists = scope:swe_tsar }
+			add_truce_with = {
+				target = scope:swe_tsar
+				mutual = yes
+				years = 10
+			}
 		}
 		add_prestige = prestige_mild_penalty
-		scope:swe_tsar = {
+		scope:swe_tsar ?= {
 			add_opinion = {
 				target = root
 				modifier = opinion_pleased
@@ -276,7 +283,7 @@ swe_russia.2 = {
 		}
 
 		add_prestige = prestige_mild_bonus
-		scope:swe_tsar = {
+		scope:swe_tsar ?= {
 			add_opinion = {
 				target = root
 				modifier = opinion_insulted
