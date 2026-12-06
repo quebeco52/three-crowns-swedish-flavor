@@ -251,7 +251,7 @@ swe_norrland.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1698.1.1
+		from = 1726.1.1
 		to = 1780.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_6
 	}

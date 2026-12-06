@@ -1,7 +1,7 @@
 ﻿l_english:
  swe_tre_kronor: "Tre Kronor"
  swe_tre_kronor_maintenance: "$swe_tre_kronor$"
- swe_tre_kronor_desc: "The royal castle of Stockholm guards the outlet of Lake Mälaren. It grew from a stone tower built in the 13th century and takes its name from the three crowns on the spire of its great tower. It is a fortress, the king's residence and the seat of government all at once, and the Crown keeps its archives and its library inside its walls."
+ swe_tre_kronor_desc: "The royal castle of Stockholm guards the outlet of Lake Mälaren. It grew from a stone tower built in the 13th century and takes its name from the three crowns on the spire of its great tower. It is a fortress, the royal residence and the seat of government all at once, and the Crown keeps its archives and its library inside its walls."
  swe_stockholm_palace: "Stockholms slott"
  swe_stockholm_palace_desc: "Nicodemus Tessin the Younger's palace stands on the site of Tre Kronor, a great square block in the Roman manner around an open courtyard. It houses the royal family, the court and the offices of state, and shows Europe that the Swedish Crown can build as grandly as any."
  swe_riddarholmskyrkan: "Riddarholmskyrkan"
@@ -42,7 +42,7 @@
  swe_stockholm.3.title: "[ShowChivalricOrderNameWithNoTooltip('swe_order_of_the_seraphim')]"
  swe_stockholm.3.entry: "$swe_order_of_the_seraphim$"
  swe_stockholm.3.desc: "Our monarchs are now laid to rest in $swe_riddarholmskyrkan$, and the heralds of the court have a proposal: an order of knighthood with the church as its home. Its knights would be the first men of the realm, chosen by the monarch alone. Their arms would hang in the church, and when one of them was buried its bells would ring for him. They would call it Serafimerorden, the Order of the Seraphim, after the highest of the angels. The [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] are eager for the honour, though they know the riband will go to those who serve the Crown best, not to those of the oldest blood. The insignia, the heralds and the ceremonies would all be paid for by the Crown."
- swe_stockholm.3.historical_info: "Fredrik I founded the Royal Order of the Seraphim (Kungliga Serafimerorden) on 23 February 1748, together with the Order of the Sword and the Order of the North Star. The Seraphim was kept for the royal family, the highest officers of state and foreign princes, and its knights wore a light blue riband. Riddarholmskyrkan became the order's church: the coat of arms of every knight is painted on a shield and hung on its walls, and on the day of a knight's funeral its bells ring from noon until one, the Seraphim ringing. The order also gave its name to Stockholm's first general hospital, the Serafimerlasarettet, opened in 1752."
+ swe_stockholm.3.historical_info: "Queen Kristina proposed a Swedish order of knighthood in council in 1650, though nothing came of it. Fredrik I founded the Royal Order of the Seraphim (Kungliga Serafimerorden) on 23 February 1748, together with the Order of the Sword and the Order of the North Star. The Seraphim was kept for the royal family, the highest officers of state and foreign princes, and its knights wore a light blue riband. Riddarholmskyrkan became the order's church: the coat of arms of every knight is painted on a shield and hung on its walls, and on the day of a knight's funeral its bells ring from noon until one, the Seraphim ringing. The order also gave its name to Stockholm's first general hospital, the Serafimerlasarettet, opened in 1752."
  swe_stockholm.3.a: "Found the order."
  swe_stockholm.3.a.entry: "Serafimerorden was founded."
  swe_stockholm.3.b: "The realm has no need of ribands."
@@ -61,11 +61,11 @@
  swe_stockholm.4.b.entry: "The altar to Saint George was not built."
 
  swe_vadersolstavlan: "Vädersolstavlan"
- swe_vadersolstavlan_desc: "A painted panel in Storkyrkan, Stockholm, showing the ring of false suns that stood over the town one April morning, with the town itself small beneath them."
+ swe_vadersolstavlan_desc: "A painted panel in Storkyrkan, Stockholm, showing the ring of false suns that stood over the town one morning, with the town itself small beneath them."
 
  swe_stockholm.5.title: "The Sky over Stockholm"
  swe_stockholm.5.entry: "$swe_stockholm.5.title$"
- swe_stockholm.5.desc: "For two hours one April morning, a ring of false suns stood around the true sun in the sky over [ShowLocationName('stockholm')]. The preachers of the great church have told their congregations what it means: a warning from God of rebellion, and of rulers cast down. One of them now wants the sky painted on a panel and hung in the church, so that every congregation after this one sees the sign too. The [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] would count it a fitting witness to God's works. A sermon is forgotten by the next Sunday, however, and a panel on the wall would go on preaching this one for as long as the wood lasts."
+ swe_stockholm.5.desc: "For two hours one morning, a ring of false suns stood around the true sun in the sky over [ShowLocationName('stockholm')]. The preachers of the great church have told their congregations what it means: a warning from God of rebellion, and of rulers cast down. One of them now wants the sky painted on a panel and hung in the church, so that every congregation after this one sees the sign too. The [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] would count it a fitting witness to God's works. A sermon is forgotten by the next Sunday, however, and a panel on the wall would go on preaching this one for as long as the wood lasts."
  swe_stockholm.5.historical_info: "On 20 April 1535, from about seven until nine in the morning, sun dogs and rings of light were seen in the sky over Stockholm. The reformer Olaus Petri read them as omens of rebellion and violent overthrow, and had them painted on a panel that he hung in Storkyrkan. By 1539 Gustav Vasa was complaining that Olaus had attacked him from the pulpit for years. At Örebro that winter Olaus was sentenced to death for keeping quiet about a plot against the king, and the city of Stockholm paid his ransom. The panel in Storkyrkan today was painted in 1636 or a little before, as a copy of a lost original, and is one of the oldest known pictures of the city. Some historians doubt that the original had anything to do with Olaus."
  swe_stockholm.5.a: "Let it hang in the great church."
  swe_stockholm.5.a.entry: "The panel of the false suns was hung in Stockholm's great church."
@@ -86,7 +86,7 @@
  swe_stockholm.6.b_tt: "The coronation is held with the regalia we have."
 
  swe_konungens_kronika: "Konungens krönika"
- swe_konungens_kronika_desc: "A chronicle of the reign written at the Crown's command, from the king's birth to the birth of his heir, in which every rebel is in the wrong."
+ swe_konungens_kronika_desc: "A chronicle of the reign written at the Crown's command, from the monarch's birth to the birth of an heir, in which every rebel is in the wrong."
  swe_svenska_kronika: "Svenska krönika"
  swe_svenska_kronika_desc: "A history of the realm in Swedish by a churchman who spared no king, the reigning one included, copied out by hand more than a hundred times."
 

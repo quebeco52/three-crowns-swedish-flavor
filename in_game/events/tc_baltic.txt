@@ -54,22 +54,17 @@ swe_baltic.1 = {
 				limit = {
 					swe_estonia_trigger = yes
 					NOT = { this = location:tallinn }
-					NOT = { this = location:narva }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
 				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
 			}
 		}
-		# Reval and Narva were Hanseatic towns under Lübeck law: their councils, not the knighthood, kept the privileges
-		every_owned_location = {
-			limit = {
-				OR = {
-					this = location:tallinn
-					this = location:narva
-				}
-				NOT = { has_location_modifier = swe_baltic_town_privileges }
+		# Reval was a Hanseatic town under Lübeck law: its council, not the knighthood, kept the privileges
+		location:tallinn = {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
+				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
 			}
-			add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {

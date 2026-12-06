@@ -55,7 +55,7 @@
  swe_lappmark.5.title: "A School for the Sámi"
  swe_lappmark.5.entry: "$swe_lappmark.5.title$"
  swe_lappmark.5.sami_tt: "We own a [location|e] in Västerbotten or the Lappmarks with [ShowCultureName('sapmi')] [pops|e]."
- swe_lappmark.5.desc: "One of our vicars in the north has offered to teach [ShowCultureName('sapmi')] boys and send them back as priests to their own people. He already has a primer and a liturgy ready for the printer, in their own language. A priest who cannot speak Swedish is of little use to the Crown, and the boys could as well be taught in Swedish from the first day."
+ swe_lappmark.5.desc: "One of our vicars in the north has offered to teach [ShowCultureName('sapmi')] boys and send them back as priests to their own people, if the Crown will fund the school and the printing of his primer and liturgy in their own language. Teaching in Swedish instead would spare the treasury and serve the Crown's own tongue, though it will meet stiffer resistance."
  swe_lappmark.5.historical_info: "In 1606 Karl IX's envoy Daniel Thordsson Hjort chose 16 Sámi boys for school in Uppsala, and seven arrived. In 1617 Nicolaus Andreæ, the vicar of Piteå, offered to found a school for the Sámi, and in 1619 he published a liturgy book and a primer, the first books printed in Sámi. After his death in 1628 his last pupils moved to Lycksele, where Johan Skytte backed a new school that opened in 1632 to train Sámi boys for the priesthood. A Sámi catechist post was created in 1633, and after that most of the teaching was in Swedish."
  swe_lappmark.5.a: "Teach them in their own language."
  swe_lappmark.5.a.entry: "Sámi schools taught in Sámi."
@@ -80,7 +80,7 @@
 
  swe_lappmark.7.title: "A Town at Torneå"
  swe_lappmark.7.entry: "$swe_lappmark.7.title$"
- swe_lappmark.7.desc: "The Crown wants a proper town at the mouth of the Torne, and our officials have chosen a site on the island of Seittenkari, away from the old trading place and the merchants who run it. The people here refuse to build there. If there must be a town, they say, it should stand on Suensaari, where the old trading place has always been. And they want the trade of the whole north to go with it."
+ swe_lappmark.7.desc: "The Crown wants a proper town at the mouth of the Torne, and our officials have chosen a site on the island of Seittenkari, where royal bailiffs could keep the river under closer watch, away from the old trading place and the merchants who run it. The people here refuse to build there. If there must be a town, they say, it should stand on Suensaari, where the old trading place has always been, and they want the trade of the whole north to go with it."
  swe_lappmark.7.historical_info: "In 1585 Johan III planned a town at the mouth of the Torne River, but the land traders and above all the Birkarlar brought the plan down. In 1620 Gustav II Adolf ordered a town on the island of Seittenkari, as part of founding Umeå, Piteå and Luleå. The locals thought the site unsuitable, and it was never built. The charter of 12 May 1621 put the town on Suensaari instead, and gave its merchants the largest trading district in the realm: Kajanaland, the Torne valley, the Lapplands of Torne and Kemi, and a large part of northern Norway."
  swe_lappmark.7.a: "Build it where the Crown says."
  swe_lappmark.7.a.entry: "Torneå was built on the Crown's chosen site."

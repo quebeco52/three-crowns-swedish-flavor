@@ -3,7 +3,7 @@
 # Events for Dalarna. Sweden owns all of it from 1337 except Idre, so these should fire in nearly every game.
 
 # Klockupproret, the bell revolt of 1531-33, over the bell tax voted at Örebro and Uppsala in 1531 (sv.wiki
-# Klockupproret; en.wiki Dalecarlian rebellions). Floda stands in for Ål and Gagnef. Vanilla's flavor_swe.4 covers
+# Klockupproret; en.wiki Dalecarlian rebellions). Vanilla's flavor_swe.4 covers
 # the Reformation side.
 swe_dalarna.1 = {
 	type = country_event

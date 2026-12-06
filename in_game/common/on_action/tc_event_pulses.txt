@@ -646,7 +646,7 @@ tc_pulse_norrland_3 = {
 
 tc_pulse_norrland_6 = {
 	trigger = {
-		current_date >= 1698.1.1
+		current_date >= 1726.1.1
 		current_date < 1780.1.1
 	}
 	random_events = {

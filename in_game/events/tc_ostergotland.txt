@@ -75,7 +75,7 @@ swe_ostergotland.1 = {
 	}
 }
 
-# The Bridgettine order founded at Vadstena, about 1370. Magnus Eriksson and Blanka promised their manor there to
+# The Birgittine order founded at Vadstena, about 1370. Magnus Eriksson and Blanka promised their manor there to
 # Birgitta's monastery in 1346, and Urban V's bull of 5 August 1370 approved the rule (Berglund; SKBL; SDHK 9751). The
 # Crown's act was letting the gift stand, which option a does. The order loses Vadstena when Sweden leaves the Catholic
 # faith. Option b from vanilla's religious_orders.2.c.

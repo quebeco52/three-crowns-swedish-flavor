@@ -138,7 +138,7 @@ swe_pomeranian_emancipation = {
 }
 
 # The knighthoods kept their diets, courts and German law. Added for 50 years by swe_baltic.1 and .2 to Sweden's
-# locations in Estonia, Livonia and Rotalia, except Reval, Narva and Riga, which get swe_baltic_town_privileges.
+# locations in Estonia, Livonia and Rotalia, except Reval and Riga, which get swe_baltic_town_privileges.
 # Location modifiers outlast a change of owner, as the privileges did: Peter the Great confirmed them in 1710.
 # Assimilation and integration from vanilla's lat_compromise_with_greek_populace.
 swe_baltic_privileges = {
@@ -151,7 +151,7 @@ swe_baltic_privileges = {
 	local_integration_speed = 0.10
 }
 
-# A self-governing Hanseatic town. Added for 50 years to Reval and Narva by swe_baltic.1, to Riga by swe_baltic.2,
+# A self-governing Hanseatic town. Added for 50 years to Reval by swe_baltic.1, to Riga by swe_baltic.2,
 # to the Prussian ports by swe_prussia.1 and to Bremen by swe_germany.1.b. The trade and estate shift of
 # swe_tyska_radet, with the culture terms of swe_baltic_privileges, since the towns kept their German law too.
 swe_baltic_town_privileges = {

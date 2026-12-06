@@ -1,4 +1,4 @@
-﻿# Opens the Nasafjäll mine if vanilla's flavor_swe.39 never did. From 1635 to 1659 it yielded only 981 kg of silver, so
+﻿# Opens the Nasafjäll mine if vanilla's flavor_swe.39 never did. From 1635 to 1659 it yielded about 860 kg of silver, so
 # it gets the same cap as Sala in flavor_swe.38.
 swe_open_silbojock = {
 	location:silbojock = {
