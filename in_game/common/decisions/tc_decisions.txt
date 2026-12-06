@@ -333,7 +333,8 @@ swe_rikes_lag_decision = {
 }
 
 # Riddarhusordningen: the House of Nobility ordinance of 1626. Unlocks and adopts swe_riddarhuset
-# in the nobles' rights law, first dismissing the secretaries (swe_sekreterare), which it excludes.
+# in the nobles' rights law, first dismissing the secretaries (swe_sekreterare), which it excludes,
+# and starts constructing swe_riddarhuspalatset in Stockholm.
 # Needs the nobles to have lost Konungabalken: a house at the Riksdag in place of electing the king.
 swe_riddarhusordningen_decision = {
 	decision_category = country_specific_decisions
@@ -376,6 +377,19 @@ swe_riddarhusordningen_decision = {
 			}
 			unlock_policy_effect = { type = swe_riddarhuset }
 			add_policy = policy:swe_riddarhuset
+			if = {
+				limit = {
+					total_building_levels_including_construction:swe_riddarhuspalatset < 1
+					location:stockholm = {
+						NOT = { has_building = building_type:swe_riddarhuspalatset }
+					}
+				}
+				location:stockholm = {
+					construct_building = {
+						building_type = building_type:swe_riddarhuspalatset
+					}
+				}
+			}
 		}
 	}
 }

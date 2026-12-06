@@ -126,3 +126,45 @@ swe_riddarholmskyrkan = {
 	}
 	construction_demand = library_construction
 }
+
+# Riddarhuset, the House of Nobility on Stadsholmen in Stockholm (1641-74). Started by
+# swe_riddarhusordningen_decision. Local cultural anchor from vanilla's zwinger and noble power from
+# nobles_mansion, without estate = nobles_estate (which vanilla's flavor_swe.20 destroys) or
+# custom_tags = { unique_palace } (which would block swe_stockholm_palace).
+swe_riddarhuspalatset = {
+	audio_tier = 4
+	is_special = yes
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+
+	employment_size = minor_noble_employment
+
+	category = cultural_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = cultural_building_time
+
+	country_potential = { always = no }
+	allow = { always = no }
+
+	location_potential = {
+		this = location:stockholm
+	}
+
+	modifier = {
+		local_cultural_tradition = 0.1
+		local_cultural_influence = 0.1
+		local_nobles_estate_power = 0.5
+	}
+
+	possible_production_methods = {
+		early_capital_building_maintenance
+		early_capital_building_silver_maintenance
+	}
+	construction_demand = early_capital_building_construction
+}

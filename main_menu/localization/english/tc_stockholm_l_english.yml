@@ -6,6 +6,8 @@
  swe_stockholm_palace_desc: "Nicodemus Tessin the Younger's palace stands on the site of Tre Kronor, a great square block in the Roman manner around an open courtyard. It houses the royal family, the court and the offices of state, and shows Europe that the Swedish Crown can build as grandly as any."
  swe_riddarholmskyrkan: "Riddarholmskyrkan"
  swe_riddarholmskyrkan_desc: "The old church of the Greyfriars on Riddarholmen in Stockholm has become the burial church of Sweden's monarchs. Their tombs and grave chapels fill the church around the high altar."
+ swe_riddarhuspalatset: "Riddarhuset"
+ swe_riddarhuspalatset_desc: "The House of Nobility on Stadsholmen in Stockholm, built by the nobility as their own seat at the Riksdag. The walls of its great hall are hung with the arms of every noble house entered in the register."
  swe_order_of_the_seraphim: "Serafimerorden"
  swe_order_of_the_seraphim_desc: "Serafimerorden, the Royal Order of the Seraphim, is the highest honour the Crown can give. Its knights wear a light blue riband with the cross of the seraphim, the highest of the angels, and are chosen by the monarch alone. Each knight's arms are painted on a shield and hung in $swe_riddarholmskyrkan$, and on the day a knight is buried its bells ring for an hour."
 
