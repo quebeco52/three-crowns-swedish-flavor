@@ -192,6 +192,7 @@ INJECT:cultural_traditions_law = {
 		}
 		country_modifier = {
 			monthly_prestige = 0.1
+			cultural_influence_modifier = 0.1
 			monthly_towards_traditionalist = societal_value_minor_monthly_move
 		}
 		estate_preferences = {

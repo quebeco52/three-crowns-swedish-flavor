@@ -50,6 +50,7 @@
  swe_lappmark.4.a_tt: "Every [location|e] we own in Västerbotten and the Lappmarks with [ShowCultureName('sapmi')] [pops|e] (or all our locations there, if none remain) gains [ShowModifier('swe_reindeer_tax')] for 20 years."
  swe_lappmark.4.b: "Keep the old rates."
  swe_lappmark.4.b.entry: "The old tax rates stayed in force."
+ swe_lappmark.4.b_tt: "The [ShowCultureName('sapmi')] [pops|e] (or the peasant [pops|e] if none remain) in every [location|e] we own in Västerbotten and the Lappmarks gain 5% [pop_satisfaction|e]."
 
  swe_lappmark.5.title: "A School for the Sámi"
  swe_lappmark.5.entry: "$swe_lappmark.5.title$"
@@ -83,8 +84,10 @@
  swe_lappmark.7.historical_info: "In 1585 Johan III planned a town at the mouth of the Torne River, but the land traders and above all the Birkarlar brought the plan down. In 1620 Gustav II Adolf ordered a town on the island of Seittenkari, as part of founding Umeå, Piteå and Luleå. The locals thought the site unsuitable, and it was never built. The charter of 12 May 1621 put the town on Suensaari instead, and gave its merchants the largest trading district in the realm: Kajanaland, the Torne valley, the Lapplands of Torne and Kemi, and a large part of northern Norway."
  swe_lappmark.7.a: "Build it where the Crown says."
  swe_lappmark.7.a.entry: "Torneå was built on the Crown's chosen site."
+ swe_lappmark.7.a_tt: "The peasant [pops|e] in [ShowLocationName('tornea')] lose 5% [pop_satisfaction|e]."
  swe_lappmark.7.b: "Suensaari it is, and give them the trade."
  swe_lappmark.7.b.entry: "Torneå was founded on Suensaari."
+ swe_lappmark.7.b_tt: "The peasant [pops|e] in [ShowLocationName('tornea')] gain 5% [pop_satisfaction|e]."
 
  STATIC_MODIFIER_NAME_swe_town_moved: "Rebuilt by the Water"
  STATIC_MODIFIER_DESC_swe_town_moved: "The town has been pulled down and built again nearer the sea. There is deep water at the quay once more, for now."

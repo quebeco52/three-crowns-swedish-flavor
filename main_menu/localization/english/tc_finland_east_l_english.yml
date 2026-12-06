@@ -67,6 +67,8 @@
 
  swe_scondia_illustrata: "Scondia Illustrata"
  swe_scondia_illustrata_desc: "Johannes Messenius's history of Sweden, from the Flood to his own day, written in his cell at Kajaneborg."
+ STATIC_MODIFIER_NAME_swe_messenius_at_uppsala: "Messenius at Uppsala"
+ STATIC_MODIFIER_DESC_swe_messenius_at_uppsala: "Pardoned by the Crown, the historian returns to his chair at Uppsala, where his lectures draw students from across the realm."
  swe_finland_east.5.title: "The Professor's Sentence"
  swe_finland_east.5.entry: "$swe_finland_east.5.title$"
  swe_finland_east.5.desc: "A professor of Uppsala stands convicted of plotting with the Jesuits and our enemies abroad, and the court has sentenced him to death. He is also the finest historian in the realm. The half-built castle at [ShowLocationName('kajana')] is about as far from anywhere as the realm goes, and the clergy would be glad to see him there. A pardon would give him back to his books, and to his friends among the Jesuits, if he has any."
@@ -82,8 +84,10 @@
  swe_finland_east.6.historical_info: "The merchants came from White Karelia, and the man who informed on them was Jaakko Estlander of Uleåborg. Customs men seized the cloth in August 1711, and in February 1712 a court confiscated all 3,000 ells, about 1,782 m, which Estlander then bought for 1,125 dalers in copper money. On 13 March 1712 a force of Russians and Karelians, more than a hundred men and perhaps nearly 340, reached Kajana while the town slept and burned its southern part. Another group plundered the parsonage and church at Paldamo. They left with livestock, captives and over a thousand silver dalers of tax money. In 1718 Finnish partisans raided White Karelia in return."
  swe_finland_east.6.a: "Confiscate the cloth."
  swe_finland_east.6.a.entry: "The Karelian cloth was confiscated, and raiders burned Kajana for it."
+ swe_finland_east.6.a_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('kajana')] gain 10% [pop_satisfaction|e]."
  swe_finland_east.6.b: "Give it back."
  swe_finland_east.6.b.entry: "The Karelian merchants got their cloth back."
+ swe_finland_east.6.b_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('kajana')] lose 5% [pop_satisfaction|e]."
 
  swe_finland_east.7.title: "The Eastern Parishes"
  swe_finland_east.7.entry: "$swe_finland_east.7.title$"
@@ -91,7 +95,7 @@
  swe_finland_east.7.historical_info: "Until 1554 the diocese of Åbo covered the whole of Finland. That year Gustav Vasa divided it, and Paulus Juusten, consecrated by Botvid Sunesson of Strängnäs, became the first Bishop of Viborg, over 33 parishes in the east. The see was founded so that the Reformation would take root in eastern Finland as well. The division did not hold at first: Juusten moved to Åbo in 1563, and Finland had a single bishop again in 1564-68 and from 1578. Viborg had its own bishop again from 1618, after the Treaty of Stolbovo brought Kexholm into the realm. The chapter was dissolved when Russia took Viborg in 1710, and in 1723 the see moved to Borgå."
  swe_finland_east.7.a: "Found a see at [ShowLocationNameWithNoTooltip('vyborg')]."
  swe_finland_east.7.a.entry: "A second Finnish see was founded at Viborg."
- swe_finland_east.7.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('vyborg_province')] gains [ShowModifier('swe_viborg_see')] for 20 years."
+ swe_finland_east.7.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('vyborg_province')] and [ShowProvinceDefinitionName('savolax_province')] gains [ShowModifier('swe_viborg_see')] for 20 years."
  swe_finland_east.7.b: "Keep one bishop for Finland."
  swe_finland_east.7.b.entry: "Finland kept a single bishop at Åbo."
 

@@ -84,11 +84,23 @@ swe_stockholm.1 = {
 
 # Where the King Rests. Fired by tc_on_ruler_death_delayed one to two months after every royal death, so it follows
 # swe_stockholm.1 when the castle burns. From Gustav II Adolf in 1634 nearly every monarch was buried on Riddarholmen;
-# the first burial there starts swe_riddarholmskyrkan.
+# the first burial there from age_4_reformation starts swe_riddarholmskyrkan (earlier kings lie on Gråbrödraholmen).
 swe_stockholm.2 = {
 	type = country_event
 	title = swe_stockholm.2.title
-	desc = swe_stockholm.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { current_age_or_later = { age = age_4_reformation } }
+				}
+				desc = swe_stockholm.2.desc_medieval
+			}
+			triggered_desc = {
+				desc = swe_stockholm.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_stockholm.2.historical_info
 
@@ -117,9 +129,20 @@ swe_stockholm.2 = {
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
-	# Riddarholmen
+	# Riddarholmen / Gråbrödraholmen
 	option = {
-		name = swe_stockholm.2.a
+		name = {
+			text = swe_stockholm.2.a
+			trigger = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+		}
+		name = {
+			text = swe_stockholm.2.a_medieval
+			trigger = {
+				NOT = { current_age_or_later = { age = age_4_reformation } }
+			}
+		}
 		trigger = {
 			owns = location:stockholm
 		}
@@ -131,6 +154,7 @@ swe_stockholm.2 = {
 		add_legitimacy = legitimacy_mild_bonus
 		if = {
 			limit = {
+				current_age_or_later = { age = age_4_reformation }
 				total_building_levels_including_construction:swe_riddarholmskyrkan < 1
 				location:stockholm = {
 					NOT = { has_building = building_type:swe_riddarholmskyrkan }

@@ -52,6 +52,10 @@ swe_pomerania.1 = {
 						NOT = { has_location_modifier = swe_pomeranian_emancipation }
 					}
 					add_location_modifier = { modifier = swe_pomeranian_emancipation months = -1 }
+					if = {
+						limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
+						add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 20 }
+					}
 				}
 			}
 		}
@@ -66,6 +70,18 @@ swe_pomerania.1 = {
 			base = 25
 		}
 
+		custom_tooltip = {
+			text = swe_pomerania.1.b_tt
+			area:pomerania_area = {
+				every_location_in_area = {
+					limit = {
+						owner ?= root
+						NOT = { has_location_modifier = swe_pomeranian_estates }
+					}
+					add_location_modifier = { modifier = swe_pomeranian_estates years = modifier_duration_years_very_long }
+				}
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }

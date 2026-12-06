@@ -6,7 +6,7 @@ swe_nor_own_king_granted = {
 }
 
 swe_nor_own_king_refused = {
-	value = -25
+	value = -50
 	yearly_decay = 2
 }
 

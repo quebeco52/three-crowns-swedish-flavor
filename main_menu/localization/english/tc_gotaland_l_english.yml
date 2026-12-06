@@ -35,8 +35,10 @@
  swe_gotaland.2.historical_info: "In April 1507 the regent Svante Nilsson wrote to the people of Sunnerbo that their district judge, Olof Galle, had refused to come to Kalmar to help with the siege. He was removed, and the district was told to accept Knut Arvidsson of Toftaholm. Three months later Sunnerbo sent a protest, though Olof himself may have been behind it. It offered to let Svante choose among other good men of the district, but it wanted at all costs to be rid of Knut: 'faa aldrigh wora lagbok. Wi haffwm henne sielffue köpth, ok honum wiliom vii inthe haffwa til höreshöfdinge.' He will never get our law book. We bought it ourselves, and we will not have him as judge. Knut Arvidsson stayed on as judge."
  swe_gotaland.2.a: "The new judge stays."
  swe_gotaland.2.a.entry: "The new judge stayed, law book or no law book."
+ swe_gotaland.2.a_tt: "The noble [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('tioharad_province')] gain 10% [pop_satisfaction|e], and the peasant [pops|e] of [ShowLocationName('ljungby')] lose 5%."
  swe_gotaland.2.b: "Let them choose a local man."
  swe_gotaland.2.b.entry: "The district chose a local man as judge."
+ swe_gotaland.2.b_tt: "The peasant [pops|e] of [ShowLocationName('ljungby')] gain 10% [pop_satisfaction|e]."
 
  swe_gotaland.3.title: "The Oxen Ban"
  swe_gotaland.3.entry: "$swe_gotaland.3.title$"
@@ -94,6 +96,7 @@
  swe_gotaland.7.a.entry: "Manufactories were founded at Alingsås."
  swe_gotaland.7.b: "We can go on buying cloth."
  swe_gotaland.7.b.entry: "The consul's proposal was turned down."
+ swe_gotaland.7.b_tt: "The burgher [pops|e] in our towns in [ShowProvinceDefinitionName('vastergotland_province')] gain 5% [pop_satisfaction|e]."
 
  STATIC_MODIFIER_NAME_swe_marstrand_porto_franco: "Porto Franco"
  STATIC_MODIFIER_DESC_swe_marstrand_porto_franco: "Ships of every flag trade off Marstrand untaxed, and men of every faith and several bad debts live there unmolested. Whatever reaches the mainland pays in full, at least when someone sees it go."
@@ -189,7 +192,7 @@
  swe_gotaland.14.a_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] lose 5% [pop_satisfaction|e]."
  swe_gotaland.14.b: "Let Värnamo keep its fair."
  swe_gotaland.14.b.entry: "Värnamo kept its fair."
- swe_gotaland.14.b_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] gain 5% [pop_satisfaction|e]."
+ swe_gotaland.14.b_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] gain 5% [pop_satisfaction|e], and the burgher (if a town) or labourer [pops|e] of [ShowLocationName('jonkoping')] lose 5%."
 
  STATIC_MODIFIER_NAME_swe_kalmar_staple: "Kalmar's Staple"
  STATIC_MODIFIER_DESC_swe_kalmar_staple: "The trade of the coast and the uplands must come to Kalmar's quays, and the small harbours that once took it have been closed."
@@ -224,9 +227,11 @@
 
  swe_gotaland.17.title: "Masters from Milan"
  swe_gotaland.17.entry: "$swe_gotaland.17.title$"
- swe_gotaland.17.desc: "A family of builders of Italian stock, who learned their trade in the service of German dukes, has come north at our invitation. They could turn the old rooms of the castle at [ShowLocationName('kalmar')] into halls fit to receive kings, with painted and gilded ceilings, a carved portal and a canopied well in the courtyard. Or they could give the town walls in the new Italian manner, with bastions that guns cannot simply batter down, since Kalmar is where an enemy from the south would strike first. A gilded ceiling has never kept out an army, and a bastion has never impressed an envoy."
+ swe_gotaland.17.desc: "A family of builders of Italian stock, who learned their trade in the service of German dukes, has come north at our invitation. They could turn the old rooms of the castle at [ShowLocationName('kalmar')] into halls fit to receive kings, with painted and gilded ceilings, a carved portal and a canopied well in the courtyard. Or they could give the town walls in the new Italian manner, with bastions that guns cannot simply batter down, since Kalmar is where an enemy from the south would strike first. A gilded ceiling has never kept out an army, and a bastion has never impressed an envoy. If the treasury cannot spare the silver, we can thank them and send them on their way."
  swe_gotaland.17.historical_info: "Johan III brought the Pahr family to Sweden in 1572-73. They were of North Italian stock, the father from Milan, and had worked in Silesia and Mecklenburg. From 1575 Dominicus Pahr led the work at Borgholm and Kalmar as the king's castle builder, and he is credited with the ceilings and interiors of Kalmar's green and golden halls, the inner portal and the canopy over the well. The Golden Hall still has its coffered ceiling and much of its original paint. He also put forward plans to fortify the town of Kalmar in 1579 and 1584, and the family's Italian bastions were used at Kalmar, Borgholm and Viborg. On Öland, Johan pulled down most of the medieval castle at Borgholm for a Renaissance palace, built from 1572 to 1592, which was never finished and was damaged in the Kalmar War of 1611-13. Dominicus Pahr died of plague at Borgholm in 1602."
  swe_gotaland.17.a: "Gild the halls."
  swe_gotaland.17.a.entry: "Kalmar castle was given halls in the Italian manner."
  swe_gotaland.17.b: "Wall the town."
  swe_gotaland.17.b.entry: "Kalmar was given new bastions."
+ swe_gotaland.17.c: "Keep the silver; the old walls will serve."
+ swe_gotaland.17.c.entry: "The Italian builders were dismissed without work at Kalmar."

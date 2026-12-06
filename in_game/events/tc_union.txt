@@ -25,8 +25,10 @@ swe_union.1 = {
 		government_type = government_type:monarchy
 		has_ruler = yes
 		# Not while another member's throne rules Sweden
-		union ?= {
-			NOT = { country_has_special_status = { type = special_status:junior_partner country = root } }
+		NOT = {
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
 		}
 		c:NOR ?= {
 			in_union_with = root
@@ -114,9 +116,11 @@ swe_union.1 = {
 			base = 25
 		}
 
+		add_legitimacy = legitimacy_weak_penalty
 		c:NOR ?= {
 			add_opinion = { target = root modifier = swe_nor_own_king_refused }
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_weak_penalty
 		}
 	}
 }

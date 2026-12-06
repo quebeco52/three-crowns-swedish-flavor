@@ -73,7 +73,7 @@ swe_lutheran_parishes = {
 		category = location
 	}
 	local_pop_conversion_speed_modifier = 0.1
-	local_unrest = 0.2
+	local_unrest = 0.1
 }
 
 # The German half of the town council, whose Hansa trade brought the burghers their say. Added at game start to
@@ -178,14 +178,16 @@ swe_riga_licent = {
 }
 
 # Added for 50 years by swe_finland.1 to Sweden's locations in Finland: from 1362 Finland voted in the royal
-# election like the other lands of the realm. Unrest from vanilla's furs_de_valencia_town_rights.
+# election like the other lands of the realm. Unrest from vanilla's furs_de_valencia_town_rights; enfranchisement
+# from vanilla's scandinavian_bergslag_privileges.
 swe_finland_at_mora = {
 	game_data = {
 		category = location
 	}
 	local_unrest = -0.1
 	local_separatism = -0.1
-	local_crown_estate_power = -0.1
+	local_peasant_enfranchisment = 0.05
+	local_crown_estate_power = -0.05
 }
 
 # Added for 50 years by swe_baltic.4 to whichever of Narva, Nyen and Reval Sweden holds: after Stolbovo (1617)
@@ -222,7 +224,7 @@ swe_faxeholm_ruins = {
 	local_crown_estate_power = -0.1
 }
 
-# Added for 10 years by swe_norrland.1 to the same locations when the Crown rebuilds.
+# Added for 20 years by swe_norrland.1 to the same locations when the Crown rebuilds.
 swe_norrland_bailiff = {
 	game_data = {
 		category = location
@@ -308,6 +310,7 @@ swe_reindeer_tax = {
 	}
 	local_unrest = 0.1
 	local_monthly_prosperity = -0.001
+	local_crown_estate_power = 0.1
 }
 
 # Added permanently by swe_lappmark.4 (swe_reindeer_herds) to the eight high-country locations, whichever option is
@@ -323,13 +326,15 @@ swe_reindeer_herding = {
 }
 
 # Added for 25 years by swe_lappmark.5 to Sweden's far-north locations with Sámi pops. Conversion without unrest,
-# since teaching in their own language met less resistance. Literacy from vanilla's studium_privileges.
+# since teaching in their own language met less resistance. Literacy from vanilla's studium_privileges, cap from
+# MLO_library_research.
 swe_sami_schools = {
 	game_data = {
 		category = location
 	}
 	local_pop_conversion_speed_modifier = 0.1
 	local_monthly_literacy = 0.05
+	local_max_literacy = 5
 }
 
 # Added for 20 years by swe_lappmark.6 to Sweden's locations in Pite Lappmark: people fled to Norway and the coast.
@@ -349,7 +354,7 @@ swe_tornea_crown_town = {
 		category = location
 	}
 	local_crown_estate_power = 0.25
-	local_merchant_capacity_modifier = -0.1
+	local_merchant_capacity = -0.25
 }
 
 # Added permanently to tornea by swe_lappmark.7 when the town goes on Suensaari. Market access from vanilla's
@@ -359,7 +364,7 @@ swe_tornea_trade_district = {
 		category = location
 	}
 	local_market_access = 0.1
-	local_merchant_capacity_modifier = 0.1
+	local_merchant_capacity = 0.25
 }
 
 # Added to bjorneborg for 15 years by swe_finland_west.1 when the fortress is pulled down.
@@ -516,7 +521,7 @@ swe_viborg_gates_forced = {
 		category = location
 	}
 	local_crown_estate_power = 0.1
-	local_unrest = 0.2
+	local_unrest = 0.1
 }
 
 # Added for 50 years by swe_finland_east.3 to Sweden's locations in Vyborg province when the fief ends. Crown power
@@ -557,8 +562,8 @@ swe_kajana_border_trade = {
 	local_merchant_capacity = 0.25
 }
 
-# Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg province when the see is founded.
-# Conversion without unrest: a bishop and priests came, not force.
+# Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg and Savolax provinces when the see is
+# founded. Conversion without unrest: a bishop and priests came, not force.
 swe_viborg_see = {
 	game_data = {
 		category = location
@@ -591,7 +596,7 @@ swe_malmo_plot_crushed = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.25
+	local_unrest = 0.1
 	local_burghers_estate_power = -0.25
 }
 
@@ -692,21 +697,23 @@ swe_town_monopoly_enforced = {
 	local_burghers_estate_power = 0.1
 }
 
-# Added to enkoping for 15 years by swe_svealand.1 when the ice trade is banned: one town's old rights confirmed.
+# Added to enkoping for 15 years by swe_svealand.1 when the ice trade is banned: the town's old rights confirmed.
 swe_enkoping_ice_ban = {
 	game_data = {
 		category = location
 	}
+	local_crown_estate_power = 0.1
 	local_burghers_estate_power = 0.1
 }
 
 # Added to enkoping for 50 years by swe_svealand.1 when the market stays on the ice. Merchant power from vanilla's
-# market_village, since a fair draws traders as a market does.
+# market_village, capacity from pomor_outpost.
 swe_enkoping_ice_market = {
 	game_data = {
 		category = location
 	}
 	local_merchant_power = 0.1
+	local_merchant_capacity = 0.25
 }
 
 # Added to sodertalje for 25 years by swe_svealand.2 when the men dig through. Harbour from vanilla's
@@ -730,9 +737,8 @@ swe_rademacher_forges = {
 	local_build_buildings_efficiency = 0.2
 }
 
-# Rural counterpart of swe_rademacher_forges (swe_svealand.3), when Strängnäs is not yet a town: skilled smiths
-# train local labourers and speed building instead of boosting town tools buildings. Scaled below the town
-# modifier; building efficiency from nor_rebuilding_oslo, promotion from swe_boras_privileges.
+# Added to strangnas for 25 years by swe_svealand.3 when Strängnäs is not yet a town. Building efficiency from
+# vanilla's nor_rebuilding_oslo, promotion from studium_privileges.
 swe_rademacher_forges_rural = {
 	game_data = {
 		category = location
@@ -793,7 +799,7 @@ swe_rafst = {
 	local_crown_estate_power = 0.1
 }
 
-# Added for 20 years by swe_finland_west.7 and swe_lappmark.8 when a town moves towards the sea. Harbour from
+# Added for 50 years by swe_finland_west.7 and swe_lappmark.8 when a town moves towards the sea. Harbour from
 # vanilla's surveyed_safe_harbour, market access from market_charter.
 swe_town_moved = {
 	game_data = {
@@ -803,15 +809,16 @@ swe_town_moved = {
 	local_market_access = 0.1
 }
 
-# Added for 20 years by swe_finland_west.7 and swe_lappmark.8 when a town stays put. swe_town_moved reversed.
-# Vanilla uses negative harbour values only in location templates, but they work here too and lower market access,
-# except where the natural harbour is already 0, as at Björneborg.
+# Added for 20 years by swe_finland_west.7 and swe_lappmark.8 when a town stays put. swe_town_moved reversed, plus
+# merchant capacity from vanilla's pomor_outpost, reversed. Vanilla uses negative harbour values only in location
+# templates, but they work here too and lower market access, except where the natural harbour is already 0 (Björneborg).
 swe_silted_harbour = {
 	game_data = {
 		category = location
 	}
 	harbor_suitability = -0.2
 	local_market_access = -0.1
+	local_merchant_capacity = -0.25
 }
 
 # Added to visby for 10 years by swe_gotaland.6 when the rural harbours close. Trades per burgher from vanilla's
@@ -855,9 +862,8 @@ swe_alingsas_manufaktur = {
 	local_burghers_estate_power = 0.1
 }
 
-# Rural counterpart of swe_alingsas_manufaktur (swe_gotaland.7), when Alingsås is not yet a town: foreign weavers
-# train local labourers instead of boosting town cloth buildings. Scaled below the town modifier; promotion and
-# migration from swe_boras_privileges.
+# Added to allingsas for 40 years by swe_gotaland.7 when Alingsås is not yet a town. Promotion from vanilla's
+# studium_privileges, migration from available_free_land.
 swe_alingsas_manufaktur_rural = {
 	game_data = {
 		category = location
@@ -925,7 +931,8 @@ swe_courland_low_dues = {
 		category = location
 	}
 	local_market_access = 0.1
-	local_merchant_capacity_modifier = 0.1
+	local_merchant_capacity = 0.25
+	local_crown_estate_power = -0.1
 }
 
 # Added for 20 years by swe_norway.2 to Sweden's locations in Finnmark when the Crown's bailiffs collect the tax of
@@ -944,6 +951,7 @@ swe_finnmark_settlers = {
 		category = location
 	}
 	local_migration_attraction = 0.3
+	local_crown_estate_power = -0.1
 }
 
 # Added permanently to uppsala by swe_spoils.1 when the books of a captured library come there, as those of Riga,
@@ -1142,7 +1150,7 @@ swe_bremen_homage = {
 	local_burghers_estate_power = -0.25
 }
 
-# Added for 20 years by swe_germany.3 to gestenthorpe, renamed carlsburg in the same option, when Carlsburg is built
+# Added for 50 years by swe_germany.3 to gestenthorpe, renamed carlsburg in the same option, when Carlsburg is built
 # (1672): the start a new town gets, not its charter. The privileges of 1674 were written to draw settlers of every
 # Christian nation, who paid no land tax or toll. Migration from vanilla's free_town_charter. No development, since
 # the settlers never came.
@@ -1186,4 +1194,76 @@ swe_norwegian_law = {
 	local_crown_estate_power = -0.25
 	local_pop_assimilation_speed_modifier = -0.25
 	local_integration_speed = 0.10
+}
+
+# Added for 50 years by swe_baltic.5.b and swe_russia.3.b when a toll port is rural. Crown power from swe_riga_licent;
+# merchant capacity from vanilla's pomor_outpost, reversed.
+swe_riga_licent_rural = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.25
+	local_merchant_capacity = -0.25
+}
+
+# Added to bogesund for 20 years by swe_towns.5.a when the Crown grants the new name and restores its cattle trade.
+# Livestock output scaled from vanilla's fulani_cattle_rearing_pen; merchant capacity from pomor_outpost.
+swe_ulricehamn_cattle_rights = {
+	game_data = {
+		category = location
+	}
+	local_livestock_output_modifier = 0.15
+	local_merchant_capacity = 0.25
+}
+
+# Added for 20 years by swe_finland.1.b to Sweden's locations in Finland when Finland is refused a seat at Mora.
+# swe_finland_at_mora reversed; unrest from vanilla's furs_de_valencia_town_rights.
+swe_finland_excluded_from_mora = {
+	game_data = {
+		category = location
+	}
+	local_unrest = 0.1
+	local_separatism = 0.1
+}
+
+# Added to uppsala for 20 years by swe_finland_east.5.b_pardon when Messenius writes his chronicle at Uppsala.
+# Literacy from vanilla's studium_privileges.
+swe_messenius_at_uppsala = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.05
+}
+
+# Added for 20 years by swe_pomerania.1.a to Sweden's locations in Pomerania when the estates' constitution is swept
+# aside without legal backing. Unrest from vanilla's lack_of_conciliar_justice; integration from
+# lat_compromise_with_greek_populace, reversed.
+swe_pomeranian_estates_protest = {
+	game_data = {
+		category = location
+	}
+	local_unrest = 0.1
+	local_integration_speed = -0.10
+}
+
+# Added for 50 years by swe_pomerania.1.b to Sweden's locations in Pomerania when the estates keep their traditional
+# rights under Swedish rule. Values of swe_baltic_privileges (lat_compromise_with_greek_populace).
+swe_pomeranian_estates = {
+	game_data = {
+		category = location
+	}
+	local_nobles_estate_power = 0.25
+	local_crown_estate_power = -0.25
+	local_pop_assimilation_speed_modifier = -0.25
+	local_integration_speed = 0.10
+}
+
+# Added for 20 years by swe_spoils.1.b to the spared town when the Crown leaves the captured library untouched. Unrest
+# from vanilla's furs_de_valencia_town_rights; integration half of lat_compromise_with_greek_populace.
+swe_spared_library = {
+	game_data = {
+		category = location
+	}
+	local_unrest = -0.1
+	local_integration_speed = 0.05
 }

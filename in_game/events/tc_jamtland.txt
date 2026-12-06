@@ -56,10 +56,18 @@ swe_jamtland.1 = {
 			every_owned_location = {
 				limit = {
 					swe_jamtland_lands_trigger = yes
-					dominant_culture ?= culture:norwegian
-					NOT = { has_location_modifier = swe_forsvenskning }
 				}
-				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
+				if = {
+					limit = {
+						dominant_culture ?= culture:norwegian
+						NOT = { has_location_modifier = swe_forsvenskning }
+					}
+					add_location_modifier = { modifier = swe_forsvenskning years = 20 }
+				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
 			}
 		}
 		# Härnösand, the new superintendency for Jämtland and the Bothnian coast
@@ -69,7 +77,6 @@ swe_jamtland.1 = {
 				change_development = development_mild_bonus
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 	}
 
 	option = {
@@ -83,10 +90,18 @@ swe_jamtland.1 = {
 			every_owned_location = {
 				limit = {
 					swe_jamtland_lands_trigger = yes
-					dominant_culture ?= culture:norwegian
-					NOT = { has_location_modifier = swe_jamtland_tings }
 				}
-				add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+				if = {
+					limit = {
+						dominant_culture ?= culture:norwegian
+						NOT = { has_location_modifier = swe_jamtland_tings }
+					}
+					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
 			}
 		}
 		location:froso = {
@@ -95,7 +110,6 @@ swe_jamtland.1 = {
 				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -160,6 +174,10 @@ swe_jamtland.2 = {
 					limit = { dominant_culture ?= culture:norwegian }
 					add_location_modifier = { modifier = swe_forsvenskning years = 20 mode = replace }
 				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
+				}
 			}
 		}
 		location:froso = {
@@ -171,7 +189,6 @@ swe_jamtland.2 = {
 				remove_location_modifier = swe_jamtmarknaden
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
 
 	option = {
@@ -206,6 +223,10 @@ swe_jamtland.2 = {
 					}
 					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
 				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_bonus
+				}
 			}
 		}
 		location:froso = {
@@ -217,7 +238,6 @@ swe_jamtland.2 = {
 				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
 
 	option = {
@@ -234,6 +254,10 @@ swe_jamtland.2 = {
 					limit = { has_location_modifier = swe_jamtland_tings }
 					remove_location_modifier = swe_jamtland_tings
 				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_severe_penalty
+				}
 			}
 		}
 		location:froso = {
@@ -246,6 +270,5 @@ swe_jamtland.2 = {
 			}
 		}
 		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 	}
 }

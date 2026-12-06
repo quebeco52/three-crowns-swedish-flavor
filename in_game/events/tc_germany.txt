@@ -222,7 +222,7 @@ swe_germany.3 = {
 		# Renamed first and the modifier added after, in the same scope
 		location:gestenthorpe = {
 			rename_location = carlsburg
-			add_location_modifier = { modifier = swe_carlsburg years = 20 }
+			add_location_modifier = { modifier = swe_carlsburg years = modifier_duration_years_very_long }
 		}
 	}
 

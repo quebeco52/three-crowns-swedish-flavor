@@ -1,6 +1,8 @@
 ﻿l_english:
  STATIC_MODIFIER_NAME_swe_war_booty_library: "The Captured Library"
  STATIC_MODIFIER_DESC_swe_war_booty_library: "The books our armies sent home fill new shelves here, and scholars come from all over the realm to read them."
+ STATIC_MODIFIER_NAME_swe_spared_library: "The Spared Library"
+ STATIC_MODIFIER_DESC_swe_spared_library: "The books stayed where they belonged, untouched by our garrison, and the town's clergy still keep their shelves."
 
  swe_de_vries_bronzes: "The de Vries Bronzes"
  swe_de_vries_bronzes_desc: "Bronze gods, tritons and horses by Adriaen de Vries, taken from a foreign palace garden as spoils of war and set up in the Crown's own."

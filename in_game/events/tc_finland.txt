@@ -58,6 +58,17 @@ swe_finland.1 = {
 			base = 25
 		}
 
+		custom_tooltip = {
+			text = swe_finland.1.b_tt
+			every_owned_location = {
+				limit = { area = area:finland_area }
+				add_location_modifier = { modifier = swe_finland_excluded_from_mora years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }

@@ -11,12 +11,14 @@
 
  swe_council.1.title: "The Käpplinge Murders"
  swe_council.1.entry: "$swe_council.1.title$"
- swe_council.1.desc: "The Germans of [ShowLocationName('stockholm')] have taken matters into their own hands. Sure that their Swedish neighbours meant to open the gates to our enemies, the band they call the Hättebröder seized those they suspected, ferried them to Käpplingeholmen, locked them in a house and set it on fire. The German councillors say the dead were traitors. Across the realm, Swedes call it murder, and they are waiting to see whose side the Crown takes."
+ swe_council.1.desc: "The Germans of [ShowLocationName('stockholm')] have taken matters into their own hands. Sure that their Swedish neighbours meant to open the gates to our enemies, the band they call the Hättebröder seized those they suspected, ferried them to Käpplingeholmen, locked them in a house and set it on fire. The German councillors say the dead were traitors; their half of the council secures the Hanseatic trade privileges that enrich our [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')], who fear losing them if we strike down the town party. Across the realm, the nobility and the town's Swedish burghers call it murder, and wait to see whose side the Crown takes."
  swe_council.1.historical_info: "In February 1389 King Albrekt of Mecklenburg was defeated and captured at Åsle by the forces of Queen Margareta. Stockholm, where German burghers held half the council, stayed loyal to him. That June the Hättebröder, a party of German burghers, arrested Swedish burghers they suspected of siding with Margareta, and on 17 June burned them on Käpplingeholmen, today's Blasieholmen. The number of victims is uncertain, and some historians date the murders to 1392. The murders secured Stockholm for the German party, which held the town with the help of the Victual Brothers until the settlement at Lindholm in 1395. The Hanseatic towns then held Stockholm in pledge and handed it to Margareta in 1398."
  swe_council.1.a: "They were traitors. The council acted for the Crown."
  swe_council.1.a.entry: "The Crown stood by the German council."
+ swe_council.1.a_tt: "The Swedish burgher [pops|e] of [ShowLocationName('stockholm')] lose 10% [pop_satisfaction|e]."
  swe_council.1.b: "Hang the Hättebröder."
  swe_council.1.b.entry: "The Hättebröder were punished."
+ swe_council.1.b_tt: "A quarter of the German burgher [pops|e] of [ShowLocationName('stockholm')] are executed, bringing the decision $swe_svenska_radman_decision.title$ closer."
 
  STATIC_MODIFIER_NAME_swe_rafst: "The Räfst"
  STATIC_MODIFIER_DESC_swe_rafst: "The Crown's judges have sat here and ruled on who owns what. Half the titles in the district now rest on a letter with our seal on it, and everyone in the district knows it."

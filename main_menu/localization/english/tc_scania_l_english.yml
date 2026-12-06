@@ -23,8 +23,10 @@
  swe_scania.6.historical_info: "Denmark gave up Skåne at Roskilde in February 1658. That Christmas, leading burghers of Malmö planned to surprise the Swedish soldiers at Malmöhus and take the town with Danish help, but the Danish ships ran aground at Saltholm. In April 1659 arrests spread from Malmö across Skåne. That autumn a box was found in a slope at Limhamn, holding letters from besieged Copenhagen to Bartolomæus Mikkelsen, who lived at the lime quarry, and his drafts in reply. On 13 December 1659 a court found the accused guilty of high treason. Three days later the presumed leaders, Mikkelsen, Johan Jørgensen and Jokum Brun, were executed, and the rest lost their property and paid fines."
  swe_scania.6.a: "Execute the leaders and fine the rest."
  swe_scania.6.a.entry: "The leaders of the Malmö plot were executed."
+ swe_scania.6.a_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('malmo')] lose 10% [pop_satisfaction|e]."
  swe_scania.6.b: "Show mercy."
  swe_scania.6.b.entry: "The plotters of Malmö were shown mercy."
+ swe_scania.6.b_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('malmo')] gain 5% [pop_satisfaction|e]."
 
  STATIC_MODIFIER_NAME_swe_karlskrona_station: "The Naval Station"
  STATIC_MODIFIER_DESC_swe_karlskrona_station: "The fleet's base and yards are spread across the islands here, and everyone in the district works for them or sells to those who do."

@@ -44,10 +44,10 @@
  swe_norrland.1.historical_info: "During the war for the Swedish throne in the 1390s, the Victual Brothers held castles along the Bothnian coast. They built Faxeholm in 1395 or 1396, on what was then an island at today's Söderhamn, and by 1398 it was in the Crown's hands. For decades it was the centre of Hälsingland's administration. During Engelbrekt's rising in 1434 the people of Hälsingland stormed and burned it, led according to tradition by Elof Djäkn. A ballad written down in the 1600s still told of the bailiff's cruelty. The castle was never rebuilt."
  swe_norrland.1.a: "Let the ruin lie."
  swe_norrland.1.a.entry: "Faxeholm was left in ruins."
- swe_norrland.1.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('halsingland_province')] and [ShowProvinceDefinitionName('angermanland_province')] gains [ShowModifier('swe_faxeholm_ruins')] for 20 years."
+ swe_norrland.1.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('halsingland_province')] and [ShowProvinceDefinitionName('angermanland_province')] gains [ShowModifier('swe_faxeholm_ruins')] for 20 years, and the peasant [pops|e] there gain 5% [pop_satisfaction|e]."
  swe_norrland.1.b: "Rebuild it, and send a new bailiff."
  swe_norrland.1.b.entry: "Faxeholm was rebuilt."
- swe_norrland.1.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('halsingland_province')] and [ShowProvinceDefinitionName('angermanland_province')] gains [ShowModifier('swe_norrland_bailiff')] for 10 years."
+ swe_norrland.1.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('halsingland_province')] and [ShowProvinceDefinitionName('angermanland_province')] gains [ShowModifier('swe_norrland_bailiff')] for 20 years, and the peasant [pops|e] there lose 5% [pop_satisfaction|e]."
 
  swe_norrland.2.title: "The Gefle Fishermen"
  swe_norrland.2.entry: "$swe_norrland.2.title$"
@@ -64,8 +64,10 @@
  swe_norrland.3.historical_info: "In July 1779 Gustav III gave permission for a channel to float timber past the great falls at Ragunda. The work dragged on for years. A former merchant, Magnus Huss, known as Vildhussen, joined in 1793, though his part in the story has been overstated. The river broke through on the night of 6-7 June 1796. The farmers of Ragunda and Stugun were held responsible, but a settlement let them pay just 2,000 riksdaler to the parishes of Fors, Liden and Indal, and they kept the new land on the old lakebed. The dry falls are still called Döda fallet, the Dead Falls."
  swe_norrland.3.a: "Let the diggers keep their new land."
  swe_norrland.3.a.entry: "The diggers kept the lakebed."
+ swe_norrland.3.a_tt: "The peasant [pops|e] in [ShowLocationName('ragunda')] gain 10% [pop_satisfaction|e]."
  swe_norrland.3.b: "The lakebed goes to the Crown, and the Crown pays the valley."
  swe_norrland.3.b.entry: "The Crown took the lakebed and paid for the flood."
+ swe_norrland.3.b_tt: "The peasant [pops|e] in [ShowLocationName('ragunda')] lose 10% [pop_satisfaction|e]."
 
  swe_norrland.6.title: "The Flax of Hälsingland"
  swe_norrland.6.entry: "$swe_norrland.6.title$"

@@ -491,7 +491,7 @@ swe_svenska_radman_decision = {
 	}
 }
 
-# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs a strong Crown.
+# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 20% Crown power.
 # Only swe_oland.1 can end it.
 swe_oland_djurgard_decision = {
 	decision_category = country_specific_decisions
@@ -500,11 +500,12 @@ swe_oland_djurgard_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		owns = location:oland
 	}
 
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.4
+		"estate_power(estate_type:crown_estate)" >= 0.2
 	}
 
 	ai_will_do = { value = 50 }

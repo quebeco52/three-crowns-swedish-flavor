@@ -96,6 +96,9 @@ swe_finland_west.2 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:korsholm = {
+			change_prosperity = prosperity_mild_penalty
+		}
 	}
 
 	option = {
@@ -106,7 +109,6 @@ swe_finland_west.2 = {
 		}
 
 		location:korsholm = {
-			change_prosperity = prosperity_mild_penalty
 			add_location_modifier = { modifier = swe_pirate_bailiff years = 10 }
 		}
 		# His ships come with him, galleys as in vanilla's Victual Brothers event
@@ -128,10 +130,7 @@ swe_finland_west.2 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -4 }
-		location:korsholm = {
-			change_prosperity = prosperity_mild_penalty
-		}
+		change_gold_effect = { scale = -2 }
 	}
 }
 
@@ -354,7 +353,6 @@ swe_finland_west.5 = {
 			swe_pop_satisfaction_in = { location = location:ekenas type = peasants value = pop_satisfaction_mild_penalty }
 			swe_pop_satisfaction_in = { location = location:sjundea type = peasants value = pop_satisfaction_mild_penalty }
 		}
-		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
 	}
 
 	option = {
@@ -386,7 +384,6 @@ swe_finland_west.5 = {
 			swe_pop_satisfaction_in = { location = location:sjundea type = peasants value = pop_satisfaction_mild_bonus }
 			swe_pop_satisfaction_in = { location = location:abo type = burghers value = pop_satisfaction_weak_penalty }
 		}
-		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
 	}
 }
 
@@ -494,10 +491,10 @@ swe_finland_west.7 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -4 }
+		change_gold_effect = { scale = -2 }
 		location:bjorneborg = {
 			change_prosperity = prosperity_mild_penalty
-			add_location_modifier = { modifier = swe_town_moved years = 20 }
+			add_location_modifier = { modifier = swe_town_moved years = 50 }
 		}
 		# Burghers if Björneborg is urban, otherwise laborers
 		custom_tooltip = {

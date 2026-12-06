@@ -56,6 +56,7 @@ swe_spoils.1 = {
 			base = 60
 		}
 
+		change_gold_effect = { scale = -1 }
 		scope:swe_spoils_library ?= {
 			custom_tooltip = {
 				text = swe_spoils.1.a_books_tt
@@ -88,6 +89,7 @@ swe_spoils.1 = {
 		}
 
 		scope:swe_spoils_library ?= {
+			add_location_modifier = { modifier = swe_spared_library years = 20 }
 			custom_tooltip = {
 				text = swe_spoils.1.b_tt
 				every_pop = {

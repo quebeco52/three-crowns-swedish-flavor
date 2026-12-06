@@ -117,15 +117,13 @@ swe_scania.6 = {
 		}
 
 		change_gold_effect = { scale = 2 }
-		# The fines come out of the burghers' purse, as in flavor_ara.110.b
-		add_gold_to_estate = {
-			estate_type = estate_type:burghers_estate
-			value = { value = root.monthly_income_trade_and_tax multiply = -2 }
-		}
 		location:malmo = {
 			add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_scania.6.a_tt
+			swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+		}
 	}
 
 	option = {
@@ -137,7 +135,10 @@ swe_scania.6 = {
 		location:malmo = {
 			add_location_modifier = { modifier = swe_malmo_mercy years = 10 }
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_scania.6.b_tt
+			swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_bonus }
+		}
 	}
 }
 
@@ -274,11 +275,13 @@ swe_scania.8 = {
 			limit = { exists = scope:swe_scania }
 			add_gold = {
 				value = scope:swe_scania.monthly_income_trade_and_tax
-				multiply = 6
+				multiply = 3
 			}
 		}
 		scope:swe_scania ?= {
 			add_country_modifier = { modifier = swe_scanian_pledge years = 10 }
+			add_liberty_desire = liberty_desire_weak_plus
+			add_opinion = { target = root modifier = opinion_displeased }
 		}
 		c:MKL ?= {
 			if = {

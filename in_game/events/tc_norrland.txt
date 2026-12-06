@@ -51,9 +51,12 @@ swe_norrland.1 = {
 					}
 				}
 				add_location_modifier = { modifier = swe_faxeholm_ruins years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_prestige = prestige_mild_penalty
 	}
 
@@ -63,7 +66,8 @@ swe_norrland.1 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -4 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_weak_bonus
 		custom_tooltip = {
 			text = swe_norrland.1.b_tt
 			every_owned_location = {
@@ -73,10 +77,13 @@ swe_norrland.1 = {
 						province_definition = province_definition:angermanland_province
 					}
 				}
-				add_location_modifier = { modifier = swe_norrland_bailiff years = 10 }
+				add_location_modifier = { modifier = swe_norrland_bailiff years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 	}
 }
 
@@ -200,7 +207,10 @@ swe_norrland.3 = {
 				change_prosperity = prosperity_severe_penalty
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = {
+			text = swe_norrland.3.a_tt
+			swe_pop_satisfaction_in = { location = location:ragunda type = peasants value = pop_satisfaction_mild_bonus }
+		}
 	}
 
 	option = {
@@ -219,7 +229,10 @@ swe_norrland.3 = {
 			}
 			add_location_modifier = { modifier = swe_ragunda_crown_land years = 50 }
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_norrland.3.b_tt
+			swe_pop_satisfaction_in = { location = location:ragunda type = peasants value = pop_satisfaction_mild_penalty }
+		}
 	}
 }
 

@@ -40,5 +40,7 @@
  swe_russia.3.a_tt: "[ShowLocationName('narva')], [ShowLocationName('neva')] and [ShowLocationName('tallinn')] gain [ShowModifier('swe_white_sea_cargo')] for 20 years if we own them."
  swe_russia.3.b: "Toll the White Sea."
  swe_russia.3.b.entry: "We tolled the White Sea trade."
+ swe_russia.3.b_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('arkhangelsk')] lose 5% [pop_satisfaction|e]."
  swe_russia.3.c: "Let the convoys come."
  swe_russia.3.c.entry: "We left the White Sea trade alone."
+ swe_russia.3.c_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('arkhangelsk')] gain 5% [pop_satisfaction|e]."

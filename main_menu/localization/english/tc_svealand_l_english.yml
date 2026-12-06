@@ -16,8 +16,10 @@
  swe_svealand.1.historical_info: "Enköping's Twentieth-Day Market, held twenty days after Christmas, was probably the second-largest market in Sweden at first. Iron dominated it, with sellers from Bergslagen and Västmanland, and the final deals with the mining men were struck at a smaller market in the town. It began as a free market where anyone could bargain. Historians disagree on where it stood: Sven Ljung placed it on the ice by Klosterön, while Nils Sundquist put the marketplace on the slope below the Church of Our Lady. Gustav Vasa confirmed Enköping's privileges in 1521 but forbade bargaining on the ice, which supports Ljung, and the ban probably changed little. The market was held for the last time in 1865."
  swe_svealand.1.a: "Confirm the privileges and ban it."
  swe_svealand.1.a.entry: "Bargaining on the ice at Enköping was banned."
+ swe_svealand.1.a_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('enkoping')] gain 5% [pop_satisfaction|e], and the peasant [pops|e] there lose 5%."
  swe_svealand.1.b: "Let them trade on the ice."
  swe_svealand.1.b.entry: "The market on the ice at Enköping was left alone."
+ swe_svealand.1.b_tt: "The peasant [pops|e] of [ShowLocationName('enkoping')] gain 5% [pop_satisfaction|e], and the burgher (if a town) or labourer [pops|e] there lose 5%."
 
  swe_svealand.2.title: "High Water on Mälaren"
  swe_svealand.2.entry: "$swe_svealand.2.title$"
@@ -68,12 +70,14 @@
 
  swe_svealand.6.title: "A Castle at Gripsholm"
  swe_svealand.6.entry: "$swe_svealand.6.title$"
- swe_svealand.6.desc: "The old stronghold at Gripsholm on Lake Mälaren was given to the Carthusians, and their charterhouse beside it now stands empty and belongs to the Crown. We want a strong house there, with walls against anyone coming up the lake and rooms fit for the court. The charterhouse is built of good brick, already burnt and laid, and taking it would cost us little more than the carting, though pulling down a consecrated church will not please the [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')]. New brick from our own kilns would cost twice as much."
+ swe_svealand.6.desc: "The old stronghold at Gripsholm on Lake Mälaren was given to the Carthusians, and their charterhouse beside it now stands empty and belongs to the Crown. We want a strong house there, with walls against anyone coming up the lake and rooms fit for the court. The charterhouse is built of good brick, already burnt and laid, and taking it would cost us little more than the carting, though pulling down a consecrated church will not please the [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')]. New brick from our own kilns would cost twice as much. Or we can leave the old stronghold as it stands until the treasury can bear the work."
  swe_svealand.6.historical_info: "Gripsholm takes its name from Bo Jonsson Grip, who had a stronghold there in the 14th century. In the 1490s Sten Sture the Elder gave the estate to the Carthusians, whose church at Mariefred was consecrated in 1504, and in 1526 the Crown took the charterhouse. Gustav Vasa began the present castle in 1537 under Henrik von Köllen, as part of a new defence of the realm and as a royal residence. Its building material, above all the charterhouse's brick, was taken from the monastery in the 1530s. Mariefred got its town rights in 1605, and its church of 1621-24 may stand partly on the charterhouse's last walls."
  swe_svealand.6.a: "Take the monks' brick."
  swe_svealand.6.a.entry: "Gripsholm was built from the charterhouse's brick."
  swe_svealand.6.b: "Burn new brick."
  swe_svealand.6.b.entry: "Gripsholm was built from new brick."
+ swe_svealand.6.c: "Leave the old stronghold as it stands."
+ swe_svealand.6.c.entry: "Nothing new was built at Gripsholm."
 
  swe_harkeberga_valv: "Härkeberga kyrkas valv"
  swe_harkeberga_valv_desc: "The vaults of a village church in Uppland, painted from end to end with Bible stories, saints, devils and dancing peasants, and never whitewashed."

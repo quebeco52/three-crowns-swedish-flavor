@@ -57,6 +57,8 @@ swe_oland.1 = {
 			base = 25
 		}
 
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 		custom_tooltip = swe_oland.1.b_tt
 	}

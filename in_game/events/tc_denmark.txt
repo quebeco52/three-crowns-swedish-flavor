@@ -222,6 +222,8 @@ swe_denmark.2 = {
 		}
 
 		add_prestige = prestige_weak_bonus
+		add_stability = stability_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		scope:swe_danish_crown ?= {
 			add_opinion = { target = root modifier = opinion_pleased }
 			if = {
