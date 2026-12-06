@@ -166,8 +166,8 @@ swe_baltic_town_privileges = {
 }
 
 # The Licent, the Crown's toll on the trade of the Baltic ports from the 1620s. Added for 50 years to riga by
-# swe_baltic.2, to the Prussian ports by swe_prussia.1, to Windau and Libau by swe_baltic.5, to the five river
-# mouths by swe_baltic.7.b and to Arkhangelsk by swe_russia.3.b. swe_tyska_radet reversed.
+# swe_baltic.2, to the Prussian ports by swe_prussia.1, and when urban to Windau and Libau by swe_baltic.5.b, to
+# the five river mouths by swe_baltic.7.b and to Arkhangelsk by swe_russia.3.b. swe_tyska_radet reversed.
 swe_riga_licent = {
 	game_data = {
 		category = location
@@ -302,8 +302,9 @@ swe_sami_fishing_waters = {
 	local_unrest = -0.1
 }
 
-# Added for 20 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops. The prosperity drain is
-# smaller than vanilla's forced_back_to_work_modifier because it lasts much longer.
+# Added for 20 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops (or all our far-north
+# locations if none remain). The prosperity drain is smaller than vanilla's forced_back_to_work_modifier because it
+# lasts much longer.
 swe_reindeer_tax = {
 	game_data = {
 		category = location
@@ -348,7 +349,8 @@ swe_silver_road = {
 }
 
 # Added permanently to tornea by swe_lappmark.7 when the Crown insists on its site: a town under the Crown's own
-# eye, which the traders stayed away from.
+# eye, which the traders stayed away from. Crown power from vanilla's ath_a_permanent_capital; merchant capacity
+# from pomor_outpost, reversed.
 swe_tornea_crown_town = {
 	game_data = {
 		category = location
@@ -679,8 +681,8 @@ swe_oxen_trade = {
 	local_merchant_capacity = 0.1
 }
 
-# Added to skene and bogesund for 50 years by swe_gotaland.4 when the peddlers may trade, removed from skene by
-# swe_towns.8. Merchant capacity from vanilla's pomor_outpost, a post of peasant traders.
+# Added to skene and bogesund for 50 years by swe_gotaland.4 when the peddlers may trade, removed from skene and
+# bogesund by swe_towns.8. Merchant capacity from vanilla's pomor_outpost, a post of peasant traders.
 swe_knallar = {
 	game_data = {
 		category = location
@@ -698,6 +700,7 @@ swe_town_monopoly_enforced = {
 }
 
 # Added to enkoping for 15 years by swe_svealand.1 when the ice trade is banned: the town's old rights confirmed.
+# Crown power from vanilla's fontainebleau_hunting_lodge.
 swe_enkoping_ice_ban = {
 	game_data = {
 		category = location
@@ -1196,8 +1199,8 @@ swe_norwegian_law = {
 	local_integration_speed = 0.10
 }
 
-# Added for 50 years by swe_baltic.5.b and swe_russia.3.b when a toll port is rural. Crown power from swe_riga_licent;
-# merchant capacity from vanilla's pomor_outpost, reversed.
+# Added for 50 years by swe_baltic.5.b, swe_baltic.7.b and swe_russia.3.b when a toll port is rural. Crown power from
+# swe_riga_licent; merchant capacity from vanilla's pomor_outpost, reversed.
 swe_riga_licent_rural = {
 	game_data = {
 		category = location

@@ -252,7 +252,10 @@ swe_svealand.3 = {
 			base = 25
 		}
 
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_svealand.3.b_tt
+			swe_town_pop_satisfaction_in = { location = location:strangnas value = pop_satisfaction_weak_bonus }
+		}
 	}
 }
 

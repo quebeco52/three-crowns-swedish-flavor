@@ -13,7 +13,7 @@ swe_orthodox_exodus = {
 		}
 		if = {
 			limit = {
-				NOT = { location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes } }
+				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
 			}
 			add_migration = {
 				owner = this

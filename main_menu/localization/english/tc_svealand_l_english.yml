@@ -41,6 +41,7 @@
  swe_svealand.3.a_rural_tt: "A small community of [ShowCultureName('german_baltic')] labourers settles in [ShowLocationName('strangnas')]."
  swe_svealand.3.b: "Our own smiths will do."
  swe_svealand.3.b.entry: "The smith from Riga stayed where he was."
+ swe_svealand.3.b_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('strangnas')] gain 5% [pop_satisfaction|e]."
 
  swe_uppsala_domkyrka: "Uppsala domkyrka"
  swe_uppsala_domkyrka_desc: "The cathedral of Saint Lars and Saint Erik at Uppsala, a century and a half in the building."

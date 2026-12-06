@@ -72,8 +72,8 @@
  swe_finland_west.5.a.entry: "The Crown enforced the ban on peasant sailing."
  swe_finland_west.5.b: "Look the other way."
  swe_finland_west.5.b.entry: "The peasant skippers kept sailing, whatever the law said."
- swe_finland_west.5.a_tt: "The burgher [pops|e] of [ShowLocationName('abo')] gain 10% [pop_satisfaction|e], and the peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')], if we own them, lose 10%."
- swe_finland_west.5.b_tt: "The peasant [pops|e] of [ShowLocationName('kastelholm')], [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')], if we own them, gain 10% [pop_satisfaction|e], and the burgher [pops|e] of [ShowLocationName('abo')] lose 5%."
+ swe_finland_west.5.a_tt: "The burgher [pops|e] of [ShowLocationName('abo')] (if we own it) gain 10% [pop_satisfaction|e], and the peasant [pops|e] of [ShowLocationName('kastelholm')], plus [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')] if we own them, lose 10%."
+ swe_finland_west.5.b_tt: "The peasant [pops|e] of [ShowLocationName('kastelholm')], plus [ShowLocationName('ekenas')] and [ShowLocationName('sjundea')] if we own them, gain 10% [pop_satisfaction|e], and the burgher [pops|e] of [ShowLocationName('abo')] (if we own it) lose 5%."
 
  swe_finland_west.6.title: "Finland's Bergslag"
  swe_finland_west.6.entry: "$swe_finland_west.6.title$"

@@ -279,9 +279,12 @@ swe_gotaland.4 = {
 					limit = { pop_type = pop_type:peasants }
 					add_pop_satisfaction = pop_satisfaction_mild_bonus
 				}
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -307,7 +310,10 @@ swe_gotaland.4 = {
 		custom_tooltip = {
 			text = swe_gotaland.4.b_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vastergotland_province }
+				limit = {
+					province_definition = province_definition:vastergotland_province
+					swe_is_urban_trigger = yes
+				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
 					add_pop_satisfaction = pop_satisfaction_mild_bonus
@@ -615,9 +621,12 @@ swe_gotaland.9 = {
 		custom_tooltip = {
 			text = swe_gotaland.9.a_tt
 			location:kalmar = {
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}

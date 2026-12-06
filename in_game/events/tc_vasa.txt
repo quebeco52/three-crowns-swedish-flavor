@@ -101,7 +101,7 @@ swe_vasa.2 = {
 		if = {
 			limit = {
 				exists = scope:swe_vasa_candidate
-				scope:swe_vasa_candidate = { religion != root.religion }
+				scope:swe_vasa_candidate ?= { religion != root.religion }
 			}
 			hidden_effect = {
 				scope:swe_vasa_candidate = {
