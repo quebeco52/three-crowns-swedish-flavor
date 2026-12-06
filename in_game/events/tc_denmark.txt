@@ -201,6 +201,10 @@ swe_denmark.2 = {
 		add_army_tradition = army_tradition_mild_bonus
 		scope:swe_danish_crown ?= {
 			add_opinion = { target = root modifier = opinion_insulted }
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = liberty_desire_mild_plus
+			}
 		}
 		custom_tooltip = {
 			text = swe_denmark.2.danes_angry_tt

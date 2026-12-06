@@ -87,6 +87,8 @@ swe_select_vasa_candidate = {
 				is_ruler = no
 				owner ?= root
 				age_in_years >= 25
+				NOT = { has_estate = estate_type:clergy_estate }
+				modifier:blocked_from_being_ruler = no
 			}
 		}
 		character:swe_gustav_vasa = { save_scope_as = swe_vasa_candidate }
@@ -102,6 +104,8 @@ swe_select_vasa_candidate = {
 					is_female = no
 					is_ruler = no
 					age_in_years >= 25
+					NOT = { has_estate = estate_type:clergy_estate }
+					modifier:blocked_from_being_ruler = no
 				}
 			}
 			ordered_character = {
@@ -112,8 +116,12 @@ swe_select_vasa_candidate = {
 					is_female = no
 					is_ruler = no
 					age_in_years >= 25
+					NOT = { has_estate = estate_type:clergy_estate }
+					modifier:blocked_from_being_ruler = no
 				}
 				order_by = age_in_days
+				max = 1
+				check_range_bounds = no
 				save_scope_as = swe_vasa_candidate
 			}
 		}

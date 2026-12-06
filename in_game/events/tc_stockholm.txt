@@ -17,7 +17,7 @@ swe_stockholm.1 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		current_age_or_later = { age = age_5_absolutism }
-		exists = previous_ruler
+		previous_ruler ?= { is_alive = no }
 		owns = location:stockholm
 		location:stockholm = {
 			is_capital = yes
@@ -36,7 +36,7 @@ swe_stockholm.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-		previous_ruler = {
+		previous_ruler ?= {
 			save_scope_as = swe_dead_ruler
 		}
 	}
@@ -44,9 +44,12 @@ swe_stockholm.1 = {
 	option = {
 		name = swe_stockholm.1.a
 		historical_option = yes
-		# Not if the capital already has a great palace
+		# Not if the capital already has a great palace or is rural
 		trigger = {
-			location:stockholm = { has_great_or_unique_palace = no }
+			location:stockholm = {
+				swe_is_urban_trigger = yes
+				has_great_or_unique_palace = no
+			}
 		}
 		ai_chance = {
 			base = 50
@@ -75,7 +78,10 @@ swe_stockholm.1 = {
 		# The decision needs the same thing as option a
 		if = {
 			limit = {
-				location:stockholm = { has_great_or_unique_palace = no }
+				location:stockholm = {
+					swe_is_urban_trigger = yes
+					has_great_or_unique_palace = no
+				}
 			}
 			custom_tooltip = swe_stockholm.1.b_tt
 		}
@@ -108,7 +114,11 @@ swe_stockholm.2 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		religion.group = religion_group:christian
-		exists = previous_ruler
+		previous_ruler ?= { is_alive = no }
+		trigger_if = {
+			limit = { exists = var:swe_last_buried_ruler }
+			NOT = { previous_ruler ?= var:swe_last_buried_ruler }
+		}
 		# A union king is buried by the senior partner
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
@@ -122,8 +132,12 @@ swe_stockholm.2 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
-		previous_ruler = {
+		previous_ruler ?= {
 			save_scope_as = swe_dead_ruler
+		}
+		if = {
+			limit = { exists = scope:swe_dead_ruler }
+			set_variable = { name = swe_last_buried_ruler value = scope:swe_dead_ruler }
 		}
 		# A second portrait after the dead monarch's, for the successor who decides
 		ruler_or_regent ?= { save_scope_as = target_character }

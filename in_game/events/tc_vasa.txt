@@ -88,7 +88,14 @@ swe_vasa.2 = {
 	}
 
 	option = {
-		name = swe_vasa.2.a
+		name = {
+			text = swe_vasa.2.a
+			trigger = { exists = scope:swe_vasa_candidate }
+		}
+		name = {
+			text = swe_vasa.2.a_preview
+			trigger = { NOT = { exists = scope:swe_vasa_candidate } }
+		}
 		historical_option = yes
 		# High, as the event fires once: a refusal here ends the Vasa line for the whole game
 		ai_chance = {
@@ -100,8 +107,13 @@ swe_vasa.2 = {
 		# directly, since change_religion_for_ruler_and_family needs country = ROOT.
 		if = {
 			limit = {
+				government_type = government_type:monarchy
 				exists = scope:swe_vasa_candidate
-				scope:swe_vasa_candidate ?= { religion != root.religion }
+				scope:swe_vasa_candidate ?= {
+					is_alive = yes
+					is_ruler = no
+					religion != root.religion
+				}
 			}
 			hidden_effect = {
 				scope:swe_vasa_candidate = {
@@ -125,7 +137,14 @@ swe_vasa.2 = {
 			custom_tooltip = swe_vasa.2.a.religion_tt
 		}
 		if = {
-			limit = { exists = scope:swe_vasa_candidate }
+			limit = {
+				government_type = government_type:monarchy
+				exists = scope:swe_vasa_candidate
+				scope:swe_vasa_candidate ?= {
+					is_alive = yes
+					is_ruler = no
+				}
+			}
 			set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
 		}
 		# Unions start federal, so without seniority the effect breaks the union and gives every partner
@@ -151,7 +170,14 @@ swe_vasa.2 = {
 	}
 
 	option = {
-		name = swe_vasa.2.b
+		name = {
+			text = swe_vasa.2.b
+			trigger = { exists = scope:swe_old_ruler }
+		}
+		name = {
+			text = swe_vasa.2.b_preview
+			trigger = { NOT = { exists = scope:swe_old_ruler } }
+		}
 		ai_chance = {
 			base = 10
 		}
@@ -184,6 +210,7 @@ swe_vasa.3 = {
 		government_type = government_type:monarchy
 		has_ruler = yes
 		has_regent = no
+		owns = location:vasteras
 		has_estate_privilege = estate_privilege:swe_konungabalken
 		legitimacy >= 50
 	}

@@ -61,7 +61,10 @@ swe_ostergotland.1 = {
 		location:vadstena = {
 			add_location_modifier = { modifier = swe_katarina_shrine years = 20 }
 		}
-		add_legitimacy = legitimacy_weak_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_bonus
+		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 

@@ -223,8 +223,25 @@ swe_towns.3 = {
 		change_gold_effect = { scale = -2 }
 		if = {
 			limit = {
-				exists = global_var:swe_vasa_house
-				ruler ?= { dynasty ?= global_var:swe_vasa_house }
+				trigger_if = {
+					limit = { exists = global_var:swe_vasa_house }
+					OR = {
+						ruler ?= { dynasty ?= global_var:swe_vasa_house }
+						AND = {
+							has_regent = yes
+							heir ?= { dynasty ?= global_var:swe_vasa_house }
+						}
+					}
+				}
+				trigger_else = {
+					OR = {
+						ruler ?= { dynasty ?= { dynasty_name = Vasa } }
+						AND = {
+							has_regent = yes
+							heir ?= { dynasty ?= { dynasty_name = Vasa } }
+						}
+					}
+				}
 			}
 			location:korsholm = { rename_location = vasa }
 		}
@@ -389,6 +406,10 @@ swe_towns.5 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:bogesund
+		OR = {
+			owns = location:skara
+			owns = location:skene
+		}
 	}
 
 	illustration_tags = {
@@ -513,6 +534,10 @@ swe_towns.7 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:koppo
+		OR = {
+			owns = location:bjorneborg
+			owns = location:korsholm
+		}
 	}
 
 	illustration_tags = {
@@ -641,6 +666,7 @@ swe_towns.8 = {
 				limit = {
 					province_definition = province_definition:vastergotland_province
 					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
@@ -693,6 +719,7 @@ swe_towns.8 = {
 				limit = {
 					province_definition = province_definition:vastergotland_province
 					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }

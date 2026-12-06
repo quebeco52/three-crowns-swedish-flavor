@@ -14,3 +14,4 @@
  swe_ingria.1.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('korela_province')], [ShowProvinceDefinitionName('lopskaya_province')] and [ShowProvinceDefinitionName('vodskaya_province')] where [ShowReligionName('orthodox')] is the dominant [religion|e] gains [ShowModifier('swe_lutheran_parishes')] for 20 years."
  swe_ingria.1.b: "Let them keep their faith."
  swe_ingria.1.b.entry: "The Orthodox kept their faith."
+ swe_ingria.1.orthodox_tt: "We own at least 3 [locations|e] in [ShowProvinceDefinitionName('korela_province')], [ShowProvinceDefinitionName('lopskaya_province')] or [ShowProvinceDefinitionName('vodskaya_province')] where [ShowReligionName('orthodox')] is the dominant [religion|e]."

@@ -18,6 +18,7 @@
  swe_spoils.1.b: "Leave the books to the clergy."
  swe_spoils.1.b.entry: "A captured library was left to its clergy."
  swe_spoils.1.b_tt: "The Catholic clergy [pops|e] of [swe_spoils_library.GetName] gain 5% [pop_satisfaction|e]."
+ swe_spoils.1.library_tt: "We own a Catholic [location|e] among [ShowLocationName('riga')], [ShowLocationName('frombork')], [ShowLocationName('wurzburg')], [ShowLocationName('mainz')], [ShowLocationName('olomouc')] or [ShowLocationName('prague')]."
 
  swe_spoils.2.title: "The Bronzes of [swe_spoils_bronzes.GetNameWithNoTooltip]"
  swe_spoils.2.entry: "The Bronzes of de Vries"

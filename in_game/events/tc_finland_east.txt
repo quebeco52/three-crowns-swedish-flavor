@@ -106,7 +106,11 @@ swe_finland_east.2 = {
 		custom_tooltip = {
 			text = swe_finland_east.2.a_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vyborg_province }
+				limit = {
+					province_definition = province_definition:vyborg_province
+					NOT = { has_location_modifier = swe_viborg_royal_governor }
+					NOT = { has_location_modifier = swe_viborg_margraves }
+				}
 				add_location_modifier = { modifier = swe_viborg_lady years = 15 }
 			}
 		}
@@ -194,6 +198,10 @@ swe_finland_east.3 = {
 			text = swe_finland_east.3.b_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:vyborg_province }
+				if = {
+					limit = { has_location_modifier = swe_viborg_lady }
+					remove_location_modifier = swe_viborg_lady
+				}
 				add_location_modifier = { modifier = swe_viborg_margraves years = 50 }
 			}
 		}

@@ -164,6 +164,7 @@ swe_kyrkolagen_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
+		religion = religion:lutheran
 		current_age_or_later = {
 			age = age_5_absolutism
 		}
@@ -486,7 +487,12 @@ swe_svenska_radman_decision = {
 					remove_location_modifier = swe_tyska_radet
 				}
 			}
-			c:HSA ?= { add_opinion = { target = root modifier = swe_denies_hsa } }
+			c:HSA ?= {
+				if = {
+					limit = { country_exists = this }
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
+			}
 		}
 	}
 }
@@ -560,6 +566,7 @@ swe_stockholm_palace_decision = {
 		political_influence >= 20
 		location:stockholm = {
 			is_capital = yes
+			swe_is_urban_trigger = yes
 			has_great_or_unique_palace = no
 		}
 	}

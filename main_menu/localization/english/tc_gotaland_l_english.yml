@@ -60,8 +60,8 @@
  swe_gotaland.4.a.entry: "The knallar were left to trade."
  swe_gotaland.4.b: "Enforce the town monopoly."
  swe_gotaland.4.b.entry: "The peddlers were kept off the roads."
- swe_gotaland.4.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('vastergotland_province')] gain 10% [pop_satisfaction|e], and the burgher [pops|e] there lose 5%."
- swe_gotaland.4.b_tt: "The burgher [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('vastergotland_province')] gain 10% [pop_satisfaction|e]."
+ swe_gotaland.4.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('vastergotland_province')] gain 10% [pop_satisfaction|e], and the burgher [pops|e] in our towns there lose 5%."
+ swe_gotaland.4.b_tt: "The burgher [pops|e] in our towns in [ShowProvinceDefinitionName('vastergotland_province')] gain 10% [pop_satisfaction|e]."
 
  STATIC_MODIFIER_NAME_swe_visby_staple: "All Trade Through Visby"
  STATIC_MODIFIER_DESC_swe_visby_staple: "Everything Gotland sells must now pass over Visby's quays, and its burghers take their share of every cargo."

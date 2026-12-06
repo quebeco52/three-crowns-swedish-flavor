@@ -89,23 +89,29 @@ swe_union.1 = {
 		}
 
 		if = {
-			limit = { exists = scope:swe_nor_prince }
-			c:NOR ?= {
+			limit = {
+				c:NOR ?= {
+					country_exists = this
+					in_union_with = root
+				}
+				scope:swe_nor_prince ?= {
+					is_alive = yes
+					is_ruler = no
+				}
+			}
+			c:NOR = {
 				set_new_ruler = scope:swe_nor_prince
 			}
-		}
-		custom_tooltip = swe_union.1.a_tt
-		if = {
-			limit = { c:NOR ?= { country_exists = this } }
 			create_relation = {
 				first = root
 				second = c:NOR
 				type = relation_type:alliance
 			}
+			c:NOR = {
+				add_opinion = { target = root modifier = swe_nor_own_king_granted }
+			}
 		}
-		c:NOR ?= {
-			add_opinion = { target = root modifier = swe_nor_own_king_granted }
-		}
+		custom_tooltip = swe_union.1.a_tt
 		# The king stays at home
 		add_stability = stability_mild_bonus
 	}
@@ -116,11 +122,17 @@ swe_union.1 = {
 			base = 25
 		}
 
-		add_legitimacy = legitimacy_weak_penalty
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_penalty
+		}
 		c:NOR ?= {
-			add_opinion = { target = root modifier = swe_nor_own_king_refused }
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-			add_stability = stability_weak_penalty
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_nor_own_king_refused }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+				add_stability = stability_weak_penalty
+			}
 		}
 	}
 }

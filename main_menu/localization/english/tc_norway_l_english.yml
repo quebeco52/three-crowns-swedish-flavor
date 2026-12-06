@@ -16,6 +16,7 @@
  swe_norway.2.b: "Settle the coast with our own people."
  swe_norway.2.b.entry: "Settlers were sent to the Arctic coast."
  swe_norway.2.b_tt: "Every coastal [location|e] we own in [ShowProvinceDefinitionName('finnmark_province')] gains [ShowModifier('swe_finnmark_settlers')] for 20 years."
+ swe_norway.2.coast_tt: "We own a coastal [location|e] in [ShowProvinceDefinitionName('finnmark_province')]."
 
  swe_norway.3.title: "The Crown of Norway"
  swe_norway.3.entry: "$swe_norway.3.title$"

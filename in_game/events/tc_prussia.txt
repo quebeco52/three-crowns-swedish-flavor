@@ -55,8 +55,15 @@ swe_prussia.1 = {
 				limit = {
 					swe_prussian_port_trigger = yes
 					NOT = { has_location_modifier = swe_riga_licent }
+					NOT = { has_location_modifier = swe_riga_licent_rural }
 				}
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }

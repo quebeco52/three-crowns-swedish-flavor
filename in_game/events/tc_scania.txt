@@ -96,7 +96,8 @@ swe_scania.6 = {
 		location:malmo = { dominant_culture ?= culture:danish }
 		c:DAN ?= {
 			country_exists = this
-			NOT = { is_subject_of = root }
+			NOT = { swe_is_swedish_realm_trigger = yes }
+			NOT = { in_union_with = root }
 		}
 	}
 

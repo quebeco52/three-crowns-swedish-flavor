@@ -263,11 +263,21 @@ swe_gotaland.4 = {
 		}
 
 		location:skene = {
-			add_location_modifier = { modifier = swe_knallar years = 50 }
+			if = {
+				limit = {
+					root = { NOT = { has_variable = swe_boras_founded } }
+					NOT = { has_location_modifier = swe_knallar }
+				}
+				add_location_modifier = { modifier = swe_knallar years = 50 }
+			}
 		}
 		location:bogesund = {
 			if = {
-				limit = { owner ?= root }
+				limit = {
+					owner ?= root
+					root = { NOT = { has_variable = swe_boras_founded } }
+					NOT = { has_location_modifier = swe_knallar }
+				}
 				add_location_modifier = { modifier = swe_knallar years = 50 }
 			}
 		}
@@ -297,11 +307,21 @@ swe_gotaland.4 = {
 		}
 
 		location:skene = {
-			add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
+			if = {
+				limit = {
+					root = { NOT = { has_variable = swe_boras_founded } }
+					NOT = { has_location_modifier = swe_town_monopoly_enforced }
+				}
+				add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
+			}
 		}
 		location:bogesund = {
 			if = {
-				limit = { owner ?= root }
+				limit = {
+					owner ?= root
+					root = { NOT = { has_variable = swe_boras_founded } }
+					NOT = { has_location_modifier = swe_town_monopoly_enforced }
+				}
 				add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
 			}
 		}
@@ -737,9 +757,12 @@ swe_gotaland.11 = {
 		has_or_had_tag = SWE
 		owns = location:lodose
 		owns = location:utlandet
-		NOT = { owns = location:konghalla }
 		location:konghalla = {
-			NOT = { owner ?= { is_subject_of = root } }
+			has_owner = yes
+			owner ?= {
+				NOT = { swe_is_swedish_realm_trigger = yes }
+				NOT = { in_union_with = root }
+			}
 		}
 	}
 

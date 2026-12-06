@@ -25,6 +25,7 @@ swe_lappmark.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:lulea
+		owns = location:abo
 	}
 
 	illustration_tags = {
