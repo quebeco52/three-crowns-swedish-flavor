@@ -33,7 +33,7 @@
 
  swe_riksdagsordningen: "Riksdagsordningen"
  swe_riksdagsordningen_desc: "The nobles, the clergy, the burghers and the [ShowEstateTypeName('peasants_estate')] meet in the Riksdag as four estates. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
- swe_riksdagsordningen_liberty_bonus: "Under $swe_age_of_freedom$, the Secret Committee of the nobles, clergy and burghers decides what matters most:"
+ swe_riksdagsordningen_liberty_bonus: "Under [ShowGovernmentReformName('swe_age_of_freedom')], the Secret Committee of the nobles, clergy and burghers decides what matters most:"
 
  swe_tryckfrihet: "Tryckfrihetsförordningen"
  swe_tryckfrihet_desc: "Anyone may print what they like, except on matters of theology, and no censor reads it first. The records of the courts and the government are open to all, so that every subject can see how the realm is governed, and pamphlets on every question of the day pour from the presses of [ShowLocationName('stockholm')]."

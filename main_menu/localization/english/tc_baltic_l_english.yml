@@ -43,7 +43,7 @@
  swe_baltic.2.b: "Swedish law, and a toll for the Crown."
  swe_baltic.2.b.entry: "Livonia was brought under Swedish law, and Riga's trade was tolled."
  swe_baltic.2.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('south_livonia_province')], [ShowProvinceDefinitionName('north_livonia_province')], [ShowProvinceDefinitionName('inner_livonia_province')] and [ShowProvinceDefinitionName('tartu_province')] gains [ShowModifier('swe_swedish_law')] for 20 years, and the peasant [pops|e] there gain 5% [pop_satisfaction|e]."
- swe_baltic.2.b_riga_tt: "The burgher [pops|e] of [ShowLocationName('riga')] lose 5% [pop_satisfaction|e]."
+ swe_baltic.2.b_riga_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('riga')] lose 5% [pop_satisfaction|e]."
  swe_baltic.2.land_tt: "We own at least one other [location|e] in [ShowProvinceDefinitionName('south_livonia_province')], [ShowProvinceDefinitionName('north_livonia_province')], [ShowProvinceDefinitionName('inner_livonia_province')] or [ShowProvinceDefinitionName('tartu_province')] besides [ShowLocationName('riga')]."
 
  swe_baltic.4.title: "The Russian Staple"

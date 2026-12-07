@@ -22,7 +22,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_finland_east_1
-		# _3 before _2 so a shared pulse roll never fires both together
+		# _3 before _2 so _3 sets its fired flag before _2 can roll in the same month
 		tc_pulse_finland_east_3
 		tc_pulse_finland_east_2
 		tc_pulse_finland_east_5
@@ -39,7 +39,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_gotaland_1
 		tc_pulse_gotaland_2
 		tc_pulse_gotaland_3
-		# towns_8 before gotaland_4 so a shared pulse roll never fires both together
+		# towns_8 before gotaland_4 so towns_8 sets its fired flag before gotaland_4 can roll in the same month
 		tc_pulse_towns_8
 		tc_pulse_gotaland_4
 		tc_pulse_gotaland_6
@@ -262,7 +262,6 @@ tc_pulse_finland_east_3 = {
 		}
 	}
 }
-
 
 tc_pulse_finland_east_5 = {
 	trigger = {

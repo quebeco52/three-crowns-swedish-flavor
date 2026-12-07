@@ -220,7 +220,7 @@ swe_baltic.2 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		custom_tooltip = {
 			text = swe_baltic.2.b_riga_tt
-			swe_pop_satisfaction_in = { location = location:riga type = burghers value = pop_satisfaction_weak_penalty }
+			swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
 		}
 	}
 }
@@ -519,7 +519,10 @@ swe_baltic.5 = {
 				if = {
 					limit = { swe_is_urban_trigger = yes }
 					if = {
-						limit = { NOT = { has_location_modifier = swe_riga_licent } }
+						limit = {
+							NOT = { has_location_modifier = swe_riga_licent }
+							NOT = { has_location_modifier = swe_riga_licent_rural }
+						}
 						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
 					}
 					every_pop = {

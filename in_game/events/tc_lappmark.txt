@@ -649,7 +649,15 @@ swe_lappmark.7 = {
 		}
 		custom_tooltip = {
 			text = swe_lappmark.7.a_tt
-			swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_penalty }
+			if = {
+				limit = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_penalty }
+			}
+			else = {
+				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_penalty }
+			}
 		}
 	}
 
@@ -665,7 +673,15 @@ swe_lappmark.7 = {
 		}
 		custom_tooltip = {
 			text = swe_lappmark.7.b_tt
-			swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_bonus }
+			if = {
+				limit = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_bonus }
+			}
+			else = {
+				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }
@@ -684,6 +700,15 @@ swe_lappmark.8 = {
 					location:pitea = { swe_is_urban_trigger = yes }
 				}
 				desc = swe_lappmark.8.desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						location:lulea = { swe_is_urban_trigger = yes }
+						location:pitea = { swe_is_urban_trigger = yes }
+					}
+				}
+				desc = swe_lappmark.8.desc_mixed
 			}
 			triggered_desc = {
 				desc = swe_lappmark.8.desc_rural

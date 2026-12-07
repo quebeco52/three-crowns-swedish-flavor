@@ -10,7 +10,10 @@
 
 	allow = {
 		NOT = { has_unlocked_policy_trigger = { type = swe_riddarhuset } }
-		NOT = { has_advance = swedish_absolutism }
+		trigger_if = {
+			limit = { NOT = { has_estate_privilege = estate_privilege:swe_konungabalken } }
+			NOT = { has_advance = swedish_absolutism }
+		}
 	}
 
 	can_revoke = {
