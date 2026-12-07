@@ -30,6 +30,7 @@
  swe_finland_east.1.a.entry: "The Crown strengthened Olofsborg and held the border."
  swe_finland_east.1.b: "Keep the border quiet."
  swe_finland_east.1.b.entry: "The quarrel over the border posts at Olofsborg was left to rest."
+ swe_finland_east.1.border_tt: "At least one [location|e] in [ShowProvinceDefinitionName('korela_province')] is held outside our realm."
 
  swe_finland_east.2.title: "The Widow Keeps the Keys"
  swe_finland_east.2.entry: "$swe_finland_east.2.title$"
@@ -88,6 +89,7 @@
  swe_finland_east.6.b: "Give it back."
  swe_finland_east.6.b.entry: "The Karelian merchants got their cloth back."
  swe_finland_east.6.b_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('kajana')] lose 5% [pop_satisfaction|e]."
+ swe_finland_east.6.border_tt: "At least one [location|e] in [ShowProvinceDefinitionName('inner_white_karelia_province')] or [ShowProvinceDefinitionName('white_karelia_province')] is held outside our realm."
 
  swe_finland_east.7.title: "The Eastern Parishes"
  swe_finland_east.7.entry: "$swe_finland_east.7.title$"
@@ -95,9 +97,10 @@
  swe_finland_east.7.historical_info: "Until 1554 the diocese of Åbo covered the whole of Finland. That year Gustav Vasa divided it, and Paulus Juusten, consecrated by Botvid Sunesson of Strängnäs, became the first Bishop of Viborg, over 33 parishes in the east. The see was founded so that the Reformation would take root in eastern Finland as well. The division did not hold at first: Juusten moved to Åbo in 1563, and Finland had a single bishop again in 1564-68 and from 1578. Viborg had its own bishop again from 1618, after the Treaty of Stolbovo brought Kexholm into the realm. The chapter was dissolved when Russia took Viborg in 1710, and in 1723 the see moved to Borgå."
  swe_finland_east.7.a: "Found a see at [ShowLocationNameWithNoTooltip('vyborg')]."
  swe_finland_east.7.a.entry: "A second Finnish see was founded at Viborg."
- swe_finland_east.7.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('vyborg_province')] and [ShowProvinceDefinitionName('savolax_province')] gains [ShowModifier('swe_viborg_see')] for 20 years."
+ swe_finland_east.7.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('vyborg_province')], [ShowProvinceDefinitionName('savolax_province')] and [ShowProvinceDefinitionName('korela_province')] gains [ShowModifier('swe_viborg_see')] for 20 years."
  swe_finland_east.7.b: "Keep one bishop for Finland."
  swe_finland_east.7.b.entry: "Finland kept a single bishop at Åbo."
+ swe_finland_east.7.faith_tt: "We own a [location|e] in [ShowProvinceDefinitionName('vyborg_province')], [ShowProvinceDefinitionName('savolax_province')] or [ShowProvinceDefinitionName('korela_province')] with [pops|e] of another faith."
 
  swe_finland_east.8.title: "The Town School"
  swe_finland_east.8.entry: "$swe_finland_east.8.title$"

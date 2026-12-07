@@ -44,3 +44,4 @@
  swe_russia.3.c: "Let the convoys come."
  swe_russia.3.c.entry: "We left the White Sea trade alone."
  swe_russia.3.c_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('arkhangelsk')] gain 5% [pop_satisfaction|e]."
+ swe_russia.3.peace_tt: "We are not at war with whoever holds [ShowLocationName('novgorod')] or [ShowLocationName('moscow')] outside our realm."

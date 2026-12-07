@@ -16,7 +16,9 @@ swe_bottniska_handelstvanget_decision = {
 
 	# In a custom_tooltip: bare, the rank check prints against Stockholm, as if Stockholm had to be a town
 	allow = {
+		"estate_power(estate_type:crown_estate)" >= 0.25
 		owns = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
 		custom_tooltip = {
 			text = swe_bottniska_handelstvanget_decision.town_tt
 			any_owned_location = {
@@ -70,6 +72,8 @@ swe_tar_company_decision = {
 
 	allow = {
 		has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+		owns = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
 		custom_tooltip = {
 			text = swe_tar_company_decision.kiln_tt
 			any_owned_location = {
@@ -120,7 +124,9 @@ swe_lappmarksplakatet_decision = {
 	}
 
 	allow = {
-		has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+		has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget }
+		at_war = no
+		"estate_power(estate_type:crown_estate)" >= 0.3
 	}
 
 	ai_will_do = { value = 100 }
@@ -219,9 +225,12 @@ swe_bergskollegium_decision = {
 	}
 
 	allow = {
+		"estate_power(estate_type:crown_estate)" >= 0.3
 		owns = location:falun
+		produced_in_country:iron > 0
 		has_advance = mining_law_advance
 		has_advance = mulltimmer_masugn
+		political_influence >= 15
 	}
 
 	ai_will_do = { value = 100 }
@@ -239,8 +248,10 @@ swe_bergskollegium_decision = {
 		name = swe_bergskollegium_decision.a
 		ai_chance = { value = 100 }
 		effect = {
+			add_political_influence = political_influence_mild_penalty
 			unlock_policy_effect = { type = swe_bergskollegium }
 			add_policy = policy:swe_bergskollegium
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 		}
 	}
 }
@@ -263,6 +274,9 @@ swe_landslag_decision = {
 	}
 
 	allow = {
+		has_ruler = yes
+		at_war = no
+		"estate_power(estate_type:crown_estate)" >= 0.25
 		has_embraced_institution = institution:legalism
 		owns = location:uppsala
 		owns = location:linkoping
@@ -286,6 +300,7 @@ swe_landslag_decision = {
 		effect = {
 			unlock_policy_effect = { type = swe_landslag }
 			add_policy = policy:swe_landslag
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
 		}
 	}
 }
@@ -310,7 +325,9 @@ swe_rikes_lag_decision = {
 	allow = {
 		# Bare key: decisions load before laws, so policy:swe_landslag is not valid here
 		has_policy = swe_landslag
+		modifier:has_a_parliamentary_system = yes
 		capital ?= { has_building_with_at_least_one_level = supreme_court }
+		political_influence >= 15
 	}
 
 	ai_will_do = { value = 100 }
@@ -328,6 +345,7 @@ swe_rikes_lag_decision = {
 		name = swe_rikes_lag_decision.a
 		ai_chance = { value = 100 }
 		effect = {
+			add_political_influence = political_influence_mild_penalty
 			set_variable = swe_rikes_lag
 			custom_tooltip = swe_rikes_lag_decision.a_tt
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
@@ -353,6 +371,10 @@ swe_arvforeningen_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		owns = location:vasteras
 		has_ruler = yes
 		has_regent = no
@@ -361,6 +383,7 @@ swe_arvforeningen_decision = {
 		"estate_power(estate_type:crown_estate)" >= 0.35
 		estate_satisfaction:burghers_estate >= 0.5
 		estate_satisfaction:peasants_estate >= 0.5
+		modifier:has_a_parliamentary_system = yes
 	}
 
 	ai_will_do = { value = 100 }
@@ -405,7 +428,12 @@ swe_riddarhusordningen_decision = {
 	}
 
 	allow = {
+		government_type = government_type:monarchy
 		owns = location:stockholm
+		location:stockholm = {
+			is_capital = yes
+			swe_is_urban_trigger = yes
+		}
 		has_advance = nobles_rights_laws_advance
 		modifier:has_a_parliamentary_system = yes
 		NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
@@ -429,6 +457,7 @@ swe_riddarhusordningen_decision = {
 			if = {
 				limit = { has_policy = swe_sekreterare } # Bare key: decisions load before laws
 				remove_policy = policy:swe_sekreterare
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 			}
 			unlock_policy_effect = { type = swe_riddarhuset }
 			add_policy = policy:swe_riddarhuset
@@ -468,6 +497,8 @@ swe_tryckfrihet_decision = {
 	allow = {
 		has_advance = newspapers_advance
 		modifier:has_a_parliamentary_system = yes
+		NOT = { parliament_type = parliament_type:autocratic_parliament }
+		has_embraced_institution = institution:enlightenment
 		"estate_power(estate_type:crown_estate)" < 0.5
 	}
 
@@ -566,7 +597,7 @@ swe_svenska_radman_decision = {
 	}
 }
 
-# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 20% Crown power.
+# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 30% Crown power.
 # Only swe_oland.1 can end it.
 swe_oland_djurgard_decision = {
 	decision_category = country_specific_decisions
@@ -576,11 +607,15 @@ swe_oland_djurgard_decision = {
 	potential = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		current_age_or_later = { age = age_4_reformation }
 		owns = location:oland
 	}
 
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.2
+		has_ruler = yes
+		has_regent = no
+		controls = location:oland
+		"estate_power(estate_type:crown_estate)" >= 0.3
 	}
 
 	ai_will_do = { value = 50 }
@@ -631,8 +666,12 @@ swe_stockholm_palace_decision = {
 
 	allow = {
 		government_type = government_type:monarchy
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		country_rank_level >= 2
 		political_influence >= 20
+		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
 			swe_is_urban_trigger = yes
@@ -689,15 +728,22 @@ swe_regeringsform_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		owns = location:stockholm
+		location:stockholm = {
+			is_capital = yes
+			has_building_with_at_least_one_level = supreme_court
+		}
 		has_advance = bureaucracy_law_advance
-		# The generic gate for any bureaucracy, which the colleges share
 		OR = {
-			has_embraced_institution = institution:confessionalism
 			has_advance = generic_bureaucracy_4_advance
+			max_bureaucracy_slots > 0
 		}
 		modifier:has_a_parliamentary_system = yes
-		capital ?= { has_building_with_at_least_one_level = supreme_court }
+		political_influence >= 15
 	}
 
 	ai_will_do = { value = 100 }
@@ -715,6 +761,7 @@ swe_regeringsform_decision = {
 		name = swe_regeringsform_decision.a
 		ai_chance = { value = 100 }
 		effect = {
+			add_political_influence = political_influence_mild_penalty
 			set_variable = swe_regeringsform
 			add_country_modifier = {
 				modifier = swe_regeringsformen

@@ -15,7 +15,7 @@ swe_norrland.1 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1432.1.1
+		from = 1425.1.1
 		to = 1500.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_1
 	}
@@ -23,6 +23,12 @@ swe_norrland.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:soderala
+		OR = {
+			estate_satisfaction:peasants_estate < 0.60
+			location:soderala = { average_satisfaction < 0.65 }
+			stability < 0
+			at_war = yes
+		}
 	}
 
 	illustration_tags = {

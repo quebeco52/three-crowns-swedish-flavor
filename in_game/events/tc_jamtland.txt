@@ -136,14 +136,21 @@ swe_jamtland.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 5 # About a year into such a war
+		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		has_variable = swe_jamtland_integrated
 		location:nidaros ?= {
-			owner ?= { is_at_war_with = root }
+			owner ?= {
+				is_at_war_with = root
+				OR = {
+					has_or_had_tag = NOR
+					has_or_had_tag = DAN
+					culture ?= { has_culture_group = culture_group:scandinavian_group }
+				}
+			}
 		}
 		province_definition:jamtland_province = {
 			any_location_in_province_definition = {

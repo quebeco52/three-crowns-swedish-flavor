@@ -29,6 +29,7 @@
  swe_lappmark.1.a_tt: "Every [location|e] we own in Västerbotten and the Lappmarks with [pops|e] of another faith gains [ShowModifier('swe_uppsala_mission')] for 20 years, and one in twenty of those people is baptised at once."
  swe_lappmark.1.b: "Leave the north to Åbo."
  swe_lappmark.1.b.entry: "The far north was left to the Bishop of Åbo."
+ swe_lappmark.1.faith_tt: "We own a [location|e] in Västerbotten or the Lappmarks with [pops|e] of another faith."
 
  swe_lappmark.3.title: "The Fishing Rights at Gråträsk"
  swe_lappmark.3.entry: "$swe_lappmark.3.title$"

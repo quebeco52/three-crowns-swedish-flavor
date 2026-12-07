@@ -37,6 +37,8 @@ tc_on_new_ruler = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		has_ruler = yes
+		owns = location:uppsala
 		has_estate_privilege = estate_privilege:swe_konungabalken
 		# Not the wave of rulers set at game start (vanilla's guard in succession.100)
 		game_is_initialized = yes
@@ -56,15 +58,25 @@ tc_on_new_ruler = {
 	}
 }
 
-# The first Swedish monarch to succeed from 1544, when the crown became hereditary (swe_arvforeningen_decision), until 1650 is offered
-# new regalia for the coronation (swe_stockholm.6, which fires only once). A regency has no ruler, so a child's
-# accession passes it on to the next reign. Guards as in tc_on_new_ruler.
+# The first Swedish monarch to succeed in the Age of Reformation once the crown is hereditary (or from 1544) until
+# 1650 is offered new regalia for the coronation (swe_stockholm.6, which fires only once). A regency has no ruler,
+# so a child's accession passes it on to the next reign. Guards as in tc_on_new_ruler.
 tc_on_new_ruler_regalia = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
-		current_date >= 1544.1.1
+		current_age_or_later = { age = age_4_reformation }
 		current_date < 1650.1.1
+		OR = {
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+			current_date >= 1544.1.1
+		}
+		has_ruler = yes
+		owns = location:stockholm
+		controls = location:stockholm
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		game_is_initialized = yes
 		trigger_if = {
 			limit = {

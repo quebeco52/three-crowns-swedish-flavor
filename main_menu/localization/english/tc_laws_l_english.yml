@@ -75,6 +75,8 @@
 
  swe_kronans_jord_law: "Kronans jord"
  swe_kronans_jord_law_desc: "Every farm in the realm is crown land, freehold or noble land. Crown farms pay their rent to the Crown, freeholders pay tax on land they own, and noble land pays the Crown little or nothing. How the land passes between them decides how much the Crown has to live on, and how many of our [ShowPopTypeName('peasants')] answer to a lord rather than to the king."
+ swe_kronogods: "Kronogods"
+ swe_kronogods_desc: "Crown farms stay on the Crown's own books under royal bailiffs, paying their rents directly to the treasury rather than to noble grantees. The [ShowEstateTypeName('nobles_estate')] see little reward for their service, while the Crown keeps what it already holds."
  swe_donationer: "Donationer"
  swe_donationer_desc: "The Crown pays its officers, generals and creditors in land, granting them crown farms and the taxes of freeholders. It costs nothing today, and the [ShowEstateTypeName('nobles_estate')] who receive it serve us well. Every grant leaves less for the Crown in the years to come."
  swe_reduktion: "Reduktion"

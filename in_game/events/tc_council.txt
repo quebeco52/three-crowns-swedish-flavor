@@ -26,8 +26,17 @@ swe_council.1 = {
 		has_or_had_tag = SWE
 		at_war = yes
 		owns = location:stockholm
+		controls = location:stockholm
 		location:stockholm = {
 			has_location_modifier = swe_tyska_radet
+			any_pop = {
+				pop_type = pop_type:burghers
+				culture = culture:swedish
+			}
+			any_pop = {
+				pop_type = pop_type:burghers
+				culture = { has_culture_group = culture_group:german_group }
+			}
 		}
 	}
 
@@ -103,14 +112,18 @@ swe_council.2 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1451.1.1
-		to = 1470.1.1
+		from = 1450.1.1
+		to = 1485.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_council_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion = religion:catholic
 		owns = location:uppsala
+		owns = location:vaxjo
+		owns = location:linkoping
+		at_war = no
 	}
 
 	illustration_tags = {
@@ -232,7 +245,7 @@ swe_council.3 = {
 
 # Göticism. Gustav II Adolf created the office of riksantikvarie in 1630 for Johannes Bureus, his old tutor and a
 # rune scholar (raa.se). Unlocks swe_goticism as flavor_plc.4 unlocks Sarmatism. Uppsala holds the mounds the
-# Gothicists pointed to, and the Renaissance stands for the learning behind it. Ends before vanilla's flavor_swe.30,
+# Gothicists pointed to, and the printing press stands for the learning behind it. Ends before vanilla's flavor_swe.30,
 # Rudbeck's Atland eller Manheim.
 swe_council.4 = {
 	type = country_event
@@ -252,8 +265,9 @@ swe_council.4 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		owns = location:uppsala
-		has_embraced_institution = institution:renaissance
+		has_embraced_institution = institution:printing_press
 	}
 
 	illustration_tags = {
@@ -273,6 +287,7 @@ swe_council.4 = {
 			base = 50
 		}
 
+		change_gold_effect = { scale = -2 }
 		unlock_policy_effect = { type = swe_goticism }
 		add_policy = policy:swe_goticism
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }

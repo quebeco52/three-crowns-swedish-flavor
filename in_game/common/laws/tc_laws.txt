@@ -93,6 +93,9 @@ INJECT:nobles_rights_laws = {
 			has_unlocked_policy_trigger = { type = swe_riddarhuset }
 		}
 		allow = {
+			government_type = government_type:monarchy
+			modifier:has_a_parliamentary_system = yes
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
 			NOT = { has_policy = swe_sekreterare } # Bare key, as in vanilla laws
 		}
 		country_modifier = {
@@ -124,6 +127,8 @@ INJECT:distribution_of_power_law = {
 			current_age_or_later = {
 				age = age_4_reformation
 			}
+			modifier:has_a_parliamentary_system = yes
+			NOT = { parliament_type = parliament_type:autocratic_parliament }
 			has_estate_privilege = estate_privilege:peasants_represented_in_parliament
 		}
 		country_modifier = {
@@ -163,6 +168,10 @@ INJECT:press_law = {
 		potential = {
 			has_or_had_tag = SWE
 			has_unlocked_policy_trigger = { type = swe_tryckfrihet }
+		}
+		allow = {
+			modifier:has_a_parliamentary_system = yes
+			NOT = { parliament_type = parliament_type:autocratic_parliament }
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.1
@@ -274,9 +283,22 @@ swe_kronans_jord_law = {
 
 	potential = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		current_age_or_later = {
 			age = age_4_reformation
 		}
+	}
+
+	# Baseline Age 4 policy: keep crown farms on the Crown's own books under royal bailiffs.
+	swe_kronogods = {
+		country_modifier = {
+			global_crown_estate_power = 0.05
+			nobles_estate_target_satisfaction = -0.025
+		}
+		estate_preferences = {
+			crown_estate
+		}
+		years = 2
 	}
 
 	# Crown farms and rents granted to officers, generals and creditors. Pitched between vanilla's
@@ -287,6 +309,7 @@ swe_kronans_jord_law = {
 			global_nobles_estate_power = 0.1
 			global_crown_estate_power = -0.05
 			nobles_estate_levy_size = 0.1
+			army_maintenance_efficiency = 0.05
 			monthly_towards_aristocracy = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
@@ -301,6 +324,25 @@ swe_kronans_jord_law = {
 		potential = {
 			current_age_or_later = {
 				age = age_5_absolutism
+			}
+		}
+		allow = {
+			NOT = { has_reform = government_reform:swe_age_of_freedom }
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+			OR = {
+				has_advance = swedish_absolutism
+				"estate_power(estate_type:crown_estate)" >= 0.35
+			}
+		}
+		on_activate = {
+			location:jonkoping = {
+				if = {
+					limit = {
+						owner ?= root
+						has_location_modifier = swe_visingsborg_county
+					}
+					remove_location_modifier = swe_visingsborg_county
+				}
 			}
 		}
 		country_modifier = {
@@ -327,6 +369,7 @@ swe_kronans_jord_law = {
 			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_peasants_estate_power = 0.1
 			global_crown_estate_power = -0.05
+			peasants_estate_max_tax = 0.05
 			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {

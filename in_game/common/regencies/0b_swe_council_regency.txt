@@ -8,6 +8,10 @@ swe_council_regency = {
 	allow = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		any_cabinet_character = {
 			swe_council_regent_trigger = yes
 		}

@@ -19,8 +19,8 @@ swe_kammarkollegium_bureaucracy = {
 	potential = {
 		has_or_had_tag = SWE
 		OR = {
-			has_embraced_institution = institution:confessionalism
-			has_advance = generic_bureaucracy_4_advance
+			max_bureaucracy_slots > 0
+			has_variable = swe_regeringsform
 		}
 	}
 
@@ -84,8 +84,8 @@ swe_krigskollegium_bureaucracy = {
 	potential = {
 		has_or_had_tag = SWE
 		OR = {
-			has_embraced_institution = institution:confessionalism
-			has_advance = generic_bureaucracy_4_advance
+			max_bureaucracy_slots > 0
+			has_variable = swe_regeringsform
 		}
 	}
 
@@ -149,8 +149,8 @@ swe_amiralitetskollegium_bureaucracy = {
 	potential = {
 		has_or_had_tag = SWE
 		OR = {
-			has_embraced_institution = institution:confessionalism
-			has_advance = generic_bureaucracy_4_advance
+			max_bureaucracy_slots > 0
+			has_variable = swe_regeringsform
 		}
 	}
 
@@ -211,8 +211,8 @@ swe_kommerskollegium_bureaucracy = {
 	potential = {
 		has_or_had_tag = SWE
 		OR = {
-			has_embraced_institution = institution:confessionalism
-			has_advance = generic_bureaucracy_4_advance
+			max_bureaucracy_slots > 0
+			has_variable = swe_regeringsform
 		}
 	}
 

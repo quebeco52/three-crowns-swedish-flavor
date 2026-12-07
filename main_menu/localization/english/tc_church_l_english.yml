@@ -18,7 +18,7 @@
  swe_kyrkolagen_decision.a: "Every Swede shall learn to read."
  swe_kyrkolagen_decision.a_tt: "[ShowEstatePrivilegeName('swe_uppsala_mote')] raises the maximum [literacy|e] of [ShowPopTypeName('peasants')], [ShowPopTypeName('soldiers')] and [ShowPopTypeName('laborers')], and slowly moves our society towards [ShowSocietyDirectionName('spiritualist')]."
  swe_kyrkolagen_country_bonus: "Once we pass the Church Law:"
- swe_uppsala_charter_country_bonus: "Once Uppsala has its charter:"
+ swe_uppsala_charter_country_bonus: "Once Uppsala has its charter and a university:"
 
  swe_church.2.title: "Empty Benches"
  swe_church.2.entry: "$swe_church.2.title$"

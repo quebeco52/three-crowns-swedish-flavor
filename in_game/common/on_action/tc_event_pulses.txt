@@ -55,6 +55,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_gotaland_15
 		tc_pulse_gotaland_16
 		tc_pulse_gotaland_17
+		tc_pulse_jamtland_2
 		tc_pulse_lappmark_1
 		tc_pulse_lappmark_3
 		tc_pulse_lappmark_4
@@ -124,18 +125,18 @@ tc_pulse_council_1 = {
 		current_date < 1420.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 10
 		100 = swe_council.1
 	}
 }
 
 tc_pulse_council_2 = {
 	trigger = {
-		current_date >= 1451.1.1
-		current_date < 1470.1.1
+		current_date >= 1450.1.1
+		current_date < 1485.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 5
 		100 = swe_council.2
 	}
 }
@@ -242,7 +243,7 @@ tc_pulse_finland_east_4 = {
 tc_pulse_finland_east_5 = {
 	trigger = {
 		current_date >= 1614.1.1
-		current_date < 1660.1.1
+		current_date < 1675.1.1
 	}
 	random_events = {
 		chance_to_happen = 3
@@ -263,11 +264,11 @@ tc_pulse_finland_east_6 = {
 
 tc_pulse_finland_east_7 = {
 	trigger = {
-		current_date >= 1552.1.1
-		current_date < 1837.1.1
+		current_date >= 1535.1.1
+		current_date < 1660.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 8
 		100 = swe_finland_east.7
 	}
 }
@@ -307,22 +308,22 @@ tc_pulse_finland_west_2 = {
 
 tc_pulse_finland_west_3 = {
 	trigger = {
-		current_date >= 1436.1.1
-		current_date < 1470.1.1
+		current_date >= 1430.1.1
+		current_date < 1490.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 8
 		100 = swe_finland_west.3
 	}
 }
 
 tc_pulse_finland_west_4 = {
 	trigger = {
-		current_date >= 1596.1.1
-		current_date < 1650.1.1
+		current_date >= 1585.1.1
+		current_date < 1665.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 8
 		100 = swe_finland_west.4
 	}
 }
@@ -373,11 +374,11 @@ tc_pulse_gotaland_1 = {
 
 tc_pulse_gotaland_2 = {
 	trigger = {
-		current_date >= 1505.1.1
-		current_date < 1530.1.1
+		current_date >= 1490.1.1
+		current_date < 1560.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 8
 		100 = swe_gotaland.2
 	}
 }
@@ -476,7 +477,7 @@ tc_pulse_gotaland_12 = {
 		current_date < 1610.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 6
 		100 = swe_gotaland.12
 	}
 }
@@ -533,6 +534,17 @@ tc_pulse_gotaland_17 = {
 	random_events = {
 		chance_to_happen = 3
 		100 = swe_gotaland.17
+	}
+}
+
+tc_pulse_jamtland_2 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+	}
+	random_events = {
+		chance_to_happen = 10
+		100 = swe_jamtland.2
 	}
 }
 
@@ -615,11 +627,11 @@ tc_pulse_lappmark_8 = {
 
 tc_pulse_norrland_1 = {
 	trigger = {
-		current_date >= 1432.1.1
+		current_date >= 1425.1.1
 		current_date < 1500.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 8
 		100 = swe_norrland.1
 	}
 }
@@ -703,11 +715,11 @@ tc_pulse_ostergotland_2 = {
 
 tc_pulse_ostergotland_3 = {
 	trigger = {
-		current_date >= 1635.8.1
-		current_date < 1700.1.1
+		current_date >= 1622.1.1
+		current_date < 1720.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 6
 		100 = swe_ostergotland.3
 	}
 }

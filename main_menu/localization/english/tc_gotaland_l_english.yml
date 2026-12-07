@@ -28,6 +28,7 @@
  swe_gotaland.1.b: "Forbid it."
  swe_gotaland.1.b.entry: "The border peace with Blekinge was forbidden."
  swe_gotaland.1.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('tioharad_province')] gains [ShowModifier('swe_border_peace_forbidden')] for 10 years."
+ swe_gotaland.1.ronneby_tt: "[ShowLocationName('ronneby')] is held by a foreign country not in a union or alliance with us."
 
  swe_gotaland.2.title: "We Bought the Law Book"
  swe_gotaland.2.entry: "$swe_gotaland.2.title$"
@@ -51,6 +52,7 @@
  swe_gotaland.3.b: "Let the oxen cross."
  swe_gotaland.3.b.entry: "The oxen kept crossing the border."
  swe_gotaland.3.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('tioharad_province')] gains [ShowModifier('swe_oxen_trade')] for 20 years."
+ swe_gotaland.3.border_tt: "At least one [location|e] in [ShowAreaName('skaneland_area')] is held outside our realm."
 
  swe_gotaland.4.title: "The Knallar"
  swe_gotaland.4.entry: "$swe_gotaland.4.title$"
@@ -82,6 +84,7 @@
  swe_gotaland.6.b_tt: "Every other [location|e] we own in [ShowProvinceDefinitionName('gotland_province')] gains [ShowModifier('swe_gotland_harbours_open')] for 10 years."
  swe_gotaland.6.a_visby_tt: "The burgher [pops|e] of [ShowLocationName('visby')] gain 10% [pop_satisfaction|e]."
  swe_gotaland.6.b_visby_tt: "The burgher [pops|e] of [ShowLocationName('visby')] lose 5% [pop_satisfaction|e]."
+ swe_gotaland.6.rural_tt: "We own at least one rural [location|e] in [ShowProvinceDefinitionName('gotland_province')] besides [ShowLocationName('visby')]."
 
  STATIC_MODIFIER_NAME_swe_alingsas_manufaktur: "The Alingsås Manufactories"
  STATIC_MODIFIER_DESC_swe_alingsas_manufaktur: "Foreign weavers and the Swedes they train work here under royal privilege and on state money. A good deal of what they make is still in the warehouse."
@@ -162,6 +165,7 @@
  swe_gotaland.12.a: "Their heads and their lands."
  swe_gotaland.12.a.entry: "The councillors of Västergötland lost their heads and their lands."
  swe_gotaland.12.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('vastergotland_province')] gains [ShowModifier('swe_forfeited_estates')] for 20 years."
+ swe_gotaland.12.catholic_tt: "We own a [location|e] in [ShowProvinceDefinitionName('vastergotland_province')] with [ShowReligionAdjective('catholic')] [pops|e]."
  swe_gotaland.12.b: "Fines, and a new oath."
  swe_gotaland.12.b.entry: "The lords of Västergötland paid fines and swore again."
 

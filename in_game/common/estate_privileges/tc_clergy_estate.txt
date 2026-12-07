@@ -48,6 +48,8 @@ swe_uppsala_mote = {
 			custom_tooltip = {
 				text = swe_uppsala_charter_country_bonus
 				has_variable = swe_uppsala_charter
+				owns = location:uppsala
+				location:uppsala = { has_building_with_at_least_one_level = university }
 			}
 		}
 		global_clergy_max_literacy = 5

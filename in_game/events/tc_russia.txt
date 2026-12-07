@@ -44,6 +44,7 @@ swe_russia.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		NOT = { religion = religion:orthodox }
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -330,6 +331,21 @@ swe_russia.3 = {
 			owns = location:tallinn
 		}
 		swe_russia_shut_out_trigger = yes
+		custom_tooltip = {
+			text = swe_russia.3.peace_tt
+			trigger_if = {
+				limit = {
+					location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:novgorod.owner ?= { NOT = { is_at_war_with = root } }
+			}
+			trigger_if = {
+				limit = {
+					location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:moscow.owner ?= { NOT = { is_at_war_with = root } }
+			}
+		}
 	}
 
 	illustration_tags = {

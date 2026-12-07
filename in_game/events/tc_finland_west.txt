@@ -147,16 +147,21 @@ swe_finland_west.3 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1436.1.1
-		to = 1470.1.1
+		from = 1430.1.1
+		to = 1490.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_west_3
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		owns = location:birkala
+		owns = location:abo
 		OR = {
-			owns = location:birkala
-			owns = location:sastamala
+			estate_satisfaction:peasants_estate < 0.60
+			location:birkala = { average_satisfaction < 0.65 }
+			stability < 0
+			at_war = yes
 		}
 	}
 
@@ -223,14 +228,22 @@ swe_finland_west.4 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1596.1.1
-		to = 1650.1.1
+		from = 1585.1.1
+		to = 1665.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_west_4
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:korsholm
+		country_has_estate = estate_type:nobles_estate
+		NOT = { has_policy = swe_reduktion } # Bare key, as in script-facts.md
+		OR = {
+			at_war = yes
+			months_since_war <= 60
+			war_exhaustion >= 2
+			estate_satisfaction:peasants_estate < 0.60
+		}
 	}
 
 	illustration_tags = {
@@ -306,6 +319,11 @@ swe_finland_west.5 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:kastelholm
+		owns = location:abo
+		OR = {
+			owns = location:ekenas
+			owns = location:sjundea
+		}
 	}
 
 	illustration_tags = {

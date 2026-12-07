@@ -590,8 +590,8 @@ swe_kajana_border_trade = {
 	local_merchant_capacity = 0.25
 }
 
-# Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg and Savolax provinces when the see is
-# founded. Conversion without unrest: a bishop and priests came, not force.
+# Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg, Savolax and Kexholm (korela) provinces
+# when the see is founded. Conversion without unrest: a bishop and priests came, not force.
 swe_viborg_see = {
 	game_data = {
 		category = location
@@ -1117,8 +1117,8 @@ swe_kalmar_staple = {
 	local_trades_per_burgher = 0.25
 }
 
-# Added to jonkoping for 50 years by swe_gotaland.16 when Per Brahe is given Visingsborg (1561-69): a count who
-# collected the Crown's taxes through his own men.
+# Added permanently to jonkoping by swe_gotaland.16 when Per Brahe is given Visingsborg (1561-69); removed when
+# swe_reduktion is activated.
 swe_visingsborg_county = {
 	game_data = {
 		category = location

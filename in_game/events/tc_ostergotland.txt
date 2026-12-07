@@ -37,6 +37,10 @@ swe_ostergotland.1 = {
 		has_or_had_tag = SWE
 		religion = religion:catholic
 		owns = location:vadstena
+		location:vadstena = {
+			has_building_with_at_least_one_level = monastery
+			dominant_religion ?= religion:catholic
+		}
 		NOT = { has_variable = swe_vadstena_kept_by_crown } # Set by swe_ostergotland.2.b, where Birgitta's house never came
 	}
 
@@ -237,15 +241,23 @@ swe_ostergotland.3 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1635.8.1
-		to = 1700.1.1
+		from = 1622.1.1
+		to = 1720.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_ostergotland_3
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		NOT = { religion = religion:catholic }
+		religion.group = religion_group:christian
+		OR = {
+			NOT = { religion = religion:catholic }
+			has_variable = swe_vadstena_kept_by_crown
+		}
 		owns = location:vadstena
+		OR = {
+			at_war = yes
+			months_since_war <= 60
+		}
 	}
 
 	illustration_tags = {

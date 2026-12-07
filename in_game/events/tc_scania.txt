@@ -98,6 +98,13 @@ swe_scania.6 = {
 			country_exists = this
 			NOT = { swe_is_swedish_realm_trigger = yes }
 			NOT = { in_union_with = root }
+			NOT = { is_allied_with = { target = root } }
+			navy_size >= 1
+			OR = {
+				is_at_war_with = root
+				is_rival_of = root
+				opinion = { target = root value < 0 }
+			}
 		}
 	}
 

@@ -24,6 +24,16 @@ swe_finland_east.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:olofsborg
+		controls = location:olofsborg
+		custom_tooltip = {
+			text = swe_finland_east.1.border_tt
+			province_definition:korela_province = {
+				any_location_in_province_definition = {
+					has_owner = yes
+					owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -381,7 +391,7 @@ swe_finland_east.5 = {
 		tag = SWE
 		tag = SCA
 		from = 1614.1.1
-		to = 1660.1.1
+		to = 1675.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_5
 	}
 
@@ -390,6 +400,8 @@ swe_finland_east.5 = {
 		# The charge was plotting with the Jesuits, which only a Protestant realm would bring
 		is_protestant = yes
 		owns = location:kajana
+		owns = location:uppsala
+		location:uppsala = { has_building_with_at_least_one_level = university }
 	}
 
 	illustration_tags = {
@@ -463,6 +475,24 @@ swe_finland_east.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:kajana
+		controls = location:kajana
+		custom_tooltip = {
+			text = swe_finland_east.6.border_tt
+			OR = {
+				province_definition:inner_white_karelia_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+				province_definition:white_karelia_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -521,8 +551,8 @@ swe_finland_east.7 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1552.1.1
-		to = 1837.1.1
+		from = 1535.1.1
+		to = 1660.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_7
 	}
 
@@ -531,6 +561,17 @@ swe_finland_east.7 = {
 		is_protestant = yes
 		owns = location:vyborg
 		owns = location:abo
+		custom_tooltip = {
+			text = swe_finland_east.7.faith_tt
+			any_owned_location = {
+				OR = {
+					province_definition = province_definition:vyborg_province
+					province_definition = province_definition:savolax_province
+					province_definition = province_definition:korela_province
+				}
+				any_pop = { NOT = { religion = root.religion } }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -557,6 +598,7 @@ swe_finland_east.7 = {
 					OR = {
 						province_definition = province_definition:vyborg_province
 						province_definition = province_definition:savolax_province
+						province_definition = province_definition:korela_province
 					}
 				}
 				add_location_modifier = { modifier = swe_viborg_see years = 20 }

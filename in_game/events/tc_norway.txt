@@ -121,6 +121,7 @@ swe_norway.3 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		custom_tooltip = {
 			text = swe_norway.3.oslo_tt
 			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
