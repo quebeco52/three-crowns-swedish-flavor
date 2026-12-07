@@ -6,7 +6,24 @@
 swe_scania.1 = {
 	type = country_event
 	title = swe_scania.1.title
-	desc = swe_scania.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:kobenhavn.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
+				desc = swe_scania.1.desc_kobenhavn
+			}
+			triggered_desc = {
+				desc = swe_scania.1.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_scania.1.historical_info
 
@@ -68,6 +85,16 @@ swe_scania.1 = {
 			base = 25
 		}
 
+		custom_tooltip = {
+			text = swe_scania.1.b_tt
+			every_owned_location = {
+				limit = {
+					area = area:skaneland_area
+					dominant_culture ?= culture:danish
+				}
+				add_location_modifier = { modifier = swe_scanian_law years = modifier_duration_years_very_long }
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }
@@ -174,7 +201,12 @@ swe_scania.8 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		c:SKE ?= { is_subject_of = root }
+		government_type = government_type:monarchy
+		c:SKE ?= {
+			is_subject_of = root
+			owns = location:lund
+			owns = location:helsingborg
+		}
 	}
 
 	illustration_tags = {

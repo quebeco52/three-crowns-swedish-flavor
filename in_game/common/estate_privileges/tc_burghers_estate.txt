@@ -56,6 +56,7 @@ swe_bottniska_handelstvanget = {
 	country_modifier = {
 		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_burghers_estate_power = 0.1
+		monthly_towards_mercantilism = societal_value_minor_monthly_move
 	}
 }
 
@@ -97,6 +98,7 @@ swe_tjarkompaniet = {
 		}
 		local_tar_output_modifier = 0.25
 		local_lumber_output_modifier = 0.1
+		local_peasants_estate_power = -0.1
 	}
 
 	country_modifier = {

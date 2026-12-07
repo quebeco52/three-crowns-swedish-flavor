@@ -13,6 +13,7 @@ INJECT:mining_law = {
 		}
 		country_modifier = {
 			expand_rgo_mining_cost_modifier = -0.2
+			burghers_estate_target_satisfaction = -0.025
 		}
 		# Every mined good (method = mining in vanilla's 00_raw_materials.txt)
 		location_modifier = {
@@ -229,6 +230,7 @@ INJECT:cabinet_laws = {
 		}
 		allow = {
 			NOT = { has_policy = swe_riddarhuset } # Bare key, as in vanilla laws
+			NOT = { has_reform = government_reform:swe_age_of_freedom }
 		}
 		country_modifier = {
 			country_cabinet_efficiency = 0.15
@@ -389,6 +391,10 @@ INJECT:maritime_law = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
+		}
+		allow = {
+			government_type = government_type:monarchy
+			num_of_ports > 0
 		}
 		country_modifier = {
 			navy_maintenance_efficiency = 0.1

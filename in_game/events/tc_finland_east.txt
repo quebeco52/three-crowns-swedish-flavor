@@ -8,7 +8,19 @@
 swe_finland_east.1 = {
 	type = country_event
 	title = swe_finland_east.1.title
-	desc = swe_finland_east.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:olofsborg = { has_fort = yes }
+				}
+				desc = swe_finland_east.1.desc
+			}
+			triggered_desc = {
+				desc = swe_finland_east.1.desc_palisade
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.1.historical_info
 
@@ -54,7 +66,13 @@ swe_finland_east.1 = {
 
 		change_gold_effect = { scale = -2 }
 		location:olofsborg = {
-			add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+			if = {
+				limit = { has_fort = yes }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+			}
 		}
 		add_prestige = prestige_mild_bonus
 	}
@@ -76,7 +94,27 @@ swe_finland_east.1 = {
 swe_finland_east.2 = {
 	type = country_event
 	title = swe_finland_east.2.title
-	desc = swe_finland_east.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+					province_definition:korela_province = {
+						NOT = {
+							any_location_in_province_definition = {
+								has_owner = yes
+								owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+							}
+						}
+					}
+				}
+				desc = swe_finland_east.2.desc_inland
+			}
+			triggered_desc = {
+				desc = swe_finland_east.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.2.historical_info
 
@@ -92,6 +130,7 @@ swe_finland_east.2 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:vyborg
+		controls = location:vyborg
 		# Not once .3 has ended the fief, if Viborg is lost and taken back
 		NOT = { dynamic_historical_event_fired = swe_finland_east.3 }
 	}
@@ -149,7 +188,27 @@ swe_finland_east.2 = {
 swe_finland_east.3 = {
 	type = country_event
 	title = swe_finland_east.3.title
-	desc = swe_finland_east.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+					province_definition:korela_province = {
+						NOT = {
+							any_location_in_province_definition = {
+								has_owner = yes
+								owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+							}
+						}
+					}
+				}
+				desc = swe_finland_east.3.desc_inland
+			}
+			triggered_desc = {
+				desc = swe_finland_east.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.3.historical_info
 
@@ -165,6 +224,7 @@ swe_finland_east.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:vyborg
+		controls = location:vyborg
 	}
 
 	illustration_tags = {
@@ -449,6 +509,9 @@ swe_finland_east.7 = {
 				add_location_modifier = { modifier = swe_viborg_see years = 20 }
 			}
 		}
+		hidden_effect = {
+			set_variable = swe_viborg_see_founded
+		}
 	}
 
 	option = {
@@ -469,7 +532,17 @@ swe_finland_east.7 = {
 swe_finland_east.8 = {
 	type = country_event
 	title = swe_finland_east.8.title
-	desc = swe_finland_east.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = swe_viborg_see_founded }
+				desc = swe_finland_east.8.desc_see
+			}
+			triggered_desc = {
+				desc = swe_finland_east.8.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.8.historical_info
 
@@ -484,7 +557,10 @@ swe_finland_east.8 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		owns = location:abo
 		owns = location:vyborg
+		location:vyborg = { swe_is_urban_trigger = yes }
 	}
 
 	illustration_tags = {

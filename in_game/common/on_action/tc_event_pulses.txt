@@ -96,14 +96,29 @@ tc_monthly_country_pulse = {
 
 tc_pulse_church_1 = {
 	trigger = {
-		current_date >= 1591.6.1
+		current_date >= 1540.1.1
 		current_date < 1700.1.1
 		NOT = { dynamic_historical_event_fired = swe_church.1 }
 	}
 	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_church.1 }
+		if = {
+			limit = {
+				OR = {
+					ruler ?= { religion != religion:lutheran }
+					heir ?= { religion != religion:lutheran }
+				}
+			}
+			random = {
+				chance = 15
+				trigger_event_silently = { id = swe_church.1 }
+			}
+		}
+		else_if = {
+			limit = { current_date >= 1591.6.1 }
+			random = {
+				chance = 3
+				trigger_event_silently = { id = swe_church.1 }
+			}
 		}
 	}
 }

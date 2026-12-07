@@ -10,7 +10,23 @@
 swe_germany.1 = {
 	type = country_event
 	title = swe_germany.1.title
-	desc = swe_germany.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc
+			}
+			triggered_desc = {
+				desc = swe_germany.1.desc_hanseatic
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_germany.1.historical_info
 
@@ -27,7 +43,7 @@ swe_germany.1 = {
 		has_or_had_tag = SWE
 		owns = location:bremen
 		location:bremen = {
-			NOT = { location_rank = location_rank:rural_settlement }
+			swe_is_urban_trigger = yes
 		}
 	}
 

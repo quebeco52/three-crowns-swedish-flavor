@@ -125,6 +125,7 @@ swe_denmark.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		owns = location:stockholm
 		custom_tooltip = {
 			text = swe_denmark.2.kobenhavn_tt
 			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -155,6 +156,7 @@ swe_denmark.2 = {
 		random_country = {
 			limit = {
 				country_exists = this
+				NOT = { this = root }
 				has_or_had_tag = DAN
 			}
 			save_scope_as = swe_danish_crown

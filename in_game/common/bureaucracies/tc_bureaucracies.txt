@@ -159,6 +159,7 @@ swe_amiralitetskollegium_bureaucracy = {
 			text = swe_regeringsform_colleges_tt
 			has_variable = swe_regeringsform
 		}
+		num_of_ports > 0
 	}
 
 	estates_that_dislike = {

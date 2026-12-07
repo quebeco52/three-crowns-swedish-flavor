@@ -150,6 +150,16 @@ swe_russia.1 = {
 				multiply = 2
 			}
 		}
+		scope:swe_moscow_holder ?= {
+			add_opinion = {
+				target = root
+				modifier = opinion_displeased
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = liberty_desire_weak_plus
+			}
+		}
 		custom_tooltip = {
 			text = swe_russia.1.b_tt
 			location:moscow = {
@@ -421,6 +431,9 @@ swe_russia.3 = {
 			base = 25
 		}
 
+		location:arkhangelsk = {
+			add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
+		}
 		custom_tooltip = {
 			text = swe_russia.3.c_tt
 			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }

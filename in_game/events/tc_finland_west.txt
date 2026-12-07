@@ -71,7 +71,19 @@ swe_finland_west.1 = {
 swe_finland_west.2 = {
 	type = country_event
 	title = swe_finland_west.2.title
-	desc = swe_finland_west.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:korsholm = { has_location_modifier = swe_korsholm_coast_watch }
+				}
+				desc = swe_finland_west.2.desc_watch
+			}
+			triggered_desc = {
+				desc = swe_finland_west.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_west.2.historical_info
 
@@ -87,6 +99,7 @@ swe_finland_west.2 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:korsholm
+		controls = location:korsholm
 	}
 
 	illustration_tags = {
@@ -110,13 +123,7 @@ swe_finland_west.2 = {
 
 		location:korsholm = {
 			add_location_modifier = { modifier = swe_pirate_bailiff years = 10 }
-		}
-		# His ships come with him, galleys as in vanilla's Victual Brothers event
-		random_owned_location = {
-			limit = {
-				is_port = yes
-				controller = root
-			}
+			# His ships come with him, galleys as in vanilla's Victual Brothers event
 			create_sub_unit_of_category = sub_unit_category:navy_galley
 			create_sub_unit_of_category = sub_unit_category:navy_galley
 			create_sub_unit_of_category = sub_unit_category:navy_galley
@@ -220,7 +227,17 @@ swe_finland_west.3 = {
 swe_finland_west.4 = {
 	type = country_event
 	title = swe_finland_west.4.title
-	desc = swe_finland_west.4.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_policy = swe_donationer }
+				desc = swe_finland_west.4.desc_donationer
+			}
+			triggered_desc = {
+				desc = swe_finland_west.4.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_west.4.historical_info
 
@@ -303,7 +320,17 @@ swe_finland_west.4 = {
 swe_finland_west.5 = {
 	type = country_event
 	title = swe_finland_west.5.title
-	desc = swe_finland_west.5.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+				desc = swe_finland_west.5.desc_bothnian
+			}
+			triggered_desc = {
+				desc = swe_finland_west.5.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_west.5.historical_info
 
@@ -426,6 +453,11 @@ swe_finland_west.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:sjundea
+		owns = location:abo
+		produced_in_country:iron > 0
+		location:sjundea = {
+			NOT = { raw_material = goods:iron }
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_iron.dds"
@@ -475,7 +507,19 @@ swe_finland_west.6 = {
 swe_finland_west.7 = {
 	type = country_event
 	title = swe_finland_west.7.title
-	desc = swe_finland_west.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bjorneborg = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_finland_west.7.desc
+			}
+			triggered_desc = {
+				desc = swe_finland_west.7.desc_rural
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_west.7.historical_info
 

@@ -126,7 +126,22 @@ swe_jamtland.1 = {
 swe_jamtland.2 = {
 	type = country_event
 	title = swe_jamtland.2.title
-	desc = swe_jamtland.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					any_owned_location = {
+						swe_jamtland_lands_trigger = yes
+						has_location_modifier = swe_jamtland_tings
+					}
+				}
+				desc = swe_jamtland.2.desc_tings
+			}
+			triggered_desc = {
+				desc = swe_jamtland.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_jamtland.2.historical_info
 

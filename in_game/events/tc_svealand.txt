@@ -177,7 +177,17 @@ swe_svealand.2 = {
 swe_svealand.3 = {
 	type = country_event
 	title = swe_svealand.3.title
-	desc = swe_svealand.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { owns = location:riga }
+				desc = swe_svealand.3.desc_riga
+			}
+			triggered_desc = {
+				desc = swe_svealand.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_svealand.3.historical_info
 
@@ -219,14 +229,37 @@ swe_svealand.3 = {
 				limit = {
 					location:riga = { has_owner = yes }
 				}
-				add_migration = {
-					owner = location:riga.owner
-					from = location:riga.province_definition
-					to_location = location:strangnas
-					culture = culture:german_baltic
-					type = pop_type:burghers
-					amount = 0.01 # Per month. Small, since only 20 forges were ever built
-					months = 24
+				if = {
+					limit = {
+						location:riga.province_definition = {
+							any_location_in_province_definition = {
+								owner ?= location:riga.owner
+								any_pop = {
+									culture = culture:german_baltic
+									pop_type = pop_type:burghers
+								}
+							}
+						}
+					}
+					add_migration = {
+						owner = location:riga.owner
+						from = location:riga.province_definition
+						to_location = location:strangnas
+						culture = culture:german_baltic
+						type = pop_type:burghers
+						amount = 0.01 # Per month. Small, since only 20 forges were ever built
+						months = 24
+					}
+				}
+				else = {
+					add_migration = {
+						owner = location:riga.owner
+						from = location:riga.province_definition
+						to_location = location:strangnas
+						type = pop_type:burghers
+						amount = 0.01
+						months = 24
+					}
 				}
 			}
 		}

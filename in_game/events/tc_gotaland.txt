@@ -266,6 +266,14 @@ swe_gotaland.4 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:skene
+		owns = location:bogesund
+		custom_tooltip = {
+			text = swe_gotaland.4.urban_tt
+			any_owned_location = {
+				province_definition = province_definition:vastergotland_province
+				swe_is_urban_trigger = yes
+			}
+		}
 		# Not once swe_towns.8 has settled the question with Borås
 		NOT = { dynamic_historical_event_fired = swe_towns.8 }
 	}
@@ -623,7 +631,19 @@ swe_gotaland.8 = {
 swe_gotaland.9 = {
 	type = country_event
 	title = swe_gotaland.9.title
-	desc = swe_gotaland.9.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:kalmar = { has_fort = no }
+				}
+				desc = swe_gotaland.9.desc_no_fort
+			}
+			triggered_desc = {
+				desc = swe_gotaland.9.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.9.historical_info
 
@@ -666,7 +686,14 @@ swe_gotaland.9 = {
 
 		change_gold_effect = { scale = -4 }
 		location:kalmar = {
+			if = {
+				limit = { has_location_modifier = swe_kalmar_bastions }
+				remove_location_modifier = swe_kalmar_bastions
+			}
 			add_location_modifier = { modifier = swe_kvarnholmen months = -1 }
+		}
+		hidden_effect = {
+			set_variable = { name = swe_kvarnholmen_new years = 5 }
 		}
 		custom_tooltip = {
 			text = swe_gotaland.9.a_tt
@@ -721,8 +748,10 @@ swe_gotaland.10 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
 		owns = location:kalmar
 		location:kalmar = { has_location_modifier = swe_kvarnholmen }
+		NOT = { has_variable = swe_kvarnholmen_new }
 	}
 
 	illustration_tags = {
@@ -770,7 +799,24 @@ swe_gotaland.10 = {
 swe_gotaland.11 = {
 	type = country_event
 	title = swe_gotaland.11.title
-	desc = swe_gotaland.11.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					area:skaneland_area = {
+						any_location_in_area = {
+							is_coastal = yes
+							owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
+					}
+				}
+				desc = swe_gotaland.11.desc_skaneland
+			}
+			triggered_desc = {
+				desc = swe_gotaland.11.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.11.historical_info
 
@@ -785,6 +831,7 @@ swe_gotaland.11 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		NOT = { dynamic_historical_event_fired = flavor_swe.41 }
 		owns = location:lodose
 		owns = location:utlandet
 		location:konghalla = {
@@ -1102,6 +1149,7 @@ swe_gotaland.15 = {
 		owns = location:kalmar
 		owns = location:handbord
 		owns = location:sevede
+		location:handbord = { location_rank = location_rank:rural_settlement }
 		location:kalmar = {
 			swe_is_urban_trigger = yes
 		}
@@ -1222,7 +1270,20 @@ swe_gotaland.16 = {
 swe_gotaland.17 = {
 	type = country_event
 	title = swe_gotaland.17.title
-	desc = swe_gotaland.17.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bregne.owner ?= { swe_is_swedish_realm_trigger = yes }
+					location:ronneby.owner ?= { swe_is_swedish_realm_trigger = yes }
+				}
+				desc = swe_gotaland.17.desc_skaneland
+			}
+			triggered_desc = {
+				desc = swe_gotaland.17.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.17.historical_info
 

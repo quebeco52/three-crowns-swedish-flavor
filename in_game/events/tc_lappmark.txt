@@ -405,11 +405,38 @@ swe_lappmark.6 = {
 			triggered_desc = {
 				trigger = {
 					location:silbojock = { raw_material = goods:silver }
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
 				}
 				desc = swe_lappmark.6.desc_open
 			}
 			triggered_desc = {
+				trigger = {
+					location:silbojock = { raw_material = goods:silver }
+				}
+				desc = swe_lappmark.6.desc_open_settled
+			}
+			triggered_desc = {
+				trigger = {
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
 				desc = swe_lappmark.6.desc
+			}
+			triggered_desc = {
+				desc = swe_lappmark.6.desc_settled
 			}
 		}
 	}
@@ -438,7 +465,34 @@ swe_lappmark.6 = {
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silver.dds"
 
 	option = {
-		name = swe_lappmark.6.a
+		name = {
+			text = swe_lappmark.6.a
+			trigger = {
+				any_owned_location = {
+					OR = {
+						province_definition = province_definition:pite_lappmark_province
+						province_definition = province_definition:ume_lappmark_province
+						province_definition = province_definition:lule_lappmark_province
+					}
+					any_pop = { culture = culture:sapmi }
+				}
+			}
+		}
+		name = {
+			text = swe_lappmark.6.a_settled
+			trigger = {
+				NOT = {
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -622,7 +676,20 @@ swe_lappmark.7 = {
 swe_lappmark.8 = {
 	type = country_event
 	title = swe_lappmark.8.title
-	desc = swe_lappmark.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:lulea = { swe_is_urban_trigger = yes }
+					location:pitea = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_lappmark.8.desc
+			}
+			triggered_desc = {
+				desc = swe_lappmark.8.desc_rural
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_lappmark.8.historical_info
 
