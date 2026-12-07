@@ -18,7 +18,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_council_2
 		tc_pulse_council_3
 		tc_pulse_council_4
-		tc_pulse_council_6
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_finland_east_1
@@ -73,9 +72,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_ostergotland_2
 		tc_pulse_ostergotland_3
 		tc_pulse_russia_2
-		tc_pulse_scania_7
 		tc_pulse_scania_8
-		tc_pulse_stockholm_3
 		tc_pulse_stockholm_4
 		tc_pulse_stockholm_5
 		tc_pulse_stockholm_7
@@ -160,17 +157,6 @@ tc_pulse_council_4 = {
 	random_events = {
 		chance_to_happen = 3
 		100 = swe_council.4
-	}
-}
-
-tc_pulse_council_6 = {
-	trigger = {
-		current_date >= 1542.1.1
-		current_date < 1637.1.1
-	}
-	random_events = {
-		chance_to_happen = 3
-		100 = swe_council.6
 	}
 }
 
@@ -735,17 +721,6 @@ tc_pulse_russia_2 = {
 	}
 }
 
-tc_pulse_scania_7 = {
-	trigger = {
-		current_date >= 1678.1.1
-		current_date < 1720.1.1
-	}
-	random_events = {
-		chance_to_happen = 3
-		100 = swe_scania.7
-	}
-}
-
 # Higher chance (5%) to fire before flavor_dan_skane_war.1, whose chain can end the fiefdom
 tc_pulse_scania_8 = {
 	trigger = {
@@ -755,17 +730,6 @@ tc_pulse_scania_8 = {
 	random_events = {
 		chance_to_happen = 5
 		100 = swe_scania.8
-	}
-}
-
-tc_pulse_stockholm_3 = {
-	trigger = {
-		current_date >= 1648.1.1
-		current_date < 1837.1.1
-	}
-	random_events = {
-		chance_to_happen = 3
-		100 = swe_stockholm.3
 	}
 }
 

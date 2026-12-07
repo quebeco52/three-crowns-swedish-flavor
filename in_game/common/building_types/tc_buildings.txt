@@ -1,4 +1,4 @@
-﻿# Event-only buildings in Stockholm, built like vanilla's kronborg and el_escorial_palace:
+﻿# Event-only and decision-built buildings, built like vanilla's kronborg and el_escorial_palace:
 # never buildable by hand, only placed by the mod's on_actions, events and decisions.
 
 # Tre Kronor, the royal castle of Stockholm, as the king's residence and seat of government. Its walls are
@@ -167,4 +167,56 @@ swe_riddarhuspalatset = {
 		early_capital_building_silver_maintenance
 	}
 	construction_demand = early_capital_building_construction
+}
+
+# Karlskrona örlogsvarv: the naval base and dockyard founded on Trossö in Blekinge in 1680 (swe_karlskrona_decision).
+# Anchored on vanilla's copenhagen_dockyard without its harbor_suitability (bregne starts at 1.00) and capped at
+# 0.012 local_sailors (under the 0.0125 rural sailor efficiency limit) plus local_sailors_modifier.
+swe_karlskrona_varv = {
+	audio_tier = 4
+	is_special = yes
+	is_foreign = no
+	pop_type = soldiers
+	max_levels = 1
+
+	employment_size = dock_employment
+
+	category = military_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_port_building_time
+
+	country_potential = { always = no }
+	allow = { always = no }
+
+	location_potential = {
+		this = location:bregne
+	}
+
+	modifier = {
+		max_ships_built_at_same_time = 2
+		local_sailors = 0.012
+		local_sailors_modifier = 0.25
+		local_ship_build_speed = 0.33
+		can_build_ships_in_this_location = yes
+		local_repair_speed = 0.025
+	}
+
+	unique_production_methods = {
+		swe_karlskrona_varv_maintenance = {
+			icon_type = building_type
+			icon = swe_karlskrona_varv
+			tar = 0.4
+			naval_supplies = 0.8
+			tools = 0.2
+			lumber = 1.0
+			category = building_maintenance
+		}
+	}
+	construction_demand = port_building_construction
 }

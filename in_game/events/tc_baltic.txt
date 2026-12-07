@@ -226,9 +226,9 @@ swe_baltic.2 = {
 }
 
 # The Russian staple. Stolbovo (1617) cut Russia off from the Baltic, and Sweden tried to draw Russia's trade with the
-# West through Narva, Nyen and Reval; Narva became the main one. Each of the three we hold gets swe_russian_transit and
-# the chosen staple swe_russian_staple. Both last even if Russia returns to the Baltic, since a location modifier can't
-# check that later.
+# West through Narva, Nyen and Reval; Narva became the main one. Fired by swe_russian_staple_decision so owning Reval
+# alone does not lock out Narva or Nyen. Each of the three we hold gets swe_russian_transit and the chosen staple
+# swe_russian_staple. Both last even if Russia returns to the Baltic, since a location modifier can't check that later.
 swe_baltic.4 = {
 	type = country_event
 	title = swe_baltic.4.title
@@ -285,13 +285,6 @@ swe_baltic.4 = {
 	historical_info = swe_baltic.4.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
@@ -313,6 +306,7 @@ swe_baltic.4 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		set_variable = swe_russian_staple_chosen
 		# Picks Novgorod's owner outside our realm, otherwise Moscow's, for the event text
 		if = {
 			limit = {

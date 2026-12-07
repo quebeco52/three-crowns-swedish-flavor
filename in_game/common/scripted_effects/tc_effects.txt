@@ -23,7 +23,7 @@ swe_grant_market = {
 
 # Moves town/craft pops from one of our locations to another: burghers when both ends are urban (town+),
 # otherwise laborers, since rural tiles hold almost no burghers and burghers sent there vanish within a month.
-# Country scope; $from$ and $to$ are locations. Used by swe_towns.1, swe_gotaland.11, .13, .15 and swe_scania.7.
+# Country scope; $from$ and $to$ are locations. Used by swe_towns.1, swe_gotaland.11, .13, .15 and swe_karlskrona_decision.
 swe_move_town_pops = {
 	if = {
 		limit = {

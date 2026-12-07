@@ -1,7 +1,4 @@
 ﻿l_english:
- STATIC_MODIFIER_NAME_swe_tyska_radet: "The German Council"
- STATIC_MODIFIER_DESC_swe_tyska_radet: "By the town law, half the mayors and councillors here must be Germans. The merchants of Lübeck and the other Hanseatic towns trade freely through them, and they answer to their own countrymen as much as to the Crown."
-
  swe_svenska_radman_decision.title: "Swedes on the Council"
  swe_svenska_radman_decision.desc: "The town law still gives half the seats on the councils of [ShowLocationName('stockholm')] and [ShowLocationName('kalmar')] to Germans. In [ShowLocationNameWithNoTooltip('stockholm')] the Swedish [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] now outnumber them, and they ask why foreigners should hold half the town's offices. If we strike the clause from the law, the councils would be ours alone, but Lübeck would not forget it."
  swe_svenska_radman_decision.desc.entry: "The German half of the town councils could be abolished."

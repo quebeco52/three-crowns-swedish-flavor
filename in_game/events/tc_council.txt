@@ -25,10 +25,10 @@ swe_council.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		at_war = yes
+		has_estate_privilege = estate_privilege:swe_tyska_radet
 		owns = location:stockholm
 		controls = location:stockholm
 		location:stockholm = {
-			has_location_modifier = swe_tyska_radet
 			any_pop = {
 				pop_type = pop_type:burghers
 				culture = culture:swedish
@@ -305,8 +305,8 @@ swe_council.4 = {
 
 # Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
 # the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired
-# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fires in the first years of peace after a war,
-# until vanilla's allotment system in 1637; swe_arvforeningen_decision covers the Riksdag itself.
+# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fired by tc_on_ending_war_fanikor 15-45 days
+# after a war ends (1542-1637), until vanilla's allotment system; swe_arvforeningen_decision covers the Riksdag itself.
 swe_council.6 = {
 	type = country_event
 	title = swe_council.6.title
@@ -315,19 +315,11 @@ swe_council.6 = {
 	historical_info = swe_council.6.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1542.1.1
-		to = 1637.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_6
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		has_advance = recruitment_law_advance # Not has_law, which is false while no recruitment policy is enacted
 		at_war = no
-		months_since_war <= 36
 	}
 
 	illustration_tags = {

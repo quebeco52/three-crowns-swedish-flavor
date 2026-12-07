@@ -15,6 +15,18 @@ yearly_country_pulse = {
 	on_actions = { tc_yearly_country_pulse }
 }
 
+on_siege_won = {
+	on_actions = { tc_on_location_spoils }
+}
+
+on_location_occupied = {
+	on_actions = { tc_on_location_spoils }
+}
+
+on_ending_war = {
+	on_actions = { tc_on_ending_war_fanikor }
+}
+
 # Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
 # The cheap outer trigger follows vanilla's advice in country_yearly.txt.
 tc_yearly_country_pulse = {
@@ -137,6 +149,58 @@ tc_on_ruler_death_funeral = {
 	}
 }
 
+# Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1)
+# or Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2). Mirrors vanilla's
+# on_milanese_library_occupied and war_of_religions.18.
+# root = country (occupier), scope:target = occupied location.
+tc_on_location_spoils = {
+	trigger = {
+		has_or_had_tag = SWE
+		exists = scope:target
+		NOT = { owns = scope:target }
+		scope:target.owner ?= { is_at_war_with = root }
+	}
+
+	events = {
+		swe_spoils.1
+		swe_spoils.2
+	}
+}
+
+# Landskapens fänikor (swe_council.6): fires 15-45 days after a war ends (1542-1637) once Sweden is at peace.
+# Two-stage delay via trigger_event_silently so at_war = no is checked after the war finishes clearing.
+tc_on_ending_war_fanikor = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1542.1.1
+		current_date < 1637.1.1
+		has_advance = recruitment_law_advance
+		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
+	}
+
+	effect = {
+		trigger_event_silently = {
+			on_action = tc_on_ending_war_fanikor_delayed
+			days = { 15 45 }
+		}
+	}
+}
+
+tc_on_ending_war_fanikor_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		current_date >= 1542.1.1
+		current_date < 1637.1.1
+		has_advance = recruitment_law_advance
+		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
+	}
+
+	events = {
+		swe_council.6
+	}
+}
+
 tc_on_game_start = {
 	effect = {
 		# Sweden starts with Konungabalken. Granted here rather than in setup/1337
@@ -158,6 +222,16 @@ tc_on_game_start = {
 					NOT = { has_estate_privilege = estate_privilege:swe_birkarl_rights }
 				}
 				grant_estate_privilege = estate_privilege:swe_birkarl_rights
+			}
+			# Half the mayors and councillors of Stockholm and Kalmar had to be Germans until 1471
+			# (swe_svenska_radman_decision)
+			if = {
+				limit = { current_date < 1471.1.1 }
+				unlock_estate_privilege_effect = { type = swe_tyska_radet }
+				if = {
+					limit = { NOT = { has_estate_privilege = estate_privilege:swe_tyska_radet } }
+					grant_estate_privilege = estate_privilege:swe_tyska_radet
+				}
 			}
 		}
 		# The salmon rivers of the Bothnian Bay (Länsstyrelsen, Om laxen och öringens natur). The fisheries
@@ -262,7 +336,7 @@ tc_on_game_start = {
 		}
 		# Half the mayors and councillors of a Swedish town had to be Germans, a rule written into
 		# Magnus Eriksson's town law around 1350 and struck out in 1471 (swe_svenska_radman_decision).
-		# Vanilla gives Kalmar only Swedish burghers, so it gets its German community here;
+		# Vanilla gives Kalmar only Swedish burghers, so it gets its German community here for swe_tyska_radet;
 		# Stockholm already starts with more German burghers than Swedish ones.
 		location:kalmar ?= {
 			if = {
@@ -279,27 +353,6 @@ tc_on_game_start = {
 					religion = religion:catholic
 					type = pop_type:burghers
 					size = 0.6
-				}
-			}
-		}
-		if = {
-			limit = { current_date < 1471.1.1 }
-			location:stockholm ?= {
-				if = {
-					limit = {
-						owner ?= c:SWE
-						NOT = { has_location_modifier = swe_tyska_radet }
-					}
-					add_location_modifier = { modifier = swe_tyska_radet months = -1 }
-				}
-			}
-			location:kalmar ?= {
-				if = {
-					limit = {
-						owner ?= c:SWE
-						NOT = { has_location_modifier = swe_tyska_radet }
-					}
-					add_location_modifier = { modifier = swe_tyska_radet months = -1 }
 				}
 			}
 		}

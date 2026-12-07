@@ -104,3 +104,40 @@ swe_tjarkompaniet = {
 		global_burghers_estate_power = 0.1
 	}
 }
+
+# Tyska rådet: Magnus Eriksson's town law of around 1350 reserved half the mayors and councillors of a
+# Swedish town for Germans. Unlocked and granted at game start by tc_on_game_start; can only be ended by
+# swe_svenska_radman_decision once Swedish burghers outnumber Germans in Stockholm. Estate shift from
+# vanilla's fortress_town, kept local to Stockholm and Kalmar where the German councils sat.
+swe_tyska_radet = {
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_unlocked_estate_privilege_trigger = { type = swe_tyska_radet }
+	}
+
+	can_revoke = {
+		always = no
+	}
+
+	location_modifier = {
+		potential_trigger = {
+			custom_tooltip = {
+				text = swe_tyska_radet_location_bonus
+				OR = {
+					this = location:stockholm
+					this = location:kalmar
+				}
+			}
+		}
+		local_merchant_capacity_modifier = 0.1
+		local_burghers_estate_power = 0.25
+		local_crown_estate_power = -0.25
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_burghers_estate_power = 0.05
+	}
+}

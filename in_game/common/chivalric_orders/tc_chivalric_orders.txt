@@ -1,6 +1,6 @@
 ﻿# Serafimerorden, the Royal Order of the Seraphim: founded by Fredrik I in 1748 with the orders of the
 # Sword and the North Star. The engine allows one active order per country, so the Seraphim stands for
-# all three. Founded only by swe_stockholm.3 once Riddarholmskyrkan, the order's church, stands;
+# all three. Founded only by swe_serafimerorden_decision once Riddarholmskyrkan, the order's church, stands;
 # potential = no keeps it out of the Order of Chivalry law, like the Garter and the Jar.
 swe_order_of_the_seraphim = {
 	potential = {
@@ -16,6 +16,7 @@ swe_order_of_the_seraphim = {
 	}
 	character_eligible = {
 		is_adult = yes
+		religion.group = religion_group:christian
 		OR = {
 			has_estate = estate_type:nobles_estate
 			has_estate = estate_type:crown_estate

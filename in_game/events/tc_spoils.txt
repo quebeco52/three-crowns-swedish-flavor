@@ -1,7 +1,8 @@
 ﻿namespace = swe_spoils
 
-# Spoils of war: what Swedish armies sent home from the towns they took. These fire whenever Sweden owns such a town,
-# not by date, except where the thing taken had to exist first.
+# Spoils of war: what Swedish armies sent home from the towns they occupied during war. Fired by
+# tc_on_location_spoils on on_siege_won (forts) and on_location_occupied (unfortified), except where
+# the thing taken had to exist first.
 
 # The libraries. Swedish armies sent the Jesuit libraries of Riga (1621), Braunsberg and Frauenburg (1626) to Uppsala,
 # and Würzburg and Mainz (1631), Olomouc (1642-50) and Prague (1648) followed (Uppsala University Library; WLB
@@ -15,23 +16,22 @@ swe_spoils.1 = {
 	historical_info = swe_spoils.1.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		is_protestant = yes
 		owns = location:uppsala
-		custom_tooltip = {
-			text = swe_spoils.1.library_tt
-			any_owned_location = {
-				swe_spoils_library_trigger = yes
+		exists = scope:target
+		NOT = { owns = scope:target }
+		scope:target = {
+			swe_spoils_library_trigger = yes
+			owner ?= { is_at_war_with = root }
+			OR = {
 				dominant_religion ?= religion:catholic
+				AND = {
+					this = location:riga
+					any_pop = { religion = religion:catholic }
+				}
 			}
 		}
 	}
@@ -43,12 +43,9 @@ swe_spoils.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-		random_owned_location = {
-			limit = {
-				swe_spoils_library_trigger = yes
-				dominant_religion ?= religion:catholic
-			}
+		scope:target ?= {
 			save_scope_as = swe_spoils_library
+			owner ?= { save_scope_as = swe_spoils_owner }
 		}
 	}
 
@@ -83,6 +80,9 @@ swe_spoils.1 = {
 		location:uppsala = {
 			add_location_modifier = { modifier = swe_war_booty_library months = -1 }
 		}
+		scope:swe_spoils_owner ?= {
+			add_opinion = { target = root modifier = opinion_displeased }
+		}
 	}
 
 	option = {
@@ -91,8 +91,11 @@ swe_spoils.1 = {
 			base = 40
 		}
 
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		scope:swe_spoils_owner ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
 		scope:swe_spoils_library ?= {
-			add_location_modifier = { modifier = swe_spared_library years = 20 }
 			custom_tooltip = {
 				text = swe_spoils.1.b_tt
 				every_pop = {
@@ -109,7 +112,7 @@ swe_spoils.1 = {
 
 # The bronzes of Adriaen de Vries. Swedish troops took his figures from Wallenstein's palace garden in Prague in 1648,
 # and from Christian IV's Neptune Fountain at Frederiksborg in 1659; most stand at Drottningholm today (CODART;
-# Rijksmuseum; Kungliga slotten; lex.dk). Helsingor stands in for Frederiksborg. The garden and the fountain had to
+# Rijksmuseum; Kungliga slotten; lex.dk). Helsingør stands in for Frederiksborg. The garden and the fountain had to
 # exist, so each has a date, and its own culture must still dominate there.
 swe_spoils.2 = {
 	type = country_event
@@ -119,26 +122,23 @@ swe_spoils.2 = {
 	historical_info = swe_spoils.2.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:stockholm
+		NOT = { exists = work_of_art:swe_de_vries_bronzes }
+		exists = scope:target
+		NOT = { owns = scope:target }
+		scope:target.owner ?= { is_at_war_with = root }
 		OR = {
 			AND = {
 				current_year >= 1623
-				owns = location:helsingor
+				scope:target = location:helsingor
 				location:helsingor = { dominant_culture ?= culture:danish }
 			}
 			AND = {
 				current_year >= 1628
-				owns = location:prague
+				scope:target = location:prague
 				location:prague = { dominant_culture ?= culture:czech }
 			}
 		}
@@ -151,16 +151,9 @@ swe_spoils.2 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-		if = {
-			limit = {
-				current_year >= 1623
-				owns = location:helsingor
-				location:helsingor = { dominant_culture ?= culture:danish }
-			}
-			location:helsingor = { save_scope_as = swe_spoils_bronzes }
-		}
-		else = {
-			location:prague = { save_scope_as = swe_spoils_bronzes }
+		scope:target ?= {
+			save_scope_as = swe_spoils_bronzes
+			owner ?= { save_scope_as = swe_spoils_owner }
 		}
 	}
 
@@ -183,6 +176,9 @@ swe_spoils.2 = {
 			change_prosperity = prosperity_weak_penalty
 		}
 		add_prestige = prestige_weak_bonus
+		scope:swe_spoils_owner ?= {
+			add_opinion = { target = root modifier = opinion_displeased }
+		}
 	}
 
 	option = {
@@ -191,6 +187,10 @@ swe_spoils.2 = {
 			base = 40
 		}
 
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		scope:swe_spoils_owner ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
 		scope:swe_spoils_bronzes ?= {
 			custom_tooltip = {
 				text = swe_spoils.2.b_tt
