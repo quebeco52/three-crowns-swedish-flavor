@@ -32,3 +32,9 @@
  swe_norway.3.bergen_tt: "[ShowLocationName('bergen')] is held by us or one of our subjects."
  swe_norway.3.nidaros_tt: "[ShowLocationName('nidaros')] is held by us or one of our subjects."
  swe_norway.3.no_norwegian_crown_tt: "Norway no longer exists as a country."
+
+ swe_crown_of_norway_decision.title: "$swe_norway.3.title$"
+ swe_crown_of_norway_decision.desc: "Once Oslo, Bergen and Nidaros belong to our realm and no separate Norwegian crown remains, our monarch may settle how Norway is to be crowned and governed."
+ swe_crown_of_norway_decision.desc.entry: "The crown of Norway could be claimed once the kingdom's chief cities answer to our realm."
+ swe_crown_of_norway_decision.historical_info: "$swe_norway.3.historical_info$"
+ swe_crown_of_norway_decision.a: "Claim the crown of Norway."

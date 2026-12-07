@@ -135,7 +135,7 @@ swe_crown_castle_trigger = {
 	}
 }
 
-# The wilderness swe_finland_east.4 claims: Savolax, Kajanaland and the four northern Tavastland locations settled from Savo
+# The wilderness swe_crown_wilderness_decision claims: Savolax, Kajanaland and the four northern Tavastland locations settled from Savo
 swe_crown_wilderness_lands_trigger = {
 	OR = {
 		province_definition = province_definition:savolax_province

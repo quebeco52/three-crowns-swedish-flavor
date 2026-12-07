@@ -12,6 +12,19 @@ swe_towns.1 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					location:helsinge = { swe_is_urban_trigger = yes }
+					owns = location:tallinn
+				}
+				desc = swe_towns.1.desc_urban_tallinn
+			}
+			triggered_desc = {
+				trigger = {
+					location:helsinge = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.1.desc_urban
+			}
+			triggered_desc = {
 				trigger = { owns = location:tallinn }
 				desc = swe_towns.1.desc_tallinn
 			}
@@ -109,7 +122,19 @@ swe_towns.1 = {
 swe_towns.2 = {
 	type = country_event
 	title = swe_towns.2.title
-	desc = swe_towns.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:tingvalla = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.2.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.2.historical_info
 
@@ -186,7 +211,19 @@ swe_towns.2 = {
 swe_towns.3 = {
 	type = country_event
 	title = swe_towns.3.title
-	desc = swe_towns.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:korsholm = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.3.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.3.historical_info
 
@@ -278,7 +315,19 @@ swe_towns.3 = {
 swe_towns.4 = {
 	type = country_event
 	title = swe_towns.4.title
-	desc = swe_towns.4.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:selanger = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.4.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.4.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.4.historical_info
 
@@ -458,7 +507,19 @@ swe_towns.5 = {
 swe_towns.6 = {
 	type = country_event
 	title = swe_towns.6.title
-	desc = swe_towns.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:froso = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.6.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.6.historical_info
 
@@ -518,7 +579,19 @@ swe_towns.6 = {
 swe_towns.7 = {
 	type = country_event
 	title = swe_towns.7.title
-	desc = swe_towns.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:koppo = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.7.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.7.historical_info
 
@@ -587,6 +660,22 @@ swe_towns.8 = {
 	title = swe_towns.8.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:skene = { swe_is_urban_trigger = yes }
+					OR = {
+						location:skene = { has_location_modifier = swe_knallar }
+						has_variable = swe_knallar_tolerated
+					}
+				}
+				desc = swe_towns.8.desc_urban_tolerated
+			}
+			triggered_desc = {
+				trigger = {
+					location:skene = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.8.desc_urban
+			}
 			triggered_desc = {
 				trigger = {
 					OR = {

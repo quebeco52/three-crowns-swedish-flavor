@@ -106,7 +106,7 @@ swe_church.2 = {
 		tag = SWE
 		tag = SCA
 		from = 1531.1.1
-		to = 1570.1.1 # Late enough for a late Reformation
+		to = 1600.1.1 # Late enough for a late Reformation
 		monthly_chance = 1 # Mostly fired by tc_pulse_church_2
 	}
 

@@ -135,3 +135,9 @@
  swe_baltic_licences: "Licences on the Baltic Trade"
  STATIC_MODIFIER_NAME_swe_open_baltic_trade: "An Open Baltic"
  STATIC_MODIFIER_DESC_swe_open_baltic_trade: "Swedish ports keep their tolls modest and the sea lanes open to peaceful traffic, earning goodwill and steady trade with every Baltic shore."
+
+ swe_dominium_maris_baltici_decision.title: "$swe_baltic.7.title$"
+ swe_dominium_maris_baltici_decision.desc: "When the mouths of the Neva, the Narva, the Düna, the Vistula and the Oder all answer to our realm and no foreign Baltic power can match our fleet, we may proclaim our dominion over the Baltic Sea and settle how its trade and warships are governed."
+ swe_dominium_maris_baltici_decision.desc.entry: "Our dominion over the Baltic Sea could be proclaimed once our realm holds the great river mouths and rules the sea."
+ swe_dominium_maris_baltici_decision.historical_info: "$swe_baltic.7.historical_info$"
+ swe_dominium_maris_baltici_decision.a: "Claim dominion over the Baltic."

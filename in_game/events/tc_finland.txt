@@ -1,8 +1,9 @@
 ﻿namespace = swe_finland
 
 # Finland at Mora. When Håkan Magnusson was elected beside his father Magnus Eriksson in February 1362, men from
-# Finland took part in the royal election at the Stones of Mora for the first time. Fires at that date, or later as
-# soon as Sweden holds Åbo while it still elects its monarchs.
+# Finland took part in the royal election at the Stones of Mora for the first time. Primarily fired by
+# tc_on_new_ruler_finland on royal succession from 1362 while Sweden owns Uppsala and Åbo under Konungabalken,
+# with a low-chance DHE fallback.
 swe_finland.1 = {
 	type = country_event
 	title = swe_finland.1.title
@@ -16,13 +17,14 @@ swe_finland.1 = {
 		tag = SCA
 		from = 1362.2.1
 		to = 1837.1.1
-		monthly_chance = 100
+		monthly_chance = 2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		has_estate_privilege = estate_privilege:swe_konungabalken
+		owns = location:uppsala
 		owns = location:abo
 	}
 

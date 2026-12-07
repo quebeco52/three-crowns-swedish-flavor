@@ -88,11 +88,12 @@ swe_norway.2 = {
 	}
 }
 
-# The crown of Norway, a milestone: we or our subjects hold Oslo, Bergen and Nidaros and Norway no longer exists, so
-# a Norway kept as our subject fires this once annexed. The options touch only locations we own. Karl Knutsson was crowned in Nidaros Cathedral on 20 November 1449 and gave up Norway at Halmstad in 1450; in
-# 1564 Claude Collart took Trondheim and Steinvikholm; and in 1814 the Convention of Moss left Norway its Eidsvoll
-# constitution and Storting in union with Sweden before Karl XIV Johan was crowned at Nidaros on 7 September 1818
-# (SNL; SBL; Stortinget; Historiska museet).
+# The crown of Norway, a milestone: fired by swe_crown_of_norway_decision once we or our subjects hold Oslo,
+# Bergen and Nidaros and Norway no longer exists, so a Norway kept as our subject fires this once annexed. The
+# options touch only locations we own. Karl Knutsson was crowned in Nidaros Cathedral on 20 November 1449 and gave up
+# Norway at Halmstad in 1450; in 1564 Claude Collart took Trondheim and Steinvikholm; and in 1814 the Convention of Moss
+# left Norway its Eidsvoll constitution and Storting in union with Sweden before Karl XIV Johan was crowned at Nidaros
+# on 7 September 1818 (SNL; SBL; Stortinget; Historiska museet).
 swe_norway.3 = {
 	type = country_event
 	title = swe_norway.3.title
@@ -110,13 +111,6 @@ swe_norway.3 = {
 				region = region:baltic_region
 			}
 		}
-	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
 	}
 
 	trigger = {
@@ -153,6 +147,7 @@ swe_norway.3 = {
 	}
 
 	immediate = {
+		set_variable = swe_crown_of_norway_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
 	}

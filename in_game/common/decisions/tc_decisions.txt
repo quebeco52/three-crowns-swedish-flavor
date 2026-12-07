@@ -701,7 +701,7 @@ swe_stockholm_palace_decision = {
 
 # Regeringsformen: the Instrument of Government of 1634 put the realm under five colleges, each led by one
 # of the great officers of the realm. Opens the colleges (tc_bureaucracies.txt) through swe_regeringsform,
-# grants a bureaucracy slot (swe_regeringsformen, like Spain's system_of_councils_reform) and installs
+# grants the unique Government Reform swe_regeringsformen (like Spain's system_of_councils_reform), and installs
 # Kammarkollegium in it. Svea hovrätt, the first of the five, is left to vanilla's flavor_swe.15, which
 # adopts its court_of_appeals policy in the same law as swe_landslag, so the Rikes lag bonus lapses until
 # the player switches back.
@@ -754,10 +754,7 @@ swe_regeringsform_decision = {
 		effect = {
 			add_political_influence = political_influence_mild_penalty
 			set_variable = swe_regeringsform
-			add_country_modifier = {
-				modifier = swe_regeringsformen
-				years = -1
-			}
+			add_reform = government_reform:swe_regeringsformen
 			add_bureaucracy = bureaucracy_type:swe_kammarkollegium_bureaucracy
 			custom_tooltip = swe_regeringsform_decision.a_tt
 			# The great officers of the realm and the high nobility filled the colleges
@@ -933,6 +930,281 @@ swe_russian_staple_decision = {
 		effect = {
 			set_variable = swe_russian_staple_chosen
 			trigger_event_non_silently = { id = swe_baltic.4 }
+		}
+	}
+}
+
+# The Crown's Wilderness: Gustav Vasa's 1542 edict claiming uninhabited wilderness in inland Finland
+# for the Crown and granting tax-free settlement years in Savolax, Kajanaland and northern Tavastland.
+swe_crown_wilderness_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_crown_wilderness_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:tavastehus
+	}
+
+	allow = {
+		owns = location:tavastehus
+		controls = location:tavastehus
+		at_war = no
+		"estate_power(estate_type:crown_estate)" >= 0.25
+	}
+
+	ai_will_do = { value = 75 }
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = swe_crown_wilderness_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			custom_tooltip = {
+				text = swe_crown_wilderness_decision.a_tt
+				province_definition:savolax_province = {
+					every_location_in_province_definition = {
+						limit = {
+							is_ownable = yes
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+				province_definition:kajanaland_province = {
+					every_location_in_province_definition = {
+						limit = {
+							is_ownable = yes
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+				location:jyvaskyla = {
+					if = {
+						limit = {
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+				location:saarijarvi = {
+					if = {
+						limit = {
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+				location:viitasaari = {
+					if = {
+						limit = {
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+				location:laukas = {
+					if = {
+						limit = {
+							OR = {
+								has_owner = no
+								owner ?= root
+							}
+						}
+						add_location_modifier = { modifier = swe_crown_wilderness years = 25 mode = add_and_extend }
+					}
+				}
+			}
+			# The hunting families' anger stays in the wilderness and the Tavastian parishes that claimed it
+			custom_tooltip = {
+				text = swe_crown_wilderness_decision.a_peasants_tt
+				every_owned_location = {
+					limit = {
+						OR = {
+							swe_crown_wilderness_lands_trigger = yes
+							province_definition = province_definition:tavastland_province
+						}
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
+		}
+	}
+}
+
+# Dominium maris Baltici: exposes the milestone prerequisites and fires swe_baltic.7 when our realm
+# holds the five Baltic river mouths and holds naval supremacy over every Baltic port power.
+swe_dominium_maris_baltici_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_dominium_maris_baltici_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		NOT = { has_variable = swe_dominium_maris_baltici_claimed }
+		OR = {
+			location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:narva.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:riga.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:gdansk.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:stettin.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = swe_baltic.7.neva_tt
+			location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_baltic.7.narva_tt
+			location:narva.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_baltic.7.riga_tt
+			location:riga.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_baltic.7.gdansk_tt
+			location:gdansk.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_baltic.7.stettin_tt
+			location:stettin.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		navy_size >= 50
+		custom_tooltip = {
+			text = swe_baltic.7.navy_tt
+			area:inner_baltic_sea_area = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
+			area:south_baltic_sea_area = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
+			area:eastern_baltic_sea = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = swe_dominium_maris_baltici_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_dominium_maris_baltici_claimed
+			trigger_event_non_silently = { id = swe_baltic.7 }
+		}
+	}
+}
+
+# The Crown of Norway: exposes the milestone prerequisites and fires swe_norway.3 when our realm holds
+# Oslo, Bergen and Nidaros and Norway no longer exists.
+swe_crown_of_norway_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_crown_of_norway_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		NOT = { has_variable = swe_crown_of_norway_claimed }
+		OR = {
+			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:bergen.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = swe_norway.3.oslo_tt
+			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_norway.3.bergen_tt
+			location:bergen.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_norway.3.nidaros_tt
+			location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_norway.3.no_norwegian_crown_tt
+			NOT = {
+				any_country = {
+					country_exists = this
+					has_or_had_tag = NOR
+				}
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = swe_crown_of_norway_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_crown_of_norway_claimed
+			trigger_event_non_silently = { id = swe_norway.3 }
 		}
 	}
 }

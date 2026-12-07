@@ -560,7 +560,7 @@ swe_viborg_margraves = {
 	local_manpower_modifier = 0.25
 }
 
-# Added for 25 years by swe_finland_east.4 to Savolax, Kajanaland and the four northern Tavastland locations, unless
+# Added for 25 years by swe_crown_wilderness_decision to Savolax, Kajanaland and the four northern Tavastland locations, unless
 # a foreign country holds the location. Population growth from vanilla's surplus_food_modifier.
 swe_crown_wilderness = {
 	game_data = {

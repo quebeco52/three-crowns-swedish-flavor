@@ -920,7 +920,19 @@ swe_gotaland.12 = {
 swe_gotaland.13 = {
 	type = country_event
 	title = swe_gotaland.13.title
-	desc = swe_gotaland.13.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:vaxjo = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_gotaland.13.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_gotaland.13.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.13.historical_info
 
@@ -935,6 +947,7 @@ swe_gotaland.13 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion = religion:catholic
 		owns = location:vaxjo
 	}
 

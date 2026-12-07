@@ -8,7 +8,11 @@ on_ruler_death_delayed = {
 }
 
 on_new_ruler = {
-	on_actions = { tc_on_new_ruler tc_on_new_ruler_regalia }
+	on_actions = { tc_on_new_ruler tc_on_new_ruler_finland tc_on_new_ruler_regalia }
+}
+
+on_location_changed_rank = {
+	on_actions = { tc_on_location_founded_town }
 }
 
 yearly_country_pulse = {
@@ -67,6 +71,99 @@ tc_on_new_ruler = {
 	events = {
 		delay = { days = { 60 120 } }
 		swe_eriksgata.1
+	}
+}
+
+# Finland at Mora (swe_finland.1): fires shortly after a Swedish royal election from 1362 while
+# Konungabalken holds and Sweden owns Uppsala and Åbo (keeping swe_finland_at_mora separate).
+tc_on_new_ruler_finland = {
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_date >= 1362.2.1
+		has_ruler = yes
+		owns = location:uppsala
+		owns = location:abo
+		has_estate_privilege = estate_privilege:swe_konungabalken
+		NOT = { dynamic_historical_event_fired = swe_finland.1 }
+		game_is_initialized = yes
+		trigger_if = {
+			limit = {
+				exists = scope:old_ruler
+				exists = scope:new_ruler
+			}
+			NOT = { scope:old_ruler = scope:new_ruler }
+		}
+	}
+
+	events = {
+		delay = { days = { 10 25 } }
+		swe_finland.1
+	}
+}
+
+# Town-founding events: fires the matching Swedish founding event early when Sweden upgrades one of
+# its historical town sites from rural_settlement to town/city, keeping dated pulses as rural fallbacks.
+# root = location, scope:old_rank = location_rank, scope:actor = country.
+tc_on_location_founded_town = {
+	trigger = {
+		scope:old_rank ?= location_rank:rural_settlement
+		swe_is_urban_trigger = yes
+		owner ?= { has_or_had_tag = SWE }
+		trigger_if = {
+			limit = { exists = scope:actor }
+			scope:actor = { has_or_had_tag = SWE }
+		}
+		OR = {
+			this = location:helsinge
+			this = location:tingvalla
+			this = location:korsholm
+			this = location:selanger
+			this = location:froso
+			this = location:koppo
+			this = location:skene
+			this = location:vaxjo
+			this = location:tornea
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { this = location:helsinge }
+			owner ?= { trigger_event_silently = { id = swe_towns.1 } }
+		}
+		else_if = {
+			limit = { this = location:tingvalla }
+			owner ?= { trigger_event_silently = { id = swe_towns.2 } }
+		}
+		else_if = {
+			limit = { this = location:korsholm }
+			owner ?= { trigger_event_silently = { id = swe_towns.3 } }
+		}
+		else_if = {
+			limit = { this = location:selanger }
+			owner ?= { trigger_event_silently = { id = swe_towns.4 } }
+		}
+		else_if = {
+			limit = { this = location:froso }
+			owner ?= { trigger_event_silently = { id = swe_towns.6 } }
+		}
+		else_if = {
+			limit = { this = location:koppo }
+			owner ?= { trigger_event_silently = { id = swe_towns.7 } }
+		}
+		else_if = {
+			limit = { this = location:skene }
+			owner ?= { trigger_event_silently = { id = swe_towns.8 } }
+		}
+		else_if = {
+			limit = { this = location:vaxjo }
+			owner ?= { trigger_event_silently = { id = swe_gotaland.13 } }
+		}
+		else_if = {
+			limit = { this = location:tornea }
+			owner ?= { trigger_event_silently = { id = swe_lappmark.7 } }
+		}
 	}
 }
 

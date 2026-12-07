@@ -70,8 +70,9 @@
  swe_regeringsform_decision.a: "Set the colleges to work."
  swe_regeringsform_decision.a_tt: "The [ShowBureaucracyTypeName('swe_krigskollegium_bureaucracy')] and the [ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] can be set up as a [bureaucracy|e], and from the Age of Absolutism the [ShowBureaucracyTypeName('swe_kommerskollegium_bureaucracy')]."
  swe_regeringsform_colleges_tt: "We have taken the decision $swe_regeringsform_decision.title$."
- STATIC_MODIFIER_NAME_swe_regeringsformen: "Regeringsformen"
- STATIC_MODIFIER_DESC_swe_regeringsformen: "The colleges of the realm sit permanently in [ShowLocationName('stockholm')], each under one of the great officers, and keep records of everything they do."
+ swe_regeringsformen: "Regeringsformen"
+ swe_regeringsformen_desc: "The colleges of the realm sit permanently in [ShowLocationName('stockholm')], each under one of the great officers, and keep records of everything they do."
+ swe_regeringsformen_locked_tt: "The Instrument of Government is a permanent constitutional settlement."
 
  swe_kronans_jord_law: "Kronans jord"
  swe_kronans_jord_law_desc: "Every farm in the realm is crown land, freehold or noble land. Crown farms pay their rent to the Crown, freeholders pay tax on land they own, and noble land pays the Crown little or nothing. How the land passes between them decides how much the Crown has to live on, and how many of our [ShowPopTypeName('peasants')] answer to a lord rather than to the king."

@@ -545,7 +545,19 @@ swe_lappmark.6 = {
 swe_lappmark.7 = {
 	type = country_event
 	title = swe_lappmark.7.title
-	desc = swe_lappmark.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_lappmark.7.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_lappmark.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_lappmark.7.historical_info
 

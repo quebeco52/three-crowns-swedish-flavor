@@ -1,0 +1,21 @@
+﻿# Regeringsformen: the Instrument of Government of 1634 put the central administration into permanent
+# colleges in Stockholm. Added by swe_regeringsform_decision; slot-neutral like vanilla's
+# swe_age_of_freedom and system_of_councils_reform.
+swe_regeringsformen = {
+	unique = yes
+	age = age_4_reformation
+	potential = {
+		has_or_had_tag = SWE
+		has_variable = swe_regeringsform
+	}
+	locked = {
+		custom_tooltip = {
+			text = swe_regeringsformen_locked_tt
+			always = yes
+		}
+	}
+	country_modifier = {
+		government_reform_slots = 1
+		global_max_bureaucracy_slots = 1
+	}
+}

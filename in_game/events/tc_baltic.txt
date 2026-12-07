@@ -643,10 +643,11 @@ swe_baltic.6 = {
 	}
 }
 
-# Dominium maris Baltici, a milestone: our realm holds the mouths of the five great rivers into the Baltic and no Baltic
-# power outside it has a bigger navy. The navy test is vanilla's flavor_dan.68, widened to the whole Baltic and with no
-# navy tradition test. The Sound is left to vanilla's Sound toll at Helsingør. The phrase is first Swedish in the
-# Dutch-Swedish treaty of 1614 (Dumont). Other sources: Roberts, The Swedish Imperial Experience; Küng; Gihl.
+# Dominium maris Baltici, a milestone: fired by swe_dominium_maris_baltici_decision once our realm holds the mouths
+# of the five great rivers into the Baltic and no Baltic power outside it has a bigger navy. The navy test is
+# vanilla's flavor_dan.68, widened to the whole Baltic and with no navy tradition test. The Sound is left to
+# vanilla's Sound toll at Helsingør. The phrase is first Swedish in the Dutch-Swedish treaty of 1614 (Dumont).
+# Other sources: Roberts, The Swedish Imperial Experience; Küng; Gihl.
 swe_baltic.7 = {
 	type = country_event
 	title = swe_baltic.7.title
@@ -665,13 +666,6 @@ swe_baltic.7 = {
 				region = region:russian_region
 			}
 		}
-	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
 	}
 
 	trigger = {
@@ -726,6 +720,7 @@ swe_baltic.7 = {
 	}
 
 	immediate = {
+		set_variable = swe_dominium_maris_baltici_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_government_estate_effect = yes
 	}
