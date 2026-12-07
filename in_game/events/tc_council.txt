@@ -291,7 +291,7 @@ swe_council.4 = {
 # Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
 # the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired
 # companies paid by a tax in lieu of service (Neuding Skoog 2018). Fires in the first years of peace after a war,
-# until vanilla's allotment system in 1637; swe_vasa.3 covers the Riksdag itself.
+# until vanilla's allotment system in 1637; swe_arvforeningen_decision covers the Riksdag itself.
 swe_council.6 = {
 	type = country_event
 	title = swe_council.6.title

@@ -400,7 +400,7 @@ swe_stockholm.5 = {
 
 # The regalia. Erik XIV was crowned at Uppsala in 1561 with a new crown, orb and key made in Stockholm (Kungliga
 # slotten); the crown was the first Swedish one closed with arches (Klackenberg 2023). Fired by tc_on_new_ruler_regalia
-# one to two months after the first succession from 1544, when the crown became hereditary (swe_vasa.3), to 1650, when
+# one to two months after the first succession from 1544, when the crown became hereditary (swe_arvforeningen_decision), to 1650, when
 # Kristina re-worked an old crown rather than order a new one.
 swe_stockholm.6 = {
 	type = country_event

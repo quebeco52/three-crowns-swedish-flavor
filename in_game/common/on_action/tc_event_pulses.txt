@@ -176,10 +176,10 @@ tc_pulse_council_6 = {
 tc_pulse_dalarna_1 = {
 	trigger = {
 		current_date >= 1529.1.1
-		current_date < 1545.1.1
+		current_date < 1600.1.1
 	}
 	random_events = {
-		chance_to_happen = 3
+		chance_to_happen = 10
 		100 = swe_dalarna.1
 	}
 }

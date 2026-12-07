@@ -16,6 +16,12 @@
  swe_rikes_lag_decision.a: "Pass the new code."
  swe_rikes_lag_decision.a_tt: "[ShowPolicyName('swe_landslag')] gains a bonus to [legislative_efficiency|e]."
 
+ swe_arvforeningen_decision.title: "The Riksdag at Västerås"
+ swe_arvforeningen_decision.desc: "Under [ShowEstatePrivilegeName('swe_konungabalken')] every new monarch must be elected, and the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] have always made the Crown pay for their votes. Calling the Riksdag to [ShowLocationName('vasteras')] to make the throne hereditary would let the crown pass by blood instead of by election. The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] are ready to back the Crown, while the lords of the council would lose the price of their votes, and with it their strongest hold over the throne."
+ swe_arvforeningen_decision.desc.entry: "The Riksdag at Västerås could make the crown hereditary."
+ swe_arvforeningen_decision.historical_info: "At the Riksdag of Västerås in January 1544, the estates accepted the Hereditary Union, which made the Swedish crown hereditary in the male line of Gustav Vasa's house. This ended the elective kingship of medieval Swedish law, and with it the council aristocracy's power to choose each new king and bargain with him. The same Riksdag declared Sweden an evangelical kingdom."
+ swe_arvforeningen_decision.a: "Let the crown pass by blood."
+
  swe_riddarhuset: "Riddarhusordningen"
  swe_riddarhuset_desc: "The nobility meet in their own house in [ShowLocationName('stockholm')] in three classes. The counts and barons sit in the first, the knights whose forefathers sat on the Council of the Realm in the second, and the rest in the third. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
 

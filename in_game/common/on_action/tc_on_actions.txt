@@ -56,7 +56,7 @@ tc_on_new_ruler = {
 	}
 }
 
-# The first Swedish monarch to succeed from 1544, when the crown became hereditary (swe_vasa.3), until 1650 is offered
+# The first Swedish monarch to succeed from 1544, when the crown became hereditary (swe_arvforeningen_decision), until 1650 is offered
 # new regalia for the coronation (swe_stockholm.6, which fires only once). A regency has no ruler, so a child's
 # accession passes it on to the next reign. Guards as in tc_on_new_ruler.
 tc_on_new_ruler_regalia = {
@@ -116,7 +116,7 @@ tc_on_game_start = {
 		# Sweden starts with Konungabalken. Granted here rather than in setup/1337
 		# so the mod never redefines vanilla's SWE country block.
 		c:SWE ?= {
-			# Only for a start before the Hereditary Union of 1544 (swe_vasa.3), which ended it
+			# Only for a start before the Hereditary Union of 1544 (swe_arvforeningen_decision), which ended it
 			if = {
 				limit = { current_date < 1544.1.1 }
 				unlock_estate_privilege_effect = { type = swe_konungabalken }
