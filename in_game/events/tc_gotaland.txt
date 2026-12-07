@@ -268,7 +268,7 @@ swe_gotaland.4 = {
 					root = { NOT = { has_variable = swe_boras_founded } }
 					NOT = { has_location_modifier = swe_knallar }
 				}
-				add_location_modifier = { modifier = swe_knallar years = 50 }
+				add_location_modifier = { modifier = swe_knallar years = 70 }
 			}
 		}
 		location:bogesund = {
@@ -278,9 +278,10 @@ swe_gotaland.4 = {
 					root = { NOT = { has_variable = swe_boras_founded } }
 					NOT = { has_location_modifier = swe_knallar }
 				}
-				add_location_modifier = { modifier = swe_knallar years = 50 }
+				add_location_modifier = { modifier = swe_knallar years = 70 }
 			}
 		}
+		set_variable = swe_knallar_tolerated
 		custom_tooltip = {
 			text = swe_gotaland.4.a_tt
 			every_owned_location = {

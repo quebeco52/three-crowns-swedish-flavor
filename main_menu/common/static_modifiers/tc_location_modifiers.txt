@@ -35,12 +35,15 @@ swe_ostersund_freedoms = {
 	local_migration_attraction = 0.1
 }
 
-# Added by swe_lappmarksplakatet_decision to the lappmarks for 15 years. Migration from scandinavian_thing_rights.
+# Added by swe_lappmarksplakatet_decision to the lappmarks for 15 years. Migration from scandinavian_thing_rights;
+# manpower from swe_jamtland_tings, reflecting the fifteen-year exemption from taxes and military service.
 swe_lappmark_settlers = {
 	game_data = {
 		category = location
 	}
 	local_migration_attraction = 0.3
+	local_manpower_modifier = -0.25
+	local_crown_estate_power = -0.1
 }
 
 # Added for 20 years by swe_scania.1 (Skåneland), swe_jamtland.1 and .2 (Jämtland and Idre), swe_lappmark.5 (Sámi
@@ -165,6 +168,18 @@ swe_baltic_town_privileges = {
 	local_integration_speed = 0.10
 }
 
+# Added for 50 years by swe_prussia.1.b when a Prussian port is rural. Flat merchant capacity from vanilla's
+# pomor_outpost (mirroring swe_riga_licent_rural), with the crown and culture terms of swe_baltic_town_privileges.
+swe_baltic_town_privileges_rural = {
+	game_data = {
+		category = location
+	}
+	local_merchant_capacity = 0.25
+	local_crown_estate_power = -0.25
+	local_pop_assimilation_speed_modifier = -0.25
+	local_integration_speed = 0.10
+}
+
 # The Licent, the Crown's toll on the trade of the Baltic ports from the 1620s. Added for 50 years to riga by
 # swe_baltic.2, and when urban to the Prussian ports by swe_prussia.1, to Windau and Libau by swe_baltic.5.b, to
 # the five river mouths by swe_baltic.7.b and to Arkhangelsk by swe_russia.3.b. swe_tyska_radet reversed.
@@ -233,12 +248,13 @@ swe_norrland_bailiff = {
 	local_unrest = 0.1
 }
 
-# Added to gefle for 50 years by swe_norrland.2. Gefle's monopoly of 1557 ran to 1766.
+# Added to gefle for 50 years by swe_norrland.2. Gefle's monopoly of 1557 ran to 1766; every tenth barrel went to the Crown.
 swe_gavle_fishermen = {
 	game_data = {
 		category = location
 	}
 	local_fish_output_modifier = 0.25
+	local_crown_estate_power = 0.1
 }
 
 # Added to hudiksvall and harnosand for 50 years with swe_gavle_fishermen: their herring goes to Gefle's boats.
@@ -266,6 +282,16 @@ swe_flor_manufactory = {
 	}
 	local_fiber_crops_output_modifier = 0.1
 	local_cloth_output_modifier = 0.1
+}
+
+# Added permanently to soderala by swe_norrland.6.b when rural: replaces town cloth output with stronger fiber
+# crops and promotion speed, as in swe_alingsas_manufaktur_rural.
+swe_flor_manufactory_rural = {
+	game_data = {
+		category = location
+	}
+	local_fiber_crops_output_modifier = 0.15
+	local_pop_promotion_speed_modifier = 0.1
 }
 
 # Added for 20 years by swe_lappmark.1 to our far-north locations with other faiths: priests came, not settlers.
@@ -681,7 +707,7 @@ swe_oxen_trade = {
 	local_merchant_capacity = 0.1
 }
 
-# Added to skene and bogesund for 50 years by swe_gotaland.4 when the peddlers may trade, removed from skene and
+# Added to skene and bogesund for 70 years by swe_gotaland.4 when the peddlers may trade, removed from skene and
 # bogesund by swe_towns.8. Merchant capacity from vanilla's pomor_outpost, a post of peasant traders.
 swe_knallar = {
 	game_data = {
@@ -1199,7 +1225,7 @@ swe_norwegian_law = {
 	local_integration_speed = 0.10
 }
 
-# Added for 50 years by swe_baltic.5.b, swe_baltic.7.b, swe_prussia.1.a and swe_russia.3.b when a toll port is rural.
+# Added for 50 years by swe_baltic.2.b, swe_baltic.5.b, swe_baltic.7.b, swe_prussia.1.a and swe_russia.3.b when a toll port is rural.
 # Crown power from swe_riga_licent; merchant capacity from vanilla's pomor_outpost, reversed.
 swe_riga_licent_rural = {
 	game_data = {

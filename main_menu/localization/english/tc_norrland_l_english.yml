@@ -17,6 +17,8 @@
  STATIC_MODIFIER_DESC_swe_ragunda_crown_land: "The land left behind when Ragundasjön drained belongs to the Crown, and the farmers who work it pay rent to the Crown's bailiff."
  STATIC_MODIFIER_NAME_swe_flor_manufactory: "The Flor Manufactory"
  STATIC_MODIFIER_DESC_swe_flor_manufactory: "The weavers at Flor make damask tablecloths and napkins for the courts of Europe, and sailcloth and canvas for everyone else."
+ STATIC_MODIFIER_NAME_swe_flor_manufactory_rural: "The Flor Flax Works"
+ STATIC_MODIFIER_DESC_swe_flor_manufactory_rural: "The Crown-backed works at Flor dress and spin Hälsingland's finest flax into linen yarn, training rural hands in the craft."
 
  swe_bottniska_handelstvanget_decision.title: "The Bothnian Trade"
  swe_bottniska_handelstvanget_decision.desc: "The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] of [ShowLocationName('stockholm')] want all trade from the Bothnian coast to pass through [ShowLocationNameWithNoTooltip('stockholm')], where the Crown can take its toll. The northern towns would lose the right to trade with foreign ports, and royal bailiffs would collect the tax of the [ShowCultureName('sapmi')] instead of the Birkarlar. In the north, the [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] say the Crown means to take away their old rights."
@@ -55,8 +57,10 @@
  swe_norrland.2.historical_info: "Gustav Vasa granted the monopoly in 1557, and the men of Gefle came to use some 87 fishing villages, about 43 of them in Hälsingland. The newer towns to the north fought them for the grounds: Sundsvall won the Medelpad waters in 1623, and the men of Gefle then had to pay rent to use the harbours there. The monopoly ended in 1766, when the king gave fishing rights back to the landowners, but Gefle's boats kept sailing north for about another century."
  swe_norrland.2.a: "Grant them the coast."
  swe_norrland.2.a.entry: "Gefle's fishermen were granted the Norrland coast."
+ swe_norrland.2.a_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('gefle')] gain 10% [pop_satisfaction|e], and the peasant [pops|e] in [ShowLocationName('hudiksvall')] and [ShowLocationName('harnosand')] lose 5% if we own them."
  swe_norrland.2.b: "The waters belong to those who live by them."
  swe_norrland.2.b.entry: "The northern coast kept its own fishing."
+ swe_norrland.2.b_tt: "The peasant [pops|e] in [ShowLocationName('hudiksvall')] and [ShowLocationName('harnosand')] gain 10% [pop_satisfaction|e] if we own them, and the burgher (if a town) or labourer [pops|e] of [ShowLocationName('gefle')] lose 5%."
 
  swe_norrland.3.title: "Döda fallet"
  swe_norrland.3.entry: "$swe_norrland.3.title$"
@@ -71,12 +75,14 @@
 
  swe_norrland.6.title: "The Flax of Hälsingland"
  swe_norrland.6.entry: "$swe_norrland.6.title$"
- swe_norrland.6.desc: "Flax grows well in the valleys of [ShowProvinceDefinitionName('halsingland_province')], but breaking and combing it by hand is the heaviest work of the year. The vicar of [ShowLocationName('hudiksvall')] says waterwheels could do it instead. If he is right, every stream could have its flax barn, and the [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] would have linen to sell. A company of investors has a different plan: a single manufactory near [ShowLocationName('soderala')], with skilled weavers making fine cloth for the courts of Europe."
+ swe_norrland.6.desc: "Flax grows well in the valleys of [ShowProvinceDefinitionName('halsingland_province')], but breaking and combing it by hand is the heaviest work of the year. The vicar of [ShowLocationName('hudiksvall')] says waterwheels could do it instead. If he is right, every stream could have its flax barn, and the [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] would have linen to sell. A company of investors has a different plan: a single manufactory near [ShowLocationName('soderala')], with skilled weavers making fine cloth for the courts of Europe, if the Crown will put up the silver to get it started."
  swe_norrland.6.historical_info: "Olof Broman, later vicar of Hudiksvall and the historian of Hälsingland, is credited with proposing waterwheels for the two heaviest flax tasks, scutching and heckling. At its peak Hälsingland had about 1,000 flax barns and scutching mills, and linen brought its farmers an income that helped make them prosperous. In the 1700s a manufactory was also founded at Flor in Mo, just outside Söderhamn. It made damask tablecloths and napkins for most of Europe's courts, as well as sailcloth and canvas, and it ran for over 100 years."
  swe_norrland.6.a: "Let the peasants build their mills."
  swe_norrland.6.a.entry: "Flax barns spread across Hälsingland."
+ swe_norrland.6.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('halsingland_province')] gain 10% [pop_satisfaction|e]."
  swe_norrland.6.b: "Back the manufactory."
  swe_norrland.6.b.entry: "The Crown backed a linen manufactory at Flor."
+ swe_norrland.6.b_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('soderala')] gain 10% [pop_satisfaction|e]."
 
  swe_anna_sjalv_tredje: "Anna själv tredje"
  swe_anna_sjalv_tredje_desc: "A carved group of Saint Anne with the Virgin and the Child in a Hälsingland church, signed by a local master who called himself a painter."

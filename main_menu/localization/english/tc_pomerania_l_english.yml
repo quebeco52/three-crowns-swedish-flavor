@@ -16,3 +16,4 @@
  swe_pomerania.1.b: "Leave the estates their rights."
  swe_pomerania.1.b.entry: "Pomerania kept its old constitution."
  swe_pomerania.1.b_tt: "Every [location|e] we own in [ShowAreaName('pomerania_area')] gains [ShowModifier('swe_pomeranian_estates')] for 50 years."
+ swe_pomerania.1.land_tt: "We own at least two [locations|e] in [ShowAreaName('pomerania_area')]."

@@ -378,7 +378,7 @@ swe_lappmark.5 = {
 
 # The silver road: Sámi were forced to haul ore and supplies from Nasafjäll to the coast. Vanilla's flavor_swe.39 only
 # runs 1630-35 and needs Sweden to own Silbojock by then, so this event opens the mine if that one never did, and
-# option c refuses it again.
+# option c refuses it again (not if vanilla's flavor_swe.39 already refused the mine).
 swe_lappmark.6 = {
 	type = country_event
 	title = swe_lappmark.6.title
@@ -411,6 +411,11 @@ swe_lappmark.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:silbojock
+		# Don't reopen the mine (or offer a second refusal stability bonus) if vanilla's flavor_swe.39 refused it
+		OR = {
+			NOT = { dynamic_historical_event_fired = flavor_swe.39 }
+			location:silbojock = { raw_material = goods:silver }
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silver.dds"

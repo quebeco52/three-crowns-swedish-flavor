@@ -30,6 +30,13 @@ swe_baltic.1 = {
 		location:tallinn = {
 			any_pop = { culture = culture:german_baltic }
 		}
+		custom_tooltip = {
+			text = swe_baltic.1.land_tt
+			any_owned_location = {
+				swe_estonia_trigger = yes
+				NOT = { this = location:tallinn }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -126,6 +133,13 @@ swe_baltic.2 = {
 		location:riga = {
 			any_pop = { culture = culture:german_baltic }
 		}
+		custom_tooltip = {
+			text = swe_baltic.2.land_tt
+			any_owned_location = {
+				swe_livonia_trigger = yes
+				NOT = { this = location:riga }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -190,8 +204,17 @@ swe_baltic.2 = {
 		}
 		location:riga = {
 			if = {
-				limit = { NOT = { has_location_modifier = swe_riga_licent } }
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				limit = {
+					NOT = { has_location_modifier = swe_riga_licent }
+					NOT = { has_location_modifier = swe_riga_licent_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -407,8 +430,8 @@ swe_baltic.4 = {
 
 # Courland. Sweden took the licent at Windau and Libau under the Truce of Altmark, against dukes who kept their dues
 # low to draw trade, and Karl XII occupied the duchy in 1701, when its estates paid heavy contributions to his army
-# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. The toll
-# options need a harbour, so the description says which of Mitau, Windau and Grobin we hold.
+# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. Requires a
+# Courland harbour for the toll options, and the description says whether we also hold Mitau.
 swe_baltic.5 = {
 	type = country_event
 	title = swe_baltic.5.title
@@ -425,16 +448,7 @@ swe_baltic.5 = {
 				desc = swe_baltic.5.desc
 			}
 			triggered_desc = {
-				trigger = {
-					OR = {
-						owns = location:ventspils
-						owns = location:grobina
-					}
-				}
 				desc = swe_baltic.5.desc_harbours_only
-			}
-			triggered_desc = {
-				desc = swe_baltic.5.desc_mitau_only
 			}
 		}
 	}
@@ -453,7 +467,6 @@ swe_baltic.5 = {
 	trigger = {
 		has_or_had_tag = SWE
 		OR = {
-			owns = location:jelgava
 			owns = location:ventspils
 			owns = location:grobina
 		}
@@ -772,26 +785,11 @@ swe_baltic.7 = {
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_tt
-			every_owned_location = {
-				limit = {
-					OR = {
-						this = location:neva
-						this = location:narva
-						this = location:riga
-						this = location:gdansk
-						this = location:stettin
-					}
-					NOT = { has_location_modifier = swe_riga_licent }
-					NOT = { has_location_modifier = swe_riga_licent_rural }
-				}
-				if = {
-					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
-				}
-				else = {
-					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
-				}
-			}
+			location:neva = { swe_apply_baltic_licent = yes }
+			location:narva = { swe_apply_baltic_licent = yes }
+			location:riga = { swe_apply_baltic_licent = yes }
+			location:gdansk = { swe_apply_baltic_licent = yes }
+			location:stettin = { swe_apply_baltic_licent = yes }
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_antagonism_tt

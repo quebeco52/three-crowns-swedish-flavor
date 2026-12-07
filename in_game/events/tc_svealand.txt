@@ -357,13 +357,14 @@ swe_svealand.5 = {
 		tag = SWE
 		tag = SCA
 		from = 1593.1.1
-		to = 1640.1.1 # Late enough for a late Reformation
+		to = 1700.1.1 # Matches swe_church.1's window
 		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_5
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		religion = religion:lutheran
+		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
 		owns = location:uppsala
 	}
 

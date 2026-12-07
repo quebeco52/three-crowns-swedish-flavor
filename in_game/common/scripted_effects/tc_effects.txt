@@ -59,7 +59,7 @@ swe_move_town_pops = {
 
 # Changes the satisfaction of one pop type in one location, if we own it, so that anger stays where it belongs. Country
 # scope; $location$ is a location, $type$ a pop type key, $value$ a pop satisfaction value. Used by swe_baltic.1, .2,
-# swe_gotaland.2, .6, .13-15, swe_finland_west.5, swe_germany.1, swe_norrland.3, swe_lappmark.7, swe_towns.6 and
+# swe_gotaland.2, .6, .13-15, swe_finland_west.5, swe_germany.1, swe_norrland.2, .3, swe_lappmark.7, swe_towns.6 and
 # swe_svealand.1.
 swe_pop_satisfaction_in = {
 	$location$ = {
@@ -75,7 +75,8 @@ swe_pop_satisfaction_in = {
 
 # Changes satisfaction of burghers when the location is urban (town+), or laborers when rural, if we own it.
 # Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by swe_towns.1, .5, .7, swe_scania.6,
-# .7, swe_svealand.1, .3, swe_finland_west.7, swe_lappmark.8, swe_finland_east.6, .8, swe_gotaland.14 and swe_russia.3.
+# .7, swe_svealand.1, .3, swe_norrland.2, .6, swe_finland_west.7, swe_lappmark.8, swe_finland_east.6, .8,
+# swe_gotaland.14 and swe_russia.3.
 swe_town_pop_satisfaction_in = {
 	$location$ = {
 		if = {

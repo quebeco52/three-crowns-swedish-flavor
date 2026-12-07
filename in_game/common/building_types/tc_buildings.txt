@@ -31,7 +31,7 @@ swe_tre_kronor = {
 		this = location:stockholm
 	}
 
-	modifier = {
+	capital_modifier = {
 		local_crown_estate_power = 0.25
 	}
 

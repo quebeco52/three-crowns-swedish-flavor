@@ -19,6 +19,7 @@ swe_stockholm.1 = {
 		current_age_or_later = { age = age_5_absolutism }
 		previous_ruler ?= { is_alive = no }
 		owns = location:stockholm
+		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
 			has_building = building_type:swe_tre_kronor
@@ -115,6 +116,16 @@ swe_stockholm.2 = {
 		government_type = government_type:monarchy
 		religion.group = religion_group:christian
 		previous_ruler ?= { is_alive = no }
+		OR = {
+			AND = {
+				owns = location:stockholm
+				controls = location:stockholm
+			}
+			AND = {
+				owns = location:uppsala
+				controls = location:uppsala
+			}
+		}
 		trigger_if = {
 			limit = { exists = var:swe_last_buried_ruler }
 			NOT = { previous_ruler ?= var:swe_last_buried_ruler }
@@ -159,6 +170,7 @@ swe_stockholm.2 = {
 		}
 		trigger = {
 			owns = location:stockholm
+			controls = location:stockholm
 		}
 		ai_chance = {
 			base = 50
@@ -187,6 +199,7 @@ swe_stockholm.2 = {
 		name = swe_stockholm.2.b
 		trigger = {
 			owns = location:uppsala
+			controls = location:uppsala
 		}
 		ai_chance = {
 			base = 40

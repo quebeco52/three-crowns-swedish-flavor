@@ -837,7 +837,7 @@ tc_pulse_svealand_4 = {
 tc_pulse_svealand_5 = {
 	trigger = {
 		current_date >= 1593.1.1
-		current_date < 1640.1.1
+		current_date < 1700.1.1
 	}
 	random_events = {
 		chance_to_happen = 3

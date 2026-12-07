@@ -589,7 +589,10 @@ swe_towns.8 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					location:skene = { has_location_modifier = swe_knallar }
+					OR = {
+						location:skene = { has_location_modifier = swe_knallar }
+						has_variable = swe_knallar_tolerated
+					}
 				}
 				desc = swe_towns.8.desc_tolerated
 			}

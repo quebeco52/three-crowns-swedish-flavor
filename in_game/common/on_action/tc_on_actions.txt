@@ -87,6 +87,9 @@ tc_on_ruler_death_delayed = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		previous_ruler ?= { is_alive = no }
+		owns = location:stockholm
+		controls = location:stockholm
 	}
 
 	random_events = {
@@ -100,6 +103,17 @@ tc_on_ruler_death_funeral = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		religion.group = religion_group:christian
+		previous_ruler ?= { is_alive = no }
+		OR = {
+			AND = {
+				owns = location:stockholm
+				controls = location:stockholm
+			}
+			AND = {
+				owns = location:uppsala
+				controls = location:uppsala
+			}
+		}
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}

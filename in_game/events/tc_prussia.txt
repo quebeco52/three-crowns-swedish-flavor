@@ -24,12 +24,12 @@ swe_prussia.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		OR = {
-			owns = location:fischhausen
-			owns = location:memel
-			owns = location:elblag
-			owns = location:gdansk
-			owns = location:konigsberg
+		custom_tooltip = {
+			text = swe_prussia.1.ports_tt
+			any_owned_location = {
+				count >= 2
+				swe_prussian_port_trigger = yes
+			}
 		}
 	}
 
@@ -49,24 +49,42 @@ swe_prussia.1 = {
 			base = 60
 		}
 
+		change_gold_effect = { scale = 2 }
 		custom_tooltip = {
 			text = swe_prussia.1.a_tt
 			every_owned_location = {
 				limit = {
 					swe_prussian_port_trigger = yes
-					NOT = { has_location_modifier = swe_riga_licent }
-					NOT = { has_location_modifier = swe_riga_licent_rural }
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_riga_licent }
+							NOT = { has_location_modifier = swe_riga_licent_rural }
+						}
+						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 				else = {
-					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_riga_licent }
+							NOT = { has_location_modifier = swe_riga_licent_rural }
+						}
+						add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:laborers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 	}
 
 	option = {
@@ -80,11 +98,35 @@ swe_prussia.1 = {
 			every_owned_location = {
 				limit = {
 					swe_prussian_port_trigger = yes
-					NOT = { has_location_modifier = swe_baltic_town_privileges }
 				}
-				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_baltic_town_privileges }
+							NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+						}
+						add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_baltic_town_privileges }
+							NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+						}
+						add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:laborers }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }

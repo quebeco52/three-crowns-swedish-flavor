@@ -43,14 +43,26 @@ swe_kammarkollegium_bureaucracy = {
 	}
 
 	positive_modifier = {
-		scale = { value = scope:maintenance }
+		scale = {
+			value = {
+				add = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+			}
+		}
 		tax_income_efficiency = medium_tax_income_efficiency_bonus
 	}
 
 	negative_modifier = {
 		scale = {
-			value = 1
-			subtract = scope:maintenance
+			value = {
+				add = 1
+				desc = script_value_base
+			}
+			subtract = {
+				value = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+				format = "TWO_DP_ENTRY_FORMAT_PERCENT_NEG"
+			}
 		}
 		estate_enrichment = 0.1
 	}
@@ -58,8 +70,8 @@ swe_kammarkollegium_bureaucracy = {
 
 # Krigskollegium: set up as a war court on 5 July 1630, the second college in 1634, named the War College in
 # its regulations of 1636. It ran the artillery, the fortifications, the commissariat and the army's pay
-# (en.wiki War College). Based on vanilla's war_council_bureaucracy, with fortress and army upkeep in place
-# of battle tradition and tactics.
+# (en.wiki War College). Based on vanilla's war_council_bureaucracy, with fort limit in neutral and fortress and
+# army upkeep when funded, in place of battle tradition and tactics.
 swe_krigskollegium_bureaucracy = {
 	implementation_price = price:implement_bureaucracy_price
 	maintenance_price = price:maintain_bureaucracy_price
@@ -92,18 +104,31 @@ swe_krigskollegium_bureaucracy = {
 	}
 
 	neutral_modifier = {
-		fort_maintenance_efficiency = 0.2
+		fort_limit_modifier = 0.1
 	}
 
 	positive_modifier = {
-		scale = { value = scope:maintenance }
+		scale = {
+			value = {
+				add = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+			}
+		}
 		army_maintenance_efficiency = 0.1
+		fort_maintenance_efficiency = 0.2
 	}
 
 	negative_modifier = {
 		scale = {
-			value = 1
-			subtract = scope:maintenance
+			value = {
+				add = 1
+				desc = script_value_base
+			}
+			subtract = {
+				value = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+				format = "TWO_DP_ENTRY_FORMAT_PERCENT_NEG"
+			}
 		}
 		land_morale_modifier = -0.1
 	}
@@ -146,14 +171,26 @@ swe_amiralitetskollegium_bureaucracy = {
 	}
 
 	positive_modifier = {
-		scale = { value = scope:maintenance }
+		scale = {
+			value = {
+				add = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+			}
+		}
 		naval_morale_modifier = 0.2
 	}
 
 	negative_modifier = {
 		scale = {
-			value = 1
-			subtract = scope:maintenance
+			value = {
+				add = 1
+				desc = script_value_base
+			}
+			subtract = {
+				value = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+				format = "TWO_DP_ENTRY_FORMAT_PERCENT_NEG"
+			}
 		}
 		navy_maintenance_efficiency = -0.2
 	}
@@ -201,15 +238,27 @@ swe_kommerskollegium_bureaucracy = {
 	}
 
 	positive_modifier = {
-		scale = { value = scope:maintenance }
+		scale = {
+			value = {
+				add = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+			}
+		}
 		max_tariff = 0.1
 		max_trade_subventions = 0.1
 	}
 
 	negative_modifier = {
 		scale = {
-			value = 1
-			subtract = scope:maintenance
+			value = {
+				add = 1
+				desc = script_value_base
+			}
+			subtract = {
+				value = scope:maintenance
+				desc = "[bureaucracy_maintenance|e]"
+				format = "TWO_DP_ENTRY_FORMAT_PERCENT_NEG"
+			}
 		}
 		burghers_estate_target_satisfaction = -0.1
 	}
