@@ -430,6 +430,7 @@ swe_riddarhusordningen_decision = {
 	allow = {
 		government_type = government_type:monarchy
 		owns = location:stockholm
+		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
 			swe_is_urban_trigger = yes
@@ -1205,6 +1206,117 @@ swe_crown_of_norway_decision = {
 		effect = {
 			set_variable = swe_crown_of_norway_claimed
 			trigger_event_non_silently = { id = swe_norway.3 }
+		}
+	}
+}
+
+# The Three Crowns: exposes the milestone prerequisites and fires swe_denmark.2 when our realm holds
+# Copenhagen and no independent Danish crown remains.
+swe_three_crowns_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_three_crowns_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		NOT = { has_variable = swe_three_crowns_claimed }
+		OR = {
+			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }
+			own_entire_area = area:skaneland_area
+			c:DAN ?= {
+				country_exists = this
+				swe_is_swedish_realm_trigger = yes
+			}
+		}
+	}
+
+	allow = {
+		owns = location:stockholm
+		controls = location:stockholm
+		custom_tooltip = {
+			text = swe_denmark.2.kobenhavn_tt
+			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		# An annexed country stays in the country list, so check it exists. The custom_tooltip keeps country_exists
+		# from logging a warning for every country when the tooltip is built.
+		custom_tooltip = {
+			text = swe_denmark.2.no_danish_crown_tt
+			NOT = {
+				any_country = {
+					country_exists = this
+					has_or_had_tag = DAN
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = swe_three_crowns_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_three_crowns_claimed
+			trigger_event_non_silently = { id = swe_denmark.2 }
+		}
+	}
+}
+
+# Novgorod and Moscow: exposes the milestone prerequisites and fires swe_russia.1 when a non-Orthodox
+# Swedish realm holds both Novgorod and Moscow.
+swe_novgorod_moscow_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_novgorod_moscow_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		NOT = { religion = religion:orthodox }
+		NOT = { has_variable = swe_novgorod_moscow_claimed }
+		OR = {
+			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = swe_russia.1.novgorod_tt
+			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_russia.1.moscow_tt
+			location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = swe_novgorod_moscow_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_novgorod_moscow_claimed
+			trigger_event_non_silently = { id = swe_russia.1 }
 		}
 	}
 }

@@ -89,7 +89,7 @@ swe_stockholm.1 = {
 	}
 }
 
-# Where the King Rests. Fired by tc_on_ruler_death_delayed one to two months after every royal death, so it follows
+# Where the King Rests. Fired by tc_on_ruler_death_funeral one to two months after every royal death, so it follows
 # swe_stockholm.1 when the castle burns. From Gustav II Adolf in 1634 nearly every monarch was buried on Riddarholmen;
 # the first burial there from age_4_reformation starts swe_riddarholmskyrkan (earlier kings lie on Gråbrödraholmen).
 swe_stockholm.2 = {

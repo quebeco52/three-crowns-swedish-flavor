@@ -17,6 +17,12 @@
  swe_russia.1.b_tt: "The burgher [pops|e] of [ShowLocationName('moscow')] lose 10% [pop_satisfaction|e]."
  swe_russia.1.c_tt: "The [ShowReligionAdjective('orthodox')] [pops|e] in every [location|e] we own in [ShowRegionName('russian_region')] gain 5% [pop_satisfaction|e]."
 
+ swe_novgorod_moscow_decision.title: "$swe_russia.1.title$"
+ swe_novgorod_moscow_decision.desc: "Once [ShowLocationName('novgorod')] and [ShowLocationName('moscow')] both answer to our realm, we may decide the fate of the Kremlin's treasury and the Orthodox churches under our rule."
+ swe_novgorod_moscow_decision.desc.entry: "The fate of Moscow and its churches could be decided once both Novgorod and Moscow answer to our realm."
+ swe_novgorod_moscow_decision.historical_info: "$swe_russia.1.historical_info$"
+ swe_novgorod_moscow_decision.a: "Decide the fate of Moscow."
+
  swe_russia.2.title: "The Governor in Novgorod"
  swe_russia.2.entry: "$swe_russia.2.title$"
  swe_russia.2.desc: "Our envoys to [swe_tsar.GetName] have got no further than the governor's hall in [ShowLocationName('novgorod')]. [swe_tsar.GetName] does not receive the envoys of a ruler it ranks below its own, and its governor has orders to deal with us in person. The governor will settle the border with us and swear a truce on the cross, which costs nothing but a point of rank and buys a quiet frontier for years. But a crown that accepts a governor in place of a prince will be sent governors from now on. We could answer instead that [ROOT.GetCountry.GetName] treats with princes, not with their servants, and see how [swe_tsar.GetName] takes it."

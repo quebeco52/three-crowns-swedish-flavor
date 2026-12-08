@@ -157,7 +157,7 @@ swe_baltic_town_privileges = {
 	local_integration_speed = 0.10
 }
 
-# Added for 50 years by swe_prussia.1.b when a Prussian port is rural. Flat merchant capacity from vanilla's
+# Added for 50 years by swe_baltic.1.a (Reval), swe_baltic.2.a (Riga) and swe_prussia.1.b (Prussian ports) when rural. Flat merchant capacity from vanilla's
 # pomor_outpost (mirroring swe_riga_licent_rural), with the crown and culture terms of swe_baltic_town_privileges.
 swe_baltic_town_privileges_rural = {
 	game_data = {

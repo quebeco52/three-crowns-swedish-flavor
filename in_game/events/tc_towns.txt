@@ -331,7 +331,18 @@ swe_towns.3 = {
 	}
 
 	option = {
-		name = swe_towns.3.b
+		name = {
+			text = swe_towns.3.b
+			trigger = {
+				location:korsholm = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.3.b_urban
+			trigger = {
+				location:korsholm = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -443,7 +454,18 @@ swe_towns.4 = {
 	}
 
 	option = {
-		name = swe_towns.4.b
+		name = {
+			text = swe_towns.4.b
+			trigger = {
+				location:selanger = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.4.b_urban
+			trigger = {
+				location:selanger = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -647,7 +669,18 @@ swe_towns.6 = {
 	}
 
 	option = {
-		name = swe_towns.6.b
+		name = {
+			text = swe_towns.6.b
+			trigger = {
+				location:froso = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.6.b_urban
+			trigger = {
+				location:froso = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -734,7 +767,18 @@ swe_towns.7 = {
 	}
 
 	option = {
-		name = swe_towns.7.b
+		name = {
+			text = swe_towns.7.b
+			trigger = {
+				location:koppo = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.7.b_urban
+			trigger = {
+				location:koppo = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}

@@ -1204,8 +1204,8 @@ swe_gotaland.15 = {
 }
 
 # Visingsborg, 1561-69. Erik XIV made Per Brahe the Elder a count in 1561, Brahe got Visingsö in 1562, and Johan III
-# enlarged the county in 1569 (SBL, Per Brahe d.ä.). It went back to the Crown in 1680, but runs 50 years here, as
-# vanilla's Great Reduction leaves no marker to end it on. Visingsö lies in the unownable vattern tile, so the county
+# enlarged the county in 1569 (SBL, Per Brahe d.ä.). It went back to the Crown in 1680, and stays in place here until
+# the swe_reduktion policy removes it. Visingsö lies in the unownable vattern tile, so the county
 # sits on jonkoping.
 swe_gotaland.16 = {
 	type = country_event

@@ -2,9 +2,10 @@
 
 # Content for the Russian lands beyond Ingria and Kexholm.
 
-# Novgorod and Moscow, a milestone: our realm holds both cities. Sweden held Novgorod in 1611-17, where St Sophia kept
-# its services, and never Moscow (SBL, Jakob De la Gardie; Selin). Option a rests on Munich (1632), Prague (1648) and
-# Novgorod, not on the Kremlin treasury, which the Polish-Lithuanian garrison looted in 1610-12 (Kozlyakov).
+# Novgorod and Moscow, a milestone: fired by swe_novgorod_moscow_decision once our realm holds both cities. Sweden
+# held Novgorod in 1611-17, where St Sophia kept its services, and never Moscow (SBL, Jakob De la Gardie; Selin).
+# Option a rests on Munich (1632), Prague (1648) and Novgorod, not on the Kremlin treasury, which the Polish-Lithuanian
+# garrison looted in 1610-12 (Kozlyakov).
 swe_russia.1 = {
 	type = country_event
 	title = swe_russia.1.title
@@ -34,13 +35,6 @@ swe_russia.1 = {
 			}
 		}
 	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
@@ -61,6 +55,7 @@ swe_russia.1 = {
 	}
 
 	immediate = {
+		set_variable = swe_novgorod_moscow_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		# A subject holding either city, saved once if it holds both

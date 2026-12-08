@@ -130,39 +130,84 @@ tc_on_location_founded_town = {
 	effect = {
 		if = {
 			limit = { this = location:helsinge }
-			owner ?= { trigger_event_silently = { id = swe_towns.1 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.1 } }
+					trigger_event_silently = { id = swe_towns.1 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:tingvalla }
-			owner ?= { trigger_event_silently = { id = swe_towns.2 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.2 } }
+					trigger_event_silently = { id = swe_towns.2 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:korsholm }
-			owner ?= { trigger_event_silently = { id = swe_towns.3 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.3 } }
+					trigger_event_silently = { id = swe_towns.3 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:selanger }
-			owner ?= { trigger_event_silently = { id = swe_towns.4 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.4 } }
+					trigger_event_silently = { id = swe_towns.4 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:froso }
-			owner ?= { trigger_event_silently = { id = swe_towns.6 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.6 } }
+					trigger_event_silently = { id = swe_towns.6 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:koppo }
-			owner ?= { trigger_event_silently = { id = swe_towns.7 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.7 } }
+					trigger_event_silently = { id = swe_towns.7 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:skene }
-			owner ?= { trigger_event_silently = { id = swe_towns.8 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.8 } }
+					trigger_event_silently = { id = swe_towns.8 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:vaxjo }
-			owner ?= { trigger_event_silently = { id = swe_gotaland.13 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.13 } }
+					trigger_event_silently = { id = swe_gotaland.13 }
+				}
+			}
 		}
 		else_if = {
 			limit = { this = location:tornea }
-			owner ?= { trigger_event_silently = { id = swe_lappmark.7 } }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_lappmark.7 } }
+					trigger_event_silently = { id = swe_lappmark.7 }
+				}
+			}
 		}
 	}
 }

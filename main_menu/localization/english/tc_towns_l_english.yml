@@ -55,6 +55,8 @@
  swe_towns.3.a_urban.entry: "The town by Korsholm received a royal charter."
  swe_towns.3.b: "The harbour is enough."
  swe_towns.3.b.entry: "The harbour was left as it was."
+ swe_towns.3.b_urban: "Leave the town without a royal charter."
+ swe_towns.3.b_urban.entry: "The town by Korsholm was left without a royal charter."
  swe_towns.3.b_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('sodra_osterbotten_province')] gain 5% [pop_satisfaction|e]."
 
  swe_towns.4.title: "A Town at Selånger"
@@ -69,6 +71,8 @@
  swe_towns.4.a_tt: "The peasant [pops|e] in [ShowLocationName('selanger')] and [ShowLocationName('havero')] lose 5% [pop_satisfaction|e] if we own them."
  swe_towns.4.b: "Leave Medelpad to its peasants."
  swe_towns.4.b.entry: "Medelpad stayed without a town."
+ swe_towns.4.b_urban: "Leave Medelpad's trade alone."
+ swe_towns.4.b_urban.entry: "Medelpad's parishes kept their trade."
  swe_towns.4.b_tt: "The peasant [pops|e] in [ShowLocationName('selanger')] and [ShowLocationName('havero')] gain 5% [pop_satisfaction|e] if we own them."
 
  swe_towns.5.title: "Bogesund's Petition"
@@ -96,6 +100,8 @@
  swe_towns.6.a_urban.entry: "Östersund was chartered across the sound."
  swe_towns.6.b: "Jämtland can do without a town."
  swe_towns.6.b.entry: "[ShowLocationNameWithNoTooltip('froso')] stayed the heart of Jämtland."
+ swe_towns.6.b_urban: "Leave [ShowLocationNameWithNoTooltip('froso')] as it is."
+ swe_towns.6.b_urban.entry: "$swe_towns.6.b.entry$"
  swe_towns.6.b_tt: "The peasant [pops|e] in [ShowLocationName('froso')] gain 5% [pop_satisfaction|e]."
 
  swe_towns.7.title: "A Town at Koppö"
@@ -109,6 +115,8 @@
  swe_towns.7.a_urban.entry: "Kristinestad received a royal charter."
  swe_towns.7.b: "The coast has towns enough."
  swe_towns.7.b.entry: "[ShowLocationNameWithNoTooltip('koppo')] was left as it was."
+ swe_towns.7.b_urban: "Leave [ShowLocationNameWithNoTooltip('koppo')] without a royal charter."
+ swe_towns.7.b_urban.entry: "$swe_towns.7.b.entry$"
  swe_towns.7.b_tt: "The burgher (if a town) or labourer [pops|e] in [ShowLocationName('bjorneborg')] and [ShowLocationName('korsholm')] gain 5% [pop_satisfaction|e], if we own them."
 
  STATIC_MODIFIER_NAME_swe_boras_privileges: "The Peddlers' Town"

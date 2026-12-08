@@ -4,7 +4,7 @@
 # Events panel and fires from its own child here via effect = { random = { ... } } (independent rolls instead
 # of random_events' shared monthly draw); both routes share one fire-once record. This hook ignores the
 # event's from/to and tag list, so each child repeats its event's window and must be kept in step with it.
-# Conquest events, milestones and a few others stay in the queue alone.
+# Conquest events and a few others stay in the queue alone.
 
 monthly_country_pulse = {
 	on_actions = { tc_monthly_country_pulse }
@@ -1008,7 +1008,7 @@ tc_pulse_svealand_4 = {
 
 tc_pulse_svealand_5 = {
 	trigger = {
-		current_date >= 1593.1.1
+		current_date >= 1540.1.1
 		current_date < 1700.1.1
 		NOT = { dynamic_historical_event_fired = swe_svealand.5 }
 	}

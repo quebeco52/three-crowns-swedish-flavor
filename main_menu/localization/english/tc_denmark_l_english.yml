@@ -25,3 +25,9 @@
  swe_denmark.2.no_danish_crown_tt: "Denmark no longer exists, or it answers to us."
  swe_denmark.2.danes_angry_tt: "The Danish [pops|e] in every [location|e] we own where [ShowCultureName('danish')] culture dominates lose 5% [pop_satisfaction|e]."
  swe_denmark.2.c_tt: "The Danish [pops|e] in every [location|e] we own where [ShowCultureName('danish')] culture dominates gain 5% [pop_satisfaction|e]."
+
+ swe_three_crowns_decision.title: "$swe_denmark.2.title$"
+ swe_three_crowns_decision.desc: "Once [ShowLocationName('kobenhavn')] answers to our realm and no independent Danish crown remains, we may settle the old quarrel over the three crowns."
+ swe_three_crowns_decision.desc.entry: "The quarrel over the three crowns could be settled once Copenhagen answers to our realm."
+ swe_three_crowns_decision.historical_info: "$swe_denmark.2.historical_info$"
+ swe_three_crowns_decision.a: "Claim the three crowns."
