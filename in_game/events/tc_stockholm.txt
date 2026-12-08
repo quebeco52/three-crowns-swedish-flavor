@@ -17,8 +17,9 @@ swe_stockholm.1 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		current_age_or_later = { age = age_5_absolutism }
-		exists = previous_ruler
+		previous_ruler ?= { is_alive = no }
 		owns = location:stockholm
+		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
 			has_building = building_type:swe_tre_kronor
@@ -36,7 +37,7 @@ swe_stockholm.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-		previous_ruler = {
+		previous_ruler ?= {
 			save_scope_as = swe_dead_ruler
 		}
 	}
@@ -44,9 +45,12 @@ swe_stockholm.1 = {
 	option = {
 		name = swe_stockholm.1.a
 		historical_option = yes
-		# Not if the capital already has a great palace
+		# Not if the capital already has a great palace or is rural
 		trigger = {
-			location:stockholm = { has_great_or_unique_palace = no }
+			location:stockholm = {
+				swe_is_urban_trigger = yes
+				has_great_or_unique_palace = no
+			}
 		}
 		ai_chance = {
 			base = 50
@@ -75,20 +79,35 @@ swe_stockholm.1 = {
 		# The decision needs the same thing as option a
 		if = {
 			limit = {
-				location:stockholm = { has_great_or_unique_palace = no }
+				location:stockholm = {
+					swe_is_urban_trigger = yes
+					has_great_or_unique_palace = no
+				}
 			}
 			custom_tooltip = swe_stockholm.1.b_tt
 		}
 	}
 }
 
-# Where the King Rests. Fired by tc_on_ruler_death_delayed one to two months after every royal death, so it follows
+# Where the King Rests. Fired by tc_on_ruler_death_funeral one to two months after every royal death, so it follows
 # swe_stockholm.1 when the castle burns. From Gustav II Adolf in 1634 nearly every monarch was buried on Riddarholmen;
-# the first burial there starts swe_riddarholmskyrkan.
+# the first burial there from age_4_reformation starts swe_riddarholmskyrkan (earlier kings lie on Gråbrödraholmen).
 swe_stockholm.2 = {
 	type = country_event
 	title = swe_stockholm.2.title
-	desc = swe_stockholm.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { current_age_or_later = { age = age_4_reformation } }
+				}
+				desc = swe_stockholm.2.desc_medieval
+			}
+			triggered_desc = {
+				desc = swe_stockholm.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_stockholm.2.historical_info
 
@@ -96,7 +115,21 @@ swe_stockholm.2 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		religion.group = religion_group:christian
-		exists = previous_ruler
+		previous_ruler ?= { is_alive = no }
+		OR = {
+			AND = {
+				owns = location:stockholm
+				controls = location:stockholm
+			}
+			AND = {
+				owns = location:uppsala
+				controls = location:uppsala
+			}
+		}
+		trigger_if = {
+			limit = { exists = var:swe_last_buried_ruler }
+			NOT = { previous_ruler ?= var:swe_last_buried_ruler }
+		}
 		# A union king is buried by the senior partner
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
@@ -110,18 +143,34 @@ swe_stockholm.2 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
-		previous_ruler = {
+		previous_ruler ?= {
 			save_scope_as = swe_dead_ruler
+		}
+		if = {
+			limit = { exists = scope:swe_dead_ruler }
+			set_variable = { name = swe_last_buried_ruler value = scope:swe_dead_ruler }
 		}
 		# A second portrait after the dead monarch's, for the successor who decides
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
-	# Riddarholmen
+	# Riddarholmen / Gråbrödraholmen
 	option = {
-		name = swe_stockholm.2.a
+		name = {
+			text = swe_stockholm.2.a
+			trigger = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+		}
+		name = {
+			text = swe_stockholm.2.a_medieval
+			trigger = {
+				NOT = { current_age_or_later = { age = age_4_reformation } }
+			}
+		}
 		trigger = {
 			owns = location:stockholm
+			controls = location:stockholm
 		}
 		ai_chance = {
 			base = 50
@@ -131,6 +180,7 @@ swe_stockholm.2 = {
 		add_legitimacy = legitimacy_mild_bonus
 		if = {
 			limit = {
+				current_age_or_later = { age = age_4_reformation }
 				total_building_levels_including_construction:swe_riddarholmskyrkan < 1
 				location:stockholm = {
 					NOT = { has_building = building_type:swe_riddarholmskyrkan }
@@ -149,6 +199,7 @@ swe_stockholm.2 = {
 		name = swe_stockholm.2.b
 		trigger = {
 			owns = location:uppsala
+			controls = location:uppsala
 		}
 		ai_chance = {
 			base = 40
@@ -169,72 +220,7 @@ swe_stockholm.2 = {
 	}
 }
 
-# Serafimerorden, founded by Fredrik I in 1748; its knights' arms hang in Riddarholmskyrkan. Fires once the church
-# stands (swe_stockholm.2), from about 1650, when Kristina first proposed a Swedish order in council (Immanuelsorden;
-# the only source is a Riksdag report of 1919 citing the council minutes). Values from vanilla's flavor_plc.6 (White
-# Eagle) and flavor_brapru.26 (Black Eagle).
-swe_stockholm.3 = {
-	type = country_event
-	title = swe_stockholm.3.title
-	desc = swe_stockholm.3.desc
-	outcome = neutral
-	historical_info = swe_stockholm.3.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1648.1.1
-		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_stockholm_3
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		government_type = government_type:monarchy
-		religion.group = religion_group:christian
-		has_ruler = yes
-		has_regent = no
-		owns = location:stockholm
-		location:stockholm = {
-			# Not has_building, which is already true while the church is under construction
-			has_building_with_at_least_one_level = swe_riddarholmskyrkan
-		}
-		NOT = { country_has_order = chivalric_order:swe_order_of_the_seraphim }
-	}
-
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_stockholm.3.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		set_active_chivalric_order = chivalric_order:swe_order_of_the_seraphim
-		ruler ?= { join_chivalric_order = chivalric_order:swe_order_of_the_seraphim }
-		change_gold_effect = { scale = -12 }
-		add_prestige = prestige_mild_bonus
-	}
-
-	option = {
-		name = swe_stockholm.3.b
-		ai_chance = {
-			base = 25
-		}
-
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
-	}
-}
+# swe_stockholm.3 moved to swe_serafimerorden_decision (tc_decisions.txt).
 
 # Saint George and the dragon in Storkyrkan, consecrated on New Year's Eve 1489 (SBL, Bernt Notke). The statue names no
 # artist, since Notke's authorship is only attributed; create_art works without one. Cost from vanilla's statue events.
@@ -362,7 +348,7 @@ swe_stockholm.5 = {
 
 # The regalia. Erik XIV was crowned at Uppsala in 1561 with a new crown, orb and key made in Stockholm (Kungliga
 # slotten); the crown was the first Swedish one closed with arches (Klackenberg 2023). Fired by tc_on_new_ruler_regalia
-# one to two months after the first succession from 1544, when the crown became hereditary (swe_vasa.3), to 1650, when
+# one to two months after the first succession from 1544, when the crown became hereditary (swe_arvforeningen_decision), to 1650, when
 # Kristina re-worked an old crown rather than order a new one.
 swe_stockholm.6 = {
 	type = country_event
@@ -376,8 +362,20 @@ swe_stockholm.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		current_age_or_later = { age = age_4_reformation }
+		OR = {
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+			current_date >= 1544.1.1
+		}
 		has_ruler = yes
 		owns = location:stockholm
+		controls = location:stockholm
+		# Not while another member's throne rules Sweden
+		NOT = {
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+		}
 		# If that monarch has already died, the next one is asked instead
 		trigger_if = {
 			limit = { exists = scope:new_ruler }

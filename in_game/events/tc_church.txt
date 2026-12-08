@@ -1,8 +1,8 @@
 ﻿namespace = swe_church
 
-# The Uppsala Synod of 1593 adopts the Augsburg Confession and grants swe_uppsala_mote. Not tied to a Catholic king
-# like Sigismund, who almost never happens since vanilla's flavor_swe.4 converts the ruler with the country. A
-# non-Lutheran ruler or heir changes only the description.
+# The Uppsala Synod of 1593 adopts the Augsburg Confession and grants swe_uppsala_mote. Opens at 1540 with a 15%
+# fast-track pulse whenever a non-Lutheran ruler or heir sits on the throne, and at 3% for any Lutheran realm from
+# June 1591. A non-Lutheran ruler or heir also shifts the event text.
 swe_church.1 = {
 	type = country_event
 	title = swe_church.1.title
@@ -32,7 +32,7 @@ swe_church.1 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1591.6.1
+		from = 1540.1.1
 		to = 1700.1.1 # Late enough for a late Reformation
 		monthly_chance = 1 # Mostly fired by tc_pulse_church_1
 	}
@@ -42,6 +42,11 @@ swe_church.1 = {
 		religion = religion:lutheran
 		owns = location:uppsala
 		NOT = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+		OR = {
+			current_date >= 1591.6.1
+			ruler ?= { religion != religion:lutheran }
+			heir ?= { religion != religion:lutheran }
+		}
 	}
 
 	illustration_tags = {
@@ -106,7 +111,7 @@ swe_church.2 = {
 		tag = SWE
 		tag = SCA
 		from = 1531.1.1
-		to = 1570.1.1 # Late enough for a late Reformation
+		to = 1600.1.1 # Late enough for a late Reformation
 		monthly_chance = 1 # Mostly fired by tc_pulse_church_2
 	}
 
@@ -117,7 +122,7 @@ swe_church.2 = {
 			text = swe_church.2.town_tt
 			any_owned_location = {
 				swe_old_realm_trigger = yes
-				NOT = { location_rank = location_rank:rural_settlement }
+				swe_is_urban_trigger = yes
 			}
 		}
 	}
@@ -144,7 +149,7 @@ swe_church.2 = {
 			every_owned_location = {
 				limit = {
 					swe_old_realm_trigger = yes
-					NOT = { location_rank = location_rank:rural_settlement }
+					swe_is_urban_trigger = yes
 				}
 				add_location_modifier = { modifier = swe_stadsskola years = 20 }
 			}

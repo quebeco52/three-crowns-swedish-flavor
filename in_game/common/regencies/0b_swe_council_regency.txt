@@ -1,13 +1,17 @@
 ﻿# Förmyndarregering: when the Swedish crown passes to a child, the council of the realm governs through one of its
 # own, as it did for Magnus Eriksson (1319-32), Kristina (1632-44) and Karl XI (1660-72). Named 0b to sort before
 # 1_nobles_regency.txt and 10_consort_regency.txt, since regencies have no priority key.
-# The regent is the head of the cabinet if one has been promoted, otherwise any councillor, and must pass
-# swe_council_regent_trigger, which bars foreigners. With no eligible councillor a vanilla type takes over.
+# The regent is the head of the cabinet if one has been promoted, otherwise the highest-adm noble councillor
+# (falling back to any councillor), and must pass swe_council_regent_trigger, which bars foreigners. With no eligible councillor a vanilla type takes over.
 # Not a consort's regency, so vanilla's flavor_swe.16 and .19 can still fire.
 swe_council_regency = {
 	allow = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		any_cabinet_character = {
 			swe_council_regent_trigger = yes
 		}
@@ -16,6 +20,7 @@ swe_council_regency = {
 	modifier = {
 		country_cabinet_efficiency = 0.1
 		global_crown_estate_power = -0.1
+		monthly_towards_aristocracy = societal_value_minor_monthly_move
 	}
 
 	start_effect = {
@@ -26,17 +31,41 @@ swe_council_regency = {
 					swe_council_regent_trigger = yes
 				}
 			}
-			random_cabinet_character = {
+			ordered_cabinet_character = {
 				limit = {
 					has_character_modifier = head_of_the_cabinet_modifier
 					swe_council_regent_trigger = yes
 				}
+				order_by = adm
+				max = 1
+				check_range_bounds = no
+				save_scope_as = swe_council_regent
+			}
+		}
+		else_if = {
+			limit = {
+				any_cabinet_character = {
+					has_estate = estate_type:nobles_estate
+					swe_council_regent_trigger = yes
+				}
+			}
+			ordered_cabinet_character = {
+				limit = {
+					has_estate = estate_type:nobles_estate
+					swe_council_regent_trigger = yes
+				}
+				order_by = adm
+				max = 1
+				check_range_bounds = no
 				save_scope_as = swe_council_regent
 			}
 		}
 		else = {
-			random_cabinet_character = {
+			ordered_cabinet_character = {
 				limit = { swe_council_regent_trigger = yes }
+				order_by = adm
+				max = 1
+				check_range_bounds = no
 				save_scope_as = swe_council_regent
 			}
 		}

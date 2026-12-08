@@ -12,7 +12,32 @@ swe_towns.1 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { owns = location:tallinn }
+				trigger = {
+					location:helsinge = { swe_is_urban_trigger = yes }
+					location:tallinn.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
+				desc = swe_towns.1.desc_urban_tallinn
+			}
+			triggered_desc = {
+				trigger = {
+					location:helsinge = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.1.desc_urban
+			}
+			triggered_desc = {
+				trigger = {
+					location:tallinn.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
 				desc = swe_towns.1.desc_tallinn
 			}
 			triggered_desc = {
@@ -55,11 +80,27 @@ swe_towns.1 = {
 	option = {
 		name = {
 			text = swe_towns.1.a
-			trigger = { NOT = { owns = location:tallinn } }
+			trigger = {
+				NOT = {
+					location:tallinn.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
+			}
 		}
 		name = {
 			text = swe_towns.1.a_tallinn
-			trigger = { owns = location:tallinn }
+			trigger = {
+				location:tallinn.owner ?= {
+					OR = {
+						swe_is_swedish_realm_trigger = yes
+						in_union_with = root
+					}
+				}
+			}
 		}
 		historical_option = yes
 		ai_chance = {
@@ -72,65 +113,19 @@ swe_towns.1 = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
-		# Ekenäs and Borgå (Nyland), Raumo and Ulvsby (in bjorneborg, Satakunta). The trigger needs only one of the
-		# four, so each move checks its own town. Only into a town or city, since burghers sent to a rural location
-		# vanish within a month.
-		if = {
-			limit = {
-				location:helsinge = { NOT = { location_rank = location_rank:rural_settlement } }
-			}
-			if = {
-				limit = { owns = location:ekenas }
-				add_migration = {
-					owner = this
-					from_location = location:ekenas
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:porvoo }
-				add_migration = {
-					owner = this
-					from_location = location:porvoo
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:raumo }
-				add_migration = {
-					owner = this
-					from_location = location:raumo
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-			if = {
-				limit = { owns = location:bjorneborg }
-				add_migration = {
-					owner = this
-					from_location = location:bjorneborg
-					to_location = location:helsinge
-					type = pop_type:burghers
-					amount = 0.02
-					months = 24
-				}
-			}
-		}
-		# The anger stays with the burghers ordered to move
+		# Ekenäs and Borgå (Nyland), Raumo and Ulvsby (in bjorneborg, Satakunta). Burghers move when both ends are urban
+		# (town+), otherwise laborers, since rural locations hold almost no burghers and burghers sent there melt.
+		swe_move_town_pops = { from = location:ekenas to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:porvoo to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:raumo to = location:helsinge amount = 0.02 months = 24 }
+		swe_move_town_pops = { from = location:bjorneborg to = location:helsinge amount = 0.02 months = 24 }
+		# The anger stays with the burghers (in towns) or laborers (where rural) ordered to move
 		custom_tooltip = {
 			text = swe_towns.1.a_tt
-			swe_pop_satisfaction_in = { location = location:ekenas type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:porvoo type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:raumo type = burghers value = pop_satisfaction_severe_penalty }
-			swe_pop_satisfaction_in = { location = location:bjorneborg type = burghers value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_severe_penalty }
 		}
 	}
 
@@ -142,10 +137,10 @@ swe_towns.1 = {
 
 		custom_tooltip = {
 			text = swe_towns.1.b_tt
-			swe_pop_satisfaction_in = { location = location:ekenas type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:porvoo type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:raumo type = burghers value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:bjorneborg type = burghers value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
 		}
 	}
 }
@@ -155,7 +150,19 @@ swe_towns.1 = {
 swe_towns.2 = {
 	type = country_event
 	title = swe_towns.2.title
-	desc = swe_towns.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:tingvalla = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.2.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.2.historical_info
 
@@ -232,7 +239,19 @@ swe_towns.2 = {
 swe_towns.3 = {
 	type = country_event
 	title = swe_towns.3.title
-	desc = swe_towns.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:korsholm = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.3.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.3.historical_info
 
@@ -260,7 +279,18 @@ swe_towns.3 = {
 	}
 
 	option = {
-		name = swe_towns.3.a
+		name = {
+			text = swe_towns.3.a
+			trigger = {
+				location:korsholm = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.3.a_urban
+			trigger = {
+				location:korsholm = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -269,8 +299,25 @@ swe_towns.3 = {
 		change_gold_effect = { scale = -2 }
 		if = {
 			limit = {
-				exists = global_var:swe_vasa_house
-				ruler ?= { dynasty ?= global_var:swe_vasa_house }
+				trigger_if = {
+					limit = { exists = global_var:swe_vasa_house }
+					OR = {
+						ruler ?= { dynasty ?= global_var:swe_vasa_house }
+						AND = {
+							has_regent = yes
+							heir ?= { dynasty ?= global_var:swe_vasa_house }
+						}
+					}
+				}
+				trigger_else = {
+					OR = {
+						ruler ?= { dynasty ?= { dynasty_name = Vasa } }
+						AND = {
+							has_regent = yes
+							heir ?= { dynasty ?= { dynasty_name = Vasa } }
+						}
+					}
+				}
 			}
 			location:korsholm = { rename_location = vasa }
 		}
@@ -284,11 +331,32 @@ swe_towns.3 = {
 	}
 
 	option = {
-		name = swe_towns.3.b
+		name = {
+			text = swe_towns.3.b
+			trigger = {
+				location:korsholm = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.3.b_urban
+			trigger = {
+				location:korsholm = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+
+		custom_tooltip = {
+			text = swe_towns.3.b_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:sodra_osterbotten_province }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
+			}
+		}
 	}
 }
 
@@ -297,7 +365,19 @@ swe_towns.3 = {
 swe_towns.4 = {
 	type = country_event
 	title = swe_towns.4.title
-	desc = swe_towns.4.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:selanger = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.4.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.4.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.4.historical_info
 
@@ -325,7 +405,18 @@ swe_towns.4 = {
 	}
 
 	option = {
-		name = swe_towns.4.a
+		name = {
+			text = swe_towns.4.a
+			trigger = {
+				location:selanger = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.4.a_urban
+			trigger = {
+				location:selanger = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -363,7 +454,18 @@ swe_towns.4 = {
 	}
 
 	option = {
-		name = swe_towns.4.b
+		name = {
+			text = swe_towns.4.b
+			trigger = {
+				location:selanger = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.4.b_urban
+			trigger = {
+				location:selanger = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -424,7 +526,12 @@ swe_towns.5 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		owns = location:bogesund
+		OR = {
+			owns = location:skara
+			owns = location:skene
+		}
 	}
 
 	illustration_tags = {
@@ -443,16 +550,27 @@ swe_towns.5 = {
 			base = 75
 		}
 
+		change_gold_effect = { scale = -1 }
 		location:bogesund = {
 			rename_location = ulricehamn
+			add_location_modifier = { modifier = swe_ulricehamn_cattle_rights years = 20 }
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_towns.5.a_tt
+			swe_town_pop_satisfaction_in = { location = location:bogesund value = pop_satisfaction_weak_bonus }
+		}
 	}
 
 	option = {
 		name = swe_towns.5.b
 		ai_chance = {
 			base = 25
+		}
+
+		custom_tooltip = {
+			text = swe_towns.5.b_tt
+			swe_town_pop_satisfaction_in = { location = location:skara value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:skene value = pop_satisfaction_weak_bonus }
 		}
 	}
 }
@@ -462,7 +580,42 @@ swe_towns.5 = {
 swe_towns.6 = {
 	type = country_event
 	title = swe_towns.6.title
-	desc = swe_towns.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:froso = { swe_is_urban_trigger = yes }
+					location:nidaros.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
+				desc = swe_towns.6.desc_urban_norway
+			}
+			triggered_desc = {
+				trigger = {
+					location:froso = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.6.desc_urban
+			}
+			triggered_desc = {
+				trigger = {
+					location:nidaros.owner ?= {
+						OR = {
+							swe_is_swedish_realm_trigger = yes
+							in_union_with = root
+						}
+					}
+				}
+				desc = swe_towns.6.desc_norway
+			}
+			triggered_desc = {
+				desc = swe_towns.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.6.historical_info
 
@@ -490,7 +643,18 @@ swe_towns.6 = {
 	}
 
 	option = {
-		name = swe_towns.6.a
+		name = {
+			text = swe_towns.6.a
+			trigger = {
+				location:froso = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.6.a_urban
+			trigger = {
+				location:froso = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -505,11 +669,26 @@ swe_towns.6 = {
 	}
 
 	option = {
-		name = swe_towns.6.b
+		name = {
+			text = swe_towns.6.b
+			trigger = {
+				location:froso = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.6.b_urban
+			trigger = {
+				location:froso = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+
+		custom_tooltip = {
+			text = swe_towns.6.b_tt
+			swe_pop_satisfaction_in = { location = location:froso type = peasants value = pop_satisfaction_weak_bonus }
+		}
 	}
 }
 
@@ -518,7 +697,19 @@ swe_towns.6 = {
 swe_towns.7 = {
 	type = country_event
 	title = swe_towns.7.title
-	desc = swe_towns.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:koppo = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.7.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_towns.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.7.historical_info
 
@@ -534,6 +725,10 @@ swe_towns.7 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:koppo
+		OR = {
+			owns = location:bjorneborg
+			owns = location:korsholm
+		}
 	}
 
 	illustration_tags = {
@@ -546,7 +741,18 @@ swe_towns.7 = {
 	}
 
 	option = {
-		name = swe_towns.7.a
+		name = {
+			text = swe_towns.7.a
+			trigger = {
+				location:koppo = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.7.a_urban
+			trigger = {
+				location:koppo = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -561,11 +767,27 @@ swe_towns.7 = {
 	}
 
 	option = {
-		name = swe_towns.7.b
+		name = {
+			text = swe_towns.7.b
+			trigger = {
+				location:koppo = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.7.b_urban
+			trigger = {
+				location:koppo = { swe_is_urban_trigger = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+
+		custom_tooltip = {
+			text = swe_towns.7.b_tt
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:korsholm value = pop_satisfaction_weak_bonus }
+		}
 	}
 }
 
@@ -576,7 +798,38 @@ swe_towns.7 = {
 swe_towns.8 = {
 	type = country_event
 	title = swe_towns.8.title
-	desc = swe_towns.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:skene = { swe_is_urban_trigger = yes }
+					OR = {
+						location:skene = { has_location_modifier = swe_knallar }
+						has_variable = swe_knallar_tolerated
+					}
+				}
+				desc = swe_towns.8.desc_urban_tolerated
+			}
+			triggered_desc = {
+				trigger = {
+					location:skene = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_towns.8.desc_urban
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						location:skene = { has_location_modifier = swe_knallar }
+						has_variable = swe_knallar_tolerated
+					}
+				}
+				desc = swe_towns.8.desc_tolerated
+			}
+			triggered_desc = {
+				desc = swe_towns.8.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_towns.8.historical_info
 
@@ -592,6 +845,14 @@ swe_towns.8 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:skene
+		custom_tooltip = {
+			text = swe_towns.8.urban_tt
+			any_owned_location = {
+				province_definition = province_definition:vastergotland_province
+				swe_is_urban_trigger = yes
+				NOT = { this = location:skene }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -604,7 +865,18 @@ swe_towns.8 = {
 	}
 
 	option = {
-		name = swe_towns.8.a
+		name = {
+			text = swe_towns.8.a
+			trigger = {
+				location:skene = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_towns.8.a_urban
+			trigger = {
+				location:skene = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -626,10 +898,27 @@ swe_towns.8 = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
+		location:bogesund = {
+			if = {
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_knallar }
+					remove_location_modifier = swe_knallar
+				}
+				if = {
+					limit = { has_location_modifier = swe_town_monopoly_enforced }
+					remove_location_modifier = swe_town_monopoly_enforced
+				}
+			}
+		}
 		custom_tooltip = {
 			text = swe_towns.8.a_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vastergotland_province }
+				limit = {
+					province_definition = province_definition:vastergotland_province
+					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
+				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -678,7 +967,11 @@ swe_towns.8 = {
 		custom_tooltip = {
 			text = swe_towns.8.b_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vastergotland_province }
+				limit = {
+					province_definition = province_definition:vastergotland_province
+					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
+				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
 					add_pop_satisfaction = pop_satisfaction_weak_bonus

@@ -1,10 +1,19 @@
 ﻿swe_konungabalken = {
 	estate = nobles_estate
 
-	# Unlocked by tc_on_game_start and locked again by swe_vasa.3, which takes it off the list for good
+	# Unlocked by tc_on_game_start and locked again by swe_arvforeningen_decision, which takes it off the list for good
 	potential = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		has_unlocked_estate_privilege_trigger = { type = swe_konungabalken }
+	}
+
+	allow = {
+		NOT = { has_unlocked_policy_trigger = { type = swe_riddarhuset } }
+		trigger_if = {
+			limit = { NOT = { has_estate_privilege = estate_privilege:swe_konungabalken } }
+			NOT = { has_advance = swedish_absolutism }
+		}
 	}
 
 	can_revoke = {
@@ -12,7 +21,7 @@
 	}
 
 	# Less power than vanilla's nieszawa_privileges, as Sweden holds it from game start. After a normal revoke it
-	# can be granted again.
+	# can be granted again until Riddarhusordningen or Swedish Absolutism.
 	country_modifier = {
 		monthly_towards_decentralization = societal_value_minor_monthly_move
 		global_nobles_estate_power = 0.3

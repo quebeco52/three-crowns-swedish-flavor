@@ -24,7 +24,17 @@ swe_lappmark.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
 		owns = location:lulea
+		owns = location:abo
+		owns = location:uppsala
+		custom_tooltip = {
+			text = swe_lappmark.1.faith_tt
+			any_owned_location = {
+				swe_far_north_trigger = yes
+				any_pop = { NOT = { religion = root.religion } }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -105,6 +115,12 @@ swe_lappmark.3 = {
 			owns = location:lulea
 			owns = location:umea
 		}
+		location:gratesk = {
+			OR = {
+				has_owner = no
+				owner ?= root
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -170,7 +186,7 @@ swe_lappmark.3 = {
 
 # The mountain Sámi turn from hunting to reindeer herding; a register of 1602 already counted each taxpayer's reindeer.
 # Vanilla has no reindeer good, so the herds are a location modifier (swe_reindeer_herds), given by both options. The
-# tax only touches locations with Sámi pops.
+# tax hits locations with Sámi pops, or all our far-north locations if none remain.
 swe_lappmark.4 = {
 	type = country_event
 	title = swe_lappmark.4.title
@@ -218,12 +234,26 @@ swe_lappmark.4 = {
 		change_gold_effect = { scale = 2 }
 		custom_tooltip = {
 			text = swe_lappmark.4.a_tt
-			every_owned_location = {
+			if = {
 				limit = {
-					swe_far_north_trigger = yes
-					any_pop = { culture = culture:sapmi }
+					any_owned_location = {
+						swe_far_north_trigger = yes
+						any_pop = { culture = culture:sapmi }
+					}
 				}
-				add_location_modifier = { modifier = swe_reindeer_tax years = 20 }
+				every_owned_location = {
+					limit = {
+						swe_far_north_trigger = yes
+						any_pop = { culture = culture:sapmi }
+					}
+					add_location_modifier = { modifier = swe_reindeer_tax years = 20 }
+				}
+			}
+			else = {
+				every_owned_location = {
+					limit = { swe_far_north_trigger = yes }
+					add_location_modifier = { modifier = swe_reindeer_tax years = 20 }
+				}
 			}
 		}
 	}
@@ -237,6 +267,36 @@ swe_lappmark.4 = {
 		custom_tooltip = {
 			text = swe_lappmark.4.herds_tt
 			swe_reindeer_herds = yes
+		}
+		custom_tooltip = {
+			text = swe_lappmark.4.b_tt
+			if = {
+				limit = {
+					any_owned_location = {
+						swe_far_north_trigger = yes
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+				every_owned_location = {
+					limit = {
+						swe_far_north_trigger = yes
+						any_pop = { culture = culture:sapmi }
+					}
+					every_pop = {
+						limit = { culture = culture:sapmi }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+			else = {
+				every_owned_location = {
+					limit = { swe_far_north_trigger = yes }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
 		}
 	}
 }
@@ -262,9 +322,18 @@ swe_lappmark.5 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		has_embraced_institution = institution:printing_press
 		OR = {
 			owns = location:lulea
 			owns = location:umea
+		}
+		custom_tooltip = {
+			text = swe_lappmark.5.sami_tt
+			any_owned_location = {
+				swe_far_north_trigger = yes
+				any_pop = { culture = culture:sapmi }
+			}
 		}
 	}
 
@@ -326,7 +395,7 @@ swe_lappmark.5 = {
 
 # The silver road: Sámi were forced to haul ore and supplies from Nasafjäll to the coast. Vanilla's flavor_swe.39 only
 # runs 1630-35 and needs Sweden to own Silbojock by then, so this event opens the mine if that one never did, and
-# option c refuses it again.
+# option c refuses it again (not if vanilla's flavor_swe.39 already refused the mine).
 swe_lappmark.6 = {
 	type = country_event
 	title = swe_lappmark.6.title
@@ -336,11 +405,38 @@ swe_lappmark.6 = {
 			triggered_desc = {
 				trigger = {
 					location:silbojock = { raw_material = goods:silver }
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
 				}
 				desc = swe_lappmark.6.desc_open
 			}
 			triggered_desc = {
+				trigger = {
+					location:silbojock = { raw_material = goods:silver }
+				}
+				desc = swe_lappmark.6.desc_open_settled
+			}
+			triggered_desc = {
+				trigger = {
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
 				desc = swe_lappmark.6.desc
+			}
+			triggered_desc = {
+				desc = swe_lappmark.6.desc_settled
 			}
 		}
 	}
@@ -359,12 +455,44 @@ swe_lappmark.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:silbojock
+		# Don't reopen the mine (or offer a second refusal stability bonus) if vanilla's flavor_swe.39 refused it
+		OR = {
+			NOT = { dynamic_historical_event_fired = flavor_swe.39 }
+			location:silbojock = { raw_material = goods:silver }
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silver.dds"
 
 	option = {
-		name = swe_lappmark.6.a
+		name = {
+			text = swe_lappmark.6.a
+			trigger = {
+				any_owned_location = {
+					OR = {
+						province_definition = province_definition:pite_lappmark_province
+						province_definition = province_definition:ume_lappmark_province
+						province_definition = province_definition:lule_lappmark_province
+					}
+					any_pop = { culture = culture:sapmi }
+				}
+			}
+		}
+		name = {
+			text = swe_lappmark.6.a_settled
+			trigger = {
+				NOT = {
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -379,11 +507,13 @@ swe_lappmark.6 = {
 			}
 		}
 		# The decree of 1640 moved lappbyar from Ume and Lule Lappmark to Arjeplog as carriers. Arjeplog may not be
-		# ours, so they move to the mine. Small amounts, since these lappmarks usually hold only a pop or so of Sámi
-		# by then.
+		# ours, so they move to the mine. Falls back to peasants if Sámi have already assimilated.
 		if = {
 			limit = {
-				any_owned_location = { province_definition = province_definition:ume_lappmark_province }
+				any_owned_location = {
+					province_definition = province_definition:ume_lappmark_province
+					any_pop = { culture = culture:sapmi }
+				}
 			}
 			add_migration = {
 				owner = this
@@ -394,7 +524,36 @@ swe_lappmark.6 = {
 				months = 24
 			}
 		}
+		else_if = {
+			limit = {
+				any_owned_location = { province_definition = province_definition:ume_lappmark_province }
+			}
+			add_migration = {
+				owner = this
+				from = province_definition:ume_lappmark_province
+				to_location = location:silbojock
+				type = pop_type:peasants
+				amount = 0.01
+				months = 24
+			}
+		}
 		if = {
+			limit = {
+				any_owned_location = {
+					province_definition = province_definition:lule_lappmark_province
+					any_pop = { culture = culture:sapmi }
+				}
+			}
+			add_migration = {
+				owner = this
+				from = province_definition:lule_lappmark_province
+				to_location = location:silbojock
+				culture = culture:sapmi
+				amount = 0.01
+				months = 24
+			}
+		}
+		else_if = {
 			limit = {
 				any_owned_location = { province_definition = province_definition:lule_lappmark_province }
 			}
@@ -402,7 +561,7 @@ swe_lappmark.6 = {
 				owner = this
 				from = province_definition:lule_lappmark_province
 				to_location = location:silbojock
-				culture = culture:sapmi
+				type = pop_type:peasants
 				amount = 0.01
 				months = 24
 			}
@@ -440,7 +599,19 @@ swe_lappmark.6 = {
 swe_lappmark.7 = {
 	type = country_event
 	title = swe_lappmark.7.title
-	desc = swe_lappmark.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_lappmark.7.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_lappmark.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_lappmark.7.historical_info
 
@@ -476,7 +647,18 @@ swe_lappmark.7 = {
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_crown_town months = -1 }
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_lappmark.7.a_tt
+			if = {
+				limit = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_penalty }
+			}
+			else = {
+				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_penalty }
+			}
+		}
 	}
 
 	option = {
@@ -489,7 +671,18 @@ swe_lappmark.7 = {
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_lappmark.7.b_tt
+			if = {
+				limit = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_bonus }
+			}
+			else = {
+				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_bonus }
+			}
+		}
 	}
 }
 
@@ -499,7 +692,29 @@ swe_lappmark.7 = {
 swe_lappmark.8 = {
 	type = country_event
 	title = swe_lappmark.8.title
-	desc = swe_lappmark.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:lulea = { swe_is_urban_trigger = yes }
+					location:pitea = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_lappmark.8.desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						location:lulea = { swe_is_urban_trigger = yes }
+						location:pitea = { swe_is_urban_trigger = yes }
+					}
+				}
+				desc = swe_lappmark.8.desc_mixed
+			}
+			triggered_desc = {
+				desc = swe_lappmark.8.desc_rural
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_lappmark.8.historical_info
 
@@ -537,17 +752,17 @@ swe_lappmark.8 = {
 		change_gold_effect = { scale = -4 }
 		location:lulea = {
 			change_prosperity = prosperity_mild_penalty
-			add_location_modifier = { modifier = swe_town_moved years = 20 }
+			add_location_modifier = { modifier = swe_town_moved years = 50 }
 		}
 		location:pitea = {
 			change_prosperity = prosperity_mild_penalty
-			add_location_modifier = { modifier = swe_town_moved years = 20 }
+			add_location_modifier = { modifier = swe_town_moved years = 50 }
 		}
-		# The townsfolk ordered out, of whatever kind, since a rural location holds almost no burghers
+		# Burghers if Luleå/Piteå are urban, otherwise laborers
 		custom_tooltip = {
 			text = swe_lappmark.8.a_tt
-			swe_all_pops_satisfaction_in = { location = location:lulea value = pop_satisfaction_weak_penalty }
-			swe_all_pops_satisfaction_in = { location = location:pitea value = pop_satisfaction_weak_penalty }
+			swe_town_pop_satisfaction_in = { location = location:lulea value = pop_satisfaction_weak_penalty }
+			swe_town_pop_satisfaction_in = { location = location:pitea value = pop_satisfaction_weak_penalty }
 		}
 	}
 
@@ -565,8 +780,8 @@ swe_lappmark.8 = {
 		}
 		custom_tooltip = {
 			text = swe_lappmark.8.b_tt
-			swe_all_pops_satisfaction_in = { location = location:lulea value = pop_satisfaction_weak_bonus }
-			swe_all_pops_satisfaction_in = { location = location:pitea value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:lulea value = pop_satisfaction_weak_bonus }
+			swe_town_pop_satisfaction_in = { location = location:pitea value = pop_satisfaction_weak_bonus }
 		}
 	}
 }

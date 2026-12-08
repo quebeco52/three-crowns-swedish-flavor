@@ -25,7 +25,7 @@ swe_denmark.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:kobenhavn
-		location:kobenhavn = { dominant_culture = culture:danish }
+		location:kobenhavn = { dominant_culture ?= culture:danish }
 	}
 
 	illustration_tags = {
@@ -51,7 +51,7 @@ swe_denmark.1 = {
 			every_owned_location = {
 				limit = {
 					province_definition = province_definition:zealand_province
-					dominant_culture = culture:danish
+					dominant_culture ?= culture:danish
 					NOT = { has_location_modifier = swe_forsvenskning }
 				}
 				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
@@ -81,10 +81,11 @@ swe_denmark.1 = {
 	}
 }
 
-# The three crowns, a milestone: our realm holds Copenhagen and no Danish crown is left outside it. A Swedish mark
-# first, the crowns were carried by the union kings in the Danish arms and taken up again by Christian III in 1546.
-# Erik XIV answered with Denmark's and Norway's lions in the Swedish arms, a libel on Frederik II and a triumph with
-# Danish prisoners. Stettin (1570) and Knäred (1613) let both kings bear them (Grinder-Hansen 2019; Gierow; Lerbom).
+# The three crowns, a milestone: fired by swe_three_crowns_decision once our realm holds Copenhagen and no Danish
+# crown is left outside it. A Swedish mark first, the crowns were carried by the union kings in the Danish arms and taken
+# up again by Christian III in 1546. Erik XIV answered with Denmark's and Norway's lions in the Swedish arms, a libel on
+# Frederik II and a triumph with Danish prisoners. Stettin (1570) and Knäred (1613) let both kings bear them (Grinder-Hansen
+# 2019; Gierow; Lerbom).
 swe_denmark.2 = {
 	type = country_event
 	title = swe_denmark.2.title
@@ -115,16 +116,11 @@ swe_denmark.2 = {
 			}
 		}
 	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		owns = location:stockholm
+		controls = location:stockholm
 		custom_tooltip = {
 			text = swe_denmark.2.kobenhavn_tt
 			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -149,12 +145,14 @@ swe_denmark.2 = {
 	}
 
 	immediate = {
+		set_variable = swe_three_crowns_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		# The trigger leaves any Danish crown inside our realm, so this is our subject or a subject's
 		random_country = {
 			limit = {
 				country_exists = this
+				NOT = { this = root }
 				has_or_had_tag = DAN
 			}
 			save_scope_as = swe_danish_crown
@@ -180,7 +178,7 @@ swe_denmark.2 = {
 		custom_tooltip = {
 			text = swe_denmark.2.danes_angry_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -201,11 +199,15 @@ swe_denmark.2 = {
 		add_army_tradition = army_tradition_mild_bonus
 		scope:swe_danish_crown ?= {
 			add_opinion = { target = root modifier = opinion_insulted }
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = liberty_desire_mild_plus
+			}
 		}
 		custom_tooltip = {
 			text = swe_denmark.2.danes_angry_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -222,6 +224,8 @@ swe_denmark.2 = {
 		}
 
 		add_prestige = prestige_weak_bonus
+		add_stability = stability_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		scope:swe_danish_crown ?= {
 			add_opinion = { target = root modifier = opinion_pleased }
 			if = {
@@ -232,7 +236,7 @@ swe_denmark.2 = {
 		custom_tooltip = {
 			text = swe_denmark.2.c_tt
 			every_owned_location = {
-				limit = { dominant_culture = culture:danish }
+				limit = { dominant_culture ?= culture:danish }
 				every_pop = {
 					limit = { culture = culture:danish }
 					add_pop_satisfaction = pop_satisfaction_weak_bonus

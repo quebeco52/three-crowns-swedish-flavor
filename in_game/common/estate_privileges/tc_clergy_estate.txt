@@ -19,6 +19,7 @@ swe_uppsala_mote = {
 		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_clergy_estate_power = 0.2
 		global_heretic_pop_conversion_speed_modifier = 0.1
+		tolerance_heretic = -0.2
 	}
 
 	# Kyrkolagen (swe_kyrkolagen_decision): the Church Law of 1686 made every Swede learn to read. Its household
@@ -48,6 +49,8 @@ swe_uppsala_mote = {
 			custom_tooltip = {
 				text = swe_uppsala_charter_country_bonus
 				has_variable = swe_uppsala_charter
+				owns = location:uppsala
+				location:uppsala = { has_building_with_at_least_one_level = university }
 			}
 		}
 		global_clergy_max_literacy = 5

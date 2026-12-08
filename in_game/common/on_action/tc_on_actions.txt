@@ -4,15 +4,31 @@ on_game_start = {
 }
 
 on_ruler_death_delayed = {
-	on_actions = { tc_on_ruler_death_delayed }
+	on_actions = { tc_on_ruler_death_delayed tc_on_ruler_death_funeral }
 }
 
 on_new_ruler = {
-	on_actions = { tc_on_new_ruler tc_on_new_ruler_regalia }
+	on_actions = { tc_on_new_ruler tc_on_new_ruler_finland tc_on_new_ruler_regalia }
+}
+
+on_location_changed_rank = {
+	on_actions = { tc_on_location_founded_town }
 }
 
 yearly_country_pulse = {
 	on_actions = { tc_yearly_country_pulse }
+}
+
+on_siege_won = {
+	on_actions = { tc_on_location_spoils }
+}
+
+on_location_occupied = {
+	on_actions = { tc_on_location_spoils }
+}
+
+on_ending_war = {
+	on_actions = { tc_on_ending_war_fanikor }
 }
 
 # Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
@@ -37,6 +53,8 @@ tc_on_new_ruler = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		has_ruler = yes
+		owns = location:uppsala
 		has_estate_privilege = estate_privilege:swe_konungabalken
 		# Not the wave of rulers set at game start (vanilla's guard in succession.100)
 		game_is_initialized = yes
@@ -56,15 +74,163 @@ tc_on_new_ruler = {
 	}
 }
 
-# The first Swedish monarch to succeed from 1544, when the crown became hereditary (swe_vasa.3), until 1650 is offered
-# new regalia for the coronation (swe_stockholm.6, which fires only once). A regency has no ruler, so a child's
-# accession passes it on to the next reign. Guards as in tc_on_new_ruler.
+# Finland at Mora (swe_finland.1): fires shortly after a Swedish royal election from 1362 while
+# Konungabalken holds and Sweden owns Uppsala and Åbo (keeping swe_finland_at_mora separate).
+tc_on_new_ruler_finland = {
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_date >= 1362.2.1
+		has_ruler = yes
+		owns = location:uppsala
+		owns = location:abo
+		has_estate_privilege = estate_privilege:swe_konungabalken
+		NOT = { dynamic_historical_event_fired = swe_finland.1 }
+		game_is_initialized = yes
+		trigger_if = {
+			limit = {
+				exists = scope:old_ruler
+				exists = scope:new_ruler
+			}
+			NOT = { scope:old_ruler = scope:new_ruler }
+		}
+	}
+
+	events = {
+		delay = { days = { 10 25 } }
+		swe_finland.1
+	}
+}
+
+# Town-founding events: fires the matching Swedish founding event early when Sweden upgrades one of
+# its historical town sites from rural_settlement to town/city, keeping dated pulses as rural fallbacks.
+# root = location, scope:old_rank = location_rank, scope:actor = country.
+tc_on_location_founded_town = {
+	trigger = {
+		scope:old_rank ?= location_rank:rural_settlement
+		swe_is_urban_trigger = yes
+		owner ?= { has_or_had_tag = SWE }
+		trigger_if = {
+			limit = { exists = scope:actor }
+			scope:actor = { has_or_had_tag = SWE }
+		}
+		OR = {
+			this = location:helsinge
+			this = location:tingvalla
+			this = location:korsholm
+			this = location:selanger
+			this = location:froso
+			this = location:koppo
+			this = location:skene
+			this = location:vaxjo
+			this = location:tornea
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { this = location:helsinge }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.1 } }
+					trigger_event_silently = { id = swe_towns.1 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:tingvalla }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.2 } }
+					trigger_event_silently = { id = swe_towns.2 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:korsholm }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.3 } }
+					trigger_event_silently = { id = swe_towns.3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:selanger }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.4 } }
+					trigger_event_silently = { id = swe_towns.4 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:froso }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.6 } }
+					trigger_event_silently = { id = swe_towns.6 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:koppo }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.7 } }
+					trigger_event_silently = { id = swe_towns.7 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:skene }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_towns.8 } }
+					trigger_event_silently = { id = swe_towns.8 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:vaxjo }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.13 } }
+					trigger_event_silently = { id = swe_gotaland.13 }
+				}
+			}
+		}
+		else_if = {
+			limit = { this = location:tornea }
+			owner ?= {
+				if = {
+					limit = { NOT = { dynamic_historical_event_fired = swe_lappmark.7 } }
+					trigger_event_silently = { id = swe_lappmark.7 }
+				}
+			}
+		}
+	}
+}
+
+# The first Swedish monarch to succeed in the Age of Reformation once the crown is hereditary (or from 1544) until
+# 1650 is offered new regalia for the coronation (swe_stockholm.6, which fires only once). A regency has no ruler,
+# so a child's accession passes it on to the next reign. Guards as in tc_on_new_ruler.
 tc_on_new_ruler_regalia = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
-		current_date >= 1544.1.1
+		current_age_or_later = { age = age_4_reformation }
 		current_date < 1650.1.1
+		OR = {
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+			current_date >= 1544.1.1
+		}
+		has_ruler = yes
+		owns = location:stockholm
+		controls = location:stockholm
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		game_is_initialized = yes
 		trigger_if = {
 			limit = {
@@ -86,15 +252,94 @@ tc_on_new_ruler_regalia = {
 tc_on_ruler_death_delayed = {
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		previous_ruler ?= { is_alive = no }
+		owns = location:stockholm
+		controls = location:stockholm
 	}
 
 	random_events = {
 		chance_to_happen = 25
 		100 = swe_stockholm.1
 	}
+}
+
+tc_on_ruler_death_funeral = {
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		religion.group = religion_group:christian
+		previous_ruler ?= { is_alive = no }
+		OR = {
+			AND = {
+				owns = location:stockholm
+				controls = location:stockholm
+			}
+			AND = {
+				owns = location:uppsala
+				controls = location:uppsala
+			}
+		}
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+	}
+
+	events = {
+		delay = { days = { 30 60 } }
+		swe_stockholm.2
+	}
+}
+
+# Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1)
+# or Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2). Mirrors vanilla's
+# on_milanese_library_occupied and war_of_religions.18.
+# root = country (occupier), scope:target = occupied location.
+tc_on_location_spoils = {
+	trigger = {
+		has_or_had_tag = SWE
+		exists = scope:target
+		NOT = { owns = scope:target }
+		scope:target.owner ?= { is_at_war_with = root }
+	}
+
+	events = {
+		swe_spoils.1
+		swe_spoils.2
+	}
+}
+
+# Landskapens fänikor (swe_council.6): fires 15-45 days after a war ends (1542-1637) once Sweden is at peace.
+# Two-stage delay via trigger_event_silently so at_war = no is checked after the war finishes clearing.
+tc_on_ending_war_fanikor = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1542.1.1
+		current_date < 1637.1.1
+		has_advance = recruitment_law_advance
+		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
+	}
 
 	effect = {
-		trigger_event_non_silently = { id = swe_stockholm.2 days = { 30 60 } }
+		trigger_event_silently = {
+			on_action = tc_on_ending_war_fanikor_delayed
+			days = { 15 45 }
+		}
+	}
+}
+
+tc_on_ending_war_fanikor_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		current_date >= 1542.1.1
+		current_date < 1637.1.1
+		has_advance = recruitment_law_advance
+		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
+	}
+
+	events = {
+		swe_council.6
 	}
 }
 
@@ -103,7 +348,7 @@ tc_on_game_start = {
 		# Sweden starts with Konungabalken. Granted here rather than in setup/1337
 		# so the mod never redefines vanilla's SWE country block.
 		c:SWE ?= {
-			# Only for a start before the Hereditary Union of 1544 (swe_vasa.3), which ended it
+			# Only for a start before the Hereditary Union of 1544 (swe_arvforeningen_decision), which ended it
 			if = {
 				limit = { current_date < 1544.1.1 }
 				unlock_estate_privilege_effect = { type = swe_konungabalken }
@@ -119,6 +364,16 @@ tc_on_game_start = {
 					NOT = { has_estate_privilege = estate_privilege:swe_birkarl_rights }
 				}
 				grant_estate_privilege = estate_privilege:swe_birkarl_rights
+			}
+			# Half the mayors and councillors of Stockholm and Kalmar had to be Germans until 1471
+			# (swe_svenska_radman_decision)
+			if = {
+				limit = { current_date < 1471.1.1 }
+				unlock_estate_privilege_effect = { type = swe_tyska_radet }
+				if = {
+					limit = { NOT = { has_estate_privilege = estate_privilege:swe_tyska_radet } }
+					grant_estate_privilege = estate_privilege:swe_tyska_radet
+				}
 			}
 		}
 		# The salmon rivers of the Bothnian Bay (Länsstyrelsen, Om laxen och öringens natur). The fisheries
@@ -223,7 +478,7 @@ tc_on_game_start = {
 		}
 		# Half the mayors and councillors of a Swedish town had to be Germans, a rule written into
 		# Magnus Eriksson's town law around 1350 and struck out in 1471 (swe_svenska_radman_decision).
-		# Vanilla gives Kalmar only Swedish burghers, so it gets its German community here;
+		# Vanilla gives Kalmar only Swedish burghers, so it gets its German community here for swe_tyska_radet;
 		# Stockholm already starts with more German burghers than Swedish ones.
 		location:kalmar ?= {
 			if = {
@@ -240,27 +495,6 @@ tc_on_game_start = {
 					religion = religion:catholic
 					type = pop_type:burghers
 					size = 0.6
-				}
-			}
-		}
-		if = {
-			limit = { current_date < 1471.1.1 }
-			location:stockholm ?= {
-				if = {
-					limit = {
-						owner ?= c:SWE
-						NOT = { has_location_modifier = swe_tyska_radet }
-					}
-					add_location_modifier = { modifier = swe_tyska_radet months = -1 }
-				}
-			}
-			location:kalmar ?= {
-				if = {
-					limit = {
-						owner ?= c:SWE
-						NOT = { has_location_modifier = swe_tyska_radet }
-					}
-					add_location_modifier = { modifier = swe_tyska_radet months = -1 }
 				}
 			}
 		}

@@ -30,6 +30,13 @@ swe_baltic.1 = {
 		location:tallinn = {
 			any_pop = { culture = culture:german_baltic }
 		}
+		custom_tooltip = {
+			text = swe_baltic.1.land_tt
+			any_owned_location = {
+				swe_estonia_trigger = yes
+				NOT = { this = location:tallinn }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -54,24 +61,32 @@ swe_baltic.1 = {
 				limit = {
 					swe_estonia_trigger = yes
 					NOT = { this = location:tallinn }
-					NOT = { this = location:narva }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
 				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
 			}
 		}
-		# Reval and Narva were Hanseatic towns under Lübeck law: their councils, not the knighthood, kept the privileges
-		every_owned_location = {
-			limit = {
-				OR = {
-					this = location:tallinn
-					this = location:narva
+		# Reval was a Hanseatic town under Lübeck law: its council, not the knighthood, kept the privileges
+		location:tallinn = {
+			if = {
+				limit = {
+					NOT = { has_location_modifier = swe_baltic_town_privileges }
+					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
 				}
-				NOT = { has_location_modifier = swe_baltic_town_privileges }
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+				}
 			}
-			add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_baltic.1.a_reval_tt
+			swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+		}
 	}
 
 	option = {
@@ -95,6 +110,10 @@ swe_baltic.1 = {
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_baltic.1.b_reval_tt
+			swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_penalty }
+		}
 	}
 }
 
@@ -122,6 +141,13 @@ swe_baltic.2 = {
 		owns = location:riga
 		location:riga = {
 			any_pop = { culture = culture:german_baltic }
+		}
+		custom_tooltip = {
+			text = swe_baltic.2.land_tt
+			any_owned_location = {
+				swe_livonia_trigger = yes
+				NOT = { this = location:riga }
+			}
 		}
 	}
 
@@ -153,10 +179,25 @@ swe_baltic.2 = {
 			}
 		}
 		location:riga = {
-			add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+			if = {
+				limit = {
+					NOT = { has_location_modifier = swe_baltic_town_privileges }
+					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+				}
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_baltic.2.a_riga_tt
+			swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+		}
 	}
 
 	option = {
@@ -180,17 +221,32 @@ swe_baltic.2 = {
 			}
 		}
 		location:riga = {
-			add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+			if = {
+				limit = {
+					NOT = { has_location_modifier = swe_riga_licent }
+					NOT = { has_location_modifier = swe_riga_licent_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+				}
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_baltic.2.b_riga_tt
+			swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
+		}
 	}
 }
 
 # The Russian staple. Stolbovo (1617) cut Russia off from the Baltic, and Sweden tried to draw Russia's trade with the
-# West through Narva, Nyen and Reval; Narva became the main one. Each of the three we hold gets swe_russian_transit and
-# the chosen staple swe_russian_staple. Both last even if Russia returns to the Baltic, since a location modifier can't
-# check that later.
+# West through Narva, Nyen and Reval; Narva became the main one. Fired by swe_russian_staple_decision so owning Reval
+# alone does not lock out Narva or Nyen. Each of the three we hold gets swe_russian_transit and the chosen staple
+# swe_russian_staple. Both last even if Russia returns to the Baltic, since a location modifier can't check that later.
 swe_baltic.4 = {
 	type = country_event
 	title = swe_baltic.4.title
@@ -247,13 +303,6 @@ swe_baltic.4 = {
 	historical_info = swe_baltic.4.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
@@ -275,7 +324,8 @@ swe_baltic.4 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-		# The same "Russia" as swe_russian_port_trigger
+		set_variable = swe_russian_staple_chosen
+		# Picks Novgorod's owner outside our realm, otherwise Moscow's, for the event text
 		if = {
 			limit = {
 				location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
@@ -392,8 +442,8 @@ swe_baltic.4 = {
 
 # Courland. Sweden took the licent at Windau and Libau under the Truce of Altmark, against dukes who kept their dues
 # low to draw trade, and Karl XII occupied the duchy in 1701, when its estates paid heavy contributions to his army
-# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. The toll
-# options need a harbour, so the description says which of Mitau, Windau and Grobin we hold.
+# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. Requires a
+# Courland harbour for the toll options, and the description says whether we also hold Mitau.
 swe_baltic.5 = {
 	type = country_event
 	title = swe_baltic.5.title
@@ -410,16 +460,7 @@ swe_baltic.5 = {
 				desc = swe_baltic.5.desc
 			}
 			triggered_desc = {
-				trigger = {
-					OR = {
-						owns = location:ventspils
-						owns = location:grobina
-					}
-				}
 				desc = swe_baltic.5.desc_harbours_only
-			}
-			triggered_desc = {
-				desc = swe_baltic.5.desc_mitau_only
 			}
 		}
 	}
@@ -438,7 +479,6 @@ swe_baltic.5 = {
 	trigger = {
 		has_or_had_tag = SWE
 		OR = {
-			owns = location:jelgava
 			owns = location:ventspils
 			owns = location:grobina
 		}
@@ -487,17 +527,42 @@ swe_baltic.5 = {
 			base = 35
 		}
 
+		change_gold_effect = { scale = 1 }
 		custom_tooltip = {
 			text = swe_baltic.5.b_tt
 			every_owned_location = {
 				limit = {
 					swe_courland_harbour_trigger = yes
-					NOT = { has_location_modifier = swe_riga_licent }
 				}
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_riga_licent }
+							NOT = { has_location_modifier = swe_riga_licent_rural }
+						}
+						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = { has_location_modifier = swe_riga_licent }
+							NOT = { has_location_modifier = swe_riga_licent_rural }
+						}
+						add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:laborers }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
+				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 	}
 
 	# The dukes' low dues
@@ -573,15 +638,9 @@ swe_baltic.6 = {
 		change_gold_effect = { scale = -2 }
 		location:narva = {
 			add_location_modifier = { modifier = swe_julfa_factory years = 30 }
-			# Burghers added to a rural settlement mostly vanish within a month, so the merchants only settle in a town
+			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
 			if = {
-				limit = {
-					OR = {
-						location_rank = location_rank:town
-						location_rank = location_rank:city
-						location_rank = location_rank:megalopolis
-					}
-				}
+				limit = { swe_is_urban_trigger = yes }
 				custom_tooltip = {
 					text = swe_baltic.6.a_tt
 					add_pop = {
@@ -605,10 +664,11 @@ swe_baltic.6 = {
 	}
 }
 
-# Dominium maris Baltici, a milestone: our realm holds the mouths of the five great rivers into the Baltic and no Baltic
-# power outside it has a bigger navy. The navy test is vanilla's flavor_dan.68, widened to the whole Baltic and with no
-# navy tradition test. The Sound is left to vanilla's Sound toll at Helsingør. The phrase is first Swedish in the
-# Dutch-Swedish treaty of 1614 (Dumont). Other sources: Roberts, The Swedish Imperial Experience; Küng; Gihl.
+# Dominium maris Baltici, a milestone: fired by swe_dominium_maris_baltici_decision once our realm holds the mouths
+# of the five great rivers into the Baltic and no Baltic power outside it has a bigger navy. The navy test is
+# vanilla's flavor_dan.68, widened to the whole Baltic and with no navy tradition test. The Sound is left to
+# vanilla's Sound toll at Helsingør. The phrase is first Swedish in the Dutch-Swedish treaty of 1614 (Dumont).
+# Other sources: Roberts, The Swedish Imperial Experience; Küng; Gihl.
 swe_baltic.7 = {
 	type = country_event
 	title = swe_baltic.7.title
@@ -627,13 +687,6 @@ swe_baltic.7 = {
 				region = region:russian_region
 			}
 		}
-	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
 	}
 
 	trigger = {
@@ -688,6 +741,7 @@ swe_baltic.7 = {
 	}
 
 	immediate = {
+		set_variable = swe_dominium_maris_baltici_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_government_estate_effect = yes
 	}
@@ -741,19 +795,11 @@ swe_baltic.7 = {
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_tt
-			every_owned_location = {
-				limit = {
-					OR = {
-						this = location:neva
-						this = location:narva
-						this = location:riga
-						this = location:gdansk
-						this = location:stettin
-					}
-					NOT = { has_location_modifier = swe_riga_licent }
-				}
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
-			}
+			location:neva = { swe_apply_baltic_licent = yes }
+			location:narva = { swe_apply_baltic_licent = yes }
+			location:riga = { swe_apply_baltic_licent = yes }
+			location:gdansk = { swe_apply_baltic_licent = yes }
+			location:stettin = { swe_apply_baltic_licent = yes }
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_antagonism_tt
@@ -776,6 +822,7 @@ swe_baltic.7 = {
 		}
 
 		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = swe_open_baltic_trade years = 20 }
 		if = {
 			limit = {
 				current_age_or_later = { age = age_4_reformation }

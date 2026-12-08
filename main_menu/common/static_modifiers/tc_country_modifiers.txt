@@ -1,14 +1,5 @@
 ﻿# Country modifiers, each commented with where it's used and the vanilla modifier it's scaled from.
 
-# Added for good by swe_regeringsform_decision: room for one more college. The same single slot as D009's
-# system_of_councils_reform.
-swe_regeringsformen = {
-	game_data = {
-		category = country
-	}
-	global_max_bureaucracy_slots = 1
-}
-
 # Added for 10 years by swe_church.2 when the best pupils of the schools go to the Crown's chancery and
 # counting-house. Vanilla's talented_mufti, a learned man brought into the central government.
 swe_chancery_scholars = {
@@ -62,4 +53,14 @@ swe_krigsmanshus = {
 		category = country
 	}
 	army_tradition_decay = -0.001
+}
+
+# Added by swe_baltic.7.c for 20 years when Sweden opens the Baltic ports under low dues instead of seizing them.
+# Diplomatic reputation from vanilla's diplomatic_approach, merchant power from si_better_exports.
+swe_open_baltic_trade = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	global_merchant_power = 0.05
 }

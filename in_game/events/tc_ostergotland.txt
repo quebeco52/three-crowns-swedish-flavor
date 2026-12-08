@@ -37,6 +37,10 @@ swe_ostergotland.1 = {
 		has_or_had_tag = SWE
 		religion = religion:catholic
 		owns = location:vadstena
+		location:vadstena = {
+			has_building_with_at_least_one_level = monastery
+			dominant_religion ?= religion:catholic
+		}
 		NOT = { has_variable = swe_vadstena_kept_by_crown } # Set by swe_ostergotland.2.b, where Birgitta's house never came
 	}
 
@@ -61,7 +65,10 @@ swe_ostergotland.1 = {
 		location:vadstena = {
 			add_location_modifier = { modifier = swe_katarina_shrine years = 20 }
 		}
-		add_legitimacy = legitimacy_weak_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_bonus
+		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -75,7 +82,7 @@ swe_ostergotland.1 = {
 	}
 }
 
-# The Bridgettine order founded at Vadstena, about 1370. Magnus Eriksson and Blanka promised their manor there to
+# The Birgittine order founded at Vadstena, about 1370. Magnus Eriksson and Blanka promised their manor there to
 # Birgitta's monastery in 1346, and Urban V's bull of 5 August 1370 approved the rule (Berglund; SKBL; SDHK 9751). The
 # Crown's act was letting the gift stand, which option a does. The order loses Vadstena when Sweden leaves the Catholic
 # faith. Option b from vanilla's religious_orders.2.c.
@@ -116,7 +123,7 @@ swe_ostergotland.2 = {
 		owns = location:vadstena
 		location:vadstena = {
 			has_building_with_at_least_one_level = monastery
-			dominant_religion = religion:catholic
+			dominant_religion ?= religion:catholic
 			# The half of location_can_host_order_holding_trigger that still applies. An existing order doesn't block
 			# the event, since Sweden's only monasteries in 1337 (Vadstena, Alvastra, Riseberga) can all go to the
 			# Cistercians. Option a moves that order out, as vanilla's reformation.15.b does.
@@ -234,15 +241,23 @@ swe_ostergotland.3 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1635.8.1
-		to = 1700.1.1
+		from = 1622.1.1
+		to = 1720.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_ostergotland_3
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		NOT = { religion = religion:catholic }
+		religion.group = religion_group:christian
+		OR = {
+			NOT = { religion = religion:catholic }
+			has_variable = swe_vadstena_kept_by_crown
+		}
 		owns = location:vadstena
+		OR = {
+			at_war = yes
+			months_since_war <= 60
+		}
 	}
 
 	illustration_tags = {

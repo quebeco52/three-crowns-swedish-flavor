@@ -76,7 +76,32 @@ swe_eriksgata.1 = {
 	}
 
 	option = {
-		name = swe_eriksgata.1.b
+		name = {
+			text = swe_eriksgata.1.b
+			trigger = {
+				controls = location:uppsala
+				controls = location:strangnas
+				controls = location:linkoping
+				controls = location:jonkoping
+				controls = location:skara
+				controls = location:orebro
+				controls = location:vasteras
+			}
+		}
+		name = {
+			text = swe_eriksgata.1.b_blocked
+			trigger = {
+				NAND = {
+					controls = location:uppsala
+					controls = location:strangnas
+					controls = location:linkoping
+					controls = location:jonkoping
+					controls = location:skara
+					controls = location:orebro
+					controls = location:vasteras
+				}
+			}
+		}
 		ai_chance = {
 			base = 25
 		}

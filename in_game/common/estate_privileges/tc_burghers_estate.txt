@@ -13,12 +13,22 @@ swe_bottniska_handelstvanget = {
 
 	allow = {
 		NOT = { has_estate_privilege = estate_privilege:swe_birkarl_rights }
+		owns = location:stockholm
+		custom_tooltip = {
+			text = swe_bottniska_bothnian_coast_tt
+			any_owned_location = {
+				swe_bothnian_coast_trigger = yes
+			}
+		}
 	}
 
-	# Revocable at lower crown power than the other Swedish privileges, as the Riksdag abolished the staple in
-	# 1765, when the Crown was weak.
+	# Revocable at lower crown power than the other Swedish privileges, or under the Age of Liberty reform
+	# (swe_age_of_freedom), as the Riksdag abolished the staple in 1765 when the Crown was weak.
 	can_revoke = {
-		"estate_power(estate_type:crown_estate)" >= 0.3
+		OR = {
+			"estate_power(estate_type:crown_estate)" >= 0.3
+			has_reform = government_reform:swe_age_of_freedom
+		}
 	}
 
 	# The old birkarl lands. The province list sits in a custom_tooltip, as the privilege tooltip does not
@@ -46,6 +56,7 @@ swe_bottniska_handelstvanget = {
 	country_modifier = {
 		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_burghers_estate_power = 0.1
+		monthly_towards_mercantilism = societal_value_minor_monthly_move
 	}
 }
 
@@ -60,9 +71,15 @@ swe_tjarkompaniet = {
 		has_unlocked_estate_privilege_trigger = { type = swe_tjarkompaniet }
 	}
 
-	# The company exported through the Stockholm staple
+	# The company exported through the Stockholm staple and drew tar from Österbotten
 	allow = {
 		has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+		custom_tooltip = {
+			text = swe_tjarkompaniet_allow_tt
+			any_owned_location = {
+				swe_osterbotten_trigger = yes
+			}
+		}
 	}
 
 	can_revoke = {
@@ -81,10 +98,48 @@ swe_tjarkompaniet = {
 		}
 		local_tar_output_modifier = 0.25
 		local_lumber_output_modifier = 0.1
+		local_peasants_estate_power = -0.1
 	}
 
 	country_modifier = {
 		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_burghers_estate_power = 0.1
+	}
+}
+
+# Tyska rådet: Magnus Eriksson's town law of around 1350 reserved half the mayors and councillors of a
+# Swedish town for Germans. Unlocked and granted at game start by tc_on_game_start; can only be ended by
+# swe_svenska_radman_decision once Swedish burghers outnumber Germans in Stockholm. Estate shift from
+# vanilla's fortress_town, kept local to Stockholm and Kalmar where the German councils sat.
+swe_tyska_radet = {
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_unlocked_estate_privilege_trigger = { type = swe_tyska_radet }
+	}
+
+	can_revoke = {
+		always = no
+	}
+
+	location_modifier = {
+		potential_trigger = {
+			custom_tooltip = {
+				text = swe_tyska_radet_location_bonus
+				OR = {
+					this = location:stockholm
+					this = location:kalmar
+				}
+			}
+		}
+		local_merchant_capacity_modifier = 0.1
+		local_burghers_estate_power = 0.25
+		local_crown_estate_power = -0.25
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_burghers_estate_power = 0.05
 	}
 }

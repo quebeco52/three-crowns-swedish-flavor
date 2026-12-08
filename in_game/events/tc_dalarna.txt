@@ -1,10 +1,10 @@
 ﻿namespace = swe_dalarna
 
-# Events for Dalarna. Sweden owns all of it from 1337 except Idre, so these should fire in nearly every game.
+# Events for Dalarna. Sweden owns all of it from 1337 except Idre.
 
 # Klockupproret, the bell revolt of 1531-33, over the bell tax voted at Örebro and Uppsala in 1531 (sv.wiki
-# Klockupproret; en.wiki Dalecarlian rebellions). Floda stands in for Ål and Gagnef. Vanilla's flavor_swe.4 covers
-# the Reformation side.
+# Klockupproret; en.wiki Dalecarlian rebellions). Fires when Sweden has a loan (num_loans > 0); vanilla's
+# flavor_swe.4 covers the Reformation side.
 swe_dalarna.1 = {
 	type = country_event
 	title = swe_dalarna.1.title
@@ -17,13 +17,13 @@ swe_dalarna.1 = {
 		tag = SWE
 		tag = SCA
 		from = 1529.1.1
-		to = 1545.1.1
+		to = 1600.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_dalarna_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		has_ruler = yes
+		num_loans > 0
 		owns = location:falun
 		owns = location:leksand
 		owns = location:stora_tuna
@@ -134,7 +134,12 @@ swe_dalarna.2 = {
 			text = swe_dalarna.2.b_tt
 			location:falun = {
 				every_pop = {
-					limit = { pop_type = pop_type:peasants }
+					limit = {
+						OR = {
+							pop_type = pop_type:peasants
+							pop_type = pop_type:laborers
+						}
+					}
 					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}

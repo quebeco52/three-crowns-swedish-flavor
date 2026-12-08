@@ -25,8 +25,10 @@ swe_union.1 = {
 		government_type = government_type:monarchy
 		has_ruler = yes
 		# Not while another member's throne rules Sweden
-		union ?= {
-			NOT = { country_has_special_status = { type = special_status:junior_partner country = root } }
+		NOT = {
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
 		}
 		c:NOR ?= {
 			in_union_with = root
@@ -44,6 +46,9 @@ swe_union.1 = {
 				is_female = no
 				is_heir = no
 				is_ruler = no
+				owner ?= root
+				NOT = { has_estate = estate_type:clergy_estate }
+				modifier:blocked_from_being_ruler = no
 			}
 		}
 	}
@@ -55,17 +60,20 @@ swe_union.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-		c:NOR = { save_scope_as = swe_norway }
+		c:NOR ?= { save_scope_as = swe_norway }
 		# The eldest son who is nobody's heir, as in the trigger
-		ruler = {
+		ruler ?= {
 			ordered_child = {
 				limit = {
 					is_alive = yes
 					is_female = no
 					is_heir = no
 					is_ruler = no
+					owner ?= root
+					NOT = { has_estate = estate_type:clergy_estate }
+					modifier:blocked_from_being_ruler = no
 				}
-				order_by = age_in_years
+				order_by = age_in_days
 				max = 1
 				check_range_bounds = no
 				save_scope_as = swe_nor_prince
@@ -80,18 +88,30 @@ swe_union.1 = {
 			base = 75
 		}
 
-		scope:swe_norway = {
-			set_new_ruler = scope:swe_nor_prince
+		if = {
+			limit = {
+				c:NOR ?= {
+					country_exists = this
+					in_union_with = root
+				}
+				scope:swe_nor_prince ?= {
+					is_alive = yes
+					is_ruler = no
+				}
+			}
+			c:NOR = {
+				set_new_ruler = scope:swe_nor_prince
+			}
+			create_relation = {
+				first = root
+				second = c:NOR
+				type = relation_type:alliance
+			}
+			c:NOR = {
+				add_opinion = { target = root modifier = swe_nor_own_king_granted }
+			}
 		}
 		custom_tooltip = swe_union.1.a_tt
-		create_relation = {
-			first = root
-			second = scope:swe_norway
-			type = relation_type:alliance
-		}
-		scope:swe_norway = {
-			add_opinion = { target = root modifier = swe_nor_own_king_granted }
-		}
 		# The king stays at home
 		add_stability = stability_mild_bonus
 	}
@@ -102,9 +122,17 @@ swe_union.1 = {
 			base = 25
 		}
 
-		scope:swe_norway = {
-			add_opinion = { target = root modifier = swe_nor_own_king_refused }
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_penalty
+		}
+		c:NOR ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_nor_own_king_refused }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+				add_stability = stability_weak_penalty
+			}
 		}
 	}
 }

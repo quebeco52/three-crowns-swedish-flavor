@@ -40,8 +40,6 @@ swe_jamtland.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
-		# swe_jamtland.2 waits for this event, so their modifiers never pile up on each other
-		set_variable = swe_jamtland_integrated
 	}
 
 	option = {
@@ -56,20 +54,31 @@ swe_jamtland.1 = {
 			every_owned_location = {
 				limit = {
 					swe_jamtland_lands_trigger = yes
-					dominant_culture ?= culture:norwegian
-					NOT = { has_location_modifier = swe_forsvenskning }
 				}
-				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
+				if = {
+					limit = {
+						dominant_culture ?= culture:norwegian
+						NOT = { has_location_modifier = swe_forsvenskning }
+					}
+					add_location_modifier = { modifier = swe_forsvenskning years = 20 }
+				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
 			}
 		}
 		# Härnösand, the new superintendency for Jämtland and the Bothnian coast
 		location:harnosand ?= {
 			if = {
-				limit = { owner = root }
+				limit = { owner ?= root }
 				change_development = development_mild_bonus
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		# swe_jamtland.2 waits for this event, so their modifiers never pile up on each other
+		hidden_effect = {
+			set_variable = swe_jamtland_integrated
+		}
 	}
 
 	option = {
@@ -83,10 +92,18 @@ swe_jamtland.1 = {
 			every_owned_location = {
 				limit = {
 					swe_jamtland_lands_trigger = yes
-					dominant_culture ?= culture:norwegian
-					NOT = { has_location_modifier = swe_jamtland_tings }
 				}
-				add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+				if = {
+					limit = {
+						dominant_culture ?= culture:norwegian
+						NOT = { has_location_modifier = swe_jamtland_tings }
+					}
+					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
 			}
 		}
 		location:froso = {
@@ -95,7 +112,10 @@ swe_jamtland.1 = {
 				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		# swe_jamtland.2 waits for this event, so their modifiers never pile up on each other
+		hidden_effect = {
+			set_variable = swe_jamtland_integrated
+		}
 	}
 }
 
@@ -106,7 +126,22 @@ swe_jamtland.1 = {
 swe_jamtland.2 = {
 	type = country_event
 	title = swe_jamtland.2.title
-	desc = swe_jamtland.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					any_owned_location = {
+						swe_jamtland_lands_trigger = yes
+						has_location_modifier = swe_jamtland_tings
+					}
+				}
+				desc = swe_jamtland.2.desc_tings
+			}
+			triggered_desc = {
+				desc = swe_jamtland.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_jamtland.2.historical_info
 
@@ -116,14 +151,21 @@ swe_jamtland.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 5 # About a year into such a war
+		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		has_variable = swe_jamtland_integrated
 		location:nidaros ?= {
-			owner ?= { is_at_war_with = root }
+			owner ?= {
+				is_at_war_with = root
+				OR = {
+					has_or_had_tag = NOR
+					has_or_had_tag = DAN
+					culture ?= { has_culture_group = culture_group:scandinavian_group }
+				}
+			}
 		}
 		province_definition:jamtland_province = {
 			any_location_in_province_definition = {
@@ -160,6 +202,10 @@ swe_jamtland.2 = {
 					limit = { dominant_culture ?= culture:norwegian }
 					add_location_modifier = { modifier = swe_forsvenskning years = 20 mode = replace }
 				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
+				}
 			}
 		}
 		location:froso = {
@@ -171,7 +217,6 @@ swe_jamtland.2 = {
 				remove_location_modifier = swe_jamtmarknaden
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
 
 	option = {
@@ -181,6 +226,16 @@ swe_jamtland.2 = {
 			base = 50
 		}
 
+		# If they already held their old tings, yielding again under fire costs prestige
+		if = {
+			limit = {
+				any_owned_location = {
+					swe_jamtland_lands_trigger = yes
+					has_location_modifier = swe_jamtland_tings
+				}
+			}
+			add_prestige = prestige_weak_penalty
+		}
 		custom_tooltip = {
 			text = swe_jamtland.2.b_tt
 			every_owned_location = {
@@ -196,18 +251,21 @@ swe_jamtland.2 = {
 					}
 					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
 				}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_bonus
+				}
 			}
 		}
 		location:froso = {
 			if = {
 				limit = {
-					owner = root
+					owner ?= root
 					NOT = { has_location_modifier = swe_jamtmarknaden }
 				}
 				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
 
 	option = {
@@ -219,11 +277,15 @@ swe_jamtland.2 = {
 		custom_tooltip = {
 			text = swe_jamtland.2.c_tt
 			every_owned_location = {
-				limit = {
-					swe_jamtland_lands_trigger = yes
-					has_location_modifier = swe_jamtland_tings
+				limit = { swe_jamtland_lands_trigger = yes }
+				if = {
+					limit = { has_location_modifier = swe_jamtland_tings }
+					remove_location_modifier = swe_jamtland_tings
 				}
-				remove_location_modifier = swe_jamtland_tings
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_severe_penalty
+				}
 			}
 		}
 		location:froso = {
@@ -236,6 +298,5 @@ swe_jamtland.2 = {
 			}
 		}
 		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 	}
 }

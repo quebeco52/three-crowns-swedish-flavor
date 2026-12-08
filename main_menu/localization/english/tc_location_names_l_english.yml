@@ -575,22 +575,14 @@
  reydarfjordur.swedish_dialect: "Reydarfjord" #adapted: -fjörður to -fjord, as Troil 1777 Borgarfjords
  isafjordur.swedish_dialect: "Isafjord" #adapted: -fjörður to -fjord, as Troil 1777 Borgarfjords
  vopnafjordur.swedish_dialect: "Vopnafjord" #adapted: -fjörður to -fjord, as Troil 1777 Borgarfjords
- vattnajokull_p.swedish_dialect: "Vatnajökull" #NF nfck/0431
  gardr_province.swedish_dialect: "Gårdar" #NF nfbi/0387
  herjolfnes_province.swedish_dialect: "Herjolfsnäs" #adapted: -nes to -näs, as Lindesnäs
  herjolfsnes.swedish_dialect: "Herjolfsnäs" #adapted: -nes to -näs, as Lindesnäs
  middle_settlement.swedish_dialect: "Mellanbygden" #translated: as NF Öster- and Västerbygden
  vestribygd.swedish_dialect: "Västerbygden" #NF nfcm/0208
- eiriksfjord_p.swedish_dialect: "Eriksfjord" #adapted: Eirik to Erik, as NF nfbg/0422 Erik Röde
  northern_isles_province.swedish_dialect: "Norderöarna" #translated: Norse Norðreyjar, as NF nfch/0116 Söderöarna
  lubeck_province.swedish_dialect: "Lybeck" #NF nfbq/0030; OPT; Traventhal 1700
  lubeck.swedish_dialect: "Lybeck" #NF nfbq/0030; OPT; Traventhal 1700
- north_baltic_sea.swedish_dialect: "Norra Östersjön" #adapted: compass ours; Fredrikshamn 1809 Östersjön
- south_baltic_sea.swedish_dialect: "Södra Östersjön" #adapted: compass ours; Fredrikshamn 1809 Östersjön
- bothnian_sea.swedish_dialect: "Bottniska viken" #Fredrikshamn 1809; NF nfbc/0720
- skagerrak_province.swedish_dialect: "Skagerak" #NF nfce/0453
- barents_sea_province.swedish_dialect: "Ishavet" #Silverstolpe 1819 p.102 Ishafvet; NF nfbs/0793
- white_sea_province.swedish_dialect: "Vita havet" #NF nfbk/0744 Hvita hafvet; Topelius
  # Finland, Russia, the Baltic lands, Lithuania and Ruthenia
  satakunta_province.swedish_dialect: "Satakunda" #Topelius; SOF
  aunus_karelia_province.swedish_dialect: "Olonetska Karelen" #adapted: Topelius Olonetska + Nystad Carelen; phrase ours
@@ -765,7 +757,6 @@
  ichirouganaim.swedish_dialect: "Barbados" #Djurberg 1800 p.414; Carlsson 1835 p.42
  cairiani.swedish_dialect: "Trinidad" #Djurberg 1800 p.429; Carlsson 1835 p.31
  curacaute.swedish_dialect: "Curaçao" #NF nfba/0636; PoIT 1836 Curacao
- gulf_of_mexico_province.swedish_dialect: "Mexikanska viken" #NF nfbr/0201; Djurberg 1800 p.391
  # The US east coast
  shackamaxon_province.swedish_dialect: "Nya Sverige" #Kalm; Campanius Nya Swerige
  manhattan_province.swedish_dialect: "New York" #Kalm; PoIT New-York; as location manhattan
@@ -826,17 +817,6 @@
  cataraqui.swedish_dialect: "Frontenac" #Kalm III p.514
  baawitigong_province.swedish_dialect: "Sault-Sainte-Marie" #NF nfcd/0454
  wendake_province.swedish_dialect: "Huronerlandet" #Loskiel 1792 Huronerlandet
- lake_ontario_province.swedish_dialect: "Ontariosjön" #NF nfci/0229; Kalm III c. p.180
- lake_erie_province.swedish_dialect: "Eriesjön" #NF nfbg/0411; Loskiel 1792 Sjön Erie
- lake_huron_province.swedish_dialect: "Huronsjön" #NF nfcd/0454
- southern_lake_huron_province.swedish_dialect: "Huronsjön" #NF nfcd/0454
- lake_michigan_province.swedish_dialect: "Michigansjön" #NF nfbr/0231
- lake_superior_province.swedish_dialect: "Övre sjön" #NF nfcn/0027 Öfre sjön
- west_lake_superior_province.swedish_dialect: "Övre sjön" #NF nfcn/0027 Öfre sjön
- hudson_strait_sea_zones_province.swedish_dialect: "Hudsons sund" #NF nfbk/0633
- jamesie_area_sea_zones_province.swedish_dialect: "James bay" #NF nfbk/0633
- gulf_of_saint_lawrence_sea_zones_province.swedish_dialect: "S:t Lorenzviken" #Djurberg 1800 p.405 S. Lorenz Viken
- bay_of_fundy_province.swedish_dialect: "Fundy bay" #NF nfbi/0068
  # Russia, Lithuania, Ruthenia, Poland and the Arctic
  knyazhaya_province.swedish_dialect: "Solonski Pätin" #NF nfcb/0383; Fryxell
  derevskaya_province.swedish_dialect: "Derevski Pätin" #adapted: NF Votski, Solonski Pätin
@@ -873,7 +853,6 @@
  porossia_province.swedish_dialect: "Bialacerkiew" #PT, as location bila_tserkva
  nowy_sacz_province.swedish_dialect: "Sandec" #Carlbom 1905, as location nowy_sacz
  szczyrzyc_province.swedish_dialect: "Wieliczka" #NF nfcl/0166
- impassable_atlantic.swedish_dialect: "Norra ishavet" #NF nfbs/0793 Norra ishafvet
  # North America
  kanienkehaka_province.swedish_dialect: "Mohakerlandet" #adapted: Kalm I Mohakernas (OCR) + Loskiel Huronerlandet
  onyotaaka_province.swedish_dialect: "Oneiderlandet" #adapted: Kalm, Loskiel Oneider + Huronerlandet

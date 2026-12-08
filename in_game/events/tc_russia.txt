@@ -2,9 +2,10 @@
 
 # Content for the Russian lands beyond Ingria and Kexholm.
 
-# Novgorod and Moscow, a milestone: our realm holds both cities. Sweden held Novgorod in 1611-17, where St Sophia kept
-# its services, and never Moscow (SBL, Jakob De la Gardie; Selin). Option a rests on Munich (1632), Prague (1648) and
-# Novgorod, not on the Kremlin treasury, which the Polish-Lithuanian garrison looted in 1610-12 (Kozlyakov).
+# Novgorod and Moscow, a milestone: fired by swe_novgorod_moscow_decision once our realm holds both cities. Sweden
+# held Novgorod in 1611-17, where St Sophia kept its services, and never Moscow (SBL, Jakob De la Gardie; Selin).
+# Option a rests on Munich (1632), Prague (1648) and Novgorod, not on the Kremlin treasury, which the Polish-Lithuanian
+# garrison looted in 1610-12 (Kozlyakov).
 swe_russia.1 = {
 	type = country_event
 	title = swe_russia.1.title
@@ -34,16 +35,10 @@ swe_russia.1 = {
 			}
 		}
 	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 10
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		NOT = { religion = religion:orthodox }
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -60,6 +55,7 @@ swe_russia.1 = {
 	}
 
 	immediate = {
+		set_variable = swe_novgorod_moscow_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		# A subject holding either city, saved once if it holds both
@@ -103,8 +99,8 @@ swe_russia.1 = {
 		}
 		custom_tooltip = {
 			text = swe_russia.1.a_prosperity_tt
-			scope:swe_moscow_province = {
-				every_location_in_province = {
+			province_definition:moscow_province = {
+				every_location_in_province_definition = {
 					limit = {
 						owner ?= { swe_is_swedish_realm_trigger = yes }
 					}
@@ -149,6 +145,16 @@ swe_russia.1 = {
 				multiply = 2
 			}
 		}
+		scope:swe_moscow_holder ?= {
+			add_opinion = {
+				target = root
+				modifier = opinion_displeased
+			}
+			if = {
+				limit = { is_subject_of = root }
+				add_liberty_desire = liberty_desire_weak_plus
+			}
+		}
 		custom_tooltip = {
 			text = swe_russia.1.b_tt
 			location:moscow = {
@@ -168,6 +174,8 @@ swe_russia.1 = {
 		}
 
 		add_prestige = prestige_mild_bonus
+		add_stability = stability_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
 		scope:swe_moscow_holder ?= {
 			add_opinion = {
 				target = root
@@ -224,11 +232,15 @@ swe_russia.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		is_subject = no
 		location:novgorod = { is_capital = no }
 		location:novgorod.owner ?= {
 			NOT = { this = root }
+			is_subject = no
 			NOT = { is_subject_of = root }
+			NOT = { is_allied_with = { target = root } }
+			NOT = { in_union_with = root }
 			government_type = government_type:monarchy
 			culture ?= { has_culture_group = culture_group:russian_group }
 			is_neighbor_of = root
@@ -240,7 +252,7 @@ swe_russia.2 = {
 	immediate = {
 		# Our ruler first, then theirs: two portraits
 		ruler_or_regent ?= { save_scope_as = target_character }
-		location:novgorod.owner = {
+		location:novgorod.owner ?= {
 			save_scope_as = swe_tsar
 			ruler_or_regent ?= { save_scope_as = swe_tsar_ruler }
 		}
@@ -254,13 +266,16 @@ swe_russia.2 = {
 			base = 60
 		}
 
-		add_truce_with = {
-			target = scope:swe_tsar
-			mutual = yes
-			years = 10
+		if = {
+			limit = { exists = scope:swe_tsar }
+			add_truce_with = {
+				target = scope:swe_tsar
+				mutual = yes
+				years = 10
+			}
 		}
 		add_prestige = prestige_mild_penalty
-		scope:swe_tsar = {
+		scope:swe_tsar ?= {
 			add_opinion = {
 				target = root
 				modifier = opinion_pleased
@@ -276,7 +291,7 @@ swe_russia.2 = {
 		}
 
 		add_prestige = prestige_mild_bonus
-		scope:swe_tsar = {
+		scope:swe_tsar ?= {
 			add_opinion = {
 				target = root
 				modifier = opinion_insulted
@@ -321,6 +336,21 @@ swe_russia.3 = {
 			owns = location:tallinn
 		}
 		swe_russia_shut_out_trigger = yes
+		custom_tooltip = {
+			text = swe_russia.3.peace_tt
+			trigger_if = {
+				limit = {
+					location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:novgorod.owner ?= { NOT = { is_at_war_with = root } }
+			}
+			trigger_if = {
+				limit = {
+					location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:moscow.owner ?= { NOT = { is_at_war_with = root } }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -373,10 +403,20 @@ swe_russia.3 = {
 			base = 35
 		}
 
+		change_gold_effect = { scale = 2 }
 		location:arkhangelsk = {
-			add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+			if = {
+				limit = { swe_is_urban_trigger = yes }
+				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_russia.3.b_tt
+			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
+		}
 	}
 
 	# Leave the convoys alone
@@ -386,6 +426,12 @@ swe_russia.3 = {
 			base = 25
 		}
 
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		location:arkhangelsk = {
+			add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
+		}
+		custom_tooltip = {
+			text = swe_russia.3.c_tt
+			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+		}
 	}
 }

@@ -8,7 +8,19 @@
 swe_finland_east.1 = {
 	type = country_event
 	title = swe_finland_east.1.title
-	desc = swe_finland_east.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:olofsborg = { has_fort = yes }
+				}
+				desc = swe_finland_east.1.desc
+			}
+			triggered_desc = {
+				desc = swe_finland_east.1.desc_palisade
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.1.historical_info
 
@@ -24,6 +36,16 @@ swe_finland_east.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:olofsborg
+		controls = location:olofsborg
+		custom_tooltip = {
+			text = swe_finland_east.1.border_tt
+			province_definition:korela_province = {
+				any_location_in_province_definition = {
+					has_owner = yes
+					owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -44,7 +66,13 @@ swe_finland_east.1 = {
 
 		change_gold_effect = { scale = -2 }
 		location:olofsborg = {
-			add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+			if = {
+				limit = { has_fort = yes }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+			}
 		}
 		add_prestige = prestige_mild_bonus
 	}
@@ -66,7 +94,27 @@ swe_finland_east.1 = {
 swe_finland_east.2 = {
 	type = country_event
 	title = swe_finland_east.2.title
-	desc = swe_finland_east.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+					province_definition:korela_province = {
+						NOT = {
+							any_location_in_province_definition = {
+								has_owner = yes
+								owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+							}
+						}
+					}
+				}
+				desc = swe_finland_east.2.desc_inland
+			}
+			triggered_desc = {
+				desc = swe_finland_east.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.2.historical_info
 
@@ -82,6 +130,7 @@ swe_finland_east.2 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:vyborg
+		controls = location:vyborg
 		# Not once .3 has ended the fief, if Viborg is lost and taken back
 		NOT = { dynamic_historical_event_fired = swe_finland_east.3 }
 	}
@@ -106,7 +155,11 @@ swe_finland_east.2 = {
 		custom_tooltip = {
 			text = swe_finland_east.2.a_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vyborg_province }
+				limit = {
+					province_definition = province_definition:vyborg_province
+					NOT = { has_location_modifier = swe_viborg_royal_governor }
+					NOT = { has_location_modifier = swe_viborg_margraves }
+				}
 				add_location_modifier = { modifier = swe_viborg_lady years = 15 }
 			}
 		}
@@ -135,7 +188,27 @@ swe_finland_east.2 = {
 swe_finland_east.3 = {
 	type = country_event
 	title = swe_finland_east.3.title
-	desc = swe_finland_east.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
+					province_definition:korela_province = {
+						NOT = {
+							any_location_in_province_definition = {
+								has_owner = yes
+								owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+							}
+						}
+					}
+				}
+				desc = swe_finland_east.3.desc_inland
+			}
+			triggered_desc = {
+				desc = swe_finland_east.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.3.historical_info
 
@@ -151,6 +224,7 @@ swe_finland_east.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:vyborg
+		controls = location:vyborg
 	}
 
 	illustration_tags = {
@@ -173,6 +247,10 @@ swe_finland_east.3 = {
 			text = swe_finland_east.3.a_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:vyborg_province }
+				if = {
+					limit = { has_location_modifier = swe_viborg_lady }
+					remove_location_modifier = swe_viborg_lady
+				}
 				add_location_modifier = { modifier = swe_viborg_royal_governor years = 50 }
 			}
 		}
@@ -190,6 +268,10 @@ swe_finland_east.3 = {
 			text = swe_finland_east.3.b_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:vyborg_province }
+				if = {
+					limit = { has_location_modifier = swe_viborg_lady }
+					remove_location_modifier = swe_viborg_lady
+				}
 				add_location_modifier = { modifier = swe_viborg_margraves years = 50 }
 			}
 		}
@@ -198,152 +280,7 @@ swe_finland_east.3 = {
 	}
 }
 
-# Gustav Vasa's 1542 claim to uninhabited wilderness, with the Häme-Savo boundary judgments of 1415, 1446 and 1452
-# (Matikainen 2022) as background. A migration modifier rather than add_migration, since Sweden may not own this
-# land yet. The is_ownable and has_owner checks skip lakes and foreign-held locations.
-swe_finland_east.4 = {
-	type = country_event
-	title = swe_finland_east.4.title
-	desc = swe_finland_east.4.desc
-	outcome = neutral
-	historical_info = swe_finland_east.4.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1540.1.1
-		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_4
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:tavastehus
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
-	}
-
-	option = {
-		name = swe_finland_east.4.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		# Some years of tax freedom for every settler who clears a farm
-		change_gold_effect = { scale = -4 }
-		custom_tooltip = {
-			text = swe_finland_east.4.a_tt
-			province_definition:savolax_province = {
-				every_location_in_province_definition = {
-					limit = {
-						is_ownable = yes
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-			province_definition:kajanaland_province = {
-				every_location_in_province_definition = {
-					limit = {
-						is_ownable = yes
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-			# Only the north of Tavastland, settled from Savo: Laukaa (with Jyväskylä) split from Rautalampi in 1628,
-			# Viitasaari followed in 1635 and Saarijärvi in 1639 (en.wiki). The south is old farmland around Tavastehus.
-			location:jyvaskyla = {
-				if = {
-					limit = {
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-			location:saarijarvi = {
-				if = {
-					limit = {
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-			location:viitasaari = {
-				if = {
-					limit = {
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-			location:laukas = {
-				if = {
-					limit = {
-						OR = {
-							has_owner = no
-							owner ?= root
-						}
-					}
-					add_location_modifier = { modifier = swe_crown_wilderness years = 25 }
-				}
-			}
-		}
-		# The hunting families' anger stays in the land claimed
-		custom_tooltip = {
-			text = swe_finland_east.4.a_peasants_tt
-			every_owned_location = {
-				limit = { swe_crown_wilderness_lands_trigger = yes }
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
-				}
-			}
-		}
-	}
-
-	option = {
-		name = swe_finland_east.4.b
-		ai_chance = {
-			base = 25
-		}
-
-		custom_tooltip = {
-			text = swe_finland_east.4.b_tt
-			every_owned_location = {
-				limit = { swe_crown_wilderness_lands_trigger = yes }
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
-				}
-			}
-		}
-	}
-}
+# swe_finland_east.4 moved to swe_crown_wilderness_decision (tc_decisions.txt).
 
 # Johannes Messenius, sentenced to death in July 1616 for conspiring with Sigismund and the Jesuits, then sent to
 # unfinished Kajaneborg, where he wrote Scondia Illustrata.
@@ -359,7 +296,7 @@ swe_finland_east.5 = {
 		tag = SWE
 		tag = SCA
 		from = 1614.1.1
-		to = 1660.1.1
+		to = 1675.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_5
 	}
 
@@ -368,6 +305,8 @@ swe_finland_east.5 = {
 		# The charge was plotting with the Jesuits, which only a Protestant realm would bring
 		is_protestant = yes
 		owns = location:kajana
+		owns = location:uppsala
+		location:uppsala = { has_building_with_at_least_one_level = university }
 	}
 
 	illustration_tags = {
@@ -406,6 +345,15 @@ swe_finland_east.5 = {
 			base = 25
 		}
 
+		location:uppsala = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_messenius_at_uppsala years = 20 }
+			}
+		}
+		culture = {
+			add_cultural_tradition = cultural_tradition_weak_bonus
+		}
 		add_prestige = prestige_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -432,6 +380,24 @@ swe_finland_east.6 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:kajana
+		controls = location:kajana
+		custom_tooltip = {
+			text = swe_finland_east.6.border_tt
+			OR = {
+				province_definition:inner_white_karelia_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+				province_definition:white_karelia_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -454,7 +420,10 @@ swe_finland_east.6 = {
 		location:kajana = {
 			change_prosperity = prosperity_severe_penalty
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = {
+			text = swe_finland_east.6.a_tt
+			swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+		}
 	}
 
 	option = {
@@ -466,7 +435,10 @@ swe_finland_east.6 = {
 		location:kajana = {
 			add_location_modifier = { modifier = swe_kajana_border_trade years = 10 }
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_finland_east.6.b_tt
+			swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+		}
 	}
 }
 
@@ -484,8 +456,8 @@ swe_finland_east.7 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1552.1.1
-		to = 1837.1.1
+		from = 1535.1.1
+		to = 1660.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_7
 	}
 
@@ -494,6 +466,17 @@ swe_finland_east.7 = {
 		is_protestant = yes
 		owns = location:vyborg
 		owns = location:abo
+		custom_tooltip = {
+			text = swe_finland_east.7.faith_tt
+			any_owned_location = {
+				OR = {
+					province_definition = province_definition:vyborg_province
+					province_definition = province_definition:savolax_province
+					province_definition = province_definition:korela_province
+				}
+				any_pop = { NOT = { religion = root.religion } }
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -516,9 +499,18 @@ swe_finland_east.7 = {
 		custom_tooltip = {
 			text = swe_finland_east.7.a_tt
 			every_owned_location = {
-				limit = { province_definition = province_definition:vyborg_province }
+				limit = {
+					OR = {
+						province_definition = province_definition:vyborg_province
+						province_definition = province_definition:savolax_province
+						province_definition = province_definition:korela_province
+					}
+				}
 				add_location_modifier = { modifier = swe_viborg_see years = 20 }
 			}
+		}
+		hidden_effect = {
+			set_variable = swe_viborg_see_founded
 		}
 	}
 
@@ -540,7 +532,17 @@ swe_finland_east.7 = {
 swe_finland_east.8 = {
 	type = country_event
 	title = swe_finland_east.8.title
-	desc = swe_finland_east.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = swe_viborg_see_founded }
+				desc = swe_finland_east.8.desc_see
+			}
+			triggered_desc = {
+				desc = swe_finland_east.8.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_finland_east.8.historical_info
 
@@ -555,7 +557,10 @@ swe_finland_east.8 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		owns = location:abo
 		owns = location:vyborg
+		location:vyborg = { swe_is_urban_trigger = yes }
 	}
 
 	illustration_tags = {
@@ -577,13 +582,10 @@ swe_finland_east.8 = {
 		change_gold_effect = { scale = -2 }
 		location:vyborg = {
 			add_location_modifier = { modifier = swe_gymnasium_wiburgense years = 50 }
-			custom_tooltip = {
-				text = swe_finland_east.8.a_tt
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
-				}
-			}
+		}
+		custom_tooltip = {
+			text = swe_finland_east.8.a_tt
+			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_penalty }
 		}
 	}
 
@@ -593,14 +595,9 @@ swe_finland_east.8 = {
 			base = 25
 		}
 
-		location:vyborg = {
-			custom_tooltip = {
-				text = swe_finland_east.8.b_tt
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
-				}
-			}
+		custom_tooltip = {
+			text = swe_finland_east.8.b_tt
+			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_bonus }
 		}
 	}
 }

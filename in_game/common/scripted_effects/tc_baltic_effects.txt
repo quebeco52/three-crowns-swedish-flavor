@@ -43,3 +43,22 @@ swe_list_baltic_powers = {
 		}
 	}
 }
+
+# Applies the Licent (urban or rural) to one Baltic river-mouth location if held by our realm and not already tolled
+# (swe_baltic.7.b). Location scope.
+swe_apply_baltic_licent = {
+	if = {
+		limit = {
+			owner ?= { swe_is_swedish_realm_trigger = yes }
+			NOT = { has_location_modifier = swe_riga_licent }
+			NOT = { has_location_modifier = swe_riga_licent_rural }
+		}
+		if = {
+			limit = { swe_is_urban_trigger = yes }
+			add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+		}
+		else = {
+			add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+		}
+	}
+}

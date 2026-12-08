@@ -25,9 +25,18 @@ swe_council.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		at_war = yes
+		has_estate_privilege = estate_privilege:swe_tyska_radet
 		owns = location:stockholm
+		controls = location:stockholm
 		location:stockholm = {
-			has_location_modifier = swe_tyska_radet
+			any_pop = {
+				pop_type = pop_type:burghers
+				culture = culture:swedish
+			}
+			any_pop = {
+				pop_type = pop_type:burghers
+				culture = { has_culture_group = culture_group:german_group }
+			}
 		}
 	}
 
@@ -50,6 +59,18 @@ swe_council.1 = {
 
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		custom_tooltip = {
+			text = swe_council.1.a_tt
+			location:stockholm = {
+				every_pop = {
+					limit = {
+						pop_type = pop_type:burghers
+						culture = culture:swedish
+					}
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
+				}
+			}
+		}
 	}
 
 	option = {
@@ -60,15 +81,18 @@ swe_council.1 = {
 
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		location:stockholm = {
-			every_pop = {
-				limit = {
-					pop_type = pop_type:burghers
-					culture = { has_culture_group = culture_group:german_group }
-				}
-				add_pop_size = {
-					value = pop_size
-					multiply = -0.25
+		custom_tooltip = {
+			text = swe_council.1.b_tt
+			location:stockholm = {
+				every_pop = {
+					limit = {
+						pop_type = pop_type:burghers
+						culture = { has_culture_group = culture_group:german_group }
+					}
+					add_pop_size = {
+						value = pop_size
+						multiply = -0.25
+					}
 				}
 			}
 		}
@@ -88,14 +112,18 @@ swe_council.2 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1451.1.1
-		to = 1470.1.1
+		from = 1450.1.1
+		to = 1485.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_council_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion = religion:catholic
 		owns = location:uppsala
+		owns = location:vaxjo
+		owns = location:linkoping
+		at_war = no
 	}
 
 	illustration_tags = {
@@ -167,7 +195,14 @@ swe_council.3 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		any_owned_location = { swe_crown_castle_trigger = yes }
+		custom_tooltip = {
+			text = swe_council.3.castle_tt
+			any_owned_location = { swe_crown_castle_trigger = yes }
+		}
+		custom_tooltip = {
+			text = swe_council.3.norrland_tt
+			any_owned_location = { area = area:norrland_area }
+		}
 	}
 
 	illustration_tags = {
@@ -214,7 +249,7 @@ swe_council.3 = {
 
 # Göticism. Gustav II Adolf created the office of riksantikvarie in 1630 for Johannes Bureus, his old tutor and a
 # rune scholar (raa.se). Unlocks swe_goticism as flavor_plc.4 unlocks Sarmatism. Uppsala holds the mounds the
-# Gothicists pointed to, and the Renaissance stands for the learning behind it. Ends before vanilla's flavor_swe.30,
+# Gothicists pointed to, and the printing press stands for the learning behind it. Ends before vanilla's flavor_swe.30,
 # Rudbeck's Atland eller Manheim.
 swe_council.4 = {
 	type = country_event
@@ -234,8 +269,9 @@ swe_council.4 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		owns = location:uppsala
-		has_embraced_institution = institution:renaissance
+		has_embraced_institution = institution:printing_press
 	}
 
 	illustration_tags = {
@@ -255,6 +291,7 @@ swe_council.4 = {
 			base = 50
 		}
 
+		change_gold_effect = { scale = -2 }
 		unlock_policy_effect = { type = swe_goticism }
 		add_policy = policy:swe_goticism
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
@@ -272,8 +309,8 @@ swe_council.4 = {
 
 # Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
 # the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired
-# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fires in the first years of peace after a war,
-# until vanilla's allotment system in 1637; swe_vasa.3 covers the Riksdag itself.
+# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fired by tc_on_ending_war_fanikor 15-45 days
+# after a war ends (1542-1637), until vanilla's allotment system; swe_arvforeningen_decision covers the Riksdag itself.
 swe_council.6 = {
 	type = country_event
 	title = swe_council.6.title
@@ -282,19 +319,11 @@ swe_council.6 = {
 	historical_info = swe_council.6.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1542.1.1
-		to = 1637.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_6
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		has_advance = recruitment_law_advance # Not has_law, which is false while no recruitment policy is enacted
 		at_war = no
-		months_since_war <= 36
 	}
 
 	illustration_tags = {
