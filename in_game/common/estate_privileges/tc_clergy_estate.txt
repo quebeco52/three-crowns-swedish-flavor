@@ -1,6 +1,6 @@
 ﻿# Uppsala mötes beslut: the Uppsala Synod of 1593 bound the Swedish church to the Augsburg Confession and every
 # future king to uphold it. Granted through swe_church.1. Tiers below: Kyrkolagen (swe_kyrkolagen_decision) and
-# Uppsala's charter (swe_svealand.5). Based on vanilla's clergy_enforced_unity, with less power and conversion
+# Uppsala's charter (swe_uppsala_charter_decision). Based on vanilla's clergy_enforced_unity, with less power and conversion
 # of heretics only.
 swe_uppsala_mote = {
 	estate = clergy_estate
@@ -40,7 +40,7 @@ swe_uppsala_mote = {
 		monthly_towards_spiritualist = societal_value_tiny_monthly_move
 	}
 
-	# Uppsala's charter (swe_svealand.5): the privileges of 15 March 1595 had the university examine schoolmasters
+	# Uppsala's charter (swe_uppsala_charter_decision): the privileges of 15 March 1595 had the university examine schoolmasters
 	# and keep every school to the same plan, and Sigismund's confirmation of the clergy's privileges in 1594 bound
 	# the Crown to keep the university (Annerstedt 1877). Half of vanilla's clerical_institutions, as it takes no
 	# policy slot and stacks. Clergy only; the burghers' schools are swe_church.2's.

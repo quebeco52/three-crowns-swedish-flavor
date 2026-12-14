@@ -1001,7 +1001,7 @@ swe_lithuanian_rights = {
 	local_integration_speed = 0.10
 }
 
-# Added for 15 years by swe_council.3 to every fort we own in Sweden and Finland when the Crown sets up its own
+# Added for 15 years by swe_avelsgard_decision to every fort we own in Sweden and Finland when the Crown sets up its own
 # farms beside the castles (Gustav Vasa's avelsgårdar, 1555-56). Based on vanilla's fontainebleau_hunting_lodge,
 # with the migration reversed: the tenants of the cleared villages were given land in other parishes.
 swe_avelsgard = {

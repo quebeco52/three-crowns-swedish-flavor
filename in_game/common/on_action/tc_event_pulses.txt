@@ -17,8 +17,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_church_2
 		tc_pulse_council_1
 		tc_pulse_council_2
-		tc_pulse_council_3
-		tc_pulse_council_4
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_finland_east_1
@@ -80,8 +78,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
 		tc_pulse_svealand_4
-		tc_pulse_svealand_5
-		tc_pulse_svealand_6
 		tc_pulse_svealand_7
 		tc_pulse_towns_1
 		tc_pulse_towns_2
@@ -161,34 +157,6 @@ tc_pulse_council_2 = {
 		random = {
 			chance = 5
 			trigger_event_silently = { id = swe_council.2 }
-		}
-	}
-}
-
-tc_pulse_council_3 = {
-	trigger = {
-		current_date >= 1553.11.1
-		current_date < 1575.1.1
-		NOT = { dynamic_historical_event_fired = swe_council.3 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_council.3 }
-		}
-	}
-}
-
-tc_pulse_council_4 = {
-	trigger = {
-		current_date >= 1628.5.1
-		current_date < 1698.1.1
-		NOT = { dynamic_historical_event_fired = swe_council.4 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_council.4 }
 		}
 	}
 }
@@ -1002,34 +970,6 @@ tc_pulse_svealand_4 = {
 		random = {
 			chance = 3
 			trigger_event_silently = { id = swe_svealand.4 }
-		}
-	}
-}
-
-tc_pulse_svealand_5 = {
-	trigger = {
-		current_date >= 1540.1.1
-		current_date < 1700.1.1
-		NOT = { dynamic_historical_event_fired = swe_svealand.5 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_svealand.5 }
-		}
-	}
-}
-
-tc_pulse_svealand_6 = {
-	trigger = {
-		current_date >= 1535.1.1
-		current_date < 1580.1.1
-		NOT = { dynamic_historical_event_fired = swe_svealand.6 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_svealand.6 }
 		}
 	}
 }

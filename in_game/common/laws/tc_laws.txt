@@ -191,7 +191,7 @@ INJECT:press_law = {
 
 INJECT:cultural_traditions_law = {
 
-	# Göticism (swe_council.4): the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own
+	# Göticism (swe_goticism_decision): the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own
 	# by Johannes Magnus's history (1554) and given an office of state in 1630, when Gustav II Adolf made Johannes
 	# Bureus riksantikvarie. Shaped like vanilla's plc_sarmatism, Poland's origin myth in the same law.
 	swe_goticism = {

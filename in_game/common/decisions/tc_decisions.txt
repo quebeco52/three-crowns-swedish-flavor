@@ -16,7 +16,7 @@ swe_bottniska_handelstvanget_decision = {
 
 	# In a custom_tooltip: bare, the rank check prints against Stockholm, as if Stockholm had to be a town
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.25
+		"estate_power(estate_type:crown_estate)" >= 0.20
 		owns = location:stockholm
 		location:stockholm = { swe_is_urban_trigger = yes }
 		custom_tooltip = {
@@ -126,7 +126,7 @@ swe_lappmarksplakatet_decision = {
 	allow = {
 		has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget }
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.3
+		"estate_power(estate_type:crown_estate)" >= 0.20
 	}
 
 	ai_will_do = { value = 100 }
@@ -225,7 +225,7 @@ swe_bergskollegium_decision = {
 	}
 
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.3
+		"estate_power(estate_type:crown_estate)" >= 0.25
 		owns = location:falun
 		produced_in_country:iron > 0
 		has_advance = mining_law_advance
@@ -390,7 +390,7 @@ swe_arvforeningen_decision = {
 		has_regent = no
 		has_heir = yes
 		legitimacy >= 75
-		"estate_power(estate_type:crown_estate)" >= 0.35
+		"estate_power(estate_type:crown_estate)" >= 0.25
 		estate_satisfaction:burghers_estate >= 0.5
 		estate_satisfaction:peasants_estate >= 0.5
 		modifier:has_a_parliamentary_system = yes
@@ -617,7 +617,7 @@ swe_oland_djurgard_decision = {
 		has_ruler = yes
 		has_regent = no
 		controls = location:oland
-		"estate_power(estate_type:crown_estate)" >= 0.3
+		"estate_power(estate_type:crown_estate)" >= 0.25
 	}
 
 	ai_will_do = { value = 50 }
@@ -1118,6 +1118,257 @@ swe_crown_wilderness_decision = {
 						limit = { pop_type = pop_type:peasants }
 						add_pop_satisfaction = pop_satisfaction_mild_penalty
 					}
+				}
+			}
+		}
+	}
+}
+
+# Crown farms (avelsgårdar): Gustav Vasa's programme of autumn 1555 (Nyström, Scandia 1936; Haggrén 2016).
+# Sets up swe_avelsgard for 15 years at every fortified location we own in Sweden proper and Finland.
+swe_avelsgard_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_avelsgard_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+	}
+
+	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		has_ruler = yes
+		has_regent = no
+		at_war = no
+		"estate_power(estate_type:crown_estate)" >= 0.20
+		custom_tooltip = {
+			text = swe_avelsgard_decision.castle_tt
+			any_owned_location = {
+				count >= 3
+				swe_crown_castle_trigger = yes
+			}
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = swe_avelsgard_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			custom_tooltip = {
+				text = swe_avelsgard_decision.a_tt
+				every_owned_location = {
+					limit = { swe_crown_castle_trigger = yes }
+					add_location_modifier = { modifier = swe_avelsgard years = 15 }
+					# The anger stays at the castles
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
+		}
+	}
+}
+
+# Göticism: Gustav II Adolf created the office of riksantikvarie in 1630 for Johannes Bureus (raa.se).
+# Unlocks and adopts swe_goticism in cultural_traditions_law, like vanilla's Sarmatism.
+swe_goticism_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_goticism_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_unlocked_policy_trigger = { type = swe_goticism } }
+	}
+
+	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		government_type = government_type:monarchy
+		owns = location:uppsala
+		controls = location:uppsala
+		has_embraced_institution = institution:printing_press
+		prestige >= 25
+	}
+
+	ai_will_do = { value = 75 }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = swe_goticism_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -2 }
+			unlock_policy_effect = { type = swe_goticism }
+			add_policy = policy:swe_goticism
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		}
+	}
+}
+
+# Uppsala's charter of 1595: Duke Karl and the council re-endowed Uppsala University after the Uppsala Synod
+# (uu.se; Annerstedt). Constructs the university if absent, or endows its chairs, and sets swe_uppsala_charter
+# for the clergy literacy tier inside swe_uppsala_mote.
+swe_uppsala_charter_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_uppsala_charter_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		religion = religion:lutheran
+		current_age_or_later = { age = age_4_reformation }
+		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
+		NOT = { has_variable = swe_uppsala_charter }
+	}
+
+	allow = {
+		at_war = no
+		has_estate_privilege = estate_privilege:swe_uppsala_mote
+		estate_satisfaction:clergy_estate >= 0.4
+		owns = location:uppsala
+		controls = location:uppsala
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = swe_uppsala_charter_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						location:uppsala = { has_building = building_type:university }
+					}
+				}
+				location:uppsala = {
+					construct_building = {
+						building_type = building_type:university
+						cost_multiplier = 0.50
+						cost_multiplier_reason = "academic_cheap_sponsorship"
+					}
+				}
+			}
+			else = {
+				location:uppsala = {
+					change_development = development_severe_bonus
+					change_prosperity = prosperity_severe_bonus
+				}
+				# The tithes of the chairs' parishes no longer reach the treasury
+				change_gold_effect = { scale = -3 }
+			}
+			add_research_progress = research_progress_mild_bonus
+			set_variable = swe_uppsala_charter
+			custom_tooltip = swe_uppsala_charter_decision.a_tt
+		}
+	}
+}
+
+# Gripsholm: begun by Gustav Vasa in 1537 largely with brick from the Carthusian charterhouse at Mariefred
+# (Kungliga slotten; Sörmlands museum, Pax Mariae 2006). strangnas stands in; needs a Protestant realm, since
+# a Catholic one would still have monks at Mariefred.
+swe_gripsholm_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_gripsholm_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		owns = location:strangnas
+		NOT = { exists = work_of_art:swe_gripsholm }
+	}
+
+	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		government_type = government_type:monarchy
+		has_ruler = yes
+		has_regent = no
+		at_war = no
+		is_protestant = yes
+		"estate_power(estate_type:crown_estate)" >= 0.20
+		owns = location:stockholm
+		owns = location:strangnas
+		controls = location:strangnas
+	}
+
+	ai_will_do = { value = 75 }
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = swe_gripsholm_decision.a
+		ai_chance = { value = 75 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			location:strangnas = {
+				create_art = {
+					quality = 65
+					type = work_of_art_type:palace
+					key = swe_gripsholm
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
+	}
+
+	option = {
+		name = swe_gripsholm_decision.b
+		ai_chance = { value = 25 }
+		effect = {
+			change_gold_effect = { scale = -6 }
+			location:strangnas = {
+				create_art = {
+					quality = 65
+					type = work_of_art_type:palace
+					key = swe_gripsholm
 				}
 			}
 		}
