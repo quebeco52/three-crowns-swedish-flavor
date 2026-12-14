@@ -82,10 +82,7 @@ swe_lappmark.1 = {
 		}
 
 		location:abo = {
-			if = {
-				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_abo_diocese_north years = 25 }
-			}
+			add_location_modifier = { modifier = swe_abo_diocese_north years = 25 }
 		}
 	}
 }
@@ -172,13 +169,23 @@ swe_lappmark.3 = {
 		location:lulea = {
 			if = {
 				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_sami_fishing_waters years = 15 }
+				add_location_modifier = { modifier = swe_sami_fishing_waters years = 20 }
 			}
 		}
 		location:umea = {
 			if = {
 				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_sami_fishing_waters years = 15 }
+				add_location_modifier = { modifier = swe_sami_fishing_waters years = 20 }
+			}
+		}
+		custom_tooltip = {
+			text = swe_lappmark.3.b_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:vasterbotten_province }
+				every_pop = {
+					limit = { culture = culture:sapmi }
+					add_pop_satisfaction = pop_satisfaction_mild_bonus
+				}
 			}
 		}
 	}
@@ -639,7 +646,20 @@ swe_lappmark.7 = {
 	}
 
 	option = {
-		name = swe_lappmark.7.a
+		name = {
+			text = swe_lappmark.7.a_urban
+			trigger = {
+				location:tornea = { swe_is_urban_trigger = yes }
+			}
+		}
+		name = {
+			text = swe_lappmark.7.a
+			trigger = {
+				NOT = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -662,7 +682,20 @@ swe_lappmark.7 = {
 	}
 
 	option = {
-		name = swe_lappmark.7.b
+		name = {
+			text = swe_lappmark.7.b_urban
+			trigger = {
+				location:tornea = { swe_is_urban_trigger = yes }
+			}
+		}
+		name = {
+			text = swe_lappmark.7.b
+			trigger = {
+				NOT = {
+					location:tornea = { swe_is_urban_trigger = yes }
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75

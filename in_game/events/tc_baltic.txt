@@ -180,6 +180,14 @@ swe_baltic.2 = {
 		}
 		location:riga = {
 			if = {
+				limit = { has_location_modifier = swe_riga_licent }
+				remove_location_modifier = swe_riga_licent
+			}
+			if = {
+				limit = { has_location_modifier = swe_riga_licent_rural }
+				remove_location_modifier = swe_riga_licent_rural
+			}
+			if = {
 				limit = {
 					NOT = { has_location_modifier = swe_baltic_town_privileges }
 					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
@@ -221,6 +229,14 @@ swe_baltic.2 = {
 			}
 		}
 		location:riga = {
+			if = {
+				limit = { has_location_modifier = swe_baltic_town_privileges }
+				remove_location_modifier = swe_baltic_town_privileges
+			}
+			if = {
+				limit = { has_location_modifier = swe_baltic_town_privileges_rural }
+				remove_location_modifier = swe_baltic_town_privileges_rural
+			}
 			if = {
 				limit = {
 					NOT = { has_location_modifier = swe_riga_licent }
@@ -359,7 +375,13 @@ swe_baltic.4 = {
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:narva = {
 			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				change_prosperity = prosperity_severe_bonus
+			}
+			else = {
+				change_prosperity = prosperity_mild_bonus
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:neva = {
@@ -390,7 +412,13 @@ swe_baltic.4 = {
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:neva = {
 			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				change_prosperity = prosperity_severe_bonus
+			}
+			else = {
+				change_prosperity = prosperity_mild_bonus
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:narva = {
@@ -421,7 +449,13 @@ swe_baltic.4 = {
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:tallinn = {
 			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				change_prosperity = prosperity_severe_bonus
+			}
+			else = {
+				change_prosperity = prosperity_mild_bonus
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:narva = {
@@ -452,10 +486,6 @@ swe_baltic.5 = {
 			triggered_desc = {
 				trigger = {
 					owns = location:jelgava
-					OR = {
-						owns = location:ventspils
-						owns = location:grobina
-					}
 				}
 				desc = swe_baltic.5.desc
 			}
@@ -517,12 +547,6 @@ swe_baltic.5 = {
 	# The licent, as in the 1630s
 	option = {
 		name = swe_baltic.5.b
-		trigger = {
-			OR = {
-				owns = location:ventspils
-				owns = location:grobina
-			}
-		}
 		ai_chance = {
 			base = 35
 		}
@@ -568,12 +592,6 @@ swe_baltic.5 = {
 	# The dukes' low dues
 	option = {
 		name = swe_baltic.5.c
-		trigger = {
-			OR = {
-				owns = location:ventspils
-				owns = location:grobina
-			}
-		}
 		ai_chance = {
 			base = 25
 		}
@@ -598,7 +616,17 @@ swe_baltic.5 = {
 swe_baltic.6 = {
 	type = country_event
 	title = swe_baltic.6.title
-	desc = swe_baltic.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_baltic.6.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_baltic.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.6.historical_info
 
@@ -635,7 +663,13 @@ swe_baltic.6 = {
 		}
 
 		# The hostel, and the two years free of toll
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			change_gold_effect = { scale = -1 }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		location:narva = {
 			add_location_modifier = { modifier = swe_julfa_factory years = 30 }
 			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
@@ -660,7 +694,10 @@ swe_baltic.6 = {
 			base = 40
 		}
 
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_baltic.6.b_tt
+			swe_town_pop_satisfaction_in = { location = location:narva value = pop_satisfaction_mild_bonus }
+		}
 	}
 }
 

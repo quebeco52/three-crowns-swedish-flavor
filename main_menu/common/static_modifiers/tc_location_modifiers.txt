@@ -27,12 +27,14 @@ swe_bergslagen_iron = {
 	local_iron_output_modifier = 0.1
 }
 
-# Added by swe_towns.6 for 20 years. Migration from vanilla's available_free_land.
+# Added by swe_towns.6 for 20 years. Migration from vanilla's available_free_land; crown power offset from
+# swe_lappmark_settlers for the twenty-year tax and guild exemption.
 swe_ostersund_freedoms = {
 	game_data = {
 		category = location
 	}
-	local_migration_attraction = 0.1
+	local_migration_attraction = 0.2
+	local_crown_estate_power = -0.1
 }
 
 # Added by swe_lappmarksplakatet_decision to the lappmarks for 15 years. Migration from scandinavian_thing_rights;
@@ -309,12 +311,15 @@ swe_gratrask_fishing_rights = {
 	local_migration_attraction = 0.2
 }
 
-# Added to lulea and umea for 15 years by swe_lappmark.3 when the Crown leaves the lake alone.
+# Added to lulea and umea for 20 years by swe_lappmark.3 when the Crown leaves the lake alone. Flat merchant
+# capacity mirrors undisturbed inland Sámi trade coming down to the coastal posts (anchored on
+# swe_olofsborg_quiet_border).
 swe_sami_fishing_waters = {
 	game_data = {
 		category = location
 	}
 	local_unrest = -0.1
+	local_merchant_capacity = 0.25
 }
 
 # Added for 20 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops (or all our far-north
@@ -1097,11 +1102,13 @@ swe_kalmar_staple = {
 }
 
 # Added permanently to jonkoping by swe_gotaland.16 when Per Brahe is given Visingsborg (1561-69); removed when
-# swe_reduktion is activated.
+# swe_reduktion is activated. Development and literacy reflect Gränna (1652) and the Visingsö school (1636).
 swe_visingsborg_county = {
 	game_data = {
 		category = location
 	}
+	local_monthly_development_modifier = 0.10
+	local_monthly_literacy = 0.02
 	local_nobles_estate_power = 0.25
 	local_crown_estate_power = -0.25
 }

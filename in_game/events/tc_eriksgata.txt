@@ -25,6 +25,10 @@ swe_eriksgata.1 = {
 				desc = swe_eriksgata.1.desc_blocked
 			}
 			triggered_desc = {
+				trigger = { has_policy = swe_landslag }
+				desc = swe_eriksgata.1.desc_landslag
+			}
+			triggered_desc = {
 				desc = swe_eriksgata.1.desc
 			}
 		}
@@ -71,7 +75,13 @@ swe_eriksgata.1 = {
 		}
 
 		change_gold_effect = { scale = -3 }
-		add_legitimacy = legitimacy_weak_bonus
+		if = {
+			limit = { has_policy = swe_landslag }
+			add_legitimacy = legitimacy_mild_bonus
+		}
+		else = {
+			add_legitimacy = legitimacy_weak_bonus
+		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 

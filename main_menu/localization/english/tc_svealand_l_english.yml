@@ -39,6 +39,7 @@
  swe_svealand.3.historical_info: "Karl X Gustav persuaded Reinhold Rademacher (1609-1668), a merchant of Riga with a fine-smithing works at Kirkholm, to move it to Eskilstuna, and his privileges are dated 21 July 1654. Jean de la Vallée drew up the plan for 120 forges. The first was finished in 1659, the year Eskilstuna received town privileges as Carl Gustafs stad. Most of the workers were immigrants, mainly German smiths, who owned neither their forges nor their tools nor what they made. Funding largely stopped when the king died in 1660, and only 20 forges were ever built, of wood. Rademacher's widow, Maria Wittmacher, ran the works after his death. In 1771 the Riksdag founded a free town on roughly the same land, where small metalworkers could operate without tax or customs duties."
  swe_svealand.3.a: "Bring him here."
  swe_svealand.3.a.entry: "The smith from Riga was invited to build his forges."
+ swe_svealand.3.a_tt: "The burgher (if a town) or labourer [pops|e] of [ShowLocationName('strangnas')] lose 5% [pop_satisfaction|e]."
  swe_svealand.3.a_rural_tt: "A small community of [ShowCultureName('german_baltic')] labourers settles in [ShowLocationName('strangnas')]."
  swe_svealand.3.b: "Our own smiths will do."
  swe_svealand.3.b.entry: "The smith from Riga stayed where he was."
@@ -63,7 +64,9 @@
  swe_svealand.5.historical_info: "Uppsala University, founded in 1477, had all but stopped teaching by about 1530. Erik XIV restarted lectures in 1566 and Johan III added professors, but the arrests of 1577 over Johan's liturgy and the plague of 1580 closed it again. The church meeting at Uppsala in 1593 asked for it back. On 1 August 1593 Duke Karl and the council named seven professors, paid from the tithes of named parishes, and on 15 March 1595 they gave the university new privileges. In the archdiocese no schoolmaster was to be appointed without examination at Uppsala, the university was to see that every school kept the same plan, and two students from each diocese were to be kept at foreign Protestant universities. A second letter that day set the professors' pay and a common table for forty poor students. Sixty-four young men enrolled that April."
  swe_svealand.5.a: "Endow the chairs."
  swe_svealand.5.a.entry: "The Crown endowed the university at Uppsala."
- swe_svealand.5.a_tt: "While we hold [ShowEstatePrivilegeName('swe_uppsala_mote')], it also raises the maximum [literacy|e] of [ShowPopTypeName('clergy')]."
+ swe_svealand.5.a_found: "Found the university and endow its chairs."
+ swe_svealand.5.a_found.entry: "The Crown founded and endowed the university at Uppsala."
+ swe_svealand.5.a_tt: "While we hold [ShowEstatePrivilegeName('swe_uppsala_mote')] and own [ShowLocationName('uppsala')] with a finished [ShowBuildingTypeName('university')], it also raises the maximum [literacy|e] of [ShowPopTypeName('clergy')]."
  swe_svealand.5.b: "Let them study abroad."
  swe_svealand.5.b.entry: "The tithes stayed with the Crown."
 

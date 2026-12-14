@@ -104,6 +104,14 @@ swe_stockholm.2 = {
 				desc = swe_stockholm.2.desc_medieval
 			}
 			triggered_desc = {
+				trigger = {
+					country_has_order = chivalric_order:swe_order_of_the_seraphim
+					owns = location:stockholm
+					controls = location:stockholm
+				}
+				desc = swe_stockholm.2.desc_seraphim
+			}
+			triggered_desc = {
 				desc = swe_stockholm.2.desc
 			}
 		}
@@ -178,6 +186,10 @@ swe_stockholm.2 = {
 
 		change_gold_effect = { scale = -1 }
 		add_legitimacy = legitimacy_mild_bonus
+		if = {
+			limit = { country_has_order = chivalric_order:swe_order_of_the_seraphim }
+			add_prestige = prestige_weak_bonus
+		}
 		if = {
 			limit = {
 				current_age_or_later = { age = age_4_reformation }
@@ -280,6 +292,8 @@ swe_stockholm.4 = {
 		ai_chance = {
 			base = 25
 		}
+
+		add_prestige = prestige_weak_penalty
 	}
 }
 
@@ -305,6 +319,7 @@ swe_stockholm.5 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		religion.group = religion_group:christian
 		owns = location:stockholm
 	}
 
@@ -417,6 +432,7 @@ swe_stockholm.6 = {
 			base = 25
 		}
 
+		add_prestige = prestige_weak_penalty
 		custom_tooltip = swe_stockholm.6.b_tt
 	}
 }

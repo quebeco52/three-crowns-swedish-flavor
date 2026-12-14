@@ -346,10 +346,7 @@ swe_finland_east.5 = {
 		}
 
 		location:uppsala = {
-			if = {
-				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_messenius_at_uppsala years = 20 }
-			}
+			add_location_modifier = { modifier = swe_messenius_at_uppsala years = 20 }
 		}
 		culture = {
 			add_cultural_tradition = cultural_tradition_weak_bonus

@@ -57,6 +57,14 @@ swe_prussia.1 = {
 					swe_prussian_port_trigger = yes
 				}
 				if = {
+					limit = { has_location_modifier = swe_baltic_town_privileges }
+					remove_location_modifier = swe_baltic_town_privileges
+				}
+				if = {
+					limit = { has_location_modifier = swe_baltic_town_privileges_rural }
+					remove_location_modifier = swe_baltic_town_privileges_rural
+				}
+				if = {
 					limit = { swe_is_urban_trigger = yes }
 					if = {
 						limit = {
@@ -98,6 +106,14 @@ swe_prussia.1 = {
 			every_owned_location = {
 				limit = {
 					swe_prussian_port_trigger = yes
+				}
+				if = {
+					limit = { has_location_modifier = swe_riga_licent }
+					remove_location_modifier = swe_riga_licent
+				}
+				if = {
+					limit = { has_location_modifier = swe_riga_licent_rural }
+					remove_location_modifier = swe_riga_licent_rural
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }

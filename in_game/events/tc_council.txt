@@ -162,6 +162,8 @@ swe_council.2 = {
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 	}
 
 	option = {
@@ -171,6 +173,7 @@ swe_council.2 = {
 		}
 
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 

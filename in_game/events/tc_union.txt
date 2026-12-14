@@ -122,10 +122,7 @@ swe_union.1 = {
 			base = 25
 		}
 
-		if = {
-			limit = { government_type = government_type:monarchy }
-			add_legitimacy = legitimacy_weak_penalty
-		}
+		add_legitimacy = legitimacy_weak_penalty
 		c:NOR ?= {
 			if = {
 				limit = { country_exists = this }

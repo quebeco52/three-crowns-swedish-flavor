@@ -433,12 +433,9 @@ swe_towns.4 = {
 		custom_tooltip = {
 			text = swe_towns.4.a_tt
 			location:selanger = {
-				if = {
-					limit = { owner ?= root }
-					every_pop = {
-						limit = { pop_type = pop_type:peasants }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 			location:havero = {
@@ -473,12 +470,9 @@ swe_towns.4 = {
 		custom_tooltip = {
 			text = swe_towns.4.b_tt
 			location:selanger = {
-				if = {
-					limit = { owner ?= root }
-					every_pop = {
-						limit = { pop_type = pop_type:peasants }
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
-					}
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
 				}
 			}
 			location:havero = {

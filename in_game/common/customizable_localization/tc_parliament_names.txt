@@ -345,8 +345,8 @@ REPLACE:country_flavor_parliament = {
 		}
 	}
 	
-	# Three Crowns: Riksråd for the council of the realm, and Riksmöte for the meetings of the realm
-	# until the word riksdag came into use in the 16th century (age 4)
+	# Three Crowns: Riksråd for the council of the realm, Riksmöte for the meetings of the realm
+	# until riksdag came into use in the 16th century (age 4), and Riksens ständer under the Age of Liberty
 	text = {
 		localization_key = country_flavor_parliament_swe_riksrad
 		trigger = {
@@ -363,6 +363,13 @@ REPLACE:country_flavor_parliament = {
 				current_age = age_2_renaissance
 				current_age = age_3_discovery
 			}
+		}
+	}
+	text = {
+		localization_key = country_flavor_parliament_swe_riksens_stander
+		trigger = {
+			culture = culture:swedish
+			has_reform = government_reform:swe_age_of_freedom
 		}
 	}
 	text = {

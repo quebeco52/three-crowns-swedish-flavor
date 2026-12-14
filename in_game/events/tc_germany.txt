@@ -141,7 +141,14 @@ swe_germany.2 = {
 
 	# The letter of donation, June 1633
 	option = {
-		name = swe_germany.2.a
+		name = {
+			text = swe_germany.2.a
+			trigger = { owns = location:bamberg }
+		}
+		name = {
+			text = swe_germany.2.a_wurzburg
+			trigger = { NOT = { owns = location:bamberg } }
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 60
@@ -170,7 +177,14 @@ swe_germany.2 = {
 
 	# The king's own government, October 1631
 	option = {
-		name = swe_germany.2.b
+		name = {
+			text = swe_germany.2.b
+			trigger = { owns = location:bamberg }
+		}
+		name = {
+			text = swe_germany.2.b_wurzburg
+			trigger = { NOT = { owns = location:bamberg } }
+		}
 		ai_chance = {
 			base = 40
 		}
@@ -248,5 +262,7 @@ swe_germany.3 = {
 		ai_chance = {
 			base = 40
 		}
+
+		custom_tooltip = swe_germany.3.b_tt
 	}
 }

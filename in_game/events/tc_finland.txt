@@ -17,12 +17,13 @@ swe_finland.1 = {
 		tag = SCA
 		from = 1362.2.1
 		to = 1837.1.1
-		monthly_chance = 2
+		monthly_chance = 1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		has_ruler = yes
 		has_estate_privilege = estate_privilege:swe_konungabalken
 		owns = location:uppsala
 		owns = location:abo

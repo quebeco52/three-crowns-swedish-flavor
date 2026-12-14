@@ -259,7 +259,17 @@ swe_norrland.3 = {
 swe_norrland.6 = {
 	type = country_event
 	title = swe_norrland.6.title
-	desc = swe_norrland.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_norrland.6.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_norrland.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_norrland.6.historical_info
 
@@ -315,7 +325,13 @@ swe_norrland.6 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			change_gold_effect = { scale = -1 }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		location:soderala = {
 			change_raw_material = goods:fiber_crops
 			if = {
