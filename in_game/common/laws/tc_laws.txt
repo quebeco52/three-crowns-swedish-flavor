@@ -385,12 +385,15 @@ INJECT:maritime_law = {
 
 	# Ekregalet: by Gustav Vasa's ordinances of 1542 and 1558 the oaks on peasant and church land were the
 	# Crown's, kept for its ships, while noble land was exempt. It eased in 1830 and ended for peasants in 1875
-	# (Linköping kommun, Åldersbestämning av ekar; SLU Epsilon). Open from 1337. Vanilla's navy_audits and
-	# forestry_ordinance in one, shaped like the country policies kilwan_merchant_navy and nav_maritime_code.
+	# (Linköping kommun, Åldersbestämning av ekar; SLU Epsilon). Open from the Age of Reformation. Vanilla's
+	# navy_audits and forestry_ordinance in one, shaped like the country policies kilwan_merchant_navy and nav_maritime_code.
 	swe_ekregalet = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
+			current_age_or_later = {
+				age = age_4_reformation
+			}
 		}
 		allow = {
 			government_type = government_type:monarchy

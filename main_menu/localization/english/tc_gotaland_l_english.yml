@@ -100,6 +100,7 @@
  swe_gotaland.7.historical_info: "Jonas Alströmer made his fortune in London and became Swedish consul there in 1722. He brought workers and tools home despite a strict ban on exporting them. The first shipment reached Alingsås on 1 November 1723, and his first privilege followed on 22 June 1724. With Fredrik I at their head, the official aristocracy and Stockholm's merchants were persuaded to buy shares. The works wove cloth, stockings and ribbon, among much else, and employed 875 people by 1746. The range was too scattered, and most of the output sat unsold. State loans and premiums carried them through a fire in 1749, and 413,600 daler silvermynt was eventually written off. When the privileges came up in 1765-66, renewal was refused, a decisive break with the old subsidy policy."
  swe_gotaland.7.a: "Give him his privileges."
  swe_gotaland.7.a.entry: "Manufactories were founded at Alingsås."
+ swe_gotaland.7.a_tt: "The burgher [pops|e] in our towns in [ShowProvinceDefinitionName('vastergotland_province')] lose 5% [pop_satisfaction|e]."
  swe_gotaland.7.b: "We can go on buying cloth."
  swe_gotaland.7.b.entry: "The consul's proposal was turned down."
  swe_gotaland.7.b_tt: "The burgher [pops|e] in our towns in [ShowProvinceDefinitionName('vastergotland_province')] gain 5% [pop_satisfaction|e]."
@@ -167,7 +168,7 @@
 
  swe_gotaland.12.title: "The Lords at Larv"
  swe_gotaland.12.entry: "$swe_gotaland.12.title$"
- swe_gotaland.12.desc: "In the parsonage at Larv the lords of Västergötland renounced their oath to us, with the Bishop of [ShowLocationName('skara')] among them, and called the province out against the new teaching. The province did not come. Its peasants met at Broddetorp and would not follow them, and the leaders have fled the realm. The councillors who stayed behind protest their loyalty and ask to be heard by the estates. We hold the letters they sent one another. A court would take their heads and their lands. The lords of the realm would learn what a broken oath costs, and would not thank us for the lesson. Fines and a new oath would fill the treasury instead, and one mother has already come to beg for her son's life."
+ swe_gotaland.12.desc: "In the parsonage at Larv the lords of Västergötland renounced their oath to us, with the Bishop of [ShowLocationName('skara')] among them, and called the province out against the new teaching. The province did not come. Its peasants met at Broddetorp and would not follow them, and the leaders have fled the realm. The councillors who stayed behind protest their loyalty and ask to be heard by the estates. We hold the letters they sent one another. A court would take their heads and forfeit their estates to the Crown, filling the treasury and showing the lords of the realm what a broken oath costs, though they would not thank us for the lesson. Letting them off with fines and a new oath brings in less silver and weakens the Crown's authority, though one mother has already come to beg for her son's life."
  swe_gotaland.12.historical_info: "In the spring of 1529 Ture Jönsson (Tre Rosor), steward of the realm, and Bishop Magnus Haraldsson of Skara raised Västergötland against Gustav Vasa, to depose him and stop the Reformation. At the parsonage of Larv on 20 April the lords renounced their allegiance, and a thousand peasants held the pass at Hova in Tiveden. But at Broddetorp on 25 April the peasants of the province refused to follow the lords, and the king remitted taxes and promised that the commons would keep their old customs. Ture Jönsson and the bishop fled to Denmark. In June a court of the estates at Strängnäs was shown the letters the lords had exchanged, and it sentenced the councillors Måns Bryntesson (Lilliehöök) and Nils Olofsson (Vinge) to lose life and property. Måns was beheaded on Stortorget in Stockholm on 5 July. Ture Eriksson (Bielke) was spared when his mother begged for his life, and paid a fine instead. Others were fined too, among them the peasant who had led the commons at Hova, who paid twenty oxen, and the lords of Västergötland swore a new oath."
  swe_gotaland.12.a: "Their heads and their lands."
  swe_gotaland.12.a.entry: "The councillors of Västergötland lost their heads and their lands."
@@ -208,7 +209,8 @@
  swe_gotaland.14.a_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] lose 5% [pop_satisfaction|e]."
  swe_gotaland.14.b: "Let Värnamo keep its fair."
  swe_gotaland.14.b.entry: "Värnamo kept its fair."
- swe_gotaland.14.b_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] gain 5% [pop_satisfaction|e], and the burgher (if a town) or labourer [pops|e] of [ShowLocationName('jonkoping')] lose 5%."
+ swe_gotaland.14.b_urban_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] gain 5% [pop_satisfaction|e], and the burgher [pops|e] of [ShowLocationName('jonkoping')] lose 5%."
+ swe_gotaland.14.b_rural_tt: "The peasant [pops|e] of [ShowLocationName('trollaborg')] gain 5% [pop_satisfaction|e], and the labourer [pops|e] of [ShowLocationName('jonkoping')] lose 5%."
 
  STATIC_MODIFIER_NAME_swe_kalmar_staple: "Kalmar's Staple"
  STATIC_MODIFIER_DESC_swe_kalmar_staple: "The trade of the coast and the uplands must come to Kalmar's quays, and the small harbours that once took it have been closed."

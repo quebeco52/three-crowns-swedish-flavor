@@ -116,7 +116,34 @@ swe_eriksgata.1 = {
 			base = 25
 		}
 
+		add_political_influence = political_influence_mild_bonus
+		if = {
+			limit = { at_war = yes }
+			add_war_exhaustion = war_exhaustion_weak_bonus
+		}
 		add_legitimacy = legitimacy_weak_penalty
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	# Under Magnus Eriksson's national law, royal judges may carry the written code around the circuit
+	option = {
+		name = swe_eriksgata.1.c
+		trigger = {
+			has_policy = swe_landslag
+			controls = location:uppsala
+			controls = location:strangnas
+			controls = location:linkoping
+			controls = location:jonkoping
+			controls = location:skara
+			controls = location:orebro
+			controls = location:vasteras
+		}
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = -1.5 }
+		add_legitimacy = legitimacy_weak_bonus
+		add_political_influence = political_influence_weak_bonus
 	}
 }

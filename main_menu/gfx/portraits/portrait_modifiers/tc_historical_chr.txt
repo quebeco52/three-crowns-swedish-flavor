@@ -7,7 +7,9 @@ tc_historical_characters_accessories = {
 	selection_behavior = max
 	priority = 99
 
-	# His portraits show a long full beard and short hair. Same beard as vanilla's Magellan.
+	# His portraits show a long full beard and short hair. Uses Da Vinci's long_beards / beard_long_a
+	# (01_historical_chr.txt): beard_german_long_02 is a short full beard mesh, and mode = add matches
+	# vanilla's beard groups (01_beards.txt, zz_beard_pool_prototype.txt) so priority 99 overrides priority 50.
 	swe_gustav_vasa = {
 		dna_modifiers = {
 			# Light brown with a hint of red: the red edge of the Brown range (x 0.3-0.6,
@@ -24,13 +26,11 @@ tc_historical_characters_accessories = {
 				template = german_hair
 				accessory = male_hair_short_straight_pomp
 			}
-			# Not working yet: the beard comes out as a short full beard, here and with Edward III's
-			# setup (mode = add, template = all_beards). Hair colour and hairstyle do apply.
 			accessory = {
-				mode = replace
+				mode = add
 				gene = beards
-				template = european_beards
-				accessory = beard_german_long_02
+				template = long_beards
+				accessory = beard_long_a
 			}
 		}
 		weight = {

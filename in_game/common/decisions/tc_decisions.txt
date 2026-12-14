@@ -2,7 +2,7 @@
 # the Crown takes the Sámi trade from the Birkarlar (swe_birkarl_rights -> swe_bottniska_handelstvanget).
 # Needs a town on the Bothnian coast, and none start as towns.
 swe_bottniska_handelstvanget_decision = {
-	decision_category = country_specific_decisions
+	decision_category = economy_decisions
 	historical_info = swe_bottniska_handelstvanget_decision.historical_info
 	only_once = yes
 
@@ -57,7 +57,7 @@ swe_bottniska_handelstvanget_decision = {
 # Tjärkompaniet: in 1648 the Tar Company got the sole right to buy and export the tar of Österbotten.
 # Unlocks and grants the burgher privilege swe_tjarkompaniet. Needs a tar kiln in Österbotten.
 swe_tar_company_decision = {
-	decision_category = country_specific_decisions
+	decision_category = economy_decisions
 	historical_info = swe_tar_company_decision.historical_info
 	only_once = yes
 
@@ -109,7 +109,7 @@ swe_tar_company_decision = {
 # Lappmarksplakatet: the edict of 1673 freed settlers in the lappmarks from taxes and military service for
 # 15 years. Needs Bottniska handelstvånget, as the Crown must hold the north before it can settle it.
 swe_lappmarksplakatet_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_lappmarksplakatet_decision.historical_info
 	only_once = yes
 
@@ -164,7 +164,7 @@ swe_lappmarksplakatet_decision = {
 # turns on the literacy bonus inside swe_uppsala_mote. Needs swedish_absolutism, as the law came with
 # Karl XI's absolute monarchy.
 swe_kyrkolagen_decision = {
-	decision_category = country_specific_decisions
+	decision_category = religious_decisions
 	historical_info = swe_kyrkolagen_decision.historical_info
 	only_once = yes
 
@@ -212,7 +212,7 @@ swe_kyrkolagen_decision = {
 # swe_bergskollegium in the mining law, like vanilla's ser_novo_brdo_mine_decision.
 # Needs Falun, the greatest mine of the realm.
 swe_bergskollegium_decision = {
-	decision_category = country_specific_decisions
+	decision_category = economy_decisions
 	historical_info = swe_bergskollegium_decision.historical_info
 	only_once = yes
 
@@ -261,7 +261,7 @@ swe_bergskollegium_decision = {
 # laws, Uppsala, Linköping and Skara. Not before age_2_renaissance (1342), as Swedish land starts with
 # legalism.
 swe_landslag_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_landslag_decision.historical_info
 	only_once = yes
 
@@ -309,7 +309,7 @@ swe_landslag_decision = {
 # Sets swe_rikes_lag, which turns on the bonus inside swe_landslag.
 # Needs a supreme court in the capital, like vanilla's Svea hovrätt (flavor_swe.15).
 swe_rikes_lag_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_rikes_lag_decision.historical_info
 	only_once = yes
 
@@ -367,7 +367,7 @@ swe_rikes_lag_decision = {
 # (swe_konungabalken). Not tied to the Vasa, so any Swedish monarch with enough Crown power, an heir,
 # and the backing of the lower estates can push it through.
 swe_arvforeningen_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_arvforeningen_decision.historical_info
 	only_once = yes
 
@@ -425,7 +425,7 @@ swe_arvforeningen_decision = {
 # and starts constructing swe_riddarhuspalatset in Stockholm.
 # Needs the nobles to have lost Konungabalken: a house at the Riksdag in place of electing the king.
 swe_riddarhusordningen_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_riddarhusordningen_decision.historical_info
 	only_once = yes
 
@@ -493,7 +493,7 @@ swe_riddarhusordningen_decision = {
 # of the clergy. Unlocks and adopts swe_tryckfrihet in the press law. Needs a parliament and crown power
 # below 0.5, which always holds under vanilla's swe_age_of_freedom.
 swe_tryckfrihet_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_tryckfrihet_decision.historical_info
 	only_once = yes
 
@@ -539,7 +539,7 @@ swe_tryckfrihet_decision = {
 # struck out. Opens once the Swedish burghers of Stockholm outnumber the Germans, and ends swe_tyska_radet.
 # The Hansa takes vanilla's swe_denies_hsa opinion.
 swe_svenska_radman_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_svenska_radman_decision.historical_info
 	only_once = yes
 
@@ -599,7 +599,7 @@ swe_svenska_radman_decision = {
 	}
 }
 
-# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 30% Crown power.
+# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 25% Crown power.
 # Only swe_oland.1 can end it.
 swe_oland_djurgard_decision = {
 	decision_category = country_specific_decisions
@@ -653,8 +653,9 @@ swe_oland_djurgard_decision = {
 # burned. Rank and political influence as in vanilla's construct_a_grand_palace_decision, without its
 # market goods check.
 swe_stockholm_palace_decision = {
-	decision_category = country_specific_decisions
+	decision_category = infrastructure_decisions
 	historical_info = swe_stockholm_palace_decision.historical_info
+	only_once = yes
 
 	potential = {
 		has_or_had_tag = SWE
@@ -717,7 +718,7 @@ swe_stockholm_palace_decision = {
 # adopts its court_of_appeals policy in the same law as swe_landslag, so the Rikes lag bonus lapses until
 # the player switches back.
 swe_regeringsform_decision = {
-	decision_category = country_specific_decisions
+	decision_category = government_decisions
 	historical_info = swe_regeringsform_decision.historical_info
 	only_once = yes
 
@@ -779,7 +780,7 @@ swe_regeringsform_decision = {
 # base nearer the southern Baltic than Skeppsholmen in Stockholm, revoking Ronneby's town rights to
 # draw its trade and burghers. Constructs swe_karlskrona_varv in bregne.
 swe_karlskrona_decision = {
-	decision_category = country_specific_decisions
+	decision_category = infrastructure_decisions
 	historical_info = swe_karlskrona_decision.historical_info
 	only_once = yes
 
@@ -833,9 +834,18 @@ swe_karlskrona_decision = {
 			}
 			swe_move_town_pops = { from = location:ronneby to = location:bregne amount = 0.05 months = 24 }
 			# Burghers if Ronneby is urban, otherwise laborers
-			custom_tooltip = {
-				text = swe_karlskrona_decision.a_tt
-				swe_town_pop_satisfaction_in = { location = location:ronneby value = pop_satisfaction_mild_penalty }
+			if = {
+				limit = { location:ronneby = { swe_is_urban_trigger = yes } }
+				custom_tooltip = {
+					text = swe_karlskrona_decision.a_urban_tt
+					swe_town_pop_satisfaction_in = { location = location:ronneby value = pop_satisfaction_mild_penalty }
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_karlskrona_decision.a_rural_tt
+					swe_town_pop_satisfaction_in = { location = location:ronneby value = pop_satisfaction_mild_penalty }
+				}
 			}
 		}
 	}
@@ -863,9 +873,15 @@ swe_serafimerorden_decision = {
 		prestige >= 25
 		owns = location:stockholm
 		controls = location:stockholm
-		location:stockholm = {
-			# Not has_building, which is already true while the church is under construction
-			has_building_with_at_least_one_level = swe_riddarholmskyrkan
+		custom_tooltip = {
+			text = swe_serafimerorden_decision_riddarholmen_tt
+			OR = {
+				location:stockholm = {
+					# Not has_building, which is already true while the church is under construction
+					has_building_with_at_least_one_level = swe_riddarholmskyrkan
+				}
+				current_age_or_later = { age = age_6_revolutions }
+			}
 		}
 	}
 
@@ -886,6 +902,19 @@ swe_serafimerorden_decision = {
 		effect = {
 			set_active_chivalric_order = chivalric_order:swe_order_of_the_seraphim
 			ruler ?= { join_chivalric_order = chivalric_order:swe_order_of_the_seraphim }
+			if = {
+				limit = {
+					total_building_levels_including_construction:swe_riddarholmskyrkan < 1
+					location:stockholm = {
+						NOT = { has_building = building_type:swe_riddarholmskyrkan }
+					}
+				}
+				location:stockholm = {
+					construct_building = {
+						building_type = building_type:swe_riddarholmskyrkan
+					}
+				}
+			}
 			change_gold_effect = { scale = -12 }
 			add_prestige = prestige_mild_bonus
 		}
@@ -896,7 +925,7 @@ swe_serafimerorden_decision = {
 # Narva, Nyen and Reval for Russia's trade. Fires swe_baltic.4 via decision so owning Reval early does
 # not foreclose Narva or Nyen.
 swe_russian_staple_decision = {
-	decision_category = country_specific_decisions
+	decision_category = economy_decisions
 	historical_info = swe_russian_staple_decision.historical_info
 	only_once = yes
 
@@ -954,7 +983,7 @@ swe_russian_staple_decision = {
 # The Crown's Wilderness: Gustav Vasa's 1542 edict claiming uninhabited wilderness in inland Finland
 # for the Crown and granting tax-free settlement years in Savolax, Kajanaland and northern Tavastland.
 swe_crown_wilderness_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_crown_wilderness_decision.historical_info
 	only_once = yes
 
@@ -1127,7 +1156,7 @@ swe_crown_wilderness_decision = {
 # Crown farms (avelsgårdar): Gustav Vasa's programme of autumn 1555 (Nyström, Scandia 1936; Haggrén 2016).
 # Sets up swe_avelsgard for 15 years at every fortified location we own in Sweden proper and Finland.
 swe_avelsgard_decision = {
-	decision_category = country_specific_decisions
+	decision_category = economy_decisions
 	historical_info = swe_avelsgard_decision.historical_info
 	only_once = yes
 
@@ -1237,7 +1266,7 @@ swe_goticism_decision = {
 # (uu.se; Annerstedt). Constructs the university if absent, or endows its chairs, and sets swe_uppsala_charter
 # for the clergy literacy tier inside swe_uppsala_mote.
 swe_uppsala_charter_decision = {
-	decision_category = country_specific_decisions
+	decision_category = religious_decisions
 	historical_info = swe_uppsala_charter_decision.historical_info
 	only_once = yes
 
@@ -1305,7 +1334,7 @@ swe_uppsala_charter_decision = {
 # (Kungliga slotten; Sörmlands museum, Pax Mariae 2006). strangnas stands in; needs a Protestant realm, since
 # a Catholic one would still have monks at Mariefred.
 swe_gripsholm_decision = {
-	decision_category = country_specific_decisions
+	decision_category = infrastructure_decisions
 	historical_info = swe_gripsholm_decision.historical_info
 	only_once = yes
 
@@ -1378,7 +1407,7 @@ swe_gripsholm_decision = {
 # Dominium maris Baltici: exposes the milestone prerequisites and fires swe_baltic.7 when our realm
 # holds the five Baltic river mouths and holds naval supremacy over every Baltic port power.
 swe_dominium_maris_baltici_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_dominium_maris_baltici_decision.historical_info
 	only_once = yes
 
@@ -1463,7 +1492,7 @@ swe_dominium_maris_baltici_decision = {
 # The Crown of Norway: exposes the milestone prerequisites and fires swe_norway.3 when our realm holds
 # Oslo, Bergen and Nidaros and Norway no longer exists.
 swe_crown_of_norway_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_crown_of_norway_decision.historical_info
 	only_once = yes
 
@@ -1526,7 +1555,7 @@ swe_crown_of_norway_decision = {
 # The Three Crowns: exposes the milestone prerequisites and fires swe_denmark.2 when our realm holds
 # Copenhagen and no independent Danish crown remains.
 swe_three_crowns_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_three_crowns_decision.historical_info
 	only_once = yes
 
@@ -1588,7 +1617,7 @@ swe_three_crowns_decision = {
 # Novgorod and Moscow: exposes the milestone prerequisites and fires swe_russia.1 when a non-Orthodox
 # Swedish realm holds both Novgorod and Moscow.
 swe_novgorod_moscow_decision = {
-	decision_category = country_specific_decisions
+	decision_category = expansion_decisions
 	historical_info = swe_novgorod_moscow_decision.historical_info
 	only_once = yes
 

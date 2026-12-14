@@ -207,15 +207,40 @@ swe_russian_transit = {
 	local_market_access = 0.1
 }
 
-# Added for 50 years by swe_baltic.4 to the town chosen as the staple of the Russian trade. Flat merchant capacity,
-# as in vanilla's pomor_outpost, rather than trades per burgher, since Narva and Nyen hold almost no burghers. No
-# local_trade_center_power, which only counts in a market center.
-swe_russian_staple = {
+# Added for 50 years by swe_baltic.4.a when Narva is named the staple of the Russian trade: overland Russian
+# transit and eastern trade hub. Flat merchant capacity from vanilla's pomor_outpost, market access from market_charter.
+swe_russian_staple_narva = {
 	game_data = {
 		category = location
 	}
-	local_merchant_capacity_modifier = 0.1
+	local_merchant_power = 0.1
 	local_merchant_capacity = 0.25
+	local_merchant_capacity_modifier = 0.15
+	local_market_access = 0.1
+}
+
+# Added for 50 years by swe_baltic.4.b when Nyen is named the staple of the Russian trade: Crown fortress port on
+# the Neva estuary. Crown power from fontainebleau_hunting_lodge, maritime presence from scandinavian_fishing_privileges.
+swe_russian_staple_nyen = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.15
+	local_sailors_modifier = 0.15
+	local_maritime_presence = 0.1
+	local_merchant_capacity = 0.25
+}
+
+# Added for 50 years by swe_baltic.4.c when Reval is named the staple of the Russian trade: Hanseatic burgher
+# merchant network. Promotion from vanilla's studium_privileges, flat capacity from pomor_outpost.
+swe_russian_staple_reval = {
+	game_data = {
+		category = location
+	}
+	local_burghers_estate_power = 0.15
+	local_pop_promotion_speed_modifier = 0.1
+	local_merchant_capacity = 0.25
+	local_merchant_capacity_modifier = 0.15
 }
 
 # Added for 20 years by swe_norrland.1 to Sweden's locations in Hälsingland and Ångermanland when the Crown leaves
@@ -979,7 +1004,7 @@ swe_war_booty_library = {
 }
 
 # Added to narva for 30 years by swe_baltic.6 when the Julfa merchants get their hostel and warehouse there (1687).
-# The values of swe_russian_staple, another trade the Crown drew to its own port.
+# The values of the Russian staple modifiers, another trade the Crown drew to its own port.
 swe_julfa_factory = {
 	game_data = {
 		category = location
@@ -1146,7 +1171,7 @@ swe_dvina_closed = {
 
 # Added for 20 years by swe_russia.3 to whichever of Narva, Nyen and Reval we own when the Dvina is closed: the
 # cargo that sailed from the White Sea comes to the Baltic instead. The merchant capacity swe_dvina_closed takes
-# from Arkhangelsk. Stacks with swe_russian_transit and swe_russian_staple.
+# from Arkhangelsk. Stacks with swe_russian_transit and swe_russian_staple_narva.
 swe_white_sea_cargo = {
 	game_data = {
 		category = location
@@ -1176,27 +1201,6 @@ swe_carlsburg = {
 	harbor_suitability = 0.2
 	local_migration_attraction = 0.25
 	local_crown_estate_power = -0.25
-}
-
-# Added for 20 years by swe_germany.2 to our locations in the sees of Würzburg and Bamberg, except Königshofen, when
-# they are granted as a duchy held of our crown (Bernhard of Saxe-Weimar, June 1633): a lord who takes the taxes
-# through his own men. The donations of 1633 lasted only as long as the armies that held them.
-swe_franconian_duchy = {
-	game_data = {
-		category = location
-	}
-	local_nobles_estate_power = 0.25
-	local_crown_estate_power = -0.25
-}
-
-# Added for 20 years by swe_germany.2 to the same locations, Königshofen included, when our own officials govern
-# them, as under Gustav II Adolf's mandate of 26 October 1631: an occupation government. Crown power from vanilla's
-# ath_a_permanent_capital.
-swe_franconian_government = {
-	game_data = {
-		category = location
-	}
-	local_crown_estate_power = 0.25
 }
 
 # Added for 50 years by swe_norway.3 to Sweden's locations in Norway when the Crown leaves the kingdom its own law

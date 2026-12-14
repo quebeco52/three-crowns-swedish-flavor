@@ -3,7 +3,7 @@
 # Events for Dalarna. Sweden owns all of it from 1337 except Idre.
 
 # Klockupproret, the bell revolt of 1531-33, over the bell tax voted at Örebro and Uppsala in 1531 (sv.wiki
-# Klockupproret; en.wiki Dalecarlian rebellions). Fires when Sweden has a loan (num_loans > 0); vanilla's
+# Klockupproret; en.wiki Dalecarlian rebellions). Fires when Sweden faces debt, war or a tight treasury; vanilla's
 # flavor_swe.4 covers the Reformation side.
 swe_dalarna.1 = {
 	type = country_event
@@ -24,7 +24,11 @@ swe_dalarna.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		religion.group = religion_group:christian
-		num_loans > 0
+		OR = {
+			num_loans > 0
+			at_war = yes
+			gold < 100
+		}
 		owns = location:falun
 		owns = location:leksand
 		owns = location:stora_tuna
@@ -70,6 +74,13 @@ swe_dalarna.1 = {
 		}
 
 		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+		}
 		custom_tooltip = {
 			text = swe_dalarna.1.b_tt
 			every_owned_location = {

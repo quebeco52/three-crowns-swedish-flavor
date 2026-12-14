@@ -49,6 +49,16 @@ swe_vasa.2 = {
 	historical_info = swe_vasa.2.historical_info
 
 	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital ?= {
+			OR = {
+				region = region:scandinavian_region
+				region = region:baltic_region
+				region = region:north_german_region
+			}
+		}
+	}
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
@@ -157,15 +167,16 @@ swe_vasa.2 = {
 			}
 			custom_tooltip = swe_vasa.2.a.union_tt
 		}
-		add_stability = stability_mild_penalty
+		add_stability = stability_severe_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		# Under Konungabalken the election is lawful; without it the new king is a usurper
+		# Under Konungabalken the election is lawful, softening the dynastic shock; without it the new king is a usurper
 		if = {
 			limit = { has_estate_privilege = estate_privilege:swe_konungabalken }
+			add_legitimacy = legitimacy_weak_penalty
 			custom_tooltip = swe_vasa.2.a.lawful_tt
 		}
 		else = {
-			add_legitimacy = legitimacy_mild_penalty
+			add_legitimacy = legitimacy_severe_penalty
 		}
 	}
 
@@ -182,7 +193,10 @@ swe_vasa.2 = {
 			base = 10
 		}
 
-		add_legitimacy = legitimacy_mild_bonus
+		add_legitimacy = legitimacy_severe_bonus
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 	}
 }

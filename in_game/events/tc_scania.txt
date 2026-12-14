@@ -1,8 +1,8 @@
 ﻿namespace = swe_scania
 
 # Försvenskningen. After Roskilde (1658) Sweden first promised Skåneland its own law, then from the 1680s brought in
-# Swedish law, church books and priests trained at Lund University (1666). Fires whenever Sweden holds all of
-# Skåneland while Danish culture remains, not from 1658, since in 1337 Skåneland is already a Swedish fiefdom.
+# Swedish law, church books and priests trained at Lund University (1666). Gated from 1437 so annexing the starting
+# fiefdom SKE in the 1350s does not fire a post-conquest integration crisis in the 14th century.
 swe_scania.1 = {
 	type = country_event
 	title = swe_scania.1.title
@@ -31,13 +31,14 @@ swe_scania.1 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1337.1.1
+		from = 1437.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_scania_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		current_date >= 1437.1.1
 		own_entire_area = area:skaneland_area
 		area:skaneland_area = {
 			any_location_in_area = { dominant_culture ?= culture:danish }
@@ -112,13 +113,14 @@ swe_scania.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1337.1.1
+		from = 1437.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_scania_6
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		current_date >= 1437.1.1
 		owns = location:malmo
 		location:malmo = { dominant_culture ?= culture:danish }
 		c:DAN ?= {
@@ -155,9 +157,18 @@ swe_scania.6 = {
 		location:malmo = {
 			add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
 		}
-		custom_tooltip = {
-			text = swe_scania.6.a_tt
-			swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+		if = {
+			limit = { location:malmo = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_scania.6.a_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_scania.6.a_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+			}
 		}
 	}
 
@@ -170,9 +181,18 @@ swe_scania.6 = {
 		location:malmo = {
 			add_location_modifier = { modifier = swe_malmo_mercy years = 10 }
 		}
-		custom_tooltip = {
-			text = swe_scania.6.b_tt
-			swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:malmo = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_scania.6.b_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_scania.6.b_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }

@@ -271,7 +271,7 @@ tc_on_new_ruler_regalia = {
 	}
 
 	events = {
-		delay = { days = { 30 60 } }
+		delay = { days = { 80 120 } }
 		swe_stockholm.6
 	}
 }
@@ -320,9 +320,9 @@ tc_on_ruler_death_funeral = {
 	}
 }
 
-# Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1)
-# or Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2). Mirrors vanilla's
-# on_milanese_library_occupied and war_of_religions.18.
+# Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1),
+# Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2), or Würzburg for the
+# Franconian sees (swe_germany.2). Mirrors vanilla's on_milanese_library_occupied and war_of_religions.18.
 # root = country (occupier), scope:target = occupied location.
 tc_on_location_spoils = {
 	trigger = {
@@ -335,6 +335,7 @@ tc_on_location_spoils = {
 	events = {
 		swe_spoils.1
 		swe_spoils.2
+		swe_germany.2
 	}
 }
 

@@ -106,6 +106,7 @@ swe_ostergotland.2 = {
 		}
 	}
 	outcome = neutral
+	major = yes
 	historical_info = swe_ostergotland.2.historical_info
 
 	fire_only_once = yes

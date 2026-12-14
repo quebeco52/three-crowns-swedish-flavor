@@ -85,11 +85,11 @@ swe_council_regent_trigger = {
 	owner ?= { has_primary_or_accepted_culture = prev.culture }
 }
 
-# Catholic seats whose libraries Swedish armies sent home: Riga (1621), Frauenburg (1626; Braunsberg has no location),
-# Würzburg and Mainz (1631), Olomouc (1642-50) and Prague (1648) (swe_spoils.1)
+# Catholic seats whose libraries Swedish armies sent home: Frauenburg (1626; Braunsberg has no location),
+# Würzburg and Mainz (1631), Olomouc (1642-50) and Prague (1648) (swe_spoils.1). Riga is omitted so an early
+# Livonian war does not consume the event before the Prussian and German campaigns.
 swe_spoils_library_trigger = {
 	OR = {
-		this = location:riga
 		this = location:frombork
 		this = location:wurzburg
 		this = location:mainz

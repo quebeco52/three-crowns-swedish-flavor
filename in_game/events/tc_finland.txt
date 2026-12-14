@@ -8,7 +8,7 @@ swe_finland.1 = {
 	type = country_event
 	title = swe_finland.1.title
 	desc = swe_finland.1.desc
-	outcome = neutral
+	outcome = positive
 	historical_info = swe_finland.1.historical_info
 
 	fire_only_once = yes

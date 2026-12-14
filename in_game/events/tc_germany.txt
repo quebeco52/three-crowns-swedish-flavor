@@ -36,7 +36,7 @@ swe_germany.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_germany_1
 	}
 
 	trigger = {
@@ -96,122 +96,102 @@ swe_germany.1 = {
 
 # The Franconian sees. Gustav II Adolf's army stormed the Marienberg above Würzburg in October 1631. In June 1633, after
 # the army mutinied for its arrears, Oxenstierna granted Bernhard of Saxe-Weimar the sees of Würzburg and Bamberg as the
-# Duchy of Franconia, a fief of the Swedish crown, lost after Nördlingen in 1634 (Roberts; NDB; ADB). NDB alone leaves
-# the fortresses out of the grant, so just Königshofen is held back here. The duchy is a modifier, not a vassal.
+# Duchy of Franconia, a fief of the Swedish crown, lost after Nördlingen in 1634 (Roberts; NDB; ADB). Fired during
+# wartime occupation by tc_on_location_spoils on on_siege_won / on_location_occupied, matching tc_spoils.
 swe_germany.2 = {
 	type = country_event
 	title = swe_germany.2.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { owns = location:bamberg }
-				desc = swe_germany.2.desc
-			}
-			triggered_desc = {
-				desc = swe_germany.2.desc_wurzburg
-			}
-		}
-	}
+	desc = swe_germany.2.desc
 	outcome = neutral
 	historical_info = swe_germany.2.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		owns = location:wurzburg
+		is_protestant = yes
+		exists = scope:target
+		scope:target = location:wurzburg
+		NOT = { owns = location:wurzburg }
+		scope:target.owner ?= { is_at_war_with = root }
 	}
 
 	illustration_tags = {
-		10 = regular
-		10 = interior
+		10 = armed
+		10 = exterior
 	}
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
+		scope:target ?= {
+			save_scope_as = swe_wurzburg
+			owner ?= { save_scope_as = swe_wurzburg_owner }
+		}
 	}
 
-	# The letter of donation, June 1633
+	# The letter of donation, June 1633: Bernhard of Saxe-Weimar and the officers' arrears
 	option = {
-		name = {
-			text = swe_germany.2.a
-			trigger = { owns = location:bamberg }
-		}
-		name = {
-			text = swe_germany.2.a_wurzburg
-			trigger = { NOT = { owns = location:bamberg } }
-		}
+		name = swe_germany.2.a
 		historical_option = yes
 		ai_chance = {
-			base = 60
+			base = 55
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		scope:swe_wurzburg ?= {
+			change_prosperity = prosperity_severe_penalty
+		}
+		scope:swe_wurzburg_owner ?= {
+			add_opinion = { target = root modifier = opinion_insulted }
+		}
+	}
+
+	# The king's own government, October 1631: direct occupation revenues for the Crown
+	option = {
+		name = swe_germany.2.b
+		ai_chance = {
+			base = 45
 		}
 
 		change_gold_effect = { scale = 4 }
-		custom_tooltip = {
-			text = swe_germany.2.a_tt
-			every_owned_location = {
-				limit = { swe_franconia_trigger = yes }
-				if = {
-					limit = { NOT = { has_location_modifier = swe_war_contributions } }
-					add_location_modifier = { modifier = swe_war_contributions years = 10 }
-				}
-				# The crown kept the fortress of Königshofen out of the duchy
-				if = {
-					limit = {
-						NOT = { this = location:konigshofen }
-						NOT = { has_location_modifier = swe_franconian_duchy }
-					}
-					add_location_modifier = { modifier = swe_franconian_duchy years = 20 }
-				}
-			}
-		}
-	}
-
-	# The king's own government, October 1631
-	option = {
-		name = {
-			text = swe_germany.2.b
-			trigger = { owns = location:bamberg }
-		}
-		name = {
-			text = swe_germany.2.b_wurzburg
-			trigger = { NOT = { owns = location:bamberg } }
-		}
-		ai_chance = {
-			base = 40
-		}
-
-		custom_tooltip = {
-			text = swe_germany.2.b_tt
-			every_owned_location = {
-				limit = {
-					swe_franconia_trigger = yes
-					NOT = { has_location_modifier = swe_franconian_government }
-				}
-				add_location_modifier = { modifier = swe_franconian_government years = 20 }
-			}
-		}
-		# The officers stay unpaid
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		# The officers stay unpaid for their arrears
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		scope:swe_wurzburg ?= {
+			change_prosperity = prosperity_weak_penalty
+		}
+		scope:swe_wurzburg_owner ?= {
+			add_opinion = { target = root modifier = opinion_displeased }
+		}
 	}
 }
 
 # The mouth of the Geeste. Having failed to take Bremen in 1666, Sweden tried to win the quarrel with trade: Henrik Horn
 # broke ground for Carlsburg in 1672, but the settlers didn't come, and Karl XI's economies had the works pulled down
-# from 1683 (Eichberg 1975; en.wiki Carlsburg, Weser). Needs Bremen outside our realm, since the town was built to take
-# its trade. The Swedish name sits on the carlsburg key, so it shows only once the town is founded.
+# from 1683 (Eichberg 1975; en.wiki Carlsburg, Weser). Also fires if Sweden owns Bremen, framed as an outer-Weser
+# outport. The Swedish name sits on the carlsburg key, so it shows only once the town is founded.
 swe_germany.3 = {
 	type = country_event
 	title = swe_germany.3.title
-	desc = swe_germany.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
+				}
+				desc = swe_germany.3.desc_bremen_owned
+			}
+			triggered_desc = {
+				desc = swe_germany.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_germany.3.historical_info
 
@@ -221,13 +201,12 @@ swe_germany.3 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_germany_3
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:gestenthorpe
-		NOT = { location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes } }
 	}
 
 	illustration_tags = {
@@ -256,13 +235,20 @@ swe_germany.3 = {
 		}
 	}
 
-	# The marsh, as Karl XI's economies left it from 1683
+	# The marsh, as Karl XI's economies left it from 1683: villages and existing Weser merchants left undisturbed
 	option = {
 		name = swe_germany.3.b
 		ai_chance = {
 			base = 40
 		}
 
-		custom_tooltip = swe_germany.3.b_tt
+		location:gestenthorpe = {
+			change_prosperity = prosperity_mild_bonus
+		}
+		custom_tooltip = {
+			text = swe_germany.3.b_tt
+			swe_pop_satisfaction_in = { location = location:gestenthorpe type = peasants value = pop_satisfaction_mild_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }

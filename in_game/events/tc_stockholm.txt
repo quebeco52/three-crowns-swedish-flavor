@@ -9,6 +9,7 @@ swe_stockholm.1 = {
 	title = swe_stockholm.1.title
 	desc = swe_stockholm.1.desc
 	outcome = negative
+	major = yes
 	historical_info = swe_stockholm.1.historical_info
 
 	fire_only_once = yes
@@ -89,9 +90,10 @@ swe_stockholm.1 = {
 	}
 }
 
-# Where the King Rests. Fired by tc_on_ruler_death_funeral one to two months after every royal death, so it follows
-# swe_stockholm.1 when the castle burns. From Gustav II Adolf in 1634 nearly every monarch was buried on Riddarholmen;
-# the first burial there from age_4_reformation starts swe_riddarholmskyrkan (earlier kings lie on Gråbrödraholmen).
+# Where the King Rests. Fired by tc_on_ruler_death_funeral one to two months after landmark royal deaths (first
+# medieval, first from age_4_reformation, first under Serafimerorden, wartime deaths, or once per 40 years), so it
+# follows swe_stockholm.1 when the castle burns. From Gustav II Adolf in 1634 nearly every monarch was buried on
+# Riddarholmen; the first burial there from age_4_reformation starts swe_riddarholmskyrkan (earlier kings lie on Gråbrödraholmen).
 swe_stockholm.2 = {
 	type = country_event
 	title = swe_stockholm.2.title
@@ -142,6 +144,24 @@ swe_stockholm.2 = {
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}
+		# Landmark royal funerals only: first medieval, first Age 4+, first under Serafimerorden,
+		# wartime royal death, or at most once every 40 years
+		OR = {
+			AND = {
+				NOT = { current_age_or_later = { age = age_4_reformation } }
+				NOT = { has_variable = swe_medieval_funeral_held }
+			}
+			AND = {
+				current_age_or_later = { age = age_4_reformation }
+				NOT = { has_variable = swe_age4_funeral_held }
+			}
+			AND = {
+				country_has_order = chivalric_order:swe_order_of_the_seraphim
+				NOT = { has_variable = swe_seraphim_funeral_held }
+			}
+			at_war = yes
+			NOT = { has_variable = swe_funeral_cd }
+		}
 	}
 
 	illustration_tags = {
@@ -158,6 +178,18 @@ swe_stockholm.2 = {
 			limit = { exists = scope:swe_dead_ruler }
 			set_variable = { name = swe_last_buried_ruler value = scope:swe_dead_ruler }
 		}
+		if = {
+			limit = { NOT = { current_age_or_later = { age = age_4_reformation } } }
+			set_variable = { name = swe_medieval_funeral_held value = yes }
+		}
+		else = {
+			set_variable = { name = swe_age4_funeral_held value = yes }
+		}
+		if = {
+			limit = { country_has_order = chivalric_order:swe_order_of_the_seraphim }
+			set_variable = { name = swe_seraphim_funeral_held value = yes }
+		}
+		set_variable = { name = swe_funeral_cd value = yes years = 40 }
 		# A second portrait after the dead monarch's, for the successor who decides
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}

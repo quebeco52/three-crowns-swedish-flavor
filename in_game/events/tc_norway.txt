@@ -20,7 +20,7 @@ swe_norway.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_norway_2
 	}
 
 	trigger = {

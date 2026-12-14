@@ -1,8 +1,9 @@
 ﻿# The Orthodox leave for Russia and settlers from Savolax take over their farms (swe_ingria.1), in each province
 # where Sweden holds Orthodox land. Amounts are per month; the exodus is sized like vanilla's flavor_fra.12 (the
-# Huguenots). Neither culture nor religion is filtered on the settlers: the game usually turns Savolax Swedish by the
-# mid-1500s, and it may still be Catholic if swe_ingria.1 fires soon after the Reformation. Peasants only, since
-# farmers left and farmers took over; otherwise the garrisons would leave too.
+# Huguenots) and uses scope:swe_exodus_dest saved in swe_ingria.1's immediate (Moscow if outside our realm, else
+# another Orthodox Russian/Ruthenian capital). Neither culture nor religion is filtered on the settlers: the game
+# usually turns Savolax Swedish by the mid-1500s, and it may still be Catholic if swe_ingria.1 fires soon after the
+# Reformation. Peasants only, since farmers left and farmers took over; otherwise the garrisons would leave too.
 swe_orthodox_exodus = {
 	if = {
 		limit = {
@@ -12,13 +13,11 @@ swe_orthodox_exodus = {
 			}
 		}
 		if = {
-			limit = {
-				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
-			}
+			limit = { exists = scope:swe_exodus_dest }
 			add_migration = {
 				owner = this
 				from = province_definition:$province$
-				to = location:moscow.province_definition
+				to = scope:swe_exodus_dest.province_definition
 				religion = religion:orthodox
 				type = pop_type:peasants
 				amount = 0.1

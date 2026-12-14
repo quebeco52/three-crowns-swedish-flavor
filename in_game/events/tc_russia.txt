@@ -321,7 +321,7 @@ swe_russia.3 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 1 # Mostly fired by tc_pulse_russia_3
 	}
 
 	trigger = {
@@ -413,9 +413,18 @@ swe_russia.3 = {
 				add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
 			}
 		}
-		custom_tooltip = {
-			text = swe_russia.3.b_tt
-			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
+		if = {
+			limit = { location:arkhangelsk = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_russia.3.b_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_russia.3.b_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
+			}
 		}
 	}
 
@@ -429,9 +438,18 @@ swe_russia.3 = {
 		location:arkhangelsk = {
 			add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
 		}
-		custom_tooltip = {
-			text = swe_russia.3.c_tt
-			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:arkhangelsk = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_russia.3.c_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_russia.3.c_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }

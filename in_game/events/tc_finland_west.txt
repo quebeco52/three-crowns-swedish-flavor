@@ -59,6 +59,11 @@ swe_finland_west.1 = {
 			base = 25
 		}
 
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		location:korsholm = {
+			change_prosperity = prosperity_mild_bonus
+		}
 		location:bjorneborg = {
 			add_location_modifier = { modifier = swe_kumo_castle_burden years = 20 }
 		}
@@ -486,10 +491,31 @@ swe_finland_west.6 = {
 				}
 			}
 		}
-		custom_tooltip = {
-			text = swe_finland_west.6.a_tt
-			swe_town_pop_satisfaction_in = { location = location:abo value = pop_satisfaction_mild_bonus }
-			swe_town_pop_satisfaction_in = { location = location:sjundea value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:abo = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_west.6.a_abo_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:abo value = pop_satisfaction_mild_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_west.6.a_abo_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:abo value = pop_satisfaction_mild_bonus }
+			}
+		}
+		if = {
+			limit = { location:sjundea = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_west.6.a_sjundea_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:sjundea value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_west.6.a_sjundea_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:sjundea value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 
@@ -567,9 +593,18 @@ swe_finland_west.7 = {
 			add_location_modifier = { modifier = swe_town_moved years = 50 }
 		}
 		# Burghers if Björneborg is urban, otherwise laborers
-		custom_tooltip = {
-			text = swe_finland_west.7.a_tt
-			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_penalty }
+		if = {
+			limit = { location:bjorneborg = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_west.7.a_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_west.7.a_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_penalty }
+			}
 		}
 	}
 
@@ -582,9 +617,18 @@ swe_finland_west.7 = {
 		location:bjorneborg = {
 			add_location_modifier = { modifier = swe_silted_harbour years = 20 }
 		}
-		custom_tooltip = {
-			text = swe_finland_west.7.b_tt
-			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:bjorneborg = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_west.7.b_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_west.7.b_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }

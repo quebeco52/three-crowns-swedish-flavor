@@ -64,3 +64,14 @@ swe_open_baltic_trade = {
 	diplomatic_reputation = 1
 	global_merchant_power = 0.05
 }
+
+# Added by swe_baltic.7.a for 50 years when Sweden claims dominion over the Baltic and closes it to foreign warships.
+# Scaled from vanilla's dan_dominium_maris_baltici, adding maritime presence for Baltic naval hegemony.
+swe_dominium_maris_baltici = {
+	game_data = {
+		category = country
+	}
+	naval_morale_modifier = 0.1
+	global_maritime_presence_modifier = 0.1
+	selling_efficiency = tiny_selling_efficiency_bonus
+}

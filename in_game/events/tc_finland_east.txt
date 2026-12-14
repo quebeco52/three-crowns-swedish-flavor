@@ -417,9 +417,18 @@ swe_finland_east.6 = {
 		location:kajana = {
 			change_prosperity = prosperity_severe_penalty
 		}
-		custom_tooltip = {
-			text = swe_finland_east.6.a_tt
-			swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+		if = {
+			limit = { location:kajana = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_east.6.a_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_east.6.a_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+			}
 		}
 	}
 
@@ -432,9 +441,18 @@ swe_finland_east.6 = {
 		location:kajana = {
 			add_location_modifier = { modifier = swe_kajana_border_trade years = 10 }
 		}
-		custom_tooltip = {
-			text = swe_finland_east.6.b_tt
-			swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+		if = {
+			limit = { location:kajana = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_finland_east.6.b_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_finland_east.6.b_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+			}
 		}
 	}
 }
