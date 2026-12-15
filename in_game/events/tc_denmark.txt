@@ -156,6 +156,18 @@ swe_denmark.2 = {
 				has_or_had_tag = DAN
 			}
 			save_scope_as = swe_danish_crown
+			# Second portrait for the Danish subject's ruler/regent when distinct from our own
+			ruler_or_regent ?= {
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+					save_scope_as = swe_danish_ruler
+				}
+			}
 		}
 	}
 

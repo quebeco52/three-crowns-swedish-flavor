@@ -5,14 +5,14 @@
 
  swe_landslag_decision.title: "The Law of the Land"
  swe_landslag_decision.desc: "Every province of the realm keeps its own law. A man of Uppland and a man of Västergötland may be judged differently for the same crime, and the lawmen of each province guard their old customs closely. Gathering the provincial laws into one uniform code would let the Crown's judges apply it everywhere, though the lords and lawmen would resent losing their old ways. We could instead enact the code with the provincial tings' exemptions left standing, easing the change for both [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] at the cost of silver, prestige and a looser hold from the centre."
- swe_landslag_decision.desc.entry: "One law code could replace the laws of the provinces."
+ swe_landslag_decision.desc.entry: "Replace the provincial laws with one code for the whole realm."
  swe_landslag_decision.historical_info: "Around 1350 King Magnus Eriksson issued a law code for the whole kingdom, built mainly on the provincial laws of Uppland and Östergötland. Magnus Erikssons landslag set out the election of the king, the rights of the peasants and the duties of the Crown in a single code, though some provinces went on using their old laws for decades. A revised version, Kristoffers landslag, followed in 1442 and stayed in force until the new law code of 1734 took effect in 1736."
  swe_landslag_decision.a: "Gather the laws into one code."
  swe_landslag_decision.b: "Enact the code with the provincial tings' exemptions."
 
  swe_rikes_lag_decision.title: "The Law of the Realm"
  swe_rikes_lag_decision.desc: "The old law of the land was written for a realm of farmers. It says nothing of mines, ships or bills of exchange, and the towns still follow a separate law of their own. Our law commission has worked for years on a new code for town and countryside alike, and the judges of the high court are ready to apply it. The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] are eager to see it passed."
- swe_rikes_lag_decision.desc.entry: "A new law code could replace the old law of the land and the town law."
+ swe_rikes_lag_decision.desc.entry: "Replace the medieval land and town laws with one code for the realm."
  swe_rikes_lag_decision.historical_info: "From 1686 a series of law commissions worked on a new code to replace the medieval national law and town law. The result, Sveriges rikes lag (the Law of the Realm of Sweden), was adopted by the Riksdag in 1734 and came into force in 1736. Its chapters on marriage, inheritance, land, building, trade, crime and procedure applied to town and countryside alike, and its structure survives in Swedish and Finnish law today."
  swe_rikes_lag_decision.a: "Pass the new code."
  swe_rikes_lag_decision.a_tt: "[ShowPolicyName('swe_landslag')] gains a bonus to [legislative_efficiency|e]."
@@ -21,7 +21,7 @@
 
  swe_arvforeningen_decision.title: "The Riksdag at Västerås"
  swe_arvforeningen_decision.desc: "Under [ShowEstatePrivilegeName('swe_konungabalken')] every new monarch must be elected, and the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] have always made the Crown pay for their votes. Calling the Riksdag to [ShowLocationName('vasteras')] to make the throne hereditary would let the crown pass by blood instead of by election. The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] are ready to back the Crown if we force the succession through over the council's anger, or we can confirm the nobility's charters alongside the succession to buy their consent at the price of silver and concessions."
- swe_arvforeningen_decision.desc.entry: "The Riksdag at Västerås could make the crown hereditary."
+ swe_arvforeningen_decision.desc.entry: "Call the Riksdag to Västerås and make the crown hereditary."
  swe_arvforeningen_decision.historical_info: "At the Riksdag of Västerås in January 1544, the estates accepted the Hereditary Union, which made the Swedish crown hereditary in the male line of Gustav Vasa's house. This ended the elective kingship of medieval Swedish law, and with it the council aristocracy's power to choose each new king and bargain with him. The same Riksdag declared Sweden an evangelical kingdom."
  swe_arvforeningen_decision.a: "Let the crown pass by blood."
  swe_arvforeningen_decision.b: "Confirm the estates' charter alongside the succession."
@@ -31,7 +31,7 @@
 
  swe_riddarhusordningen_decision.title: "The House of Nobility"
  swe_riddarhusordningen_decision.desc: "The [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] no longer elect the monarch, and many of the old families resent it. An ordinance for the nobility could give them something in return: a house of their own in [ShowLocationName('stockholm')], a fixed order of rank, and a register of every noble family. Building the House of Nobility beside Tre Kronor would give their estate a lasting seat in the capital, and in exchange bind the nobility more closely to the service of the Crown."
- swe_riddarhusordningen_decision.desc.entry: "An ordinance could give the nobility a house of its own."
+ swe_riddarhusordningen_decision.desc.entry: "Give the nobility a house and register of their own in Stockholm."
  swe_riddarhusordningen_decision.historical_info: "In 1626 Gustav II Adolf issued Riddarhusordningen, the House of Nobility Ordinance, largely the work of his chancellor Axel Oxenstierna. It organised the Swedish nobility as a body with its own assembly, the Riddarhuset, which formed the first estate of the Riksdag. Noble families were registered and divided into three classes: counts and barons, the descendants of members of the Council of the Realm, and all other nobles. Each family was represented by its head, and between 1641 and 1674 the nobility built Riddarhuset itself on Stadsholmen in Stockholm from their own funds, to designs by Simon de la Vallée, Justus Vingboons and Jean de la Vallée. The ordinance bound the nobility closely to service in the army and the administration, and the House of Nobility still exists today."
  swe_riddarhusordningen_decision.a: "Give the nobility its house."
 
@@ -46,7 +46,7 @@
  swe_goticism_desc: "The Goths who humbled Rome went out from our country, and the kings of the Goths were the forefathers of ours. Our scholars search the runestones, the burial mounds and the old laws for the proof, and we make sure the rest of Europe hears of it. Few foreigners believe it, but none of them can prove otherwise."
  swe_tryckfrihet_decision.title: "Freedom of the Press"
  swe_tryckfrihet_decision.desc: "The censor still reads every book and pamphlet before it is printed. In the Riksdag a growing party argues that the estates cannot govern well if no one may write about what they do. They propose to abolish the censor and to open the records of the government to everyone. The [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')], who would lose their say over what is printed, are strongly against it."
- swe_tryckfrihet_decision.desc.entry: "The Riksdag could abolish the censor."
+ swe_tryckfrihet_decision.desc.entry: "Abolish the censor and open the public records."
  swe_tryckfrihet_decision.historical_info: "In 1766 the Riksdag, led by the Caps party, passed Tryckfrihetsförordningen, the Freedom of the Press Act. It abolished censorship of everything except theological works and gave the public the right to read official documents, the principle of public access that Swedish law still follows. One of its main authors was Anders Chydenius, a priest from Österbotten who sat in the Riksdag for the clergy. Gustav III restricted the act after his coup in 1772, but it is regarded as the world's first law protecting the freedom of the press."
  swe_tryckfrihet_decision.a: "Abolish the censor."
 
@@ -69,7 +69,7 @@
 
  swe_regeringsform_decision.title: "The Instrument of Government"
  swe_regeringsform_decision.desc: "The realm has outgrown a government that follows the ruler from castle to camp. The chancellor proposes to set down in writing how it shall be ruled: five colleges sitting permanently in [ShowLocationName('stockholm')], for justice, war, the fleet, the chancery and the treasury, each led by one of the great officers of the realm. Letting the high [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] fill the colleges wins their backing, and under a $swe_council_regency$ the council will carry the instrument without spending our [political_influence|e]. Or we can place the colleges under the Crown's sole writ instead, strengthening the centre at heavier cost and against noble resentment."
- swe_regeringsform_decision.desc.entry: "Five colleges could govern the realm from the capital."
+ swe_regeringsform_decision.desc.entry: "Establish five permanent colleges to govern the realm from Stockholm."
  swe_regeringsform_decision.historical_info: "The Instrument of Government (regeringsform) of 1634, largely the work of Chancellor Axel Oxenstierna, was adopted by the Riksdag two years after Gustav II Adolf fell at Lützen, while his daughter Kristina was still a child. It organised the central government into five colleges, each headed by one of the great officers of state: Svea hovrätt under the High Steward, the War College under the Marshal, the Admiralty under the Admiral, the Chancery under the Chancellor and the Chamber College under the Treasurer. The colleges sat permanently in Stockholm, which became the fixed seat of government, and the provinces were divided into counties under governors. A Board of Trade (Kommerskollegium) followed in 1651. Kammarkollegiet and Kommerskollegium still exist as Swedish government agencies today."
  swe_regeringsform_decision.council_regency_tt: "Governed by a $swe_council_regency$."
  swe_regeringsform_decision.a: "Set the colleges to work."

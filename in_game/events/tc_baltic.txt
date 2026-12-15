@@ -45,6 +45,7 @@ swe_baltic.1 = {
 	}
 
 	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 	}
 
@@ -175,6 +176,7 @@ swe_baltic.2 = {
 	}
 
 	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 	}
 
@@ -369,13 +371,9 @@ swe_baltic.4 = {
 		swe_russia_shut_out_trigger = yes
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fur.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
 		set_variable = swe_russian_staple_chosen
 		# Picks Novgorod's owner outside our realm, otherwise Moscow's, for the event text
 		if = {
@@ -434,6 +432,9 @@ swe_baltic.4 = {
 		}
 		change_gold_effect = { scale = 1 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		hidden_effect = {
+			set_variable = swe_staple_is_narva
+		}
 	}
 
 	# Nyen: Crown fortress-port at the mouth of the Neva
@@ -471,6 +472,9 @@ swe_baltic.4 = {
 			}
 		}
 		add_prestige = prestige_weak_bonus
+		hidden_effect = {
+			set_variable = swe_staple_is_nyen
+		}
 	}
 
 	# Reval: established Hanseatic merchant guilds
@@ -508,6 +512,9 @@ swe_baltic.4 = {
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = {
+			set_variable = swe_staple_is_reval
+		}
 	}
 }
 
@@ -557,6 +564,7 @@ swe_baltic.5 = {
 	}
 
 	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 	}
 
@@ -656,6 +664,25 @@ swe_baltic.6 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_baltic.6.desc_kommerskollegium_staple
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_baltic.6.desc_staple
+			}
+			triggered_desc = {
 				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
 				desc = swe_baltic.6.desc_kommerskollegium
 			}
@@ -708,7 +735,21 @@ swe_baltic.6 = {
 			change_gold_effect = { scale = -2 }
 		}
 		location:narva = {
-			add_location_modifier = { modifier = swe_julfa_factory years = 30 }
+			if = {
+				limit = {
+					root = {
+						OR = {
+							has_variable = swe_staple_is_narva
+							location:narva = { has_location_modifier = swe_russian_staple_narva }
+						}
+					}
+				}
+				add_location_modifier = { modifier = swe_julfa_factory years = 40 }
+				change_prosperity = prosperity_weak_bonus
+			}
+			else = {
+				add_location_modifier = { modifier = swe_julfa_factory years = 30 }
+			}
 			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
 			if = {
 				limit = { swe_is_urban_trigger = yes }

@@ -44,7 +44,31 @@ swe_vasa.1 = {
 swe_vasa.2 = {
 	type = country_event
 	title = swe_vasa.2.title
-	desc = swe_vasa.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					union ?= {
+						NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
+					}
+				}
+				desc = swe_vasa.2.desc_union
+			}
+			triggered_desc = {
+				trigger = {
+					ruler ?= { NOT = { culture = culture:swedish } }
+				}
+				desc = swe_vasa.2.desc_foreign
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_konungabalken }
+				desc = swe_vasa.2.desc_konungabalken
+			}
+			triggered_desc = {
+				desc = swe_vasa.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_vasa.2.historical_info
 

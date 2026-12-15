@@ -123,9 +123,11 @@ tc_on_new_ruler_finland = {
 	}
 }
 
-# Town-founding events: fires the matching Swedish founding event early when Sweden upgrades one of
-# its historical town sites from rural_settlement to town/city, keeping dated pulses as rural fallbacks.
-# Per-location minimum date gates prevent anachronistic charters (and keep skene from locking out swe_gotaland.4).
+# Town-founding events: fires the matching Swedish charter event when Sweden upgrades one of its historical
+# town sites from rural_settlement to town/city. Six charters (Karlstad, Vasa, Sundsvall, Kristinestad,
+# Växjö, Torneå) are reactive-only here (guarded by fire_only_once = yes) and fire in any era; Helsingfors,
+# Östersund and Borås also keep dated pulses as rural fallbacks and keep their minimum date gates (keeping
+# skene from locking out swe_gotaland.4).
 # root = location, scope:old_rank = location_rank, scope:actor = country.
 tc_on_location_founded_town = {
 	trigger = {
@@ -157,45 +159,27 @@ tc_on_location_founded_town = {
 			}
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.1 } }
-					trigger_event_silently = { id = swe_towns.1 }
+					limit = { NOT = { dynamic_historical_event_fired = swe_finland_west.8 } }
+					trigger_event_silently = { id = swe_finland_west.8 }
 				}
 			}
 		}
 		else_if = {
-			limit = {
-				this = location:tingvalla
-				current_date >= 1537.1.1
-			}
+			limit = { this = location:tingvalla }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.2 } }
-					trigger_event_silently = { id = swe_towns.2 }
-				}
+				trigger_event_silently = { id = swe_svealand.8 }
 			}
 		}
 		else_if = {
-			limit = {
-				this = location:korsholm
-				current_date >= 1537.1.1
-			}
+			limit = { this = location:korsholm }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.3 } }
-					trigger_event_silently = { id = swe_towns.3 }
-				}
+				trigger_event_silently = { id = swe_finland_west.9 }
 			}
 		}
 		else_if = {
-			limit = {
-				this = location:selanger
-				current_date >= 1550.1.1
-			}
+			limit = { this = location:selanger }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.4 } }
-					trigger_event_silently = { id = swe_towns.4 }
-				}
+				trigger_event_silently = { id = swe_norrland.8 }
 			}
 		}
 		else_if = {
@@ -205,21 +189,15 @@ tc_on_location_founded_town = {
 			}
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.6 } }
-					trigger_event_silently = { id = swe_towns.6 }
+					limit = { NOT = { dynamic_historical_event_fired = swe_jamtland.3 } }
+					trigger_event_silently = { id = swe_jamtland.3 }
 				}
 			}
 		}
 		else_if = {
-			limit = {
-				this = location:koppo
-				current_date >= 1600.1.1
-			}
+			limit = { this = location:koppo }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.7 } }
-					trigger_event_silently = { id = swe_towns.7 }
-				}
+				trigger_event_silently = { id = swe_finland_west.10 }
 			}
 		}
 		else_if = {
@@ -228,35 +206,26 @@ tc_on_location_founded_town = {
 				# Do not fire before 1619.6.1 unless swe_gotaland.4 already fired, so early urbanization never locks it out
 				if = {
 					limit = {
-						NOT = { dynamic_historical_event_fired = swe_towns.8 }
+						NOT = { dynamic_historical_event_fired = swe_gotaland.20 }
 						OR = {
 							dynamic_historical_event_fired = swe_gotaland.4
 							current_date >= 1619.6.1
 						}
 					}
-					trigger_event_silently = { id = swe_towns.8 }
+					trigger_event_silently = { id = swe_gotaland.20 }
 				}
 			}
 		}
 		else_if = {
 			limit = { this = location:vaxjo }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.13 } }
-					trigger_event_silently = { id = swe_gotaland.13 }
-				}
+				trigger_event_silently = { id = swe_gotaland.13 }
 			}
 		}
 		else_if = {
-			limit = {
-				this = location:tornea
-				current_date >= 1550.1.1
-			}
+			limit = { this = location:tornea }
 			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_lappmark.7 } }
-					trigger_event_silently = { id = swe_lappmark.7 }
-				}
+				trigger_event_silently = { id = swe_lappmark.7 }
 			}
 		}
 	}

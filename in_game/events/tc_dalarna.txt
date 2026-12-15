@@ -120,6 +120,10 @@ swe_dalarna.2 = {
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_copper.dds"
 
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
 	option = {
 		name = swe_dalarna.2.a
 		historical_option = yes

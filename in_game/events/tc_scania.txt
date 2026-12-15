@@ -237,7 +237,38 @@ swe_scania.8 = {
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
-		c:SKE ?= { save_scope_as = swe_scania }
+		c:SKE ?= {
+			save_scope_as = swe_scania
+			# Second portrait for Skåne's ruler/regent when distinct (fiefdoms share our ruler), else a Scanian lord or prelate
+			if = {
+				limit = {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+				ruler_or_regent ?= { save_scope_as = swe_scania_ruler }
+			}
+			else = {
+				random_character = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+						OR = {
+							has_estate = estate_type:clergy_estate
+							has_estate = estate_type:nobles_estate
+						}
+					}
+					save_scope_as = swe_scania_ruler
+				}
+			}
+		}
 	}
 
 	# Confirm the liberties they held under the Danish kings, as at Helsingborg in 1340

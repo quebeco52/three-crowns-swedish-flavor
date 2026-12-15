@@ -33,14 +33,7 @@ swe_prussia.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_wheat.dds"
 
 	option = {
 		name = swe_prussia.1.a

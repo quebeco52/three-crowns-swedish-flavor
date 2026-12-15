@@ -27,7 +27,7 @@ swe_bergslagen_iron = {
 	local_iron_output_modifier = 0.1
 }
 
-# Added by swe_towns.6 for 20 years. Migration from vanilla's available_free_land; max control penalty from
+# Added by swe_jamtland.3 for 20 years. Migration from vanilla's available_free_land; max control penalty from
 # cnc_refused_to_pay_taxes (scaled down) for the twenty-year tax and guild exemption.
 swe_ostersund_freedoms = {
 	game_data = {
@@ -83,7 +83,7 @@ swe_lutheran_parishes = {
 }
 
 # The royal game park on Öland: the Crown kept the island's game and forests, and the deer grazed the peasants'
-# fields. Added to oland by swe_oland_djurgard_decision, removed by swe_oland.1. Based on vanilla's
+# fields. Added to oland by swe_gotaland.18, removed by swe_gotaland.19. Based on vanilla's
 # fontainebleau_hunting_lodge, with the migration reversed. The horses are the royal stud at Ottenby.
 swe_olands_djurgard = {
 	game_data = {
@@ -735,7 +735,7 @@ swe_oxen_trade = {
 }
 
 # Added to skene and bogesund for 70 years by swe_gotaland.4 when the peddlers may trade, removed from skene and
-# bogesund by swe_towns.8. Merchant capacity from vanilla's pomor_outpost, a post of peasant traders.
+# bogesund by swe_gotaland.20. Merchant capacity from vanilla's pomor_outpost, a post of peasant traders.
 swe_knallar = {
 	game_data = {
 		category = location
@@ -750,26 +750,6 @@ swe_town_monopoly_enforced = {
 	}
 	local_unrest = 0.1
 	local_burghers_estate_power = 0.1
-}
-
-# Added to enkoping for 15 years by swe_svealand.1 when the ice trade is banned: the town's old rights confirmed.
-# Crown power from vanilla's fontainebleau_hunting_lodge.
-swe_enkoping_ice_ban = {
-	game_data = {
-		category = location
-	}
-	local_crown_estate_power = 0.1
-	local_burghers_estate_power = 0.1
-}
-
-# Added to enkoping for 50 years by swe_svealand.1 when the market stays on the ice. Merchant power from vanilla's
-# market_village, capacity from pomor_outpost.
-swe_enkoping_ice_market = {
-	game_data = {
-		category = location
-	}
-	local_merchant_power = 0.1
-	local_merchant_capacity = 0.25
 }
 
 # Added to sodertalje for 25 years by swe_svealand.2 when the men dig through. Harbour from vanilla's
@@ -1090,7 +1070,7 @@ swe_forfeited_estates = {
 	local_crown_estate_power = 0.1
 }
 
-# Added to skene for 20 years by swe_towns.8 when Borås is founded, in place of swe_knallar there, along with a
+# Added to skene for 20 years by swe_gotaland.20 when Borås is founded, in place of swe_knallar there, along with a
 # market (swe_grant_market): the start a new town gets, not its charter. Promotion speed from vanilla's
 # studium_privileges, so the new town grows its own burghers.
 swe_boras_privileges = {
@@ -1117,24 +1097,6 @@ swe_vaxjo_bailiff = {
 		category = location
 	}
 	local_crown_estate_power = 0.25
-}
-
-# Added to trollaborg for 20 years by swe_gotaland.14 when Värnamo's fair is forbidden (1473).
-swe_fair_forbidden = {
-	game_data = {
-		category = location
-	}
-	local_unrest = 0.1
-}
-
-# Added to kalmar for 20 years by swe_gotaland.15 when trade at Pata is forbidden (1527). Trades per burgher from
-# vanilla's market_charter. Kalmar is a town, so its burghers use it.
-swe_kalmar_staple = {
-	game_data = {
-		category = location
-	}
-	local_burghers_estate_power = 0.1
-	local_trades_per_burgher = 0.25
 }
 
 # Added permanently to jonkoping by swe_gotaland.16 when Per Brahe is given Visingsborg (1561-69); removed when
@@ -1237,16 +1199,6 @@ swe_riga_licent_rural = {
 	}
 	local_crown_estate_power = 0.25
 	local_merchant_capacity = -0.25
-}
-
-# Added to bogesund for 20 years by swe_towns.5.a when the Crown grants the new name and restores its cattle trade.
-# Livestock output scaled from vanilla's fulani_cattle_rearing_pen; merchant capacity from pomor_outpost.
-swe_ulricehamn_cattle_rights = {
-	game_data = {
-		category = location
-	}
-	local_livestock_output_modifier = 0.15
-	local_merchant_capacity = 0.25
 }
 
 # Added for 20 years by swe_finland.1.b to Sweden's locations in Finland when Finland is refused a seat at Mora.

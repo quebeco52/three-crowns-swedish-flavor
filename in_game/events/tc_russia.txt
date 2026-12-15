@@ -78,6 +78,55 @@ swe_russia.1 = {
 		location:moscow = {
 			province = { save_scope_as = swe_moscow_province }
 		}
+		# Second portrait: Moscow's subject ruler if distinct from ours, else Russia or Muscovy's ruler if still extant
+		if = {
+			limit = {
+				exists = scope:swe_moscow_holder
+				scope:swe_moscow_holder = {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			scope:swe_moscow_holder = {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
+		}
+		else_if = {
+			limit = {
+				country_exists = c:RUS
+				c:RUS ?= {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			c:RUS ?= {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
+		}
+		else_if = {
+			limit = {
+				country_exists = c:MOS
+				c:MOS ?= {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			c:MOS ?= {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
+		}
 	}
 
 	# The treasury to Stockholm, as from Prague in 1648. Vanilla's looting of a conquered capital
@@ -304,25 +353,54 @@ swe_russia.2 = {
 	}
 }
 
-# The Dvina mouth. Archangel (1584) became Russia's gate to western Europe, and Sweden wanted that trade through its own
-# ports (en.wiki Treaty of Teusina; Nyström 1937). In 1701 seven ships under Carl Henrik von Löwe sailed to destroy the
-# port, but two ran aground under the new fort of Novodvinsk (de.wiki Angriff auf Archangelsk). Option b's licent at
-# Archangel is our inference from the Baltic licent, not history.
+# The Dvina mouth: fired by swe_dvina_mouth_decision. Archangel (1584) became Russia's gate to western Europe, and
+# Sweden wanted that trade through its own ports (en.wiki Treaty of Teusina; Nyström 1937). In 1701 seven ships under
+# Carl Henrik von Löwe sailed to destroy the port, but two ran aground under the new fort of Novodvinsk (de.wiki Angriff
+# auf Archangelsk). Option b's licent at Archangel is our inference from the Baltic licent, not history.
 swe_russia.3 = {
 	type = country_event
 	title = swe_russia.3.title
-	desc = swe_russia.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					owns = location:narva
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_russia.3.desc_staple_narva
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:neva
+					OR = {
+						has_variable = swe_staple_is_nyen
+						location:neva = { has_location_modifier = swe_russian_staple_nyen }
+					}
+				}
+				desc = swe_russia.3.desc_staple_nyen
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:tallinn
+					OR = {
+						has_variable = swe_staple_is_reval
+						location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+					}
+				}
+				desc = swe_russia.3.desc_staple_reval
+			}
+			triggered_desc = {
+				desc = swe_russia.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_russia.3.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_russia_3
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
@@ -353,13 +431,10 @@ swe_russia.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fur.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		set_variable = swe_dvina_mouth_settled
 		# The same "Russia" as swe_baltic.4
 		if = {
 			limit = {
@@ -392,6 +467,43 @@ swe_russia.3 = {
 					NOT = { has_location_modifier = swe_white_sea_cargo }
 				}
 				add_location_modifier = { modifier = swe_white_sea_cargo years = 20 }
+			}
+		}
+		# Follow-through to the Russian staple chosen in swe_baltic.4 if we still own it
+		if = {
+			limit = {
+				owns = location:narva
+				OR = {
+					has_variable = swe_staple_is_narva
+					location:narva = { has_location_modifier = swe_russian_staple_narva }
+				}
+			}
+			location:narva = {
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		else_if = {
+			limit = {
+				owns = location:neva
+				OR = {
+					has_variable = swe_staple_is_nyen
+					location:neva = { has_location_modifier = swe_russian_staple_nyen }
+				}
+			}
+			location:neva = {
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		else_if = {
+			limit = {
+				owns = location:tallinn
+				OR = {
+					has_variable = swe_staple_is_reval
+					location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+				}
+			}
+			location:tallinn = {
+				change_prosperity = prosperity_weak_bonus
 			}
 		}
 	}

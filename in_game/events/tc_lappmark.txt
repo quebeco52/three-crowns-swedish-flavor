@@ -483,7 +483,14 @@ swe_lappmark.6 = {
 		}
 	}
 
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_silver.dds"
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
 
 	option = {
 		name = {
@@ -617,37 +624,20 @@ swe_lappmark.6 = {
 
 # A town for Torneå: the charter of 12 May 1621 moved it from the Crown's choice of Seittenkari to Suensaari, with
 # the largest trading district in the realm. Both islands fall inside the tornea location, which starts as Kven land.
+# Reactive-only via tc_on_location_founded_town when Torneå is founded as a town.
 swe_lappmark.7 = {
 	type = country_event
 	title = swe_lappmark.7.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					location:tornea = { swe_is_urban_trigger = yes }
-				}
-				desc = swe_lappmark.7.desc_urban
-			}
-			triggered_desc = {
-				desc = swe_lappmark.7.desc
-			}
-		}
-	}
+	desc = swe_lappmark.7.desc
 	outcome = neutral
 	historical_info = swe_lappmark.7.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1619.1.1
-		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_7
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:tornea
+		location:tornea = { swe_is_urban_trigger = yes }
 	}
 
 	illustration_tags = {
@@ -660,20 +650,7 @@ swe_lappmark.7 = {
 	}
 
 	option = {
-		name = {
-			text = swe_lappmark.7.a_urban
-			trigger = {
-				location:tornea = { swe_is_urban_trigger = yes }
-			}
-		}
-		name = {
-			text = swe_lappmark.7.a
-			trigger = {
-				NOT = {
-					location:tornea = { swe_is_urban_trigger = yes }
-				}
-			}
-		}
+		name = swe_lappmark.7.a
 		ai_chance = {
 			base = 25
 		}
@@ -683,38 +660,14 @@ swe_lappmark.7 = {
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_crown_town months = -1 }
 		}
-		if = {
-			limit = {
-				location:tornea = { swe_is_urban_trigger = yes }
-			}
-			custom_tooltip = {
-				text = swe_lappmark.7.a_urban_tt
-				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_penalty }
-			}
-		}
-		else = {
-			custom_tooltip = {
-				text = swe_lappmark.7.a_rural_tt
-				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_penalty }
-			}
+		custom_tooltip = {
+			text = swe_lappmark.7.a_tt
+			swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_penalty }
 		}
 	}
 
 	option = {
-		name = {
-			text = swe_lappmark.7.b_urban
-			trigger = {
-				location:tornea = { swe_is_urban_trigger = yes }
-			}
-		}
-		name = {
-			text = swe_lappmark.7.b
-			trigger = {
-				NOT = {
-					location:tornea = { swe_is_urban_trigger = yes }
-				}
-			}
-		}
+		name = swe_lappmark.7.b
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -725,20 +678,9 @@ swe_lappmark.7 = {
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
 		}
-		if = {
-			limit = {
-				location:tornea = { swe_is_urban_trigger = yes }
-			}
-			custom_tooltip = {
-				text = swe_lappmark.7.b_urban_tt
-				swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_bonus }
-			}
-		}
-		else = {
-			custom_tooltip = {
-				text = swe_lappmark.7.b_rural_tt
-				swe_pop_satisfaction_in = { location = location:tornea type = peasants value = pop_satisfaction_weak_bonus }
-			}
+		custom_tooltip = {
+			text = swe_lappmark.7.b_tt
+			swe_pop_satisfaction_in = { location = location:tornea type = burghers value = pop_satisfaction_weak_bonus }
 		}
 	}
 }

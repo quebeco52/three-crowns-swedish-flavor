@@ -35,6 +35,7 @@ swe_finland.1 = {
 	}
 
 	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
 		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
 	}
 

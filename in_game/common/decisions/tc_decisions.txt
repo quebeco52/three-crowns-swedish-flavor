@@ -628,55 +628,6 @@ swe_svenska_radman_decision = {
 	}
 }
 
-# Ölands djurgård: on 7 April 1569 Johan III made all of Öland a royal deer park. Needs 25% Crown power.
-# Only swe_oland.1 can end it.
-swe_oland_djurgard_decision = {
-	decision_category = country_specific_decisions
-	historical_info = swe_oland_djurgard_decision.historical_info
-	only_once = yes
-
-	potential = {
-		has_or_had_tag = SWE
-		government_type = government_type:monarchy
-		current_age_or_later = { age = age_4_reformation }
-		owns = location:oland
-	}
-
-	allow = {
-		has_ruler = yes
-		has_regent = no
-		controls = location:oland
-		"estate_power(estate_type:crown_estate)" >= 0.25
-	}
-
-	ai_will_do = { value = 50 }
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
-	}
-
-	option = {
-		name = swe_oland_djurgard_decision.a
-		ai_chance = { value = 100 }
-		effect = {
-			location:oland = {
-				add_location_modifier = { modifier = swe_olands_djurgard months = -1 }
-			}
-			# swe_oland.1 waits until the park is 20 years old
-			set_variable = { name = swe_olands_djurgard_new years = 20 }
-			add_prestige = prestige_mild_bonus
-			# The nobility lost its hunting on the island too
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
-			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
-		}
-	}
-}
-
 # Stockholms slott: Tessin's palace on the site of Tre Kronor. Opens with the age of absolutism whether or
 # not the castle has burned (swe_stockholm.1), as Tessin was already rebuilding its north wing when it
 # burned. Rank and political influence as in vanilla's construct_a_grand_palace_decision, without its
@@ -1120,6 +1071,73 @@ swe_russian_staple_decision = {
 		effect = {
 			set_variable = swe_russian_staple_chosen
 			trigger_event_non_silently = { id = swe_baltic.4 }
+		}
+	}
+}
+
+# The Dvina mouth: once Russia is shut out of the Baltic and Sweden holds Archangel, decide whether to
+# close the White Sea outlet, levy a royal licent, or leave the convoys untolled. Fires swe_russia.3 via
+# decision so the prerequisite is visible alongside the Russian staple.
+swe_dvina_mouth_decision = {
+	decision_category = economy_decisions
+	historical_info = swe_dvina_mouth_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_variable = swe_dvina_mouth_settled }
+		OR = {
+			owns = location:arkhangelsk
+			AND = {
+				has_variable = swe_russian_staple_chosen
+				swe_russia_shut_out_trigger = yes
+			}
+		}
+	}
+
+	allow = {
+		owns = location:arkhangelsk
+		OR = {
+			owns = location:narva
+			owns = location:neva
+			owns = location:tallinn
+		}
+		swe_russia_shut_out_trigger = yes
+		custom_tooltip = {
+			text = swe_russia.3.peace_tt
+			trigger_if = {
+				limit = {
+					location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:novgorod.owner ?= { NOT = { is_at_war_with = root } }
+			}
+			trigger_if = {
+				limit = {
+					location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				}
+				location:moscow.owner ?= { NOT = { is_at_war_with = root } }
+			}
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = swe_dvina_mouth_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_dvina_mouth_settled
+			trigger_event_non_silently = { id = swe_russia.3 }
 		}
 	}
 }

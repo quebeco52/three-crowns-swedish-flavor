@@ -25,6 +25,25 @@ swe_eriksgata.1 = {
 				desc = swe_eriksgata.1.desc_blocked
 			}
 			triggered_desc = {
+				trigger = {
+					has_policy = swe_landslag
+					any_owned_location = {
+						area = area:finland_area
+						has_location_modifier = swe_finland_at_mora
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_landslag
+			}
+			triggered_desc = {
+				trigger = {
+					any_owned_location = {
+						area = area:finland_area
+						has_location_modifier = swe_finland_at_mora
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland
+			}
+			triggered_desc = {
 				trigger = { has_policy = swe_landslag }
 				desc = swe_eriksgata.1.desc_landslag
 			}
