@@ -42,12 +42,15 @@
  swe_karlskrona_varv_desc: "The Crown's main naval base and dockyards on Trossö and the islands off [ShowLocationName('bregne')], built with stone quays, dry docks and ropewalks to keep the battle fleet close to the southern Baltic."
 
  swe_karlskrona_decision.title: "$swe_karlskrona_varv$"
- swe_karlskrona_decision.desc: "Our fleet lies at Skeppsholmen in [ShowLocationName('stockholm')], a long sail from the fighting in the southern Baltic, and the winter ice can shut it in port. The islands off [ShowLocationName('bregne')] offer a deep, sheltered harbour that is easy to defend and stays open longer. Building the yards on bare rock will cost us gold, and [ShowLocationName('ronneby')] will lose its trade, its prosperity and many of its people to the new naval town."
+ swe_karlskrona_decision.desc: "Our fleet lies at Skeppsholmen in [ShowLocationName('stockholm')], a long sail from the fighting in the southern Baltic, and the winter ice can shut it in port. The islands off [ShowLocationName('bregne')] offer a deep, sheltered harbour that is easy to defend and stays open longer. Revoking the town rights of [ShowLocationName('ronneby')] would drive its merchants and craftsmen into the new naval town and cut the Crown's outlay, though [ShowLocationNameWithNoTooltip('ronneby')] would lose its trade and prosperity. We could instead build the yards from the treasury alone and leave [ShowLocationNameWithNoTooltip('ronneby')] intact, paying more in silver for a slower start."
  swe_karlskrona_decision.desc.entry: "A new naval base and dockyard could be built in Blekinge."
  swe_karlskrona_decision.historical_info: "During the Scanian War a Danish force took Kristianopel in Blekinge in September 1676, and Swedish troops retook it the next February and razed its walls. When the war ended in 1679, Sweden resolved on a new naval base, nearer the fighting in the southern Baltic, with a deep and defensible harbour and, it was hoped, longer ice-free periods than Skeppsholmen in Stockholm. The choice fell on the island of Trossö, then rocky hills and dense woods. Karl XI's privileges of 10 August 1680 gave the new town of Karlskrona the foreign trade of the district, Karlshamn excepted, and gave the burghers of Ronneby until 1682 to move, after which 'all sailing and dwelling there must cease'. They put it off to the last, until a fire in Ronneby and an offer of help with building stone houses in Karlskrona finally moved them. The base came to spread over about 30 islands."
- swe_karlskrona_decision.a: "Build the naval yards."
+ swe_karlskrona_decision.a: "Move Ronneby's trade and build the naval yards."
  swe_karlskrona_decision.a_urban_tt: "The burgher [pops|e] in [ShowLocationName('ronneby')] lose 10% [pop_satisfaction|e]."
  swe_karlskrona_decision.a_rural_tt: "The labourer [pops|e] in [ShowLocationName('ronneby')] lose 10% [pop_satisfaction|e]."
+ swe_karlskrona_decision.b: "Build the yards without breaking Ronneby."
+ swe_karlskrona_decision.b_urban_tt: "The burgher [pops|e] in [ShowLocationName('ronneby')] gain 5% [pop_satisfaction|e]."
+ swe_karlskrona_decision.b_rural_tt: "The labourer [pops|e] in [ShowLocationName('ronneby')] gain 5% [pop_satisfaction|e]."
 
  swe_scania.8.title: "The Scanian Homage"
  swe_scania.8.entry: "$swe_scania.8.title$"

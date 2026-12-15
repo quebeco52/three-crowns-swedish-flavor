@@ -278,7 +278,7 @@ INJECT:recruitment_law = {
 # back in the Quarter Reduction of 1655 and the Great Reduction from 1680, and from 1701 sold crown farms to
 # their tenants as freehold (Högman, "The Reduction"; prop. 1930:246; Carlsson in Scandia). A law of its own,
 # as swe_riddarhuset holds nobles_rights_laws. Vanilla's reduction events (flavor_swe.17, .18, .20) still fire
-# beside it. It starts with no policy; vanilla gives its country laws one in setup or by event.
+# beside it. tc_yearly_kronans_jord_init (tc_on_actions.txt) auto-adopts swe_kronogods when Age 4 opens.
 swe_kronans_jord_law = {
 	unique = yes
 	law_category = estates
@@ -296,6 +296,15 @@ swe_kronans_jord_law = {
 		country_modifier = {
 			global_crown_estate_power = 0.05
 			nobles_estate_target_satisfaction = -0.025
+		}
+		country_modifier = {
+			potential_trigger = {
+				custom_tooltip = {
+					text = swe_kammarkollegium_kronans_jord_bonus
+					has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+				}
+			}
+			tax_income_efficiency = 0.05
 		}
 		estate_preferences = {
 			crown_estate
@@ -352,6 +361,15 @@ swe_kronans_jord_law = {
 			global_nobles_estate_power = -0.15
 			global_crown_estate_power = 0.1
 			monthly_towards_centralization = societal_value_minor_monthly_move
+		}
+		country_modifier = {
+			potential_trigger = {
+				custom_tooltip = {
+					text = swe_kammarkollegium_kronans_jord_bonus
+					has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+				}
+			}
+			global_crown_estate_power = 0.05
 		}
 		estate_preferences = {
 			crown_estate

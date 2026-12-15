@@ -4,7 +4,7 @@
  STATIC_MODIFIER_NAME_swe_finnmark_settlers: "Settlers on the Arctic Coast"
  STATIC_MODIFIER_DESC_swe_finnmark_settlers: "The Crown offers land and years free of tax to any who will settle and fish on this coast."
  STATIC_MODIFIER_NAME_swe_norwegian_law: "Norwegian Law and Assembly"
- STATIC_MODIFIER_DESC_swe_norwegian_law: "Norway keeps its own law and its own assembly, and the Crown's bailiffs answer to the customs of the country."
+ STATIC_MODIFIER_DESC_swe_norwegian_law: "Norway keeps its own law and assembly, its free farmers answer to their own customs, and its coastal districts furnish seamen for the realm's ships."
 
  swe_norway.2.title: "The Arctic Coast"
  swe_norway.2.entry: "$swe_norway.2.title$"

@@ -1,6 +1,6 @@
 ﻿l_english:
  STATIC_MODIFIER_NAME_swe_lithuanian_rights: "The Lords' Own Law"
- STATIC_MODIFIER_DESC_swe_lithuanian_rights: "The lords here keep their own law, their courts, their offices and their faith, and govern their estates and the peasants on them under our crown, for as long as they keep faith with it."
+ STATIC_MODIFIER_DESC_swe_lithuanian_rights: "The lords here keep their own law, courts, offices and faith under our crown, mustering their banners for our wars for as long as they keep faith with it."
 
  swe_lithuania.1.title: "The Lithuanian Lords"
  swe_lithuania.1.entry: "$swe_lithuania.1.title$"

@@ -15,8 +15,12 @@ on_location_changed_rank = {
 	on_actions = { tc_on_location_founded_town }
 }
 
+on_new_age = {
+	on_actions = { tc_yearly_kronans_jord_init }
+}
+
 yearly_country_pulse = {
-	on_actions = { tc_yearly_country_pulse }
+	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init }
 }
 
 on_siege_won = {
@@ -44,6 +48,23 @@ tc_yearly_country_pulse = {
 			chance = 33
 			swe_gustav_vasa_sons = yes
 		}
+	}
+}
+
+# Auto-adopts swe_kronogods into swe_kronans_jord_law once the Age of Reformation begins,
+# so the law does not open empty. Runs on both on_new_age and yearly_country_pulse (for existing saves / change_age).
+tc_yearly_kronans_jord_init = {
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_variable = swe_kronans_jord_initialized }
+		NOT = { has_law = swe_kronans_jord_law }
+	}
+
+	effect = {
+		set_variable = swe_kronans_jord_initialized
+		add_policy = policy:swe_kronogods
 	}
 }
 

@@ -4,7 +4,7 @@
  STATIC_MODIFIER_NAME_swe_pomeranian_estates_protest: "The Estates in Protest"
  STATIC_MODIFIER_DESC_swe_pomeranian_estates_protest: "The Pomeranian nobles and towns have appealed against the Crown's coup in the courts, and local officials drag their feet at every royal order."
  STATIC_MODIFIER_NAME_swe_pomeranian_estates: "The Pomeranian Constitution"
- STATIC_MODIFIER_DESC_swe_pomeranian_estates: "The Pomeranian estates keep their old diet, courts and serf-worked manors under Swedish rule, governing themselves much as before."
+ STATIC_MODIFIER_DESC_swe_pomeranian_estates: "The Pomeranian estates keep their old diet, courts and manors under Swedish rule, while the Baltic towns guard their guild charters and shipping trade."
 
  swe_pomerania.1.title: "Serfdom in Pomerania"
  swe_pomerania.1.entry: "$swe_pomerania.1.title$"

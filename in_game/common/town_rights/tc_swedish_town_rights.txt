@@ -1,0 +1,81 @@
+﻿#########################################
+#   Swedish Historical Town Rights   ####
+#########################################
+
+# Uppstad: inland market town charter under the trade ordinances of 1614 and 1617.
+# Anchored on vanilla's royal_market_rights and borough_customals; barred from
+# direct overseas trade in favour of domestic market access and craft workshops.
+swe_uppstad_rights = {
+	kept_at_conquest = no
+
+	location_modifier = {
+		local_market_access = 0.10
+		local_production_efficiency = 0.025
+		local_pop_promotion_speed_modifier = 0.15
+		local_burghers_estate_power = -0.25
+		local_max_rgo_size_modifier = 0.20
+
+		local_merchant_capacity_modifier = -0.50
+		local_trades_per_burgher = -0.50
+		local_migration_attraction = -0.15
+	}
+
+	potential = {
+		has_or_had_tag = SWE
+	}
+
+	allow = {
+		scope:target = {
+			is_port = no
+			NOR = {
+				has_town_rights = town_rights_type:market_charter
+				has_town_rights = town_rights_type:royal_market_rights
+			}
+		}
+	}
+
+	color = hsv { 0.08 0.65 0.78 }
+}
+
+# Frihamn: free port charter on the 1775 Marstrand porto franco model.
+# Suspends ordinary Swedish town rights (swedish_city_rights) to create a cosmopolitan
+# duty-free enclave — a 1-2 port gamble drawing trade, institutions and foreign settlers
+# at the cost of Crown authority, local max control and clergy displeasure.
+swe_frihamn_rights = {
+	kept_at_conquest = no
+
+	location_modifier = {
+		local_trades_per_burgher = 1.50
+		local_merchant_capacity_modifier = 0.25
+		local_migration_attraction = 0.40
+		local_monthly_prosperity = 0.001
+		local_institution_growth_modifier = 0.25
+
+		local_pop_conversion_speed_modifier = -0.5
+		local_pop_assimilation_speed_modifier = -0.5
+		local_burghers_estate_power = 0.50
+		local_crown_estate_power = -0.50
+		local_max_control = -0.10
+		local_unrest = 0.025
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = -0.015
+	}
+
+	potential = {
+		has_or_had_tag = SWE
+	}
+
+	allow = {
+		scope:target = {
+			is_port = yes
+			NOR = {
+				has_town_rights = town_rights_type:swedish_city_rights
+				has_town_rights = town_rights_type:free_town_charter
+			}
+		}
+	}
+
+	color = hsv { 0.45 0.65 0.78 }
+}

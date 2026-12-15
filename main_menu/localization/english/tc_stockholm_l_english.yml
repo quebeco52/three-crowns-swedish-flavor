@@ -16,6 +16,7 @@
  swe_stockholm_palace_decision.desc.entry: "$swe_stockholm_palace$ could be built on the site of Tre Kronor."
  swe_stockholm_palace_decision.historical_info: "In the 1690s Nicodemus Tessin the Younger began turning Tre Kronor into a Baroque palace, starting with its north wing. After the fire of 1697 he designed a new palace instead: a great square block around a courtyard that reused the walls of his north wing. The Great Northern War halted the work from 1709 until 1727. Tessin died in 1728 and Carl Hårleman finished the palace, which Adolf Fredrik and Lovisa Ulrika moved into in 1754. Its formal name is Stockholms slott; most Swedes call it Kungliga slottet, the Royal Palace."
  swe_stockholm_palace_decision.a: "Build the palace."
+ swe_stockholm_palace_decision.kammarkollegium_tt: "[ShowBureaucracyTypeName('swe_kammarkollegium_bureaucracy')] audits the building accounts, cutting the construction cost by a quarter."
 
  swe_stockholm.1.title: "Tre Kronor Burns"
  swe_stockholm.1.entry: "$swe_stockholm.1.title$"
