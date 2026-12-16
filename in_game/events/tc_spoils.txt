@@ -133,6 +133,7 @@ swe_spoils.2 = {
 		NOT = { exists = work_of_art:swe_de_vries_bronzes }
 		exists = scope:target
 		NOT = { owns = scope:target }
+		scope:target.controller ?= root
 		scope:target.owner ?= { is_at_war_with = root }
 		OR = {
 			AND = {

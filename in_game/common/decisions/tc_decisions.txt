@@ -1510,8 +1510,9 @@ swe_uppsala_charter_decision = {
 		effect = {
 			if = {
 				limit = {
+					modifier:university_construction_blocked = no
 					NOT = {
-						location:uppsala = { has_building_with_at_least_one_level = university }
+						location:uppsala = { has_building = building_type:university }
 					}
 				}
 				location:uppsala = {

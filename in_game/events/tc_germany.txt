@@ -113,6 +113,7 @@ swe_germany.2 = {
 		exists = scope:target
 		scope:target = location:wurzburg
 		NOT = { owns = location:wurzburg }
+		scope:target.controller ?= root
 		scope:target.owner ?= { is_at_war_with = root }
 	}
 
