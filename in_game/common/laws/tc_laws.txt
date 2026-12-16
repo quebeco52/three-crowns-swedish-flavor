@@ -355,6 +355,33 @@ swe_kronans_jord_law = {
 					remove_location_modifier = swe_visingsborg_county
 				}
 			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_osterbotten_fiefs
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_osterbotten_fiefs
+					}
+					remove_location_modifier = swe_osterbotten_fiefs
+				}
+			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_baltic_privileges
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_baltic_privileges
+					}
+					remove_location_modifier = swe_baltic_privileges
+				}
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
 		}
 		country_modifier = {
 			nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty

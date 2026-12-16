@@ -29,7 +29,7 @@ swe_denmark.1 = {
 	}
 
 	illustration_tags = {
-		10 = regular
+		10 = armed
 		10 = exterior
 	}
 

@@ -6,6 +6,7 @@
  swe_prussia.1.ports_tt: "We own at least two of [ShowLocationName('fischhausen')], [ShowLocationName('memel')], [ShowLocationName('elblag')], [ShowLocationName('gdansk')] and [ShowLocationName('konigsberg')]."
  swe_prussia.1.a: "Toll the Prussian trade."
  swe_prussia.1.a.entry: "The Crown took a licent on the trade of the Prussian ports."
+ swe_prussia.1.a_kommerskollegium_tt: "[ShowBureaucracyTypeName('swe_kommerskollegium_bureaucracy')] administers the customs scales, raising the first yield of the licent."
  swe_prussia.1.a_tt: "[ShowLocationName('fischhausen')], [ShowLocationName('memel')], [ShowLocationName('elblag')], [ShowLocationName('gdansk')] and [ShowLocationName('konigsberg')], if we own them, gain [ShowModifier('swe_riga_licent')] as towns or [ShowModifier('swe_riga_licent_rural')] as rural harbours for 50 years, and the townsmen or labourers there lose 5% [pop_satisfaction|e]."
  swe_prussia.1.b: "Leave the ports to their councils."
  swe_prussia.1.b.entry: "The Prussian ports kept their councils and their freedoms."

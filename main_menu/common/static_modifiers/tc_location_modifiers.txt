@@ -350,7 +350,7 @@ swe_sami_fishing_waters = {
 	local_merchant_capacity = 0.25
 }
 
-# Added for 20 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops (or all our far-north
+# Added for 10 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops (or all our far-north
 # locations if none remain). The prosperity drain is smaller than vanilla's forced_back_to_work_modifier because it
 # lasts much longer.
 swe_reindeer_tax = {
@@ -386,13 +386,13 @@ swe_sami_schools = {
 	local_max_literacy = 5
 }
 
-# Added for 20 years by swe_lappmark.6 to Sweden's locations in Pite Lappmark: people fled to Norway and the coast.
-# Unrest from vanilla's forced_labor.
+# Added for 10 years by swe_lappmark.6 to Sweden's locations in Pite Lappmark: people fled to Norway and the coast.
+# Unrest scaled down from vanilla's forced_labor to stay clear of the 0.20 rebel floor on Sámi pops.
 swe_silver_road = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.2
+	local_unrest = 0.15
 	local_migration_attraction = -0.2
 }
 
@@ -454,6 +454,16 @@ swe_pirate_bailiff = {
 	local_unrest = 0.1
 }
 
+# Added to korsholm for 15 years by swe_finland_west.2.b when the Victual Brothers are paid to leave and the coast
+# is cleared. Maritime presence from vanilla's scandinavian_fishing_privileges; prosperity from christian_holy_site.
+swe_korsholm_trade_cleared = {
+	game_data = {
+		category = location
+	}
+	local_maritime_presence = 0.1
+	local_monthly_prosperity = 0.001
+}
+
 # Added for 15 years by swe_finland_west.3 to Sweden's locations in Satakunta after talks: the peasants swore never
 # to rise again. Rebel threshold from vanilla's cas_catalan_crackdown.
 swe_lempaala_pledge = {
@@ -466,13 +476,13 @@ swe_lempaala_pledge = {
 }
 
 # Added for 10 years by swe_finland_west.3 to Sweden's locations in Satakunta when the rising is crushed. Peasant
-# unrest from vanilla's fuero_general_town_rights.
+# unrest scaled down from vanilla's fuero_general_town_rights so it does not push healthy peasants below 0.20.
 swe_satakunta_bailiffs = {
 	game_data = {
 		category = location
 	}
 	local_crown_estate_power = 0.1
-	local_peasants_estate_unrest = 0.2
+	local_peasants_estate_unrest = 0.1
 }
 
 # Added for 20 years by swe_finland_west.4 to Sweden's locations in Österbotten when the nobles are kept out.
@@ -1279,4 +1289,60 @@ swe_olofsborg_fort = {
 	local_defensive = 0.15
 	local_hostile_attrition = 1
 	local_crown_estate_power = 0.1
+}
+
+# Added to korsholm for 30 years by swe_finland_west.9.a when the new town receives a royal customs charter as Vasa
+# or Mussor. Crown power from fontainebleau_hunting_lodge; trade terms from market_charter and pomor_outpost.
+swe_vasa_royal_customs = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.15
+	local_merchant_capacity = 0.25
+	local_market_access = 0.1
+}
+
+# Added to korsholm for 30 years by swe_finland_west.9.b when the new town keeps the old parish landing's open
+# coastal traffic. Sailors from scandinavian_fishing_privileges; control penalty from cnc_refused_to_pay_taxes.
+swe_korsholm_open_quays = {
+	game_data = {
+		category = location
+	}
+	local_migration_attraction = 0.15
+	local_sailors_modifier = 0.1
+	local_max_control = -0.05
+}
+
+# Added to koppo for 30 years by swe_finland_west.10.a when Kristinestad is laid out on its Renaissance grid plan.
+# Building efficiency from vanilla's nor_rebuilding_oslo; promotion from studium_privileges.
+swe_kristinestad_grid = {
+	game_data = {
+		category = location
+	}
+	local_build_buildings_efficiency = 0.15
+	local_pop_promotion_speed_modifier = 0.15
+}
+
+# Added to selanger for 30 years by swe_norrland.8.a when Sundsvall receives a royal town and craft charter.
+# Crown power from fontainebleau_hunting_lodge; promotion from studium_privileges.
+swe_sundsvall_charter = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.15
+	local_production_efficiency = 0.05
+	local_pop_promotion_speed_modifier = 0.15
+}
+
+# Added to selanger for 30 years by swe_norrland.8.b when Medelpad's parishes keep their open coastal market.
+# Prosperity (sorts ahead of local_max_control) scaled down from christian_holy_site; merchant capacity from
+# vanilla's pomor_outpost; control penalty from cnc_refused_to_pay_taxes.
+swe_medelpad_parish_trade = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_monthly_food_modifier = monthly_food_productivity_mild_bonus
+	local_merchant_capacity = 0.25
+	local_max_control = -0.05
 }

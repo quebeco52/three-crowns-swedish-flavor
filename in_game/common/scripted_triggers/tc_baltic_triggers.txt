@@ -39,21 +39,24 @@ swe_is_swedish_realm_trigger = {
 # "Russia", for the transit trade: whoever owns Novgorod or Moscow outside the Swedish realm (without pulling in a
 # non-Russian overlord's own ports). A port held by either country or one of its subjects.
 swe_russian_port_trigger = {
-	owner ?= {
-		OR = {
-			location:novgorod.owner ?= {
-				NOT = { swe_is_swedish_realm_trigger = yes }
-				OR = {
-					this = prev
-					this = prev.top_overlord_or_this
+	has_owner = yes
+	OR = {
+		AND = {
+			location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			trigger_if = {
+				limit = {
+					location:novgorod.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
 				}
+				is_owned_or_owned_by_subjects_or_below_of = location:novgorod.owner
 			}
-			location:moscow.owner ?= {
-				NOT = { swe_is_swedish_realm_trigger = yes }
-				OR = {
-					this = prev
-					this = prev.top_overlord_or_this
+		}
+		AND = {
+			location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			trigger_if = {
+				limit = {
+					location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
 				}
+				is_owned_or_owned_by_subjects_or_below_of = location:moscow.owner
 			}
 		}
 	}

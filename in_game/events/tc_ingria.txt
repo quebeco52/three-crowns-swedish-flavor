@@ -65,10 +65,14 @@ swe_ingria.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
-		# Prefer Moscow if outside our realm; otherwise pick another foreign Orthodox Russian/Ruthenian capital
+		ruler_or_regent ?= { save_scope_as = target_character }
+		# Prefer Moscow if outside our realm and Orthodox; otherwise pick another foreign Orthodox Russian/Ruthenian capital
 		if = {
 			limit = {
-				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					religion = religion:orthodox
+				}
 			}
 			location:moscow = { save_scope_as = swe_exodus_dest }
 		}

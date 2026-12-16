@@ -618,6 +618,7 @@ swe_svenska_radman_decision = {
 		effect = {
 			revoke_estate_privilege = estate_privilege:swe_tyska_radet
 			lock_estate_privilege_effect = { type = swe_tyska_radet }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 			c:HSA ?= {
 				if = {
 					limit = { country_exists = this }
@@ -743,7 +744,7 @@ swe_regeringsform_decision = {
 		}
 		modifier:has_a_parliamentary_system = yes
 		OR = {
-			political_influence >= 15
+			political_influence >= 10
 			custom_tooltip = {
 				text = swe_regeringsform_decision.council_regency_tt
 				AND = {
@@ -812,7 +813,6 @@ swe_regeringsform_decision = {
 				add_political_influence = political_influence_severe_penalty
 			}
 			else = {
-				add_political_influence = political_influence_severe_penalty
 				add_stability = stability_mild_penalty
 			}
 			change_gold_effect = { scale = -3 }
@@ -878,15 +878,23 @@ swe_karlskrona_decision = {
 		effect = {
 			if = {
 				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
-				change_gold_effect = { scale = -4 }
+				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.75
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
 			}
 			else = {
-				change_gold_effect = { scale = -6 }
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+					}
+				}
 			}
 			location:bregne = {
-				construct_building = {
-					building_type = building_type:swe_karlskrona_varv
-				}
 				change_development = development_mild_bonus
 				change_prosperity = prosperity_mild_bonus
 			}
@@ -918,15 +926,24 @@ swe_karlskrona_decision = {
 		effect = {
 			if = {
 				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
-				change_gold_effect = { scale = -8 }
+				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.75
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
 			}
 			else = {
-				change_gold_effect = { scale = -10 }
-			}
-			location:bregne = {
-				construct_building = {
-					building_type = building_type:swe_karlskrona_varv
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+					}
 				}
+			}
+			change_gold_effect = { scale = -4 }
+			location:bregne = {
 				change_prosperity = prosperity_weak_bonus
 			}
 			if = {
@@ -1365,8 +1382,9 @@ swe_avelsgard_decision = {
 
 	option = {
 		name = swe_avelsgard_decision.a
-		ai_chance = { value = 100 }
+		ai_chance = { value = 70 }
 		effect = {
+			change_gold_effect = { scale = -2 }
 			custom_tooltip = {
 				text = swe_avelsgard_decision.a_tt
 				every_owned_location = {
@@ -1376,6 +1394,25 @@ swe_avelsgard_decision = {
 					every_pop = {
 						limit = { pop_type = pop_type:peasants }
 						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
+		}
+	}
+
+	# Commute the royal farms into a higher butter rent, as Hälsingland, Medelpad and Ångermanland did
+	option = {
+		name = swe_avelsgard_decision.b
+		ai_chance = { value = 30 }
+		effect = {
+			change_gold_effect = { scale = 1 }
+			custom_tooltip = {
+				text = swe_avelsgard_decision.b_tt
+				every_owned_location = {
+					limit = { swe_crown_castle_trigger = yes }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
 					}
 				}
 			}
@@ -1453,6 +1490,7 @@ swe_uppsala_charter_decision = {
 		estate_satisfaction:clergy_estate >= 0.4
 		owns = location:uppsala
 		controls = location:uppsala
+		location:uppsala = { swe_is_urban_trigger = yes }
 	}
 
 	ai_will_do = { value = 100 }
@@ -1473,7 +1511,7 @@ swe_uppsala_charter_decision = {
 			if = {
 				limit = {
 					NOT = {
-						location:uppsala = { has_building = building_type:university }
+						location:uppsala = { has_building_with_at_least_one_level = university }
 					}
 				}
 				location:uppsala = {

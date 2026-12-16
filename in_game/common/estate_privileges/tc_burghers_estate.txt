@@ -82,8 +82,12 @@ swe_tjarkompaniet = {
 		}
 	}
 
+	# Matches swe_bottniska_handelstvanget so revoking the staple does not bypass a higher crown-power lock
 	can_revoke = {
-		"estate_power(estate_type:crown_estate)" >= 0.5
+		OR = {
+			"estate_power(estate_type:crown_estate)" >= 0.3
+			has_reform = government_reform:swe_age_of_freedom
+		}
 	}
 
 	# Stronger than vanilla's single-town scandinavian_tar_privileges, as Österbotten is thinly settled forest

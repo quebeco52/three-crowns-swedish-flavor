@@ -5,7 +5,7 @@
 # of random_events' shared monthly draw); both routes share one fire-once record. This hook ignores the
 # event's from/to and tag list, so each child repeats its event's window and must be kept in step with it.
 # Conquest pulses share a 12-month cooldown (swe_conquest_event_cd) and regional pulses share a 7-month
-# cooldown (swe_regional_pulse_cd); Crown, Church, diplomatic and short-window pulses are exempt.
+# cooldown (swe_regional_pulse_cd); Crown, Church, diplomatic, wartime and short-window pulses are exempt.
 
 monthly_country_pulse = {
 	on_actions = { tc_monthly_country_pulse }
@@ -958,17 +958,12 @@ tc_pulse_jamtland_2 = {
 	trigger = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { dynamic_historical_event_fired = swe_jamtland.2 }
 	}
 	effect = {
 		random = {
 			chance = 10
 			trigger_event_silently = { id = swe_jamtland.2 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_jamtland.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
 		}
 	}
 }
@@ -1405,17 +1400,12 @@ tc_pulse_stockholm_5 = {
 	trigger = {
 		current_date >= 1533.4.1
 		current_date < 1550.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { dynamic_historical_event_fired = swe_stockholm.5 }
 	}
 	effect = {
 		random = {
 			chance = 3
 			trigger_event_silently = { id = swe_stockholm.5 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_stockholm.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
 		}
 	}
 }

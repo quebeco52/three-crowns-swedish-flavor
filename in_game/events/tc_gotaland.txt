@@ -395,14 +395,7 @@ swe_gotaland.6 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_lumber.dds"
 
 	option = {
 		name = swe_gotaland.6.a
@@ -620,13 +613,27 @@ swe_gotaland.7 = {
 	}
 }
 
-# The free port of Marstrand, 1775-94 (en.wiki Marstrand Free Port). Konghalla stands in for Marstrand. Crown power
-# falls because most of the income went into private hands. Needs Bohuslän, which starts Norwegian.
+# The free port of Marstrand, 1775-94 (en.wiki Marstrand Free Port). Konghalla stands in for Marstrand. Needs Bohuslän,
+# which starts Norwegian. If Konghalla already holds swe_frihamn_rights, Option A confirms the boom without stacking
+# swe_marstrand_porto_franco's control and conversion penalties on top.
 swe_gotaland.8 = {
 	type = country_event
 	title = swe_gotaland.8.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+				}
+				desc = swe_gotaland.8.desc_frihamn_kommerskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+				}
+				desc = swe_gotaland.8.desc_frihamn
+			}
 			triggered_desc = {
 				trigger = {
 					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
@@ -687,24 +694,58 @@ swe_gotaland.8 = {
 	}
 
 	option = {
-		name = swe_gotaland.8.a
+		name = {
+			text = swe_gotaland.8.a_frihamn
+			trigger = {
+				location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+			}
+		}
+		name = {
+			text = swe_gotaland.8.a
+			trigger = {
+				location:konghalla = { NOT = { has_town_rights = town_rights_type:swe_frihamn_rights } }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
 		}
 
-		location:konghalla = {
-			add_location_modifier = { modifier = swe_marstrand_porto_franco years = 19 }
+		if = {
+			limit = {
+				location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+			}
+			location:konghalla = {
+				change_prosperity = prosperity_mild_bonus
+				change_development = development_weak_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		else = {
+			location:konghalla = {
+				add_location_modifier = { modifier = swe_marstrand_porto_franco years = 19 }
+			}
 		}
 	}
 
 	option = {
-		name = swe_gotaland.8.b
+		name = {
+			text = swe_gotaland.8.b_frihamn
+			trigger = {
+				location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+			}
+		}
+		name = {
+			text = swe_gotaland.8.b
+			trigger = {
+				location:konghalla = { NOT = { has_town_rights = town_rights_type:swe_frihamn_rights } }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 
-		# The customs the free port would have given up
+		# The customs the free port would have given up (or mainland duties on the herring boom)
 		if = {
 			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
 			change_gold_effect = { scale = 3 }
@@ -738,7 +779,7 @@ swe_gotaland.9 = {
 			}
 		}
 	}
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_gotaland.9.historical_info
 
 	fire_only_once = yes
@@ -810,6 +851,11 @@ swe_gotaland.9 = {
 			base = 25
 		}
 
+		# Rebuilding over intact stone cellars and quays spares the Crown's purse and recovers the fire's hit quickly
+		location:kalmar = {
+			change_prosperity = prosperity_mild_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {
 			text = swe_gotaland.9.b_tt
 			location:kalmar = {
@@ -915,7 +961,9 @@ swe_gotaland.11 = {
 
 		location:lodose = {
 			add_location_modifier = { modifier = swe_bohus_toll years = 20 }
+			change_prosperity = prosperity_weak_bonus
 		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -927,7 +975,7 @@ swe_gotaland.12 = {
 	type = country_event
 	title = swe_gotaland.12.title
 	desc = swe_gotaland.12.desc
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_gotaland.12.historical_info
 
 	fire_only_once = yes
@@ -990,6 +1038,8 @@ swe_gotaland.12 = {
 
 		change_gold_effect = { scale = 2 }
 		add_legitimacy = legitimacy_mild_penalty
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
 }
 
@@ -1000,7 +1050,17 @@ swe_gotaland.12 = {
 swe_gotaland.13 = {
 	type = country_event
 	title = swe_gotaland.13.title
-	desc = swe_gotaland.13.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_protestant = yes }
+				desc = swe_gotaland.13.desc_protestant
+			}
+			triggered_desc = {
+				desc = swe_gotaland.13.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.13.historical_info
 
@@ -1008,7 +1068,7 @@ swe_gotaland.13 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		religion = religion:catholic
+		religion.group = religion_group:christian
 		owns = location:vaxjo
 		location:vaxjo = { swe_is_urban_trigger = yes }
 	}
@@ -1282,13 +1342,9 @@ swe_gotaland.18 = {
 		controls = location:oland
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_wild_game.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

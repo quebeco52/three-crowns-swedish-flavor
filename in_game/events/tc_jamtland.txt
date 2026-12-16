@@ -142,7 +142,7 @@ swe_jamtland.2 = {
 			}
 		}
 	}
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_jamtland.2.historical_info
 
 	fire_only_once = yes

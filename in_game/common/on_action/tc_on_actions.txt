@@ -313,6 +313,7 @@ tc_on_ruler_death_funeral = {
 # Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1),
 # Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2), or Würzburg for the
 # Franconian sees (swe_germany.2). Mirrors vanilla's on_milanese_library_occupied and war_of_religions.18.
+# swe_spoils.2 and swe_germany.2 are staggered by 5-10 days so Prague and Würzburg never pop two events on one day.
 # root = country (occupier), scope:target = occupied location.
 tc_on_location_spoils = {
 	trigger = {
@@ -324,6 +325,7 @@ tc_on_location_spoils = {
 
 	events = {
 		swe_spoils.1
+		delay = { days = { 5 10 } }
 		swe_spoils.2
 		swe_germany.2
 	}

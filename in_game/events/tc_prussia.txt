@@ -42,7 +42,14 @@ swe_prussia.1 = {
 			base = 60
 		}
 
-		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			custom_tooltip = swe_prussia.1.a_kommerskollegium_tt
+			change_gold_effect = { scale = 4 }
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
 		custom_tooltip = {
 			text = swe_prussia.1.a_tt
 			every_owned_location = {
