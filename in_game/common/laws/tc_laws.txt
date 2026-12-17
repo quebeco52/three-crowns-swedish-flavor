@@ -116,8 +116,8 @@ INJECT:distribution_of_power_law = {
 
 	# Riksdagsordningen: the Riksdag ordinance of 1617 fixed the four estates of the realm, with the peasants
 	# as the fourth. Gated by vanilla's kung_och_riksdag and the peasants' seat in parliament
-	# (peasants_represented_in_parliament), not by a decision. Balanced against vanilla's
-	# dop_law_english_parliament.
+	# (swe_four_estates_parliament or peasants_represented_in_parliament), not by a decision. Balanced against
+	# vanilla's dop_law_english_parliament.
 	swe_riksdagsordningen = {
 		unique = yes
 		potential = {
@@ -130,7 +130,10 @@ INJECT:distribution_of_power_law = {
 			}
 			modifier:has_a_parliamentary_system = yes
 			NOT = { parliament_type = parliament_type:autocratic_parliament }
-			has_estate_privilege = estate_privilege:peasants_represented_in_parliament
+			OR = {
+				parliament_type = parliament_type:swe_four_estates_parliament
+				has_estate_privilege = estate_privilege:peasants_represented_in_parliament
+			}
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.2
@@ -154,6 +157,33 @@ INJECT:distribution_of_power_law = {
 		estate_preferences = {
 			peasants_estate
 			burghers_estate
+		}
+		years = 2
+	}
+
+	# Herredagen: Sweden's medieval assembly of lords and prelates, starting enacted in 1337
+	# (tc_on_game_start) in place of vanilla's dop_traditional_distribution_of_power until replaced
+	# by swe_riksdagsordningen or another distribution of power policy.
+	swe_herredag = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			has_unlocked_policy_trigger = { type = swe_herredag }
+		}
+		allow = {
+			modifier:has_a_parliamentary_system = yes
+			NOT = { parliament_type = parliament_type:autocratic_parliament }
+		}
+		country_modifier = {
+			global_crown_estate_power = -0.1
+			global_nobles_estate_power = 0.1
+			nobles_estate_agenda_impact = 0.15
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_political_influence_gain_modifier = -0.05
+			monthly_towards_aristocracy = societal_value_minor_monthly_move
+		}
+		estate_preferences = {
+			nobles_estate
 		}
 		years = 2
 	}

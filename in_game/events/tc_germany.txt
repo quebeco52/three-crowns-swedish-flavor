@@ -65,12 +65,17 @@ swe_germany.1 = {
 			base = 60
 		}
 
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_weak_bonus
 		location:bremen = {
 			add_location_modifier = { modifier = swe_bremen_homage years = modifier_duration_years_very_long }
 		}
 		custom_tooltip = {
 			text = swe_germany.1.a_tt
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_penalty }
+		}
+		hidden_effect = {
+			set_variable = swe_bremen_homage_taken
 		}
 	}
 
@@ -86,10 +91,15 @@ swe_germany.1 = {
 				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
 				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
 			}
+			change_prosperity = prosperity_weak_bonus
 		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {
 			text = swe_germany.1.b_tt
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_bonus }
+		}
+		hidden_effect = {
+			set_variable = swe_bremen_freedoms_kept
 		}
 	}
 }
@@ -182,6 +192,20 @@ swe_germany.3 = {
 	title = swe_germany.3.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_variable = swe_bremen_freedoms_kept
+				}
+				desc = swe_germany.3.desc_bremen_freedoms
+			}
+			triggered_desc = {
+				trigger = {
+					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_variable = swe_bremen_homage_taken
+				}
+				desc = swe_germany.3.desc_bremen_homage
+			}
 			triggered_desc = {
 				trigger = {
 					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }

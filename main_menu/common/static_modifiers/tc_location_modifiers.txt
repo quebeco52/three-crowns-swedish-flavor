@@ -37,7 +37,7 @@ swe_ostersund_freedoms = {
 	local_max_control = -0.05
 }
 
-# Added by swe_lappmarksplakatet_decision to the lappmarks for 15 years. Migration from scandinavian_thing_rights;
+# Added by swe_lappmarksplakatet_decision.a to the lappmarks for 15 years. Migration from scandinavian_thing_rights;
 # max control and levy penalties from cnc_refused_to_pay_taxes and agreed_with_mufti for the fifteen-year tax and
 # military exemption.
 swe_lappmark_settlers = {
@@ -47,6 +47,17 @@ swe_lappmark_settlers = {
 	local_migration_attraction = 0.3
 	local_max_control = -0.05
 	local_levy_size_modifier = -0.25
+}
+
+# Added by swe_lappmarksplakatet_decision.b to the lappmarks for 15 years when the Crown surveys Lappmarksgränsen.
+# Migration and hunting/fur output scaled from swe_lappmark_settlers and swe_reindeer_herding.
+swe_lappmark_border = {
+	game_data = {
+		category = location
+	}
+	local_migration_attraction = 0.1
+	local_wild_game_output_modifier = 0.15
+	local_fur_output_modifier = 0.15
 }
 
 # Added for 20 years by swe_scania.1 (Skåneland), swe_jamtland.1 and .2 (Jämtland and Idre), swe_lappmark.5 (Sámi

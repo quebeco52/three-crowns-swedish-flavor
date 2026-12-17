@@ -23,6 +23,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_council_1
 		tc_pulse_council_2
 		tc_pulse_council_7
+		tc_pulse_council_8
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_denmark_1
@@ -252,6 +253,20 @@ tc_pulse_council_7 = {
 		random = {
 			chance = 6
 			trigger_event_silently = { id = swe_council.7 }
+		}
+	}
+}
+
+tc_pulse_council_8 = {
+	trigger = {
+		current_date >= 1384.1.1
+		current_date < 1418.1.1
+		NOT = { dynamic_historical_event_fired = swe_council.8 }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_council.8 }
 		}
 	}
 }

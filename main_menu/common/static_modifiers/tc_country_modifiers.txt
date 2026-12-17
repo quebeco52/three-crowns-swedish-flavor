@@ -18,6 +18,16 @@ swe_hired_companies = {
 	mercenary_maintenance_efficiency = 0.1
 }
 
+# Added for 15 years by swe_council.8.c, when the Crown confirms the late High Steward's council executors in his
+# mortgaged royal castles. Estate power shift scaled from swe_donationer (tc_laws.txt).
+swe_council_fiefs = {
+	game_data = {
+		category = country
+	}
+	global_nobles_estate_power = 0.05
+	global_crown_estate_power = -0.05
+}
+
 # On SKE for 20 years after swe_scania.8.a, when the Crown confirms the Scanian privileges. Vanilla's pair for a
 # celestial governor (20_middle_kingdom.txt).
 swe_scanian_privileges = {

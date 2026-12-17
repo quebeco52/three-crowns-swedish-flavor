@@ -107,7 +107,8 @@ swe_tar_company_decision = {
 }
 
 # Lappmarksplakatet: the edict of 1673 freed settlers in the lappmarks from taxes and military service for
-# 15 years. Needs Bottniska handelstvånget, as the Crown must hold the north before it can settle it.
+# 15 years, while Lappmarksgränsen (1751) surveyed a boundary to shield Sámi herding and hunting. Needs
+# Bottniska handelstvånget, as the Crown must hold the north before settling or bounding it.
 swe_lappmarksplakatet_decision = {
 	decision_category = expansion_decisions
 	historical_info = swe_lappmarksplakatet_decision.historical_info
@@ -142,20 +143,52 @@ swe_lappmarksplakatet_decision = {
 
 	option = {
 		name = swe_lappmarksplakatet_decision.a
-		ai_chance = { value = 100 }
+		ai_chance = { value = 65 }
 		effect = {
-			every_owned_location = {
-				limit = {
-					swe_lappmarks_trigger = yes
-				}
-				add_location_modifier = {
-					modifier = swe_lappmark_settlers
-					years = 15
-					mode = add_and_extend
+			custom_tooltip = {
+				text = swe_lappmarksplakatet_decision.a_tt
+				every_owned_location = {
+					limit = {
+						swe_lappmarks_trigger = yes
+					}
+					add_location_modifier = {
+						modifier = swe_lappmark_settlers
+						years = 15
+						mode = add_and_extend
+					}
+					every_pop = {
+						limit = { culture = culture:sapmi }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
 				}
 			}
 			change_gold_effect = { scale = -2 }
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+	}
+
+	option = {
+		name = swe_lappmarksplakatet_decision.b
+		ai_chance = { value = 35 }
+		effect = {
+			custom_tooltip = {
+				text = swe_lappmarksplakatet_decision.b_tt
+				every_owned_location = {
+					limit = {
+						swe_lappmarks_trigger = yes
+					}
+					add_location_modifier = {
+						modifier = swe_lappmark_border
+						years = 15
+						mode = add_and_extend
+					}
+					every_pop = {
+						limit = { culture = culture:sapmi }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+			change_gold_effect = { scale = -1 }
 		}
 	}
 }
@@ -315,6 +348,66 @@ swe_landslag_decision = {
 			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+	}
+}
+
+# Riksmöte (Arboga 1435 and the fifteenth-century assemblies of the four estates): unlocks and adopts
+# the custom four-estate parliament type (swe_four_estates_parliament), bridging swe_landslag into
+# Age 4's swe_riksdagsordningen.
+swe_riksmote_decision = {
+	decision_category = government_decisions
+	historical_info = swe_riksmote_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = {
+			age = age_3_discovery
+		}
+		NOT = { has_variable = swe_four_estates_unlocked }
+	}
+
+	allow = {
+		# Bare key: decisions load before laws, so policy:swe_landslag is not valid here
+		has_policy = swe_landslag
+		modifier:has_a_parliamentary_system = yes
+		NOT = { parliament_type = parliament_type:autocratic_parliament }
+		NOT = { has_country_modifier = supreme_authority_modifier }
+		at_war = no
+		"estate_power(estate_type:crown_estate)" >= 0.20
+		owns = location:stockholm
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = swe_riksmote_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			hidden_effect = {
+				set_variable = swe_four_estates_unlocked
+			}
+			set_parliament_type = parliament_type:swe_four_estates_parliament
+			if = {
+				limit = { has_estate_privilege = estate_privilege:peasants_represented_in_parliament }
+				revoke_estate_privilege = estate_privilege:peasants_represented_in_parliament
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_mild_bonus
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
+			add_political_influence = political_influence_mild_penalty
 		}
 	}
 }

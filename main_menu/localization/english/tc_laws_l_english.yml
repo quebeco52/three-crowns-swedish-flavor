@@ -10,6 +10,17 @@
  swe_landslag_decision.a: "Gather the laws into one code."
  swe_landslag_decision.b: "Enact the code with the provincial tings' exemptions."
 
+ swe_four_estates_parliament: "Four-Estate Assembly"
+ swe_four_estates_parliament_desc: "All four estates of the realm, the nobles, the clergy, the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], sit by right in our assembly. With townsmen and freeholders debating alongside the lords and prelates, taxes and levies rest on broader consent and the commons carry weight in the affairs of the kingdom."
+ swe_herredag: "Herredagen"
+ swe_herredag_desc: "The great questions of the realm are settled by the [ShowEstateTypeName('nobles_estate')] and the prelates, summoned by the monarch to closed days of the lords. The great houses govern the provinces and lead the host, keeping the lords content while the Crown must bargain for every tax and decree on their terms."
+
+ swe_riksmote_decision.title: "The Assembly of the Four Estates"
+ swe_riksmote_decision.desc: "Under [ShowPolicyName('swe_herredag')], the great affairs of the realm have long been settled in closed assemblies of lords and prelates, yet [ShowPolicyName('swe_landslag')] binds town and countryside alike, and neither tax nor levy holds for long without the assent of those who pay it. Establishing a [ShowParliamentTypeName('swe_four_estates_parliament')] seats the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and the freeholding [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] by right alongside the lords and clergy. It will cost us [political_influence|e] and anger the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')], yet it wins the commons' backing, steadies the realm's [stability|e] and anchors four-estate representation in our parliament."
+ swe_riksmote_decision.desc.entry: "Summon the four estates of the realm to a general assembly."
+ swe_riksmote_decision.historical_info: "During the crises of the fifteenth century, Sweden's older herredagar of lords and prelates widened into general assemblies of the realm, or riksmöten. At Arboga in January 1435, summoned during Engelbrekt's rising, representatives of the townsmen and probably the freeholding peasants met alongside the nobility and clergy; by the late fifteenth century, under Sten Sture the Elder, the four estates sat regularly together when taxes, regencies or defence of the realm were at stake. What began as an expedient in times of trouble hardened into custom, and in 1617 the Riksdag Ordinance fixed the four-estate Riksdag in constitutional law."
+ swe_riksmote_decision.a: "Summon all four estates."
+
  swe_rikes_lag_decision.title: "The Law of the Realm"
  swe_rikes_lag_decision.desc: "The old law of the land was written for a realm of farmers. It says nothing of mines, ships or bills of exchange, and the towns still follow a separate law of their own. Our law commission has worked for years on a new code for town and countryside alike, and the judges of the high court are ready to apply it. The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] are eager to see it passed."
  swe_rikes_lag_decision.desc.entry: "Replace the medieval land and town laws with one code for the realm."
