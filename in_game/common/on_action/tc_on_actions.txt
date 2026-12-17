@@ -397,16 +397,6 @@ tc_on_game_start = {
 					grant_estate_privilege = estate_privilege:swe_tyska_radet
 				}
 			}
-			# Before Arboga (1435) and the four-estate Riksmöte (swe_riksmote_decision), the realm met in
-			# closed herredagar of lords and prelates
-			if = {
-				limit = { current_date < 1435.1.1 }
-				unlock_policy_effect = { type = swe_herredag }
-				if = {
-					limit = { NOT = { has_policy = swe_herredag } }
-					add_policy = policy:swe_herredag
-				}
-			}
 		}
 		# The salmon rivers of the Bothnian Bay (Länsstyrelsen, Om laxen och öringens natur). The fisheries
 		# belong to the location, not to Sweden, as both are unowned in 1337. The Torne reaches the sea at

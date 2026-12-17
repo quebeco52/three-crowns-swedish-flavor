@@ -455,7 +455,7 @@ swe_finland_west.5 = {
 }
 
 # The ironworks of western Nyland, chartered to spare Sweden's forests: Fiskars 1649, Antskog, Billnäs and Fagervik.
-# Sjundeå stands in for them, so Ekenäs keeps its fish. Iron also brings it under swe_bergskollegium's location bonus.
+# Sjundeå stands in for them, so Ekenäs keeps its fish. Iron also benefits from swe_bergskollegium.
 swe_finland_west.6 = {
 	type = country_event
 	title = swe_finland_west.6.title

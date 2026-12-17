@@ -1,7 +1,6 @@
 ﻿l_english:
  swe_bergskollegium: "Bergskollegium"
  swe_bergskollegium_desc: "The Crown's Board of Mines and its mining masters oversee every mine in the realm. They inspect the workings, settle mining disputes and decide where a new forge may be built and how much iron it may make."
- swe_bergskollegium_mines_tt: "Every mining [location|e] we own gains:"
 
  swe_bergskollegium_decision.title: "The Board of Mines"
  swe_bergskollegium_decision.desc: "The copper of [ShowLocationName('falun')] and the iron of the Bergslagen pay for our armies, but every mine follows its own customs, and much of the Crown's share is lost on the way. A board of mines, with a mining master in every district, could inspect the mines, settle their disputes and decide who may build a new forge. The ironmasters fear the Crown's officials more than they fear poor ore."

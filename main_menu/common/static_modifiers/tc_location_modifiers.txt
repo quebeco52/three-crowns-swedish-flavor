@@ -1361,3 +1361,14 @@ swe_medelpad_parish_trade = {
 	local_merchant_capacity = 0.25
 	local_max_control = -0.05
 }
+
+# Added permanently to uppsala by swe_uppsala_charter_decision when Uppsala University receives its 1595
+# royal charter and parish-tithe endowment. Scaled from vanilla's studium_privileges and MLO_library_research.
+swe_uppsala_charter = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.1
+	local_max_literacy = 5
+	local_institution_growth_modifier = 0.15
+}

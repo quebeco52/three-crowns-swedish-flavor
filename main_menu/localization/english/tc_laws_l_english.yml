@@ -1,7 +1,8 @@
 ﻿l_english:
  swe_landslag: "Landslagen"
  swe_landslag_desc: "The old laws of the provinces have given way to one law for the whole realm, read out at every ting from [ShowLocationName('uppsala')] to the Finnish coast. Its chapters cover everything from the election of the monarch to the upkeep of bridges, and lords and [ShowEstateTypeName('peasants_estate')] alike are judged by it."
- swe_rikes_lag_country_bonus: "Once we pass Sveriges rikes lag ($swe_rikes_lag_decision.title$):"
+ swe_rikes_lag: "Sveriges rikes lag"
+ swe_rikes_lag_desc: "One unified code of the realm replaces both the medieval land law and the separate town law, setting out marriage, inheritance, land, trade, crime and procedure in Swedish for town and countryside alike."
 
  swe_landslag_decision.title: "The Law of the Land"
  swe_landslag_decision.desc: "Every province of the realm keeps its own law. A man of Uppland and a man of Västergötland may be judged differently for the same crime, and the lawmen of each province guard their old customs closely. Gathering the provincial laws into one uniform code would let the Crown's judges apply it everywhere, though the lords and lawmen would resent losing their old ways. We could instead enact the code with the provincial tings' exemptions left standing, easing the change for both [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] at the cost of silver, prestige and a looser hold from the centre."
@@ -10,13 +11,11 @@
  swe_landslag_decision.a: "Gather the laws into one code."
  swe_landslag_decision.b: "Enact the code with the provincial tings' exemptions."
 
- swe_four_estates_parliament: "Four-Estate Assembly"
- swe_four_estates_parliament_desc: "All four estates of the realm, the nobles, the clergy, the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], sit by right in our assembly. With townsmen and freeholders debating alongside the lords and prelates, taxes and levies rest on broader consent and the commons carry weight in the affairs of the kingdom."
- swe_herredag: "Herredagen"
- swe_herredag_desc: "The great questions of the realm are settled by the [ShowEstateTypeName('nobles_estate')] and the prelates, summoned by the monarch to closed days of the lords. The great houses govern the provinces and lead the host, keeping the lords content while the Crown must bargain for every tax and decree on their terms."
+ swe_riksmote: "Riksmötet"
+ swe_riksmote_desc: "All four estates of the realm, the nobles, the clergy, the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], are summoned together when taxes, regencies or the defence of the kingdom are at stake. Replacing the closed days of the lords with general assemblies of the realm binds townsmen and freeholders to the Crown's decisions and gives the commons weight in the affairs of the kingdom."
 
  swe_riksmote_decision.title: "The Assembly of the Four Estates"
- swe_riksmote_decision.desc: "Under [ShowPolicyName('swe_herredag')], the great affairs of the realm have long been settled in closed assemblies of lords and prelates, yet [ShowPolicyName('swe_landslag')] binds town and countryside alike, and neither tax nor levy holds for long without the assent of those who pay it. Establishing a [ShowParliamentTypeName('swe_four_estates_parliament')] seats the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and the freeholding [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] by right alongside the lords and clergy. It will cost us [political_influence|e] and anger the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')], yet it wins the commons' backing, steadies the realm's [stability|e] and anchors four-estate representation in our parliament."
+ swe_riksmote_decision.desc: "The great affairs of the realm have long been settled in closed days of the lords and prelates, yet [ShowPolicyName('swe_landslag')] binds town and countryside alike, and neither tax nor levy holds for long without the assent of those who pay it. Adopting [ShowPolicyName('swe_riksmote')] calls the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and the freeholding [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] into general assemblies alongside the nobles and clergy. It will cost us [political_influence|e] and anger the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')], yet it wins the commons' backing, steadies the realm's [stability|e] and anchors four-estate custom in the realm's distribution of power."
  swe_riksmote_decision.desc.entry: "Summon the four estates of the realm to a general assembly."
  swe_riksmote_decision.historical_info: "During the crises of the fifteenth century, Sweden's older herredagar of lords and prelates widened into general assemblies of the realm, or riksmöten. At Arboga in January 1435, summoned during Engelbrekt's rising, representatives of the townsmen and probably the freeholding peasants met alongside the nobility and clergy; by the late fifteenth century, under Sten Sture the Elder, the four estates sat regularly together when taxes, regencies or defence of the realm were at stake. What began as an expedient in times of trouble hardened into custom, and in 1617 the Riksdag Ordinance fixed the four-estate Riksdag in constitutional law."
  swe_riksmote_decision.a: "Summon all four estates."
@@ -26,7 +25,6 @@
  swe_rikes_lag_decision.desc.entry: "Replace the medieval land and town laws with one code for the realm."
  swe_rikes_lag_decision.historical_info: "From 1686 a series of law commissions worked on a new code to replace the medieval national law and town law. The result, Sveriges rikes lag (the Law of the Realm of Sweden), was adopted by the Riksdag in 1734 and came into force in 1736. Its chapters on marriage, inheritance, land, building, trade, crime and procedure applied to town and countryside alike, and its structure survives in Swedish and Finnish law today."
  swe_rikes_lag_decision.a: "Pass the new code."
- swe_rikes_lag_decision.a_tt: "[ShowPolicyName('swe_landslag')] gains a bonus to [legislative_efficiency|e]."
  swe_rikes_lag_book: "Sveriges rikes lag"
  swe_rikes_lag_book_desc: "The code of the realm, printed in Swedish for town and countryside alike, whose chapters on marriage, inheritance, land, trade and crime replaced the medieval laws of the provinces and the towns."
 
@@ -48,7 +46,6 @@
 
  swe_riksdagsordningen: "Riksdagsordningen"
  swe_riksdagsordningen_desc: "The nobles, the clergy, the burghers and the [ShowEstateTypeName('peasants_estate')] meet in the Riksdag as four estates. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
- swe_riksdagsordningen_liberty_bonus: "Under [ShowGovernmentReformName('swe_age_of_freedom')], the Secret Committee of the nobles, clergy and burghers decides what matters most:"
 
  swe_tryckfrihet: "Tryckfrihetsförordningen"
  swe_tryckfrihet_desc: "Anyone may print what they like, except on matters of theology, and no censor reads it first. The records of the courts and the government are open to all, so that every subject can see how the realm is governed, and pamphlets on every question of the day pour from the presses of [ShowLocationName('stockholm')]."
@@ -94,7 +91,6 @@
 
  swe_kronans_jord_law: "Kronans jord"
  swe_kronans_jord_law_desc: "Every farm in the realm is crown land, freehold or noble land. Crown farms pay their rent to the Crown, freeholders pay tax on land they own, and noble land pays the Crown little or nothing. How the land passes between them decides how much the Crown has to live on, and how many of our [ShowPopTypeName('peasants')] answer to a lord rather than to the Crown."
- swe_kammarkollegium_kronans_jord_bonus: "While [ShowBureaucracyTypeName('swe_kammarkollegium_bureaucracy')] audits the realm's land books:"
  swe_kronogods: "Kronogods"
  swe_kronogods_desc: "Crown farms stay on the Crown's own books under royal bailiffs, paying their rents directly to the treasury rather than to noble grantees. The [ShowEstateTypeName('nobles_estate')] see little reward for their service, while the Crown keeps what it already holds."
  swe_donationer: "Donationer"
@@ -109,3 +105,5 @@
  swe_landskapsfanikor_desc: "Every ten or twenty men of the countryside give one to standing service, and the men of each province march under their own captain in a company of about five hundred. The next war finds them mustered and drilled."
  swe_ekregalet: "Ekregalet"
  swe_ekregalet_desc: "Every oak on the land of the [ShowEstateTypeName('peasants_estate')] and the Church belongs to the Crown and is kept for our shipyards. A farmer who fells one pays a fine, though it stands in his own field. The oaks on noble land remain the nobles' own."
+ swe_kyrkolagen: "Kyrkolagen"
+ swe_kyrkolagen_desc: "Every parish keeps a register of its people, and each year the priest visits every household to test whether its members can read and know their catechism. Under the watchful eye of the [ShowEstateTypeName('clergy_estate')], reading spreads from manor and vicarage to every farmstead in the realm."

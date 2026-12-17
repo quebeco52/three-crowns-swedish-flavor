@@ -16,7 +16,6 @@ swe_bottniska_handelstvanget_decision = {
 
 	# In a custom_tooltip: bare, the rank check prints against Stockholm, as if Stockholm had to be a town
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.20
 		owns = location:stockholm
 		location:stockholm = { swe_is_urban_trigger = yes }
 		custom_tooltip = {
@@ -127,7 +126,6 @@ swe_lappmarksplakatet_decision = {
 	allow = {
 		has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget }
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.20
 	}
 
 	ai_will_do = { value = 100 }
@@ -193,8 +191,8 @@ swe_lappmarksplakatet_decision = {
 	}
 }
 
-# Kyrkolagen: the Church Law of 1686 and its yearly household examinations. Sets swe_kyrkolagen, which
-# turns on the literacy bonus inside swe_uppsala_mote. Needs swedish_absolutism, as the law came with
+# Kyrkolagen: the Church Law of 1686 and its yearly household examinations. Unlocks and adopts
+# swe_kyrkolagen in education_masses_law. Needs swedish_absolutism, as the law came with
 # Karl XI's absolute monarchy.
 swe_kyrkolagen_decision = {
 	decision_category = religious_decisions
@@ -208,7 +206,7 @@ swe_kyrkolagen_decision = {
 			age = age_5_absolutism
 		}
 		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
-		NOT = { has_variable = swe_kyrkolagen }
+		NOT = { has_unlocked_policy_trigger = { type = swe_kyrkolagen } }
 	}
 
 	allow = {
@@ -232,8 +230,8 @@ swe_kyrkolagen_decision = {
 		name = swe_kyrkolagen_decision.a
 		ai_chance = { value = 100 }
 		effect = {
-			set_variable = swe_kyrkolagen
-			custom_tooltip = swe_kyrkolagen_decision.a_tt
+			unlock_policy_effect = { type = swe_kyrkolagen }
+			add_policy = policy:swe_kyrkolagen
 			add_political_influence = political_influence_mild_penalty
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
@@ -258,7 +256,6 @@ swe_bergskollegium_decision = {
 	}
 
 	allow = {
-		"estate_power(estate_type:crown_estate)" >= 0.25
 		owns = location:falun
 		produced_in_country:iron > 0
 		has_advance = mining_law_advance
@@ -309,7 +306,6 @@ swe_landslag_decision = {
 	allow = {
 		has_ruler = yes
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.25
 		has_embraced_institution = institution:legalism
 		owns = location:uppsala
 		owns = location:linkoping
@@ -352,9 +348,9 @@ swe_landslag_decision = {
 	}
 }
 
-# Riksmöte (Arboga 1435 and the fifteenth-century assemblies of the four estates): unlocks and adopts
-# the custom four-estate parliament type (swe_four_estates_parliament), bridging swe_landslag into
-# Age 4's swe_riksdagsordningen.
+# Riksmöte (Arboga 1435 and the fifteenth-century assemblies of the four estates): unlocks and enacts
+# the swe_riksmote policy in distribution_of_power_law, bridging swe_landslag into Age 4's
+# swe_riksdagsordningen without disturbing vanilla parliament types or privileges.
 swe_riksmote_decision = {
 	decision_category = government_decisions
 	historical_info = swe_riksmote_decision.historical_info
@@ -365,17 +361,19 @@ swe_riksmote_decision = {
 		current_age_or_later = {
 			age = age_3_discovery
 		}
-		NOT = { has_variable = swe_four_estates_unlocked }
+		NOT = { has_unlocked_policy_trigger = { type = swe_riksmote } }
 	}
 
 	allow = {
-		# Bare key: decisions load before laws, so policy:swe_landslag is not valid here
-		has_policy = swe_landslag
+		# Bare keys: decisions load before laws, so policy:swe_landslag is not valid here
+		OR = {
+			has_policy = swe_landslag
+			has_policy = swe_rikes_lag
+		}
 		modifier:has_a_parliamentary_system = yes
 		NOT = { parliament_type = parliament_type:autocratic_parliament }
 		NOT = { has_country_modifier = supreme_authority_modifier }
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.20
 		owns = location:stockholm
 	}
 
@@ -394,13 +392,17 @@ swe_riksmote_decision = {
 		name = swe_riksmote_decision.a
 		ai_chance = { value = 100 }
 		effect = {
-			hidden_effect = {
-				set_variable = swe_four_estates_unlocked
-			}
-			set_parliament_type = parliament_type:swe_four_estates_parliament
+			unlock_policy_effect = { type = swe_riksmote }
+			add_policy = policy:swe_riksmote
 			if = {
-				limit = { has_estate_privilege = estate_privilege:peasants_represented_in_parliament }
-				revoke_estate_privilege = estate_privilege:peasants_represented_in_parliament
+				limit = {
+					NOT = { has_estate_privilege = estate_privilege:peasants_represented_in_parliament }
+					OR = {
+						parliament_type = parliament_type:estate_parliament
+						parliament_type = parliament_type:constitutional_parliament
+					}
+				}
+				grant_estate_privilege = estate_privilege:peasants_represented_in_parliament
 			}
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
@@ -413,7 +415,7 @@ swe_riksmote_decision = {
 }
 
 # Sveriges rikes lag: the law code of 1734 replaced both the national law and the town law.
-# Sets swe_rikes_lag, which turns on the bonus inside swe_landslag.
+# Unlocks and adopts swe_rikes_lag in legal_code_law.
 # Needs a supreme court in the capital, like vanilla's Svea hovrätt (flavor_swe.15).
 swe_rikes_lag_decision = {
 	decision_category = government_decisions
@@ -426,7 +428,7 @@ swe_rikes_lag_decision = {
 			age = age_5_absolutism
 		}
 		has_unlocked_policy_trigger = { type = swe_landslag }
-		NOT = { has_variable = swe_rikes_lag }
+		NOT = { has_unlocked_policy_trigger = { type = swe_rikes_lag } }
 	}
 
 	allow = {
@@ -453,7 +455,8 @@ swe_rikes_lag_decision = {
 		ai_chance = { value = 100 }
 		effect = {
 			add_political_influence = political_influence_mild_penalty
-			set_variable = swe_rikes_lag
+			unlock_policy_effect = { type = swe_rikes_lag }
+			add_policy = policy:swe_rikes_lag
 			if = {
 				limit = { NOT = { exists = work_of_art:swe_rikes_lag_book } }
 				capital ?= {
@@ -464,7 +467,6 @@ swe_rikes_lag_decision = {
 					}
 				}
 			}
-			custom_tooltip = swe_rikes_lag_decision.a_tt
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		}
 	}
@@ -804,8 +806,7 @@ swe_stockholm_palace_decision = {
 # of the great officers of the realm. Opens the colleges (tc_bureaucracies.txt) through swe_regeringsform,
 # grants the unique Government Reform swe_regeringsformen (like Spain's system_of_councils_reform), and installs
 # Kammarkollegium in it. Svea hovrätt, the first of the five, is left to vanilla's flavor_swe.15, which
-# adopts its court_of_appeals policy in the same law as swe_landslag, so the Rikes lag bonus lapses until
-# the player switches back.
+# adopts its court_of_appeals policy in legal_code_law alongside swe_landslag and swe_rikes_lag.
 swe_regeringsform_decision = {
 	decision_category = government_decisions
 	historical_info = swe_regeringsform_decision.historical_info
@@ -1268,7 +1269,6 @@ swe_crown_wilderness_decision = {
 	allow = {
 		controls = location:tavastehus
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.25
 		custom_tooltip = {
 			text = swe_crown_wilderness_decision_target_tt
 			OR = {
@@ -1452,7 +1452,6 @@ swe_avelsgard_decision = {
 		has_ruler = yes
 		has_regent = no
 		at_war = no
-		"estate_power(estate_type:crown_estate)" >= 0.20
 		custom_tooltip = {
 			text = swe_avelsgard_decision.castle_tt
 			any_owned_location = {
@@ -1574,7 +1573,9 @@ swe_uppsala_charter_decision = {
 		religion = religion:lutheran
 		current_age_or_later = { age = age_4_reformation }
 		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
-		NOT = { has_variable = swe_uppsala_charter }
+		NOT = {
+			location:uppsala = { has_location_modifier = swe_uppsala_charter }
+		}
 	}
 
 	allow = {
@@ -1625,8 +1626,9 @@ swe_uppsala_charter_decision = {
 				change_gold_effect = { scale = -3 }
 			}
 			add_research_progress = research_progress_mild_bonus
-			set_variable = swe_uppsala_charter
-			custom_tooltip = swe_uppsala_charter_decision.a_tt
+			location:uppsala = {
+				add_location_modifier = { modifier = swe_uppsala_charter months = -1 }
+			}
 		}
 	}
 }
@@ -1656,7 +1658,6 @@ swe_gripsholm_decision = {
 		has_regent = no
 		at_war = no
 		is_protestant = yes
-		"estate_power(estate_type:crown_estate)" >= 0.20
 		owns = location:stockholm
 		owns = location:strangnas
 		controls = location:strangnas
