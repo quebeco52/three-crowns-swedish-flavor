@@ -302,7 +302,7 @@ swe_kronans_jord_law = {
 	# Baseline Age 4 policy: keep crown farms on the Crown's own books under royal bailiffs.
 	swe_kronogods = {
 		country_modifier = {
-			global_crown_estate_power = 0.05
+			tax_income_efficiency = 0.01
 			nobles_estate_target_satisfaction = -0.025
 		}
 		estate_preferences = {
@@ -318,8 +318,8 @@ swe_kronans_jord_law = {
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_nobles_estate_power = 0.1
 			global_crown_estate_power = -0.1
-			nobles_estate_levy_size = 0.1
-			army_maintenance_efficiency = 0.05
+			nobles_estate_levy_size = 0.15
+			army_maintenance_efficiency = 0.10
 			monthly_towards_aristocracy = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
@@ -397,7 +397,7 @@ swe_kronans_jord_law = {
 	}
 
 	# Crown tenants buy their farms as freehold, from the letter of 1701 (age 5). The peasants' mirror of
-	# swe_donationer.
+	# swe_donationer; global_monthly_prosperity is half of vanilla Novgorod's pyatina_policy (0.001).
 	swe_skattekop = {
 		potential = {
 			has_or_had_tag = SWE
@@ -410,6 +410,7 @@ swe_kronans_jord_law = {
 			global_peasants_estate_power = 0.1
 			global_crown_estate_power = -0.1
 			peasants_estate_max_tax = 0.05
+			global_monthly_prosperity = 0.0005
 			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {

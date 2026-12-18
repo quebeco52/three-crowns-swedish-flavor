@@ -28,7 +28,11 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
-					has_policy = swe_landslag
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
 					any_owned_location = {
 						area = area:finland_area
 						has_location_modifier = swe_finland_at_mora
@@ -49,7 +53,11 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
-					has_policy = swe_landslag
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
 				}
 				desc = swe_eriksgata.1.desc_landslag_skipped
 			}
@@ -59,7 +67,11 @@ swe_eriksgata.1 = {
 			}
 			triggered_desc = {
 				trigger = {
-					has_policy = swe_landslag
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
 					any_owned_location = {
 						area = area:finland_area
 						has_location_modifier = swe_finland_at_mora
@@ -77,7 +89,13 @@ swe_eriksgata.1 = {
 				desc = swe_eriksgata.1.desc_finland
 			}
 			triggered_desc = {
-				trigger = { has_policy = swe_landslag }
+				trigger = {
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
 				desc = swe_eriksgata.1.desc_landslag
 			}
 			triggered_desc = {
@@ -130,7 +148,13 @@ swe_eriksgata.1 = {
 		if = {
 			limit = { has_variable = swe_eriksgata_skipped }
 			if = {
-				limit = { has_policy = swe_landslag }
+				limit = {
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
 				add_legitimacy = legitimacy_severe_bonus
 			}
 			else = {
@@ -141,7 +165,13 @@ swe_eriksgata.1 = {
 		}
 		else = {
 			if = {
-				limit = { has_policy = swe_landslag }
+				limit = {
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
 				add_legitimacy = legitimacy_mild_bonus
 			}
 			else = {
@@ -199,11 +229,15 @@ swe_eriksgata.1 = {
 		hidden_effect = { set_variable = swe_eriksgata_skipped }
 	}
 
-	# Under Magnus Eriksson's national law, royal judges may carry the written code around the circuit
+	# Under Magnus Eriksson's national law (or its successors), royal judges may carry the written code around the circuit
 	option = {
 		name = swe_eriksgata.1.c
 		trigger = {
-			has_policy = swe_landslag
+			OR = {
+				has_policy = swe_landslag
+				has_policy = court_of_appeals
+				has_policy = swe_rikes_lag
+			}
 			controls = location:uppsala
 			controls = location:strangnas
 			controls = location:linkoping

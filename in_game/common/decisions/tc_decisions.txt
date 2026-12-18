@@ -154,9 +154,38 @@ swe_lappmarksplakatet_decision = {
 						years = 15
 						mode = add_and_extend
 					}
-					every_pop = {
-						limit = { culture = culture:sapmi }
-						add_pop_satisfaction = pop_satisfaction_mild_penalty
+				}
+				if = {
+					limit = {
+						any_owned_location = {
+							swe_lappmarks_trigger = yes
+							any_pop = { culture = culture:sapmi }
+						}
+					}
+					every_owned_location = {
+						limit = {
+							swe_lappmarks_trigger = yes
+						}
+						every_pop = {
+							limit = { culture = culture:sapmi }
+							add_pop_satisfaction = pop_satisfaction_mild_penalty
+						}
+					}
+				}
+				else = {
+					every_owned_location = {
+						limit = {
+							swe_lappmarks_trigger = yes
+						}
+						every_pop = {
+							limit = {
+								OR = {
+									pop_type = pop_type:peasants
+									pop_type = pop_type:tribesmen
+								}
+							}
+							add_pop_satisfaction = pop_satisfaction_mild_penalty
+						}
 					}
 				}
 			}
@@ -338,9 +367,9 @@ swe_landslag_decision = {
 			unlock_policy_effect = { type = swe_landslag }
 			add_policy = policy:swe_landslag
 			change_gold_effect = { scale = -2 }
-			add_prestige = prestige_weak_penalty
+			add_stability = stability_weak_bonus
 			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
@@ -501,7 +530,6 @@ swe_arvforeningen_decision = {
 		has_regent = no
 		has_heir = yes
 		legitimacy >= 75
-		"estate_power(estate_type:crown_estate)" >= 0.25
 		estate_satisfaction:burghers_estate >= 0.5
 		estate_satisfaction:peasants_estate >= 0.5
 		modifier:has_a_parliamentary_system = yes
@@ -616,8 +644,8 @@ swe_riddarhusordningen_decision = {
 }
 
 # Tryckfrihetsförordningen: the Freedom of the Press Act of 1766, passed by the Riksdag over the objections
-# of the clergy. Unlocks and adopts swe_tryckfrihet in the press law. Needs a parliament and crown power
-# below 0.5, which always holds under vanilla's swe_age_of_freedom.
+# of the clergy. Unlocks and adopts swe_tryckfrihet in the press law. Needs a non-autocratic parliament and
+# the Enlightenment.
 swe_tryckfrihet_decision = {
 	decision_category = government_decisions
 	historical_info = swe_tryckfrihet_decision.historical_info
@@ -636,7 +664,6 @@ swe_tryckfrihet_decision = {
 		modifier:has_a_parliamentary_system = yes
 		NOT = { parliament_type = parliament_type:autocratic_parliament }
 		has_embraced_institution = institution:enlightenment
-		"estate_power(estate_type:crown_estate)" < 0.5
 	}
 
 	ai_will_do = { value = 100 }
@@ -726,10 +753,10 @@ swe_svenska_radman_decision = {
 	}
 }
 
-# Stockholms slott: Tessin's palace on the site of Tre Kronor. Opens with the age of absolutism whether or
-# not the castle has burned (swe_stockholm.1), as Tessin was already rebuilding its north wing when it
-# burned. Rank and political influence as in vanilla's construct_a_grand_palace_decision, without its
-# market goods check.
+# Stockholms slott: Tessin's palace on the site of Tre Kronor. Opens in the age of absolutism once Tre Kronor
+# has burned (swe_stockholm.1) or from 1690, preventing early destruction of Tre Kronor before the fire window
+# (when Tessin was already rebuilding its north wing). Rank and political influence as in vanilla's
+# construct_a_grand_palace_decision, without its market goods check.
 swe_stockholm_palace_decision = {
 	decision_category = infrastructure_decisions
 	historical_info = swe_stockholm_palace_decision.historical_info
@@ -749,6 +776,12 @@ swe_stockholm_palace_decision = {
 		government_type = government_type:monarchy
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		OR = {
+			current_date >= 1690.1.1
+			location:stockholm = {
+				NOT = { has_building = building_type:swe_tre_kronor }
+			}
 		}
 		country_rank_level >= 2
 		political_influence >= 20
@@ -906,18 +939,25 @@ swe_regeringsform_decision = {
 		effect = {
 			if = {
 				limit = { political_influence >= 10 }
-				add_political_influence = political_influence_severe_penalty
+				add_political_influence = political_influence_mild_penalty
 			}
 			else = {
 				add_stability = stability_mild_penalty
 			}
-			change_gold_effect = { scale = -3 }
+			change_gold_effect = { scale = -1.5 }
 			set_variable = swe_regeringsform
 			add_reform = government_reform:swe_regeringsformen
 			add_bureaucracy = bureaucracy_type:swe_kammarkollegium_bureaucracy
 			custom_tooltip = swe_regeringsform_decision.a_tt
 			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 			add_prestige = prestige_mild_bonus
+			if = {
+				limit = { government_type = government_type:monarchy }
+				add_legitimacy = legitimacy_mild_bonus
+			}
+			else = {
+				add_prestige = prestige_weak_bonus
+			}
 			if = {
 				limit = {
 					has_regent = yes

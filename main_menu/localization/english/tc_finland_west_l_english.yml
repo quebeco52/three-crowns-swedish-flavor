@@ -72,7 +72,7 @@
  swe_finland_west.4.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('norra_osterbotten_province')] and [ShowProvinceDefinitionName('sodra_osterbotten_province')] gains [ShowModifier('swe_free_osterbotten')] for 20 years."
  swe_finland_west.4.b: "Grant the fiefs."
  swe_finland_west.4.b.entry: "Österbotten's parishes were granted out as fiefs."
- swe_finland_west.4.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('norra_osterbotten_province')] and [ShowProvinceDefinitionName('sodra_osterbotten_province')] gains [ShowModifier('swe_osterbotten_fiefs')] for 50 years, and the peasant [pops|e] there lose 15% [pop_satisfaction|e]."
+ swe_finland_west.4.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('norra_osterbotten_province')] and [ShowProvinceDefinitionName('sodra_osterbotten_province')] gains [ShowModifier('swe_osterbotten_fiefs')] for 50 years, and the peasant [pops|e] there lose 10% [pop_satisfaction|e]."
 
  swe_finland_west.5.title: "The Peasant Skippers"
  swe_finland_west.5.entry: "$swe_finland_west.5.title$"
@@ -137,7 +137,7 @@
  swe_finland_west.8.a.entry: "Helsingfors was chartered as our staple on the gulf."
  swe_finland_west.8.b: "Let the burghers stay where they are."
  swe_finland_west.8.b.entry: "The burghers stayed in their towns."
- swe_finland_west.8.a_tt: "The townsmen and labourers of [ShowLocationName('ekenas')], [ShowLocationName('porvoo')], [ShowLocationName('raumo')] and [ShowLocationName('bjorneborg')], if we own them, lose 15% [pop_satisfaction|e]."
+ swe_finland_west.8.a_tt: "The townsmen and labourers of [ShowLocationName('ekenas')], [ShowLocationName('porvoo')], [ShowLocationName('raumo')] and [ShowLocationName('bjorneborg')], if we own them, lose 10% [pop_satisfaction|e]."
  swe_finland_west.8.b_tt: "The townsmen and labourers of [ShowLocationName('ekenas')], [ShowLocationName('porvoo')], [ShowLocationName('raumo')] and [ShowLocationName('bjorneborg')], if we own them, gain 5% [pop_satisfaction|e]."
 
  swe_finland_west.9.title: "Korsholm's Old Harbour"

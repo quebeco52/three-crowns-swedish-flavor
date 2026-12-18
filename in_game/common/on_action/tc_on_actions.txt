@@ -278,7 +278,7 @@ tc_on_ruler_death_delayed = {
 	}
 
 	random_events = {
-		chance_to_happen = 25
+		chance_to_happen = 45
 		100 = swe_stockholm.1
 	}
 }

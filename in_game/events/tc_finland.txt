@@ -73,6 +73,8 @@ swe_finland.1 = {
 				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_political_influence = political_influence_weak_bonus
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
 	}
 }

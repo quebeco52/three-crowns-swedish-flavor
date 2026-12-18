@@ -52,6 +52,9 @@ swe_baltic.1 = {
 	option = {
 		name = swe_baltic.1.a
 		historical_option = yes
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 75
 		}
@@ -191,6 +194,9 @@ swe_baltic.2 = {
 	option = {
 		name = swe_baltic.2.a
 		historical_option = yes
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 75
 		}
@@ -934,36 +940,11 @@ swe_baltic.7 = {
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_tt
-			location:neva = {
-				if = {
-					limit = { owner ?= root }
-					swe_apply_baltic_licent = yes
-				}
-			}
-			location:narva = {
-				if = {
-					limit = { owner ?= root }
-					swe_apply_baltic_licent = yes
-				}
-			}
-			location:riga = {
-				if = {
-					limit = { owner ?= root }
-					swe_apply_baltic_licent = yes
-				}
-			}
-			location:gdansk = {
-				if = {
-					limit = { owner ?= root }
-					swe_apply_baltic_licent = yes
-				}
-			}
-			location:stettin = {
-				if = {
-					limit = { owner ?= root }
-					swe_apply_baltic_licent = yes
-				}
-			}
+			location:neva = { swe_apply_baltic_licent = yes }
+			location:narva = { swe_apply_baltic_licent = yes }
+			location:riga = { swe_apply_baltic_licent = yes }
+			location:gdansk = { swe_apply_baltic_licent = yes }
+			location:stettin = { swe_apply_baltic_licent = yes }
 		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_antagonism_tt

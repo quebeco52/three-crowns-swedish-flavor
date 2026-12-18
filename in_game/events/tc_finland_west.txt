@@ -59,7 +59,6 @@ swe_finland_west.1 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = 2 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		location:korsholm = {
 			change_prosperity = prosperity_mild_bonus
@@ -329,7 +328,7 @@ swe_finland_west.4 = {
 				# The anger stays in this region
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_severe_penalty
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
 				}
 			}
 		}
@@ -803,10 +802,10 @@ swe_finland_west.8 = {
 		# The anger stays with the burghers (in towns) or laborers (where rural) ordered to move
 		custom_tooltip = {
 			text = swe_finland_west.8.a_tt
-			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_severe_penalty }
-			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_severe_penalty }
-			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_severe_penalty }
-			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_severe_penalty }
+			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_mild_penalty }
+			swe_town_pop_satisfaction_in = { location = location:porvoo value = pop_satisfaction_mild_penalty }
+			swe_town_pop_satisfaction_in = { location = location:raumo value = pop_satisfaction_mild_penalty }
+			swe_town_pop_satisfaction_in = { location = location:bjorneborg value = pop_satisfaction_mild_penalty }
 		}
 	}
 

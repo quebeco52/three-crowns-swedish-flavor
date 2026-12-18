@@ -217,6 +217,7 @@ swe_council.6 = {
 		has_or_had_tag = SWE
 		has_advance = recruitment_law_advance # Not has_law, which is false while no recruitment policy is enacted
 		at_war = no
+		months_since_war <= 24
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 
