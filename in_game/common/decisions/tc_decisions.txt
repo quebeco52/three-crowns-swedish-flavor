@@ -205,12 +205,10 @@ swe_kyrkolagen_decision = {
 		current_age_or_later = {
 			age = age_5_absolutism
 		}
-		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
 		NOT = { has_unlocked_policy_trigger = { type = swe_kyrkolagen } }
 	}
 
 	allow = {
-		has_estate_privilege = estate_privilege:swe_uppsala_mote
 		has_advance = swedish_absolutism
 		political_influence >= 15
 	}
@@ -369,6 +367,7 @@ swe_riksmote_decision = {
 		OR = {
 			has_policy = swe_landslag
 			has_policy = swe_rikes_lag
+			has_policy = court_of_appeals
 		}
 		modifier:has_a_parliamentary_system = yes
 		NOT = { parliament_type = parliament_type:autocratic_parliament }
@@ -432,8 +431,11 @@ swe_rikes_lag_decision = {
 	}
 
 	allow = {
-		# Bare key: decisions load before laws, so policy:swe_landslag is not valid here
-		has_policy = swe_landslag
+		# Bare keys: decisions load before laws; also accept court_of_appeals from vanilla's flavor_swe.15
+		OR = {
+			has_policy = swe_landslag
+			has_policy = court_of_appeals
+		}
 		modifier:has_a_parliamentary_system = yes
 		capital ?= { has_building_with_at_least_one_level = supreme_court }
 		political_influence >= 15
@@ -1561,8 +1563,8 @@ swe_goticism_decision = {
 }
 
 # Uppsala's charter of 1595: Duke Karl and the council re-endowed Uppsala University after the Uppsala Synod
-# (uu.se; Annerstedt). Constructs the university if absent, or endows its chairs, and sets swe_uppsala_charter
-# for the clergy literacy tier inside swe_uppsala_mote.
+# (uu.se; Annerstedt). Constructs the university if absent, or endows its chairs, and adds the permanent
+# swe_uppsala_charter modifier to Uppsala.
 swe_uppsala_charter_decision = {
 	decision_category = religious_decisions
 	historical_info = swe_uppsala_charter_decision.historical_info
@@ -1572,7 +1574,6 @@ swe_uppsala_charter_decision = {
 		has_or_had_tag = SWE
 		religion = religion:lutheran
 		current_age_or_later = { age = age_4_reformation }
-		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
 		NOT = {
 			location:uppsala = { has_location_modifier = swe_uppsala_charter }
 		}
@@ -1580,7 +1581,6 @@ swe_uppsala_charter_decision = {
 
 	allow = {
 		at_war = no
-		has_estate_privilege = estate_privilege:swe_uppsala_mote
 		estate_satisfaction:clergy_estate >= 0.4
 		owns = location:uppsala
 		controls = location:uppsala
