@@ -719,6 +719,7 @@ swe_lappmark.7 = {
 	}
 
 	immediate = {
+		set_global_variable = swe_lappmark_7_fired
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 	}
 

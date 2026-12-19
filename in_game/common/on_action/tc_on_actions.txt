@@ -125,9 +125,9 @@ tc_on_new_ruler_finland = {
 
 # Town-founding events: fires the matching Swedish charter event when Sweden upgrades one of its historical
 # town sites from rural_settlement to town/city. Six charters (Karlstad, Vasa, Sundsvall, Kristinestad,
-# Växjö, Torneå) are reactive-only here (guarded by fire_only_once = yes) and fire in any era; Helsingfors,
-# Östersund and Borås also keep dated pulses as rural fallbacks and keep their minimum date gates (keeping
-# skene from locking out swe_gotaland.4).
+# Växjö, Torneå) have no DHE blocks and also have already-urban fallback pulses in tc_event_pulses.txt
+# (coordinated via global variables set in each event's immediate); Helsingfors, Östersund and Borås keep
+# dated pulses as rural fallbacks and keep their minimum date gates (keeping skene from locking out swe_gotaland.4).
 # root = location, scope:old_rank = location_rank, scope:actor = country.
 tc_on_location_founded_town = {
 	trigger = {
@@ -167,19 +167,28 @@ tc_on_location_founded_town = {
 		else_if = {
 			limit = { this = location:tingvalla }
 			owner ?= {
-				trigger_event_silently = { id = swe_svealand.8 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_svealand_8_fired } }
+					trigger_event_silently = { id = swe_svealand.8 }
+				}
 			}
 		}
 		else_if = {
 			limit = { this = location:korsholm }
 			owner ?= {
-				trigger_event_silently = { id = swe_finland_west.9 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_finland_west_9_fired } }
+					trigger_event_silently = { id = swe_finland_west.9 }
+				}
 			}
 		}
 		else_if = {
 			limit = { this = location:selanger }
 			owner ?= {
-				trigger_event_silently = { id = swe_norrland.8 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_norrland_8_fired } }
+					trigger_event_silently = { id = swe_norrland.8 }
+				}
 			}
 		}
 		else_if = {
@@ -197,7 +206,10 @@ tc_on_location_founded_town = {
 		else_if = {
 			limit = { this = location:koppo }
 			owner ?= {
-				trigger_event_silently = { id = swe_finland_west.10 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_finland_west_10_fired } }
+					trigger_event_silently = { id = swe_finland_west.10 }
+				}
 			}
 		}
 		else_if = {
@@ -219,13 +231,19 @@ tc_on_location_founded_town = {
 		else_if = {
 			limit = { this = location:vaxjo }
 			owner ?= {
-				trigger_event_silently = { id = swe_gotaland.13 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_gotaland_13_fired } }
+					trigger_event_silently = { id = swe_gotaland.13 }
+				}
 			}
 		}
 		else_if = {
 			limit = { this = location:tornea }
 			owner ?= {
-				trigger_event_silently = { id = swe_lappmark.7 }
+				if = {
+					limit = { NOT = { has_global_variable = swe_lappmark_7_fired } }
+					trigger_event_silently = { id = swe_lappmark.7 }
+				}
 			}
 		}
 	}

@@ -834,27 +834,7 @@ swe_finland_west.9 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					trigger_if = {
-						limit = { exists = global_var:swe_vasa_house }
-						OR = {
-							ruler ?= { dynasty ?= global_var:swe_vasa_house }
-							AND = {
-								has_regent = yes
-								heir ?= { dynasty ?= global_var:swe_vasa_house }
-							}
-						}
-					}
-					trigger_else = {
-						OR = {
-							ruler ?= { dynasty ?= { dynasty_name = Vasa } }
-							AND = {
-								has_regent = yes
-								heir ?= { dynasty ?= { dynasty_name = Vasa } }
-							}
-						}
-					}
-				}
+				trigger = { swe_is_vasa_dynasty_trigger = yes }
 				desc = swe_finland_west.9.desc_vasa
 			}
 			triggered_desc = {
@@ -879,58 +859,19 @@ swe_finland_west.9 = {
 	}
 
 	immediate = {
+		set_global_variable = swe_finland_west_9_fired
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 	}
 
 	option = {
 		name = {
 			text = swe_finland_west.9.a
-			trigger = {
-				trigger_if = {
-					limit = { exists = global_var:swe_vasa_house }
-					OR = {
-						ruler ?= { dynasty ?= global_var:swe_vasa_house }
-						AND = {
-							has_regent = yes
-							heir ?= { dynasty ?= global_var:swe_vasa_house }
-						}
-					}
-				}
-				trigger_else = {
-					OR = {
-						ruler ?= { dynasty ?= { dynasty_name = Vasa } }
-						AND = {
-							has_regent = yes
-							heir ?= { dynasty ?= { dynasty_name = Vasa } }
-						}
-					}
-				}
-			}
+			trigger = { swe_is_vasa_dynasty_trigger = yes }
 		}
 		name = {
 			text = swe_finland_west.9.a_mussor
 			trigger = {
-				NOT = {
-					trigger_if = {
-						limit = { exists = global_var:swe_vasa_house }
-						OR = {
-							ruler ?= { dynasty ?= global_var:swe_vasa_house }
-							AND = {
-								has_regent = yes
-								heir ?= { dynasty ?= global_var:swe_vasa_house }
-							}
-						}
-					}
-					trigger_else = {
-						OR = {
-							ruler ?= { dynasty ?= { dynasty_name = Vasa } }
-							AND = {
-								has_regent = yes
-								heir ?= { dynasty ?= { dynasty_name = Vasa } }
-							}
-						}
-					}
-				}
+				NOT = { swe_is_vasa_dynasty_trigger = yes }
 			}
 		}
 		historical_option = yes
@@ -940,27 +881,7 @@ swe_finland_west.9 = {
 
 		change_gold_effect = { scale = -2 }
 		if = {
-			limit = {
-				trigger_if = {
-					limit = { exists = global_var:swe_vasa_house }
-					OR = {
-						ruler ?= { dynasty ?= global_var:swe_vasa_house }
-						AND = {
-							has_regent = yes
-							heir ?= { dynasty ?= global_var:swe_vasa_house }
-						}
-					}
-				}
-				trigger_else = {
-					OR = {
-						ruler ?= { dynasty ?= { dynasty_name = Vasa } }
-						AND = {
-							has_regent = yes
-							heir ?= { dynasty ?= { dynasty_name = Vasa } }
-						}
-					}
-				}
-			}
+			limit = { swe_is_vasa_dynasty_trigger = yes }
 			location:korsholm = { rename_location = vasa }
 		}
 		else = {
@@ -1032,6 +953,7 @@ swe_finland_west.10 = {
 	}
 
 	immediate = {
+		set_global_variable = swe_finland_west_10_fired
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 	}
 

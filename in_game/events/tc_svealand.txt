@@ -420,6 +420,7 @@ swe_svealand.8 = {
 	}
 
 	immediate = {
+		set_global_variable = swe_svealand_8_fired
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 	}
 

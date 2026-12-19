@@ -143,6 +143,7 @@
  swe_baltic.7.gdansk_tt: "[ShowLocationName('gdansk')] is held by us or one of our subjects."
  swe_baltic.7.stettin_tt: "[ShowLocationName('stettin')] is held by us or one of our subjects."
  swe_baltic.7.navy_tt: "No country outside our realm that holds a port on the Baltic has as many ships as we do."
+ swe_baltic.7.a_amiralitetskollegium_tt: "[ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] coordinates the Baltic patrol squadrons, raising our [navy_tradition|e] further."
  swe_baltic.7.a_tt: "Every country outside our realm that holds a port on the Baltic gains [ShowBiasValue('swe_closed_baltic')] [antagonism|e] towards us."
  swe_baltic.7.b_tt: "Each of [ShowLocationName('neva')], [ShowLocationName('narva')], [ShowLocationName('riga')], [ShowLocationName('gdansk')] and [ShowLocationName('stettin')] that our realm holds gains [ShowModifier('swe_riga_licent')] as a town or [ShowModifier('swe_riga_licent_rural')] as a rural harbour for 50 years."
  swe_baltic.7.b_antagonism_tt: "Every country outside our realm that holds a port on the Baltic gains [ShowBiasValue('swe_baltic_licences')] [antagonism|e] towards us."

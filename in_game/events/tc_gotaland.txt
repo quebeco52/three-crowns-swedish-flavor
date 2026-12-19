@@ -827,6 +827,11 @@ swe_gotaland.9 = {
 		else = {
 			change_gold_effect = { scale = -4 }
 		}
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_gotaland.9.a_amiralitetskollegium_tt
+			add_navy_tradition = navy_tradition_weak_bonus
+		}
 		location:kalmar = {
 			if = {
 				limit = { has_location_modifier = swe_kalmar_bastions }
@@ -1079,6 +1084,7 @@ swe_gotaland.13 = {
 	}
 
 	immediate = {
+		set_global_variable = swe_gotaland_13_fired
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
 	}
 

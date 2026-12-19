@@ -901,6 +901,11 @@ swe_baltic.7 = {
 
 		add_prestige = prestige_severe_bonus
 		add_navy_tradition = navy_tradition_extreme_bonus
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_baltic.7.a_amiralitetskollegium_tt
+			add_navy_tradition = navy_tradition_mild_bonus
+		}
 		add_country_modifier = {
 			modifier = swe_dominium_maris_baltici
 			years = modifier_duration_years_very_long

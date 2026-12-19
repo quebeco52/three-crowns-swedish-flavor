@@ -141,6 +141,7 @@
  swe_gotaland.9.historical_info: "After the Kalmar War of 1611-13, Gustav II Adolf had a Flemish engineer, Andreas Sersanders, draw Kalmar anew as a fortress town on a radial plan, though it is unclear how much of it was ever built. In 1640 the council of the realm decided to move the town to Kvarnholmen instead, an idea of Axel Oxenstierna's, but the burghers held back, and the move only began after the fire of 9 September 1647. Even then it went slowly, for want of labourers and money. Johan Wärnschiöldh laid out the new town on a grid in 1651, and in 1657, with 95 houses standing, the burghers were ordered to move at once. The medieval walls of the old town were pulled down and carried across to build the new bastions, and the old town lay almost empty for the next hundred years."
  swe_gotaland.9.a: "Hold them to the island."
  swe_gotaland.9.a.entry: "Kalmar was moved to Kvarnholmen."
+ swe_gotaland.9.a_amiralitetskollegium_tt: "[ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] lays out the new island quays on Kvarnholmen, raising our [navy_tradition|e]."
  swe_gotaland.9.a_tt: "The burgher [pops|e] of [ShowLocationName('kalmar')] lose 5% [pop_satisfaction|e]."
  swe_gotaland.9.b: "Let them rebuild where they stood."
  swe_gotaland.9.b.entry: "Kalmar was rebuilt on its old site."

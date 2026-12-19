@@ -43,6 +43,8 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_west_6
 		tc_pulse_finland_west_7
 		tc_pulse_finland_west_8
+		tc_pulse_finland_west_9
+		tc_pulse_finland_west_10
 		tc_pulse_germany_1
 		tc_pulse_germany_3
 		tc_pulse_gotaland_1
@@ -57,6 +59,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_gotaland_9
 		tc_pulse_gotaland_11
 		tc_pulse_gotaland_12
+		tc_pulse_gotaland_13
 		tc_pulse_gotaland_16
 		tc_pulse_gotaland_17
 		tc_pulse_gotaland_18
@@ -70,12 +73,14 @@ tc_monthly_country_pulse = {
 		tc_pulse_lappmark_4
 		tc_pulse_lappmark_5
 		tc_pulse_lappmark_6
+		tc_pulse_lappmark_7
 		tc_pulse_lappmark_8
 		tc_pulse_lithuania_1
 		tc_pulse_norrland_1
 		tc_pulse_norrland_2
 		tc_pulse_norrland_3
 		tc_pulse_norrland_6
+		tc_pulse_norrland_8
 		tc_pulse_norway_2
 		tc_pulse_ostergotland_1
 		tc_pulse_ostergotland_2
@@ -93,6 +98,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_svealand_3
 		tc_pulse_svealand_4
 		tc_pulse_svealand_7
+		tc_pulse_svealand_8
 	}
 }
 
@@ -1509,6 +1515,127 @@ tc_pulse_svealand_7 = {
 			trigger_event_silently = { id = swe_svealand.7 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_svealand.7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+# Already-urban fallback pulses for the six non-DHE town charters primarily fired by tc_on_location_founded_town.
+# Guarded by global variables set in each event's immediate (dynamic_historical_event_fired only tracks DHEs).
+tc_pulse_svealand_8 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_svealand_8_fired }
+		owns = location:tingvalla
+		location:tingvalla = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_svealand.8 }
+			if = {
+				limit = { has_global_variable = swe_svealand_8_fired }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_finland_west_9 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_finland_west_9_fired }
+		owns = location:korsholm
+		location:korsholm = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_finland_west.9 }
+			if = {
+				limit = { has_global_variable = swe_finland_west_9_fired }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_norrland_8 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_norrland_8_fired }
+		owns = location:selanger
+		location:selanger = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_norrland.8 }
+			if = {
+				limit = { has_global_variable = swe_norrland_8_fired }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_finland_west_10 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_finland_west_10_fired }
+		owns = location:koppo
+		location:koppo = { swe_is_urban_trigger = yes }
+		OR = {
+			owns = location:bjorneborg
+			owns = location:korsholm
+		}
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_finland_west.10 }
+			if = {
+				limit = { has_global_variable = swe_finland_west_10_fired }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_gotaland_13 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_gotaland_13_fired }
+		religion.group = religion_group:christian
+		owns = location:vaxjo
+		location:vaxjo = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_gotaland.13 }
+			if = {
+				limit = { has_global_variable = swe_gotaland_13_fired }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_lappmark_7 = {
+	trigger = {
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_global_variable = swe_lappmark_7_fired }
+		owns = location:tornea
+		location:tornea = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_lappmark.7 }
+			if = {
+				limit = { has_global_variable = swe_lappmark_7_fired }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
 			}
 		}

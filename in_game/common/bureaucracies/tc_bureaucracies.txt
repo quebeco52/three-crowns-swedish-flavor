@@ -162,6 +162,9 @@ swe_amiralitetskollegium_bureaucracy = {
 		num_of_ports > 0
 	}
 
+	estates_that_like = {
+		burghers_estate
+	}
 	estates_that_dislike = {
 		nobles_estate
 	}

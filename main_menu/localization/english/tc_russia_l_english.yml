@@ -48,6 +48,7 @@
  swe_russia.3.historical_info: "English ships found the way up the Dvina to Moscow in 1553, and Archangel, founded in 1584, became Russia's gate to the West. Sweden wanted that trade to pass through its own ports instead. At Teusina in 1595 it had the foreigners' trade with Russia channelled through Viborg and Reval, and from 1643 to 1660 Philipp Crusius, later ennobled as von Krusenstjerna, urged the Crown in memorandum after memorandum to draw the Russian trade through Reval, Narva and Nyen. The customs of 1648 cut the duty on goods in transit there. Archangel stayed open all the same. In June 1701, early in the Great Northern War, seven ships under Commodore Carl Henrik von Löwe sailed from Göteborg to destroy the port. Their pilots ran two of them aground under a fort the Russians had built that spring, and the squadron was home by late August, having done little."
  swe_russia.3.a: "Close the bar."
  swe_russia.3.a.entry: "We closed the mouth of the Dvina to foreign ships."
+ swe_russia.3.a_amiralitetskollegium_tt: "[ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] dispatches the White Sea blockade squadron, raising our [navy_tradition|e]."
  swe_russia.3.a_tt: "[ShowLocationName('narva')], [ShowLocationName('neva')] and [ShowLocationName('tallinn')] gain [ShowModifier('swe_white_sea_cargo')] for 20 years if we own them."
  swe_russia.3.b: "Toll the White Sea."
  swe_russia.3.b.entry: "We tolled the White Sea trade."

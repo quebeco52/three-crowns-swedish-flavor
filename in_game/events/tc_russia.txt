@@ -459,6 +459,11 @@ swe_russia.3 = {
 			add_location_modifier = { modifier = swe_dvina_closed years = 20 }
 			change_prosperity = prosperity_weak_penalty
 		}
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_russia.3.a_amiralitetskollegium_tt
+			add_navy_tradition = navy_tradition_mild_bonus
+		}
 		custom_tooltip = {
 			text = swe_russia.3.a_tt
 			every_owned_location = {
