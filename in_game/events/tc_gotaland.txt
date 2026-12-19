@@ -1662,3 +1662,89 @@ swe_gotaland.20 = {
 		}
 	}
 }
+
+# Gutalagen and the Gutnalting on Gotland. Gotland's own law code and island assembly at Roma governed the countryside
+# alongside Visby's town law until Swedish rule replaced it with the realm's law after 1645 (Peel; Lerbom). Gated on a
+# national law code so the choice fits 1355 or 1645 alike; distinct from swe_gotaland.6 (Visby vs rural harbours).
+swe_gotaland.21 = {
+	type = country_event
+	title = swe_gotaland.21.title
+	desc = swe_gotaland.21.desc
+	outcome = neutral
+	historical_info = swe_gotaland.21.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_21
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		owns = location:visby
+		custom_tooltip = {
+			text = swe_gotaland.21.island_tt
+			any_owned_location = {
+				province_definition = province_definition:gotland_province
+				NOT = { this = location:visby }
+			}
+		}
+		OR = {
+			has_policy = swe_landslag
+			has_policy = court_of_appeals
+			has_policy = swe_rikes_lag
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_gotaland.21.a
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		custom_tooltip = {
+			text = swe_gotaland.21.a_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:gotland_province }
+				add_location_modifier = { modifier = swe_gutalagen_confirmed years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_bonus
+				}
+			}
+		}
+	}
+
+	option = {
+		name = swe_gotaland.21.b
+		ai_chance = {
+			base = 45
+		}
+
+		custom_tooltip = {
+			text = swe_gotaland.21.b_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:gotland_province }
+				add_location_modifier = { modifier = swe_gotland_crown_law years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
+				}
+			}
+		}
+	}
+}

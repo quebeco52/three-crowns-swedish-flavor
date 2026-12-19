@@ -18,12 +18,16 @@ tc_monthly_country_pulse = {
 		tc_pulse_baltic_2
 		tc_pulse_baltic_5
 		tc_pulse_baltic_6
+		# church_3 before church_1 so the Red Book can set its variable before Uppsala
+		tc_pulse_church_3
 		tc_pulse_church_1
 		tc_pulse_church_2
 		tc_pulse_council_1
 		tc_pulse_council_2
 		tc_pulse_council_7
 		tc_pulse_council_8
+		tc_pulse_council_9
+		tc_pulse_council_10
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_denmark_1
@@ -64,6 +68,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_gotaland_17
 		tc_pulse_gotaland_18
 		tc_pulse_gotaland_19
+		tc_pulse_gotaland_21
 		tc_pulse_ingria_1
 		tc_pulse_jamtland_1
 		tc_pulse_jamtland_2
@@ -86,6 +91,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_ostergotland_2
 		tc_pulse_ostergotland_3
 		tc_pulse_pomerania_1
+		tc_pulse_pomerania_2
 		tc_pulse_prussia_1
 		tc_pulse_russia_2
 		tc_pulse_scania_1
@@ -174,6 +180,20 @@ tc_pulse_baltic_6 = {
 				limit = { dynamic_historical_event_fired = swe_baltic.6 }
 				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
 			}
+		}
+	}
+}
+
+tc_pulse_church_3 = {
+	trigger = {
+		current_date >= 1568.1.1
+		current_date < 1592.1.1
+		NOT = { dynamic_historical_event_fired = swe_church.3 }
+	}
+	effect = {
+		random = {
+			chance = 5
+			trigger_event_silently = { id = swe_church.3 }
 		}
 	}
 }
@@ -273,6 +293,44 @@ tc_pulse_council_8 = {
 		random = {
 			chance = 3
 			trigger_event_silently = { id = swe_council.8 }
+		}
+	}
+}
+
+tc_pulse_council_9 = {
+	trigger = {
+		current_date >= 1398.1.1
+		current_date < 1465.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { dynamic_historical_event_fired = swe_council.9 }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_council.9 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.9 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
+		}
+	}
+}
+
+tc_pulse_council_10 = {
+	trigger = {
+		current_date >= 1408.1.1
+		current_date < 1520.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { dynamic_historical_event_fired = swe_council.10 }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_council.10 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.10 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+			}
 		}
 	}
 }
@@ -937,6 +995,25 @@ tc_pulse_gotaland_20 = {
 	}
 }
 
+tc_pulse_gotaland_21 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { dynamic_historical_event_fired = swe_gotaland.21 }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_gotaland.21 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_gotaland.21 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+			}
+		}
+	}
+}
+
 tc_pulse_ingria_1 = {
 	trigger = {
 		current_date >= 1337.1.1
@@ -1306,6 +1383,25 @@ tc_pulse_pomerania_1 = {
 			trigger_event_silently = { id = swe_pomerania.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_pomerania.1 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+			}
+		}
+	}
+}
+
+tc_pulse_pomerania_2 = {
+	trigger = {
+		current_date >= 1456.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { dynamic_historical_event_fired = swe_pomerania.2 }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_pomerania.2 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_pomerania.2 }
 				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
 			}
 		}

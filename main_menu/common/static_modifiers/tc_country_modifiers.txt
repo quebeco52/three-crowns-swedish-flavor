@@ -85,3 +85,26 @@ swe_dominium_maris_baltici = {
 	global_maritime_presence_modifier = 0.1
 	selling_efficiency = tiny_selling_efficiency_bonus
 }
+
+# Added for 15 years by swe_council.10.a, when the Crown audits the noble arms muster (vapensyn) and strips shirking
+# frälse of their tax exemption. Crown power and levy size scaled from swe_donationer and vanilla's noble_levies.
+swe_vapensyn_enforced = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.05
+	nobles_estate_levy_size = 0.10
+	nobles_estate_target_satisfaction = -0.025
+}
+
+# Added for 15 years by swe_church.3.a, when the Crown imposes Johan III's Red Book liturgy (Liturgia Suecanae
+# Ecclesiae); removed early if swe_church.1.a adopts the Augsburg Confession. Diplomatic reputation from vanilla's
+# diplomatic_approach.
+swe_red_book_liturgy = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	tolerance_heretic = 0.25
+	clergy_estate_target_satisfaction = -0.05
+}
