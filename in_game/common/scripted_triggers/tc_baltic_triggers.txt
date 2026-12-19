@@ -99,11 +99,12 @@ swe_prussian_port_trigger = {
 	}
 }
 
-# Courland and Semigallia, the duchy Karl XII occupied in 1701 (swe_baltic.5)
+# Courland, Semigallia and Selonia, the duchy Karl XII occupied in 1701 (swe_baltic.5)
 swe_courland_trigger = {
 	OR = {
 		province_definition = province_definition:courland_province
 		province_definition = province_definition:semigalia_province
+		province_definition = province_definition:selonia_province
 	}
 }
 

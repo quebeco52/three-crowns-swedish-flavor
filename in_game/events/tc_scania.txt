@@ -11,10 +11,7 @@ swe_scania.1 = {
 			triggered_desc = {
 				trigger = {
 					location:kobenhavn.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
+						swe_is_swedish_realm_trigger = yes
 					}
 				}
 				desc = swe_scania.1.desc_kobenhavn
@@ -106,7 +103,19 @@ swe_scania.1 = {
 swe_scania.6 = {
 	type = country_event
 	title = swe_scania.6.title
-	desc = swe_scania.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:malmo = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_scania.6.desc
+			}
+			triggered_desc = {
+				desc = swe_scania.6.desc_rural
+			}
+		}
+	}
 	outcome = negative
 	historical_info = swe_scania.6.historical_info
 
@@ -144,7 +153,13 @@ swe_scania.6 = {
 	}
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		if = {
+			limit = { location:malmo = { swe_is_urban_trigger = yes } }
+			event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		}
+		else = {
+			event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		}
 	}
 
 	option = {
@@ -155,20 +170,24 @@ swe_scania.6 = {
 		}
 
 		change_gold_effect = { scale = 2 }
-		location:malmo = {
-			add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
-		}
 		if = {
 			limit = { location:malmo = { swe_is_urban_trigger = yes } }
+			location:malmo = {
+				add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
+			}
 			custom_tooltip = {
 				text = swe_scania.6.a_urban_tt
 				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
 			}
 		}
 		else = {
+			location:malmo = {
+				change_prosperity = prosperity_weak_penalty
+			}
 			custom_tooltip = {
 				text = swe_scania.6.a_rural_tt
 				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+				swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_weak_penalty }
 			}
 		}
 	}
@@ -193,6 +212,7 @@ swe_scania.6 = {
 			custom_tooltip = {
 				text = swe_scania.6.b_rural_tt
 				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_bonus }
+				swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_weak_bonus }
 			}
 		}
 	}

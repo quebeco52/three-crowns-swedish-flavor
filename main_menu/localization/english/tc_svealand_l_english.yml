@@ -12,7 +12,7 @@
  swe_svealand.2.historical_info: "Attempts to reopen the silted waterway at Södertälje began with Engelbrekt in spring 1435, ending with his murder a year later. Duke Karl revived the plan in the 1590s and ordered 100-man shifts in November 1610, and troops tried again in 1640-41 with a Dutch lock builder, all without lasting result. In spring 1661 high water on Mälaren forced action: nearly 3,000 men, led among others by Erik Dahlberg, cut through the isthmus, and on 20 May Dahlberg rowed from the lake to the sea. Poorly kept, the cut soon silted up. Gustav IV Adolf chartered a canal company in 1806, and soldiers and prisoners of war opened the lasting canal in 1819."
  swe_svealand.2.a: "Dig through."
  swe_svealand.2.a.entry: "Thousands of men dug through at Södertälje."
- swe_svealand.2.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('uppland_province')], [ShowProvinceDefinitionName('sodermanland_province')] and [ShowProvinceDefinitionName('vastmanland_province')] lose 10% [pop_satisfaction|e]."
+ swe_svealand.2.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('uppland_province')] (excluding [ShowLocationName('kastelholm')]), [ShowProvinceDefinitionName('sodermanland_province')] and [ShowProvinceDefinitionName('vastmanland_province')] lose 10% [pop_satisfaction|e]."
  swe_svealand.2.b: "Wait for the water to fall."
  swe_svealand.2.b.entry: "The water was left to fall in its own time."
  swe_svealand.2.b_tt: "[ShowLocationName('stockholm')], [ShowLocationName('enkoping')], [ShowLocationName('strangnas')], [ShowLocationName('vasteras')] and [ShowLocationName('sodertalje')] lose [prosperity|e] if we own them."

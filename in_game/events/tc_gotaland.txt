@@ -950,7 +950,7 @@ swe_gotaland.11 = {
 			change_prosperity = prosperity_mild_penalty
 		}
 		location:utlandet = {
-			add_location_modifier = { modifier = swe_nya_lodose months = -1 }
+			add_location_modifier = { modifier = swe_nya_lodose years = modifier_duration_years_very_long }
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
@@ -1366,7 +1366,7 @@ swe_gotaland.18 = {
 		}
 		# swe_gotaland.19 waits until the park is 20 years old
 		hidden_effect = {
-			set_variable = { name = swe_olands_djurgard_new years = 20 }
+			set_variable = { name = swe_olands_djurgard_new value = yes years = 20 }
 		}
 		add_prestige = prestige_mild_bonus
 		# The nobility lost its hunting on the island too
@@ -1406,7 +1406,7 @@ swe_gotaland.19 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1337.1.1
+		from = 1587.1.1
 		to = 1837.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_19
 	}

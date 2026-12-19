@@ -26,7 +26,7 @@ swe_reindeer_herds_location = {
 	if = {
 		limit = {
 			OR = {
-				NOT = { exists = owner }
+				has_owner = no
 				owner ?= root
 			}
 		}

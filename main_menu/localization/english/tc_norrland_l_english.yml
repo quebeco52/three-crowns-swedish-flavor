@@ -47,7 +47,7 @@
  swe_lappmarksplakatet_decision.a: "Open the lappmarks to settlers."
  swe_lappmarksplakatet_decision.a_tt: "Every [location|e] we own in the lappmarks gains [ShowModifier('swe_lappmark_settlers')] for 15 years, and the [ShowCultureName('sapmi')] [pops|e] (or the peasant and tribesmen [pops|e] if none remain) there lose 10% [pop_satisfaction|e]."
  swe_lappmarksplakatet_decision.b: "Draw the Lappmark border."
- swe_lappmarksplakatet_decision.b_tt: "Every [location|e] we own in the lappmarks gains [ShowModifier('swe_lappmark_border')] for 15 years, and the [ShowCultureName('sapmi')] [pops|e] there gain 5% [pop_satisfaction|e]."
+ swe_lappmarksplakatet_decision.b_tt: "Every [location|e] we own in the lappmarks gains [ShowModifier('swe_lappmark_border')] for 15 years, and the [ShowCultureName('sapmi')] [pops|e] (or the peasant and tribesmen [pops|e] if none remain) there gain 5% [pop_satisfaction|e]."
 
  swe_norrland.1.title: "Faxeholm Burns"
  swe_norrland.1.entry: "$swe_norrland.1.title$"

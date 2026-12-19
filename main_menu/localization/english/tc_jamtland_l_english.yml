@@ -13,7 +13,7 @@
  swe_jamtland.1.a_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')] lose 5% [pop_satisfaction|e], and each one where [ShowCultureName('norwegian')] culture dominates gains [ShowModifier('swe_forsvenskning')] for 20 years."
  swe_jamtland.1.b: "Let them keep their market and their tings."
  swe_jamtland.1.b.entry: "Jämtland kept its market and its tings."
- swe_jamtland.1.b_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')] gain 5% [pop_satisfaction|e], and each one where [ShowCultureName('norwegian')] culture dominates gains [ShowModifier('swe_jamtland_tings')]."
+ swe_jamtland.1.b_tt: "The peasant [pops|e] in every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')] gain 5% [pop_satisfaction|e], and each one where [ShowCultureName('norwegian')] culture dominates gains [ShowModifier('swe_jamtland_tings')] for 50 years."
 
  swe_jamtland.2.title: "Hailed as Liberators"
  swe_jamtland.2.entry: "$swe_jamtland.2.title$"
@@ -25,7 +25,7 @@
  swe_jamtland.2.a_tt: "In every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')], any [ShowModifier('swe_jamtland_tings')] is removed and the peasant [pops|e] lose 10% [pop_satisfaction|e]. Where [ShowCultureName('norwegian')] culture dominates, [ShowModifier('swe_forsvenskning')] runs for 20 years from now."
  swe_jamtland.2.b: "Promise them their old rights."
  swe_jamtland.2.b.entry: "The Jämtlanders were promised their old rights."
- swe_jamtland.2.b_tt: "In every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')], any [ShowModifier('swe_forsvenskning')] is removed and the peasant [pops|e] gain 10% [pop_satisfaction|e]. Where [ShowCultureName('norwegian')] culture dominates, each gains [ShowModifier('swe_jamtland_tings')]."
+ swe_jamtland.2.b_tt: "In every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')], any [ShowModifier('swe_forsvenskning')] is removed and the peasant [pops|e] gain 10% [pop_satisfaction|e]. Where [ShowCultureName('norwegian')] culture dominates, [ShowModifier('swe_jamtland_tings')] runs for 50 years from now."
  swe_jamtland.2.c: "Take their farms, then sell them back."
  swe_jamtland.2.c.entry: "The Jämtlanders bought back their own farms."
  swe_jamtland.2.c_tt: "In every [location|e] we own in [ShowProvinceDefinitionName('jamtland_province')] and at [ShowLocationName('idre')], any [ShowModifier('swe_jamtland_tings')] is removed and the peasant [pops|e] lose 15% [pop_satisfaction|e]."

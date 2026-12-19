@@ -10,19 +10,78 @@ swe_church.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					government_type = government_type:monarchy
+					ruler ?= { religion != religion:lutheran }
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
+				}
+				desc = swe_church.1.desc_ruler_red_book
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:monarchy
 					ruler ?= { religion != religion:lutheran }
 				}
 				desc = swe_church.1.desc_ruler
 			}
 			triggered_desc = {
 				trigger = {
+					government_type = government_type:monarchy
+					heir ?= { religion != religion:lutheran }
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
+				}
+				desc = swe_church.1.desc_heir_red_book
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:monarchy
 					heir ?= { religion != religion:lutheran }
 				}
 				desc = swe_church.1.desc_heir
 			}
 			triggered_desc = {
 				trigger = {
-					has_variable = swe_red_book_imposed
+					ruler ?= { religion != religion:lutheran }
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
+				}
+				desc = swe_church.1.desc_ruler_nonmon_red_book
+			}
+			triggered_desc = {
+				trigger = {
+					ruler ?= { religion != religion:lutheran }
+				}
+				desc = swe_church.1.desc_ruler_nonmon
+			}
+			triggered_desc = {
+				trigger = {
+					heir ?= { religion != religion:lutheran }
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
+				}
+				desc = swe_church.1.desc_heir_nonmon_red_book
+			}
+			triggered_desc = {
+				trigger = {
+					heir ?= { religion != religion:lutheran }
+				}
+				desc = swe_church.1.desc_heir_nonmon
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
 				}
 				desc = swe_church.1.desc_red_book
 			}

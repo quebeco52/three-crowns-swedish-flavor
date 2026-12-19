@@ -98,7 +98,7 @@ swe_jamtland.1 = {
 						dominant_culture ?= culture:norwegian
 						NOT = { has_location_modifier = swe_jamtland_tings }
 					}
-					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+					add_location_modifier = { modifier = swe_jamtland_tings years = modifier_duration_years_very_long }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -109,7 +109,7 @@ swe_jamtland.1 = {
 		location:froso = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_jamtmarknaden } }
-				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
+				add_location_modifier = { modifier = swe_jamtmarknaden years = modifier_duration_years_very_long }
 			}
 		}
 		# swe_jamtland.2 waits for this event, so their modifiers never pile up on each other
@@ -245,11 +245,8 @@ swe_jamtland.2 = {
 					remove_location_modifier = swe_forsvenskning
 				}
 				if = {
-					limit = {
-						dominant_culture ?= culture:norwegian
-						NOT = { has_location_modifier = swe_jamtland_tings }
-					}
-					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+					limit = { dominant_culture ?= culture:norwegian }
+					add_location_modifier = { modifier = swe_jamtland_tings years = modifier_duration_years_very_long mode = replace }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -259,11 +256,8 @@ swe_jamtland.2 = {
 		}
 		location:froso = {
 			if = {
-				limit = {
-					owner ?= root
-					NOT = { has_location_modifier = swe_jamtmarknaden }
-				}
-				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_jamtmarknaden years = modifier_duration_years_very_long mode = replace }
 			}
 		}
 	}
@@ -312,24 +306,14 @@ swe_jamtland.3 = {
 				trigger = {
 					location:froso = { swe_is_urban_trigger = yes }
 					dynamic_historical_event_fired = swe_jamtland.2
-					location:nidaros.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_jamtland.3.desc_urban_jamtland_norway
 			}
 			triggered_desc = {
 				trigger = {
 					location:froso = { swe_is_urban_trigger = yes }
-					location:nidaros.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_jamtland.3.desc_urban_norway
 			}
@@ -349,23 +333,13 @@ swe_jamtland.3 = {
 			triggered_desc = {
 				trigger = {
 					dynamic_historical_event_fired = swe_jamtland.2
-					location:nidaros.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_jamtland.3.desc_jamtland_norway
 			}
 			triggered_desc = {
 				trigger = {
-					location:nidaros.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:nidaros.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_jamtland.3.desc_norway
 			}

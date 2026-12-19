@@ -11,7 +11,17 @@
 swe_baltic.1 = {
 	type = country_event
 	title = swe_baltic.1.title
-	desc = swe_baltic.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion }
+				desc = swe_baltic.1.desc_reduktion
+			}
+			triggered_desc = {
+				desc = swe_baltic.1.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.1.historical_info
 
@@ -153,7 +163,17 @@ swe_baltic.1 = {
 swe_baltic.2 = {
 	type = country_event
 	title = swe_baltic.2.title
-	desc = swe_baltic.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion }
+				desc = swe_baltic.2.desc_reduktion
+			}
+			triggered_desc = {
+				desc = swe_baltic.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.2.historical_info
 
@@ -720,7 +740,7 @@ swe_baltic.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1337.1.1
+		from = 1637.1.1
 		to = 1837.1.1
 		monthly_chance = 1 # Mostly fired by tc_pulse_baltic_6
 	}
@@ -873,6 +893,12 @@ swe_baltic.7 = {
 				}
 			}
 			area:eastern_baltic_sea = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
+			area:western_baltic_sea = {
 				any_adjacent_ports_to_area = {
 					count = all
 					swe_baltic_port_no_rival_trigger = yes

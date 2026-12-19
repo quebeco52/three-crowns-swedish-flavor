@@ -23,6 +23,7 @@ swe_norrland.1 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:soderala
+		controls = location:soderala
 		OR = {
 			estate_satisfaction:peasants_estate < 0.60
 			location:soderala = { average_satisfaction < 0.65 }
@@ -385,7 +386,7 @@ swe_norrland.6 = {
 				add_location_modifier = { modifier = swe_flor_manufactory months = -1 }
 			}
 			else = {
-				add_location_modifier = { modifier = swe_flor_manufactory_rural months = -1 }
+				add_location_modifier = { modifier = swe_flor_manufactory_rural years = modifier_duration_years_very_long }
 			}
 		}
 		if = {

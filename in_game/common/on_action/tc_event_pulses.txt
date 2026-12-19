@@ -167,7 +167,7 @@ tc_pulse_baltic_5 = {
 
 tc_pulse_baltic_6 = {
 	trigger = {
-		current_date >= 1337.1.1
+		current_date >= 1637.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.6 }
@@ -959,7 +959,7 @@ tc_pulse_gotaland_18 = {
 
 tc_pulse_gotaland_19 = {
 	trigger = {
-		current_date >= 1337.1.1
+		current_date >= 1587.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.19 }
@@ -999,7 +999,7 @@ tc_pulse_gotaland_21 = {
 	trigger = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.21 }
 	}
 	effect = {
@@ -1008,7 +1008,7 @@ tc_pulse_gotaland_21 = {
 			trigger_event_silently = { id = swe_gotaland.21 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.21 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
 			}
 		}
 	}
@@ -1398,7 +1398,7 @@ tc_pulse_pomerania_2 = {
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 10
 			trigger_event_silently = { id = swe_pomerania.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_pomerania.2 }
@@ -1680,6 +1680,7 @@ tc_pulse_finland_west_10 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_global_variable = swe_finland_west_10_fired }
+		has_embraced_institution = institution:renaissance
 		owns = location:koppo
 		location:koppo = { swe_is_urban_trigger = yes }
 		OR = {

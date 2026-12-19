@@ -50,6 +50,7 @@ swe_svealand.2 = {
 			text = swe_svealand.2.a_tt
 			every_owned_location = {
 				limit = {
+					NOT = { this = location:kastelholm }
 					OR = {
 						province_definition = province_definition:uppland_province
 						province_definition = province_definition:sodermanland_province

@@ -55,7 +55,7 @@ swe_pomerania.1 = {
 					area = area:pomerania_area
 					NOT = { has_location_modifier = swe_pomeranian_emancipation }
 				}
-				add_location_modifier = { modifier = swe_pomeranian_emancipation months = -1 }
+				add_location_modifier = { modifier = swe_pomeranian_emancipation years = modifier_duration_years_very_long }
 				if = {
 					limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
 					add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 20 }

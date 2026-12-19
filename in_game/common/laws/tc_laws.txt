@@ -475,7 +475,6 @@ INJECT:education_masses_law = {
 		}
 		estate_preferences = {
 			clergy_estate
-			peasants_estate
 		}
 		years = 2
 	}

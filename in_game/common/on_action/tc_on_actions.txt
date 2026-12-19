@@ -20,7 +20,7 @@ on_new_age = {
 }
 
 yearly_country_pulse = {
-	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init }
+	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init tc_yearly_regeringsform_guard }
 }
 
 on_siege_won = {
@@ -65,6 +65,20 @@ tc_yearly_kronans_jord_init = {
 	effect = {
 		set_variable = swe_kronans_jord_initialized
 		add_policy = policy:swe_kronogods
+	}
+}
+
+# Safeguard: vanilla flavor_swe.13 removes a random current reform without filtering locked reforms.
+# Re-adds slot-neutral swe_regeringsformen if swe_regeringsform was enacted and the reform is missing.
+tc_yearly_regeringsform_guard = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_variable = swe_regeringsform
+		NOT = { has_reform = government_reform:swe_regeringsformen }
+	}
+
+	effect = {
+		add_reform = government_reform:swe_regeringsformen
 	}
 }
 
@@ -207,7 +221,10 @@ tc_on_location_founded_town = {
 			limit = { this = location:koppo }
 			owner ?= {
 				if = {
-					limit = { NOT = { has_global_variable = swe_finland_west_10_fired } }
+					limit = {
+						NOT = { has_global_variable = swe_finland_west_10_fired }
+						has_embraced_institution = institution:renaissance
+					}
 					trigger_event_silently = { id = swe_finland_west.10 }
 				}
 			}

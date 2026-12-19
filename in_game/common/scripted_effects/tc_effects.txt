@@ -2,7 +2,7 @@
 
 # A market for a location: a market village while it is rural, a marketplace level once it is a town or city,
 # as market villages are rural buildings and marketplaces town ones. Set as a level like vanilla's banking.1,
-# not constructed. Location scope. Used by swe_gotaland.13 and swe_gotaland.20.
+# not constructed. Location scope. Used by swe_gotaland.13, swe_gotaland.20 and swe_svealand.8.
 swe_grant_market = {
 	if = {
 		limit = { location_rank = location_rank:rural_settlement }

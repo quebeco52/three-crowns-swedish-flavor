@@ -98,6 +98,21 @@ swe_ostergotland.2 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					location:vadstena = {
+						is_location_holy_site_for = religion:catholic
+						is_holding_of_any_religious_order = yes
+					}
+				}
+				desc = swe_ostergotland.2.desc_holy_site_order
+			}
+			triggered_desc = {
+				trigger = {
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
+				}
+				desc = swe_ostergotland.2.desc_holy_site
+			}
+			triggered_desc = {
+				trigger = {
 					location:vadstena = { is_holding_of_any_religious_order = yes }
 				}
 				desc = swe_ostergotland.2.desc_order
@@ -153,7 +168,18 @@ swe_ostergotland.2 = {
 	}
 
 	option = {
-		name = swe_ostergotland.2.a
+		name = {
+			text = swe_ostergotland.2.a_holy_site
+			trigger = {
+				location:vadstena = { is_location_holy_site_for = religion:catholic }
+			}
+		}
+		name = {
+			text = swe_ostergotland.2.a
+			trigger = {
+				location:vadstena = { NOT = { is_location_holy_site_for = religion:catholic } }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 80
@@ -208,6 +234,10 @@ swe_ostergotland.2 = {
 
 	option = {
 		name = swe_ostergotland.2.b
+		# Vanilla flavor_swe.48.a already founded Vadstena Abbey as a Catholic holy site
+		trigger = {
+			location:vadstena = { NOT = { is_location_holy_site_for = religion:catholic } }
+		}
 		ai_chance = {
 			base = 20
 		}

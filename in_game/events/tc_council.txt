@@ -302,7 +302,10 @@ swe_council.7 = {
 				is_female = no
 				is_heir = no
 				is_ruler = no
-				owner ?= root
+				OR = {
+					owner ?= root
+					owner ?= c:NOR
+				}
 				NOT = { has_estate = estate_type:clergy_estate }
 				modifier:blocked_from_being_ruler = no
 			}
@@ -326,7 +329,10 @@ swe_council.7 = {
 					is_female = no
 					is_heir = no
 					is_ruler = no
-					owner ?= root
+					OR = {
+						owner ?= root
+						owner ?= c:NOR
+					}
 					NOT = { has_estate = estate_type:clergy_estate }
 					modifier:blocked_from_being_ruler = no
 				}
@@ -358,6 +364,12 @@ swe_council.7 = {
 			}
 			c:NOR = {
 				set_new_ruler = scope:swe_nor_prince
+				hidden_effect = {
+					every_subject = {
+						limit = { subject_type = { has_overlords_ruler = yes } }
+						set_new_foreign_ruler_no_update = scope:swe_nor_prince
+					}
+				}
 			}
 			create_relation = {
 				first = root

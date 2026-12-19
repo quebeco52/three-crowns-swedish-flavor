@@ -209,9 +209,38 @@ swe_lappmarksplakatet_decision = {
 						years = 15
 						mode = add_and_extend
 					}
-					every_pop = {
-						limit = { culture = culture:sapmi }
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
+				if = {
+					limit = {
+						any_owned_location = {
+							swe_lappmarks_trigger = yes
+							any_pop = { culture = culture:sapmi }
+						}
+					}
+					every_owned_location = {
+						limit = {
+							swe_lappmarks_trigger = yes
+						}
+						every_pop = {
+							limit = { culture = culture:sapmi }
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
+					}
+				}
+				else = {
+					every_owned_location = {
+						limit = {
+							swe_lappmarks_trigger = yes
+						}
+						every_pop = {
+							limit = {
+								OR = {
+									pop_type = pop_type:peasants
+									pop_type = pop_type:tribesmen
+								}
+							}
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
 					}
 				}
 			}
@@ -328,6 +357,11 @@ swe_landslag_decision = {
 			age = age_2_renaissance
 		}
 		NOT = { has_unlocked_policy_trigger = { type = swe_landslag } }
+		NOT = { has_unlocked_policy_trigger = { type = court_of_appeals } }
+		NOT = { has_unlocked_policy_trigger = { type = swe_rikes_lag } }
+		# Bare keys: decisions load before laws; do not overwrite court_of_appeals or swe_rikes_lag
+		NOT = { has_policy = court_of_appeals }
+		NOT = { has_policy = swe_rikes_lag }
 	}
 
 	allow = {
@@ -389,6 +423,14 @@ swe_riksmote_decision = {
 			age = age_3_discovery
 		}
 		NOT = { has_unlocked_policy_trigger = { type = swe_riksmote } }
+		# Bare key: decisions load before laws; do not overwrite Age 4's swe_riksdagsordningen
+		NOT = { has_policy = swe_riksdagsordningen }
+		NOT = {
+			AND = {
+				current_age_or_later = { age = age_4_reformation }
+				has_advance = kung_och_riksdag
+			}
+		}
 	}
 
 	allow = {
@@ -403,6 +445,7 @@ swe_riksmote_decision = {
 		NOT = { has_country_modifier = supreme_authority_modifier }
 		at_war = no
 		owns = location:stockholm
+		political_influence >= 15
 	}
 
 	ai_will_do = { value = 100 }
@@ -455,7 +498,12 @@ swe_rikes_lag_decision = {
 		current_age_or_later = {
 			age = age_5_absolutism
 		}
-		has_unlocked_policy_trigger = { type = swe_landslag }
+		# Also accept court_of_appeals from vanilla's flavor_swe.15 (bare key for active policy)
+		OR = {
+			has_unlocked_policy_trigger = { type = swe_landslag }
+			has_unlocked_policy_trigger = { type = court_of_appeals }
+			has_policy = court_of_appeals
+		}
 		NOT = { has_unlocked_policy_trigger = { type = swe_rikes_lag } }
 	}
 
@@ -504,7 +552,7 @@ swe_rikes_lag_decision = {
 }
 
 # Arvföreningen: the Hereditary Union of Västerås (January 1544) ended Sweden's elective kingship
-# (swe_konungabalken). Not tied to the Vasa, so any Swedish monarch with enough Crown power, an heir,
+# (swe_konungabalken). Not tied to the Vasa, so any Swedish monarch with high legitimacy, an heir,
 # and the backing of the lower estates can push it through.
 swe_arvforeningen_decision = {
 	decision_category = government_decisions
@@ -789,7 +837,6 @@ swe_stockholm_palace_decision = {
 		location:stockholm = {
 			is_capital = yes
 			swe_is_urban_trigger = yes
-			has_great_or_unique_palace = no
 		}
 	}
 
@@ -813,6 +860,27 @@ swe_stockholm_palace_decision = {
 				if = {
 					limit = { has_building = building_type:swe_tre_kronor }
 					destroy_all_buildings_of_type = building_type:swe_tre_kronor
+				}
+				if = {
+					limit = { has_building = building_type:grand_palace }
+					destroy_building = "building(building_type:grand_palace|root)"
+				}
+				if = {
+					limit = {
+						any_buildings_in_location = {
+							building_type = { has_tag = unique_palace }
+							NOT = { building_type = building_type:swe_stockholm_palace }
+							NOT = { building_type = building_type:grand_palace }
+						}
+					}
+					every_buildings_in_location = {
+						limit = {
+							building_type = { has_tag = unique_palace }
+							NOT = { building_type = building_type:swe_stockholm_palace }
+							NOT = { building_type = building_type:grand_palace }
+						}
+						location = { destroy_building = prev }
+					}
 				}
 			}
 			if = {
@@ -866,7 +934,6 @@ swe_regeringsform_decision = {
 			is_capital = yes
 			has_building_with_at_least_one_level = supreme_court
 		}
-		has_advance = bureaucracy_law_advance
 		OR = {
 			has_advance = generic_bureaucracy_4_advance
 			max_bureaucracy_slots > 0
@@ -1802,6 +1869,12 @@ swe_dominium_maris_baltici_decision = {
 				}
 			}
 			area:eastern_baltic_sea = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
+			area:western_baltic_sea = {
 				any_adjacent_ports_to_area = {
 					count = all
 					swe_baltic_port_no_rival_trigger = yes

@@ -17,6 +17,7 @@ swe_germany.1 = {
 					exists = international_organization:hre
 					trigger_if = {
 						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
 						NOT = { is_leader_of_international_organization = international_organization:hre }
 					}
 				}
@@ -125,6 +126,7 @@ swe_germany.2 = {
 		NOT = { owns = location:wurzburg }
 		scope:target.controller ?= root
 		scope:target.owner ?= { is_at_war_with = root }
+		scope:target = { dominant_religion ?= religion:catholic }
 	}
 
 	illustration_tags = {
@@ -158,7 +160,7 @@ swe_germany.2 = {
 			change_prosperity = prosperity_severe_penalty
 		}
 		scope:swe_wurzburg_owner ?= {
-			add_opinion = { target = root modifier = opinion_insulted }
+			add_opinion = { target = root modifier = claimed_our_land }
 		}
 	}
 

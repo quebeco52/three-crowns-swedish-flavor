@@ -154,6 +154,7 @@ swe_denmark.2 = {
 				country_exists = this
 				NOT = { this = root }
 				has_or_had_tag = DAN
+				swe_is_swedish_realm_trigger = yes
 			}
 			save_scope_as = swe_danish_crown
 			# Second portrait for the Danish subject's ruler/regent when distinct from our own
@@ -181,7 +182,7 @@ swe_denmark.2 = {
 
 		add_prestige = prestige_extreme_bonus
 		scope:swe_danish_crown ?= {
-			add_opinion = { target = root modifier = opinion_insulted }
+			add_opinion = { target = root modifier = mocked_nation }
 			if = {
 				limit = { is_subject_of = root }
 				add_liberty_desire = liberty_desire_mild_plus
@@ -210,7 +211,7 @@ swe_denmark.2 = {
 		add_prestige = prestige_severe_bonus
 		add_army_tradition = army_tradition_mild_bonus
 		scope:swe_danish_crown ?= {
-			add_opinion = { target = root modifier = opinion_insulted }
+			add_opinion = { target = root modifier = mocked_nation }
 			if = {
 				limit = { is_subject_of = root }
 				add_liberty_desire = liberty_desire_mild_plus

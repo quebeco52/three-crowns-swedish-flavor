@@ -369,7 +369,7 @@ swe_finland_east.5 = {
 		is_protestant = yes
 		owns = location:kajana
 		owns = location:uppsala
-		any_owned_location = { has_building_with_at_least_one_level = university }
+		location:uppsala = { has_building_with_at_least_one_level = university }
 	}
 
 	illustration_tags = {
@@ -477,13 +477,29 @@ swe_finland_east.6 = {
 			limit = { location:kajana = { swe_is_urban_trigger = yes } }
 			custom_tooltip = {
 				text = swe_finland_east.6.a_urban_tt
-				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_penalty }
 			}
 		}
 		else = {
 			custom_tooltip = {
 				text = swe_finland_east.6.a_rural_tt
-				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_bonus }
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_mild_penalty }
+			}
+		}
+		if = {
+			limit = { owns = location:uleaborg }
+			if = {
+				limit = { location:uleaborg = { swe_is_urban_trigger = yes } }
+				custom_tooltip = {
+					text = swe_finland_east.6.a_uleaborg_urban_tt
+					swe_town_pop_satisfaction_in = { location = location:uleaborg value = pop_satisfaction_mild_bonus }
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_finland_east.6.a_uleaborg_rural_tt
+					swe_town_pop_satisfaction_in = { location = location:uleaborg value = pop_satisfaction_mild_bonus }
+				}
 			}
 		}
 	}
@@ -501,13 +517,29 @@ swe_finland_east.6 = {
 			limit = { location:kajana = { swe_is_urban_trigger = yes } }
 			custom_tooltip = {
 				text = swe_finland_east.6.b_urban_tt
-				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_bonus }
 			}
 		}
 		else = {
 			custom_tooltip = {
 				text = swe_finland_east.6.b_rural_tt
-				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_penalty }
+				swe_town_pop_satisfaction_in = { location = location:kajana value = pop_satisfaction_weak_bonus }
+			}
+		}
+		if = {
+			limit = { owns = location:uleaborg }
+			if = {
+				limit = { location:uleaborg = { swe_is_urban_trigger = yes } }
+				custom_tooltip = {
+					text = swe_finland_east.6.b_uleaborg_urban_tt
+					swe_town_pop_satisfaction_in = { location = location:uleaborg value = pop_satisfaction_weak_penalty }
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_finland_east.6.b_uleaborg_rural_tt
+					swe_town_pop_satisfaction_in = { location = location:uleaborg value = pop_satisfaction_weak_penalty }
+				}
 			}
 		}
 	}

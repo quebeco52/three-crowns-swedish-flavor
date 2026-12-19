@@ -172,6 +172,7 @@ swe_finland_west.3 = {
 		has_or_had_tag = SWE
 		religion.group = religion_group:christian
 		owns = location:birkala
+		controls = location:birkala
 		owns = location:abo
 		OR = {
 			estate_satisfaction:peasants_estate < 0.60
@@ -230,10 +231,10 @@ swe_finland_west.3 = {
 			every_owned_location = {
 				limit = { province_definition = province_definition:satakunta_province }
 				add_location_modifier = { modifier = swe_satakunta_bailiffs years = 10 }
-				# The anger and satisfaction stay in this region. Mild, since the bailiffs already bring peasant unrest.
+				# The anger and satisfaction stay in this region. Weak, since the bailiffs already bring peasant unrest.
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:nobles }
@@ -694,12 +695,7 @@ swe_finland_west.8 = {
 			triggered_desc = {
 				trigger = {
 					location:helsinge = { swe_is_urban_trigger = yes }
-					location:tallinn.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:tallinn.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_finland_west.8.desc_urban_tallinn
 			}
@@ -711,12 +707,7 @@ swe_finland_west.8 = {
 			}
 			triggered_desc = {
 				trigger = {
-					location:tallinn.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:tallinn.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 				desc = swe_finland_west.8.desc_tallinn
 			}
@@ -762,24 +753,14 @@ swe_finland_west.8 = {
 			text = swe_finland_west.8.a
 			trigger = {
 				NOT = {
-					location:tallinn.owner ?= {
-						OR = {
-							swe_is_swedish_realm_trigger = yes
-							in_union_with = root
-						}
-					}
+					location:tallinn.owner ?= { swe_is_swedish_realm_trigger = yes }
 				}
 			}
 		}
 		name = {
 			text = swe_finland_west.8.a_tallinn
 			trigger = {
-				location:tallinn.owner ?= {
-					OR = {
-						swe_is_swedish_realm_trigger = yes
-						in_union_with = root
-					}
-				}
+				location:tallinn.owner ?= { swe_is_swedish_realm_trigger = yes }
 			}
 		}
 		historical_option = yes
@@ -939,6 +920,7 @@ swe_finland_west.10 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		has_embraced_institution = institution:renaissance
 		owns = location:koppo
 		location:koppo = { swe_is_urban_trigger = yes }
 		OR = {

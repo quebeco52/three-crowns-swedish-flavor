@@ -53,6 +53,9 @@ swe_finland.1 = {
 				add_location_modifier = { modifier = swe_finland_at_mora years = modifier_duration_years_very_long }
 			}
 		}
+		hidden_effect = {
+			set_variable = swe_finland_at_mora_right
+		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 

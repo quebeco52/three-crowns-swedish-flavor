@@ -12,7 +12,44 @@
 swe_spoils.1 = {
 	type = country_event
 	title = swe_spoils.1.title
-	desc = swe_spoils.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:uppsala = { has_building_with_at_least_one_level = university }
+					scope:swe_spoils_library ?= {
+						swe_is_urban_trigger = yes
+						any_pop = {
+							pop_type = pop_type:clergy
+							religion = religion:catholic
+						}
+					}
+				}
+				desc = swe_spoils.1.desc
+			}
+			triggered_desc = {
+				trigger = {
+					location:uppsala = { has_building_with_at_least_one_level = university }
+				}
+				desc = swe_spoils.1.desc_rural
+			}
+			triggered_desc = {
+				trigger = {
+					scope:swe_spoils_library ?= {
+						swe_is_urban_trigger = yes
+						any_pop = {
+							pop_type = pop_type:clergy
+							religion = religion:catholic
+						}
+					}
+				}
+				desc = swe_spoils.1.desc_no_uni
+			}
+			triggered_desc = {
+				desc = swe_spoils.1.desc_no_uni_rural
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_spoils.1.historical_info
 
@@ -24,6 +61,7 @@ swe_spoils.1 = {
 		owns = location:uppsala
 		exists = scope:target
 		NOT = { owns = scope:target }
+		scope:target.controller ?= root
 		scope:target = {
 			swe_spoils_library_trigger = yes
 			owner ?= { is_at_war_with = root }
@@ -68,14 +106,31 @@ swe_spoils.1 = {
 				}
 			}
 			change_prosperity = prosperity_weak_penalty
-			custom_tooltip = {
-				text = swe_spoils.1.a_clergy_tt
-				every_pop = {
-					limit = {
+			if = {
+				limit = {
+					any_pop = {
 						pop_type = pop_type:clergy
 						religion = religion:catholic
 					}
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+				custom_tooltip = {
+					text = swe_spoils.1.a_clergy_tt
+					every_pop = {
+						limit = {
+							pop_type = pop_type:clergy
+							religion = religion:catholic
+						}
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_spoils.1.a_catholic_tt
+					every_pop = {
+						limit = { religion = religion:catholic }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -88,7 +143,30 @@ swe_spoils.1 = {
 	}
 
 	option = {
-		name = swe_spoils.1.b
+		name = {
+			text = swe_spoils.1.b
+			trigger = {
+				scope:swe_spoils_library ?= {
+					any_pop = {
+						pop_type = pop_type:clergy
+						religion = religion:catholic
+					}
+				}
+			}
+		}
+		name = {
+			text = swe_spoils.1.b_local
+			trigger = {
+				NOT = {
+					scope:swe_spoils_library ?= {
+						any_pop = {
+							pop_type = pop_type:clergy
+							religion = religion:catholic
+						}
+					}
+				}
+			}
+		}
 		ai_chance = {
 			base = 40
 		}
@@ -100,14 +178,31 @@ swe_spoils.1 = {
 			add_opinion = { target = root modifier = opinion_pleased }
 		}
 		scope:swe_spoils_library ?= {
-			custom_tooltip = {
-				text = swe_spoils.1.b_tt
-				every_pop = {
-					limit = {
+			if = {
+				limit = {
+					any_pop = {
 						pop_type = pop_type:clergy
 						religion = religion:catholic
 					}
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
+				custom_tooltip = {
+					text = swe_spoils.1.b_tt
+					every_pop = {
+						limit = {
+							pop_type = pop_type:clergy
+							religion = religion:catholic
+						}
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_spoils.1.b_catholic_tt
+					every_pop = {
+						limit = { religion = religion:catholic }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}

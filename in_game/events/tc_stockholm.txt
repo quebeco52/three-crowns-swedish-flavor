@@ -7,7 +7,23 @@
 swe_stockholm.1 = {
 	type = country_event
 	title = swe_stockholm.1.title
-	desc = swe_stockholm.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					total_building_levels_including_construction:swe_stockholm_palace < 1
+					location:stockholm = {
+						swe_is_urban_trigger = yes
+						NOT = { has_building = building_type:swe_stockholm_palace }
+					}
+				}
+				desc = swe_stockholm.1.desc
+			}
+			triggered_desc = {
+				desc = swe_stockholm.1.desc_no_rebuild
+			}
+		}
+	}
 	outcome = negative
 	major = yes
 	historical_info = swe_stockholm.1.historical_info
@@ -46,11 +62,12 @@ swe_stockholm.1 = {
 	option = {
 		name = swe_stockholm.1.a
 		historical_option = yes
-		# Not if the capital already has a great palace or is rural
+		# Not if Stockholm is rural or already has Stockholms slott
 		trigger = {
+			total_building_levels_including_construction:swe_stockholm_palace < 1
 			location:stockholm = {
 				swe_is_urban_trigger = yes
-				has_great_or_unique_palace = no
+				NOT = { has_building = building_type:swe_stockholm_palace }
 			}
 		}
 		ai_chance = {
@@ -59,6 +76,27 @@ swe_stockholm.1 = {
 
 		location:stockholm = {
 			destroy_all_buildings_of_type = building_type:swe_tre_kronor
+			if = {
+				limit = { has_building = building_type:grand_palace }
+				destroy_building = "building(building_type:grand_palace|root)"
+			}
+			if = {
+				limit = {
+					any_buildings_in_location = {
+						building_type = { has_tag = unique_palace }
+						NOT = { building_type = building_type:swe_stockholm_palace }
+						NOT = { building_type = building_type:grand_palace }
+					}
+				}
+				every_buildings_in_location = {
+					limit = {
+						building_type = { has_tag = unique_palace }
+						NOT = { building_type = building_type:swe_stockholm_palace }
+						NOT = { building_type = building_type:grand_palace }
+					}
+					location = { destroy_building = prev }
+				}
+			}
 			construct_building = {
 				building_type = building_type:swe_stockholm_palace
 			}
@@ -80,9 +118,10 @@ swe_stockholm.1 = {
 		# The decision needs the same thing as option a
 		if = {
 			limit = {
+				total_building_levels_including_construction:swe_stockholm_palace < 1
 				location:stockholm = {
 					swe_is_urban_trigger = yes
-					has_great_or_unique_palace = no
+					NOT = { has_building = building_type:swe_stockholm_palace }
 				}
 			}
 			custom_tooltip = swe_stockholm.1.b_tt
@@ -101,6 +140,44 @@ swe_stockholm.2 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					NAND = {
+						owns = location:stockholm
+						controls = location:stockholm
+					}
+				}
+				desc = swe_stockholm.2.desc_uppsala_only
+			}
+			triggered_desc = {
+				trigger = {
+					NAND = {
+						owns = location:uppsala
+						controls = location:uppsala
+					}
+					NOT = { current_age_or_later = { age = age_4_reformation } }
+				}
+				desc = swe_stockholm.2.desc_medieval_stockholm_only
+			}
+			triggered_desc = {
+				trigger = {
+					NAND = {
+						owns = location:uppsala
+						controls = location:uppsala
+					}
+					country_has_order = chivalric_order:swe_order_of_the_seraphim
+				}
+				desc = swe_stockholm.2.desc_seraphim_stockholm_only
+			}
+			triggered_desc = {
+				trigger = {
+					NAND = {
+						owns = location:uppsala
+						controls = location:uppsala
+					}
+				}
+				desc = swe_stockholm.2.desc_stockholm_only
+			}
+			triggered_desc = {
+				trigger = {
 					NOT = { current_age_or_later = { age = age_4_reformation } }
 				}
 				desc = swe_stockholm.2.desc_medieval
@@ -108,8 +185,6 @@ swe_stockholm.2 = {
 			triggered_desc = {
 				trigger = {
 					country_has_order = chivalric_order:swe_order_of_the_seraphim
-					owns = location:stockholm
-					controls = location:stockholm
 				}
 				desc = swe_stockholm.2.desc_seraphim
 			}
@@ -233,6 +308,8 @@ swe_stockholm.2 = {
 			location:stockholm = {
 				construct_building = {
 					building_type = building_type:swe_riddarholmskyrkan
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
 				}
 			}
 		}

@@ -60,7 +60,7 @@
  swe_finland_west.3.a_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('satakunta_province')] gains [ShowModifier('swe_lempaala_pledge')] for 15 years, and the peasant [pops|e] there gain 10% [pop_satisfaction|e]."
  swe_finland_west.3.b: "Hang the ringleaders."
  swe_finland_west.3.b.entry: "The rising in Upper Satakunda was put down by force."
- swe_finland_west.3.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('satakunta_province')] gains [ShowModifier('swe_satakunta_bailiffs')] for 10 years, the peasant [pops|e] there lose 10% [pop_satisfaction|e], and the noble [pops|e] there gain 10%."
+ swe_finland_west.3.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('satakunta_province')] gains [ShowModifier('swe_satakunta_bailiffs')] for 10 years, the peasant [pops|e] there lose 5% [pop_satisfaction|e], and the noble [pops|e] there gain 10%."
 
  swe_finland_west.4.title: "The Last Free Peasants"
  swe_finland_west.4.entry: "$swe_finland_west.4.title$"
