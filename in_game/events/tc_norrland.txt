@@ -408,8 +408,8 @@ swe_norrland.6 = {
 }
 
 # Gustav II Adolf charters Sundsvall on the land of Selånger parish (August 1621), one of the Norrland towns of the
-# 1620s. The neighbouring parishes opposed it. Reactive-only via tc_on_location_founded_town when Selånger is founded
-# as a town.
+# 1620s. The neighbouring parishes opposed it. Fired via tc_on_location_founded_town when Selånger is founded as a
+# town, with an already-urban fallback pulse in tc_event_pulses.txt.
 swe_norrland.8 = {
 	type = country_event
 	title = swe_norrland.8.title

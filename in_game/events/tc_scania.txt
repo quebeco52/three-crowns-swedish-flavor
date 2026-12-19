@@ -132,6 +132,7 @@ swe_scania.6 = {
 		has_or_had_tag = SWE
 		current_date >= 1437.1.1
 		owns = location:malmo
+		controls = location:malmo
 		location:malmo = { dominant_culture ?= culture:danish }
 		c:DAN ?= {
 			country_exists = this

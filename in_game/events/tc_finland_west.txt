@@ -807,8 +807,8 @@ swe_finland_west.8 = {
 }
 
 # Karl IX founds a town by Korsholm castle (2 October 1606). It was first called Mussor and renamed Vasa after the
-# royal house a few years later, so the name follows the ruling house. Reactive-only via tc_on_location_founded_town
-# when Korsholm is founded as a town.
+# royal house a few years later, so the name follows the ruling house. Fired via tc_on_location_founded_town when
+# Korsholm is founded as a town, with an already-urban fallback pulse in tc_event_pulses.txt.
 swe_finland_west.9 = {
 	type = country_event
 	title = swe_finland_west.9.title
@@ -898,7 +898,8 @@ swe_finland_west.9 = {
 }
 
 # Per Brahe founds Kristinestad on the peninsula of Koppö (letter of foundation 5 December 1649, named 1 March 1651
-# for his wife). Reactive-only via tc_on_location_founded_town when Koppö is founded as a town.
+# for his wife). Fired via tc_on_location_founded_town when Koppö is founded as a town, with an already-urban fallback
+# pulse in tc_event_pulses.txt.
 swe_finland_west.10 = {
 	type = country_event
 	title = swe_finland_west.10.title

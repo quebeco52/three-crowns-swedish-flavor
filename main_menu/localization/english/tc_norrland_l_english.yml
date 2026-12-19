@@ -6,7 +6,7 @@
  STATIC_MODIFIER_NAME_swe_lappmark_settlers: "Lappmark Settlers"
  STATIC_MODIFIER_DESC_swe_lappmark_settlers: "Under the Lappmark Edict, settlers who clear new farms here pay no taxes and are free from military service for fifteen years."
  STATIC_MODIFIER_NAME_swe_lappmark_border: "The Lappmark Border"
- STATIC_MODIFIER_DESC_swe_lappmark_border: "A surveyed boundary marks off the lappmarks from the coastal parishes, shielding the inland hunting grounds and fur trade while letting only regulated settlement cross the line."
+ STATIC_MODIFIER_DESC_swe_lappmark_border: "A surveyed boundary marks off the lappmarks from the coastal parishes, shielding the inland hunting grounds and fur trade while keeping settlers out and Crown oversight light."
  STATIC_MODIFIER_NAME_swe_faxeholm_ruins: "The Ruins of Faxeholm"
  STATIC_MODIFIER_DESC_swe_faxeholm_ruins: "No castle watches over this coast any more. The peasants settle their own affairs, and the Crown's officials are seldom seen."
  STATIC_MODIFIER_NAME_swe_norrland_bailiff: "The Crown's Bailiff"
@@ -22,7 +22,7 @@
  STATIC_MODIFIER_NAME_swe_flor_manufactory_rural: "The Flor Flax Works"
  STATIC_MODIFIER_DESC_swe_flor_manufactory_rural: "The Crown-backed works at Flor dress and spin Hälsingland's finest flax into linen yarn, training rural hands in the craft."
  STATIC_MODIFIER_NAME_swe_sundsvall_charter: "Sundsvall's Royal Charter"
- STATIC_MODIFIER_DESC_swe_sundsvall_charter: "Chartered on Selånger's bay, Sundsvall gathers Medelpad's craftsmen and timber trade beneath the Crown's scales."
+ STATIC_MODIFIER_DESC_swe_sundsvall_charter: "Chartered on Selånger's bay, Sundsvall gathers Medelpad's craftsmen and timber trade beneath the Crown's scales, exempting its townsmen from the parish levy."
  STATIC_MODIFIER_NAME_swe_medelpad_parish_trade: "Medelpad's Parish Wharves"
  STATIC_MODIFIER_DESC_swe_medelpad_parish_trade: "Farmers from the inland parishes still bring their butter, fish and timber freely down to the bay, keeping trade lively under a lighter royal hand."
 
@@ -41,7 +41,7 @@
  swe_tar_company_decision.kiln_tt: "We own a finished [ShowBuildingTypeName('tar_kiln')] in [ShowProvinceDefinitionName('norra_osterbotten_province')] or [ShowProvinceDefinitionName('sodra_osterbotten_province')]."
 
  swe_lappmarksplakatet_decision.title: "The Lappmark Edict"
- swe_lappmarksplakatet_decision.desc: "The lappmarks are vast, and apart from the [ShowCultureName('sapmi')] and a few traders hardly anyone lives there, leaving the Crown with little revenue from the interior. Freeing settlers who clear new farms there from taxes and military service for fifteen years would spend our silver to draw coastal [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] inland, though farmsteads pushing up the river valleys would crowd the reindeer pastures and anger the [ShowCultureName('sapmi')]. Drawing a fixed boundary along the edge of the lappmarks instead would cost less silver, keep the inland hunting and fur trade undisturbed, and leave the valleys quieter under slower, regulated settlement."
+ swe_lappmarksplakatet_decision.desc: "The lappmarks are vast, and apart from the [ShowCultureName('sapmi')] and a few traders hardly anyone lives there, leaving the Crown with little revenue from the interior. Freeing settlers who clear new farms there from taxes and military service for fifteen years would spend our silver to draw coastal [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] inland, though farmsteads pushing up the river valleys would crowd the reindeer pastures and anger the [ShowCultureName('sapmi')]. Drawing a fixed boundary along the edge of the lappmarks instead would cost less silver and keep the inland hunting and fur trade undisturbed, though barring coastal [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] from clearing new farms beyond the line will frustrate them and keep settlement and royal reach thin in the interior."
  swe_lappmarksplakatet_decision.desc.entry: "Decide whether to open the lappmarks to settlers or draw a fixed boundary."
  swe_lappmarksplakatet_decision.historical_info: "In 1673 the government of Karl XI issued the Lappmark Edict (Lappmarksplakatet) to settle the interior of northern Sweden. Settlers in the lappmarks were promised fifteen years free of taxes and exemption from military service. The edict was renewed in 1695, and over the following century farms spread up the river valleys into land the Sámi used for reindeer herding, which led to repeated conflicts between settlers and Sámi. In 1751 the Crown surveyed Lappmarksgränsen, the Lappmark border, to separate the coastal agricultural parishes from the inland reindeer-herding and hunting country."
  swe_lappmarksplakatet_decision.a: "Open the lappmarks to settlers."
@@ -101,7 +101,7 @@
 
  swe_norrland.8.title: "Timber and Butter on the Sund"
  swe_norrland.8.entry: "$swe_norrland.8.title$"
- swe_norrland.8.desc: "At the head of the shallow bay of [ShowLocationName('selanger')], our new town stands beside the old royal parish landing, yet the farmers of Medelpad still load butter, timber and dried fish into their own boats and sail past its quays. Sealing a royal charter as Sundsvall and funding its market square will draw silver from our chest to bring the valley's craftsmen and trade under the Crown's scales, though the inland parishes resent answering to a mayor. Leaving the bay's wharves open to parish boats instead spares the treasury and keeps local traffic flowing, at the price of looser royal oversight on the shore."
+ swe_norrland.8.desc: "At the head of the shallow bay of [ShowLocationName('selanger')], our new town stands beside the old royal parish landing, yet the farmers of Medelpad still load butter, timber and dried fish into their own boats and sail past its quays. Sealing a royal charter as Sundsvall and laying out its streets and royal customs house will draw silver from our chest to bring the valley's craftsmen and trade under the Crown's scales, though the inland parishes resent answering to a mayor. Leaving the bay's wharves open to parish boats instead spares the treasury and keeps local traffic flowing, at the price of looser royal oversight on the shore."
  swe_norrland.8.historical_info: "Sundsvall was founded on the land of Selånger parish in 1621. It was one of several Norrland towns founded by Gustav II Adolf to bring the trade of the north under royal control, against the wishes of the neighbouring parishes. The site was poor: the land rose and the bay grew shallow, and by 1646 Axel Oxenstierna was looking into moving the town closer to the sea."
  swe_norrland.8.a: "Charter Sundsvall."
  swe_norrland.8.a.entry: "Sundsvall received a royal charter."

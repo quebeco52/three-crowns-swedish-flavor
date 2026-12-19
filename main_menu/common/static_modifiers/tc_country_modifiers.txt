@@ -98,12 +98,14 @@ swe_vapensyn_enforced = {
 }
 
 # Added for 15 years by swe_church.3.a, when the Crown imposes Johan III's Red Book liturgy (Liturgia Suecanae
-# Ecclesiae); removed early if swe_church.1.a adopts the Augsburg Confession. Diplomatic reputation from vanilla's
-# diplomatic_approach.
+# Ecclesiae); removed early if swe_church.1.a adopts the Augsburg Confession. Clerical literacy (half vanilla
+# country.txt:2883; sorts ahead of clergy_estate_target_satisfaction so the icon stays green) reflects the patristic
+# Latin scholarship of the liturgy; diplomatic reputation from vanilla's diplomatic_approach.
 swe_red_book_liturgy = {
 	game_data = {
 		category = country
 	}
+	global_clergy_max_literacy = 2.5
 	diplomatic_reputation = 1
 	tolerance_heretic = 0.25
 	clergy_estate_target_satisfaction = -0.05

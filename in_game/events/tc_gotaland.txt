@@ -637,12 +637,11 @@ swe_gotaland.8 = {
 			triggered_desc = {
 				trigger = {
 					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+					location:utlandet.owner ?= { swe_is_swedish_realm_trigger = yes }
 					OR = {
 						dynamic_historical_event_fired = flavor_swe.41
-						AND = {
-							dynamic_historical_event_fired = swe_gotaland.11
-							location:utlandet = { has_location_modifier = swe_nya_lodose }
-						}
+						has_variable = swe_nya_lodose_founded
+						location:utlandet = { has_location_modifier = swe_nya_lodose }
 					}
 				}
 				desc = swe_gotaland.8.desc_kommerskollegium_port
@@ -652,13 +651,19 @@ swe_gotaland.8 = {
 				desc = swe_gotaland.8.desc_kommerskollegium
 			}
 			triggered_desc = {
-				trigger = { dynamic_historical_event_fired = flavor_swe.41 }
+				trigger = {
+					location:utlandet.owner ?= { swe_is_swedish_realm_trigger = yes }
+					dynamic_historical_event_fired = flavor_swe.41
+				}
 				desc = swe_gotaland.8.desc_goteborg
 			}
 			triggered_desc = {
 				trigger = {
-					dynamic_historical_event_fired = swe_gotaland.11
-					location:utlandet = { has_location_modifier = swe_nya_lodose }
+					location:utlandet.owner ?= { swe_is_swedish_realm_trigger = yes }
+					OR = {
+						has_variable = swe_nya_lodose_founded
+						location:utlandet = { has_location_modifier = swe_nya_lodose }
+					}
 				}
 				desc = swe_gotaland.8.desc_nya_lodose
 			}
@@ -764,6 +769,13 @@ swe_gotaland.9 = {
 	title = swe_gotaland.9.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:kalmar = { has_fort = no }
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+				}
+				desc = swe_gotaland.9.desc_no_fort_krigskollegium
+			}
 			triggered_desc = {
 				trigger = {
 					location:kalmar = { has_fort = no }
@@ -954,6 +966,9 @@ swe_gotaland.11 = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
+		hidden_effect = {
+			set_variable = swe_nya_lodose_founded
+		}
 		# The burghers of old Lödöse were ordered to move: burghers if both are urban, otherwise laborers
 		swe_move_town_pops = { from = location:lodose to = location:utlandet amount = 0.02 months = 24 }
 	}
@@ -1050,8 +1065,9 @@ swe_gotaland.12 = {
 
 # Växjö's town charter, 1342. Magnus Eriksson made a town for the bishop of Växjö, the only Swedish bishop without one:
 # the district's trade was to be done there, craftsmen without land were to move in, and the fines for country trade
-# went to the bishop and the cathedral, "not to the king as usual" (Hansson, Medeltidens Växjö). Reactive-only via
-# tc_on_location_founded_town when Växjö is founded as a town. Albo, Konga and Uppvidinge are the rest of Värend.
+# went to the bishop and the cathedral, "not to the king as usual" (Hansson, Medeltidens Växjö). Fired via
+# tc_on_location_founded_town when Växjö is founded as a town, with an already-urban fallback pulse in
+# tc_event_pulses.txt. Albo, Konga and Uppvidinge are the rest of Värend.
 swe_gotaland.13 = {
 	type = country_event
 	title = swe_gotaland.13.title
@@ -1742,7 +1758,7 @@ swe_gotaland.21 = {
 				add_location_modifier = { modifier = swe_gotland_crown_law years = 20 }
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 		}

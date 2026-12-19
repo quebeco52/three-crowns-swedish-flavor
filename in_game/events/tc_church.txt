@@ -119,6 +119,7 @@ swe_church.1 = {
 		religion = religion:lutheran
 		owns = location:uppsala
 		NOT = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+		NOT = { has_variable = swe_red_book_recent }
 		OR = {
 			current_date >= 1591.6.1
 			ruler ?= { religion != religion:lutheran }
@@ -320,6 +321,8 @@ swe_church.3 = {
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
+		# Keeps swe_church.1 from rolling on the same tick before the player answers the Red Book
+		set_variable = { name = swe_red_book_recent value = yes years = 2 }
 	}
 
 	option = {

@@ -453,6 +453,7 @@ swe_baltic.4 = {
 			add_location_modifier = { modifier = swe_russian_staple_narva years = modifier_duration_years_very_long }
 			if = {
 				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				custom_tooltip = swe_baltic.4.kommerskollegium_tt
 				change_prosperity = prosperity_severe_bonus
 			}
 			else = {
@@ -494,6 +495,7 @@ swe_baltic.4 = {
 			add_location_modifier = { modifier = swe_russian_staple_nyen years = modifier_duration_years_very_long }
 			if = {
 				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				custom_tooltip = swe_baltic.4.kommerskollegium_tt
 				change_prosperity = prosperity_severe_bonus
 			}
 			else = {
@@ -534,6 +536,7 @@ swe_baltic.4 = {
 			add_location_modifier = { modifier = swe_russian_staple_reval years = modifier_duration_years_very_long }
 			if = {
 				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+				custom_tooltip = swe_baltic.4.kommerskollegium_tt
 				change_prosperity = prosperity_severe_bonus
 			}
 			else = {

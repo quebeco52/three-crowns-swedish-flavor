@@ -4,8 +4,9 @@
 # Events panel and fires from its own child here via effect = { random = { ... } } (independent rolls instead
 # of random_events' shared monthly draw); both routes share one fire-once record. This hook ignores the
 # event's from/to and tag list, so each child repeats its event's window and must be kept in step with it.
-# Conquest pulses share a 12-month cooldown (swe_conquest_event_cd) and regional pulses share a 7-month
-# cooldown (swe_regional_pulse_cd); Crown, Church, diplomatic, wartime and short-window pulses are exempt.
+# Conquest pulses share a 12-month cooldown (swe_conquest_event_cd) and regional pulses (including long-window
+# council_9/council_10) share a 7-month cooldown (swe_regional_pulse_cd); urgent Crown, Church, diplomatic,
+# wartime and short-window pulses are exempt.
 
 monthly_country_pulse = {
 	on_actions = { tc_monthly_country_pulse }
@@ -18,7 +19,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_baltic_2
 		tc_pulse_baltic_5
 		tc_pulse_baltic_6
-		# church_3 before church_1 so the Red Book can set its variable before Uppsala
+		# church_3 before church_1 so its immediate sets swe_red_book_recent before church_1 can roll
 		tc_pulse_church_3
 		tc_pulse_church_1
 		tc_pulse_church_2
@@ -202,6 +203,7 @@ tc_pulse_church_1 = {
 	trigger = {
 		current_date >= 1540.1.1
 		current_date < 1700.1.1
+		NOT = { has_variable = swe_red_book_recent }
 		NOT = { dynamic_historical_event_fired = swe_church.1 }
 	}
 	effect = {

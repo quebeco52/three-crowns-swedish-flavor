@@ -399,11 +399,32 @@ swe_svealand.7 = {
 }
 
 # Duke Karl, the later Karl IX, charters the market at Tingvalla as Karlstad (March 1584), the first town of Värmland.
-# Reactive-only via tc_on_location_founded_town when Tingvalla is founded as a town.
+# Fired via tc_on_location_founded_town when Tingvalla is founded as a town, with an already-urban fallback pulse in
+# tc_event_pulses.txt.
 swe_svealand.8 = {
 	type = country_event
 	title = swe_svealand.8.title
-	desc = swe_svealand.8.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:tingvalla = {
+						is_port = no
+						has_max_town_rights = no
+						NOR = {
+							has_town_rights = town_rights_type:swe_uppstad_rights
+							has_town_rights = town_rights_type:market_charter
+							has_town_rights = town_rights_type:royal_market_rights
+						}
+					}
+				}
+				desc = swe_svealand.8.desc
+			}
+			triggered_desc = {
+				desc = swe_svealand.8.desc_chartered
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_svealand.8.historical_info
 
@@ -426,7 +447,36 @@ swe_svealand.8 = {
 	}
 
 	option = {
-		name = swe_svealand.8.a
+		name = {
+			text = swe_svealand.8.a
+			trigger = {
+				location:tingvalla = {
+					is_port = no
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_uppstad_rights
+						has_town_rights = town_rights_type:market_charter
+						has_town_rights = town_rights_type:royal_market_rights
+					}
+				}
+			}
+		}
+		name = {
+			text = swe_svealand.8.a_chartered
+			trigger = {
+				NOT = {
+					location:tingvalla = {
+						is_port = no
+						has_max_town_rights = no
+						NOR = {
+							has_town_rights = town_rights_type:swe_uppstad_rights
+							has_town_rights = town_rights_type:market_charter
+							has_town_rights = town_rights_type:royal_market_rights
+						}
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -446,6 +496,9 @@ swe_svealand.8 = {
 					}
 				}
 				grant_town_rights = town_rights_type:swe_uppstad_rights
+			}
+			else = {
+				change_prosperity = prosperity_weak_bonus
 			}
 			swe_grant_market = yes
 			change_development = development_mild_bonus

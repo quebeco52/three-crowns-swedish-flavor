@@ -374,6 +374,7 @@ tc_on_ending_war_fanikor = {
 		current_date >= 1542.1.1
 		current_date < 1637.1.1
 		has_advance = recruitment_law_advance
+		NOT = { dynamic_historical_event_fired = swe_council.6 }
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 
@@ -392,6 +393,7 @@ tc_on_ending_war_fanikor_delayed = {
 		current_date >= 1542.1.1
 		current_date < 1637.1.1
 		has_advance = recruitment_law_advance
+		NOT = { dynamic_historical_event_fired = swe_council.6 }
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 

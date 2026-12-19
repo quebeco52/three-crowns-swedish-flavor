@@ -245,6 +245,7 @@ swe_lappmarksplakatet_decision = {
 				}
 			}
 			change_gold_effect = { scale = -1 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 		}
 	}
 }
@@ -1750,6 +1751,7 @@ swe_gripsholm_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
+		is_protestant = yes
 		current_age_or_later = { age = age_4_reformation }
 		owns = location:strangnas
 		NOT = { exists = work_of_art:swe_gripsholm }
@@ -1764,9 +1766,7 @@ swe_gripsholm_decision = {
 		has_ruler = yes
 		has_regent = no
 		at_war = no
-		is_protestant = yes
 		owns = location:stockholm
-		owns = location:strangnas
 		controls = location:strangnas
 	}
 

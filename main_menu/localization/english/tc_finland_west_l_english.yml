@@ -30,7 +30,7 @@
  STATIC_MODIFIER_NAME_swe_korsholm_open_quays: "The Old Landing's Freedoms"
  STATIC_MODIFIER_DESC_swe_korsholm_open_quays: "The new town beneath Korsholm leaves the old parish quays open to coastal farmers and small craft, drawing hands and sailors while sitting lightly under royal oversight."
  STATIC_MODIFIER_NAME_swe_kristinestad_grid: "Kristinestad's Street Plan"
- STATIC_MODIFIER_DESC_swe_kristinestad_grid: "Surveyed plots and straight Renaissance streets on the peninsula of Koppö speed new building and attract burgher craftsmen to the bay."
+ STATIC_MODIFIER_DESC_swe_kristinestad_grid: "Surveyed plots and straight Renaissance streets on the peninsula of Koppö speed new building and draw craftsmen to the bay, while the countship's tax freedoms keep royal oversight light."
 
  swe_finland_west.1.title: "The Fortress in Satakunda"
  swe_finland_west.1.entry: "$swe_finland_west.1.title$"

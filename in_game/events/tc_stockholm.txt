@@ -1,7 +1,7 @@
 ﻿namespace = swe_stockholm
 
 # The fire of Tre Kronor, 7 May 1697, while the body of Karl XI lay in state there. Fired by tc_on_ruler_death_delayed,
-# with a 25% chance at each royal death from the age of absolutism. The fire destroys the residence, not vanilla's
+# with a 45% chance at each royal death from the age of absolutism. The fire destroys the residence, not vanilla's
 # castle, so Stockholm keeps its fort. Rebuilding at once starts swe_stockholm_palace; otherwise
 # swe_stockholm_palace_decision stays open.
 swe_stockholm.1 = {
@@ -26,6 +26,15 @@ swe_stockholm.1 = {
 	}
 	outcome = negative
 	major = yes
+	major_trigger = {
+		capital ?= {
+			OR = {
+				region = region:scandinavian_region
+				region = region:baltic_region
+				region = region:north_german_region
+			}
+		}
+	}
 	historical_info = swe_stockholm.1.historical_info
 
 	fire_only_once = yes
@@ -97,8 +106,23 @@ swe_stockholm.1 = {
 					location = { destroy_building = prev }
 				}
 			}
-			construct_building = {
-				building_type = building_type:swe_stockholm_palace
+		}
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy }
+			custom_tooltip = swe_stockholm_palace_decision.kammarkollegium_tt
+			location:stockholm = {
+				construct_building = {
+					building_type = building_type:swe_stockholm_palace
+					cost_multiplier = 0.75
+					cost_multiplier_reason = "palace_cheap_sponsorship"
+				}
+			}
+		}
+		else = {
+			location:stockholm = {
+				construct_building = {
+					building_type = building_type:swe_stockholm_palace
+				}
 			}
 		}
 		# The Royal Library and the chancery archive burned with the castle

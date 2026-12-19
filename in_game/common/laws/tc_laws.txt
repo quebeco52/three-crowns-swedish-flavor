@@ -468,7 +468,7 @@ INJECT:education_masses_law = {
 		}
 		country_modifier = {
 			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
-			global_clergy_estate_power = 0.25
+			global_clergy_estate_power = 0.1
 			peasants_estate_target_satisfaction = -0.025
 			global_max_literacy = 8
 			monthly_towards_spiritualist = societal_value_monthly_move

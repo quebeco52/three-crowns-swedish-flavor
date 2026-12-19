@@ -111,6 +111,7 @@ swe_lappmark.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		OR = {
+			owns = location:pitea
 			owns = location:lulea
 			owns = location:umea
 		}
@@ -175,6 +176,12 @@ swe_lappmark.3 = {
 		}
 
 		location:gratesk = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_sami_fishing_waters years = 20 }
+			}
+		}
+		location:pitea = {
 			if = {
 				limit = { owner ?= root }
 				add_location_modifier = { modifier = swe_sami_fishing_waters years = 20 }
@@ -703,7 +710,7 @@ swe_lappmark.6 = {
 
 # A town for Torneå: the charter of 12 May 1621 moved it from the Crown's choice of Seittenkari to Suensaari, with
 # the largest trading district in the realm. Both islands fall inside the tornea location, which starts as Kven land.
-# Reactive-only via tc_on_location_founded_town when Torneå is founded as a town.
+# Fired via tc_on_location_founded_town when Torneå is founded as a town, with an already-urban fallback pulse in tc_event_pulses.txt.
 swe_lappmark.7 = {
 	type = country_event
 	title = swe_lappmark.7.title
