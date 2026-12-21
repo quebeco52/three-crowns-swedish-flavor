@@ -204,7 +204,7 @@ swe_jamtland.2 = {
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 		}
@@ -278,7 +278,7 @@ swe_jamtland.2 = {
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_severe_penalty
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
 				}
 			}
 		}

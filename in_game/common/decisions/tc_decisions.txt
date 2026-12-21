@@ -1006,7 +1006,7 @@ swe_regeringsform_decision = {
 		}
 		effect = {
 			if = {
-				limit = { political_influence >= 10 }
+				limit = { political_influence >= 5 }
 				add_political_influence = political_influence_mild_penalty
 			}
 			else = {
@@ -1228,6 +1228,8 @@ swe_serafimerorden_decision = {
 				location:stockholm = {
 					construct_building = {
 						building_type = building_type:swe_riddarholmskyrkan
+						cost_multiplier = 0
+						cost_multiplier_reason = "game_concept_event"
 					}
 				}
 			}

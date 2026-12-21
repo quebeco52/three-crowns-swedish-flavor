@@ -371,6 +371,19 @@ swe_kronans_jord_law = {
 			if = {
 				limit = {
 					any_owned_location = {
+						has_location_modifier = swe_ingrian_fiefs
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_ingrian_fiefs
+					}
+					remove_location_modifier = swe_ingrian_fiefs
+				}
+			}
+			if = {
+				limit = {
+					any_owned_location = {
 						has_location_modifier = swe_baltic_privileges
 					}
 				}

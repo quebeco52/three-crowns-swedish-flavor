@@ -167,13 +167,16 @@ swe_russia.1 = {
 				add_liberty_desire = liberty_desire_mild_plus
 			}
 		}
-		custom_tooltip = {
-			text = swe_russia.1.a_tt
-			every_owned_location = {
-				limit = { region = region:russian_region }
-				every_pop = {
-					limit = { religion = religion:orthodox }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+		if = {
+			limit = { any_owned_location = { region = region:russian_region } }
+			custom_tooltip = {
+				text = swe_russia.1.a_tt
+				every_owned_location = {
+					limit = { region = region:russian_region }
+					every_pop = {
+						limit = { religion = religion:orthodox }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -245,13 +248,16 @@ swe_russia.1 = {
 				add_liberty_desire = liberty_desire_mild_minus
 			}
 		}
-		custom_tooltip = {
-			text = swe_russia.1.c_tt
-			every_owned_location = {
-				limit = { region = region:russian_region }
-				every_pop = {
-					limit = { religion = religion:orthodox }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+		if = {
+			limit = { any_owned_location = { region = region:russian_region } }
+			custom_tooltip = {
+				text = swe_russia.1.c_tt
+				every_owned_location = {
+					limit = { region = region:russian_region }
+					every_pop = {
+						limit = { religion = religion:orthodox }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}
@@ -618,12 +624,14 @@ swe_russia.4 = {
 			OR = {
 				location:moscow.owner ?= {
 					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
 					is_subject = no
 					culture ?= { has_culture_group = culture_group:russian_group }
 					NOT = { is_at_war_with = root }
 				}
 				location:novgorod.owner ?= {
 					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
 					is_subject = no
 					culture ?= { has_culture_group = culture_group:russian_group }
 					NOT = { is_at_war_with = root }
@@ -638,6 +646,7 @@ swe_russia.4 = {
 			limit = {
 				location:moscow.owner ?= {
 					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
 					is_subject = no
 					culture ?= { has_culture_group = culture_group:russian_group }
 					NOT = { is_at_war_with = root }
@@ -649,6 +658,7 @@ swe_russia.4 = {
 			limit = {
 				location:novgorod.owner ?= {
 					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
 					is_subject = no
 					culture ?= { has_culture_group = culture_group:russian_group }
 					NOT = { is_at_war_with = root }

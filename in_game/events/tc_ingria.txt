@@ -154,6 +154,19 @@ swe_ingria.2 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					has_policy = swe_reduktion
+					location:oreshek = { has_fort = yes }
+				}
+				desc = swe_ingria.2.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+				}
+				desc = swe_ingria.2.desc_unfortified_reduktion
+			}
+			triggered_desc = {
+				trigger = {
 					location:oreshek = { has_fort = yes }
 				}
 				desc = swe_ingria.2.desc
@@ -222,6 +235,9 @@ swe_ingria.2 = {
 	# Parcel the Neva hinterland out as noble frontier fiefs
 	option = {
 		name = swe_ingria.2.b
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 30
 		}

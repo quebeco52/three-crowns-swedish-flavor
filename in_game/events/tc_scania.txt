@@ -178,7 +178,7 @@ swe_scania.6 = {
 			}
 			custom_tooltip = {
 				text = swe_scania.6.a_urban_tt
-				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
 			}
 		}
 		else = {
@@ -187,7 +187,7 @@ swe_scania.6 = {
 			}
 			custom_tooltip = {
 				text = swe_scania.6.a_rural_tt
-				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+				swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
 				swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_weak_penalty }
 			}
 		}

@@ -1457,7 +1457,10 @@ swe_gotaland.19 = {
 		location:oland = {
 			remove_location_modifier = swe_olands_djurgard
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = {
+			text = swe_gotaland.19.a_tt
+			swe_pop_satisfaction_in = { location = location:oland type = peasants value = pop_satisfaction_mild_bonus }
+		}
 	}
 
 	option = {
@@ -1471,7 +1474,10 @@ swe_gotaland.19 = {
 			limit = { government_type = government_type:monarchy }
 			add_legitimacy = legitimacy_weak_bonus
 		}
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_gotaland.19.b_pop_tt
+			swe_pop_satisfaction_in = { location = location:oland type = peasants value = pop_satisfaction_mild_penalty }
+		}
 		custom_tooltip = swe_gotaland.19.b_tt
 	}
 }
