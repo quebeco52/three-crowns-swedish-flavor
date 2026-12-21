@@ -570,3 +570,212 @@ swe_russia.3 = {
 		}
 	}
 }
+
+# Ryssgården and the mutual trading yards. At Stolbovo (1617) and Kardis (1661) Sweden and Russia guaranteed
+# reciprocal merchant yards: Ryssgården at Slussen in Stockholm for Russian merchants, and Swedish yards in Novgorod,
+# Pskov and Moscow (Kotilaine 2005; Stockholmskällan; SBL). Fires at peace with an independent Russian realm.
+swe_russia.4 = {
+	type = country_event
+	title = swe_russia.4.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_staples
+			}
+			triggered_desc = {
+				desc = swe_russia.4.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_russia.4.historical_info
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1615.1.1
+		to = 1760.1.1
+		monthly_chance = 1 # Mostly fired by tc_pulse_russia_4
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		is_subject = no
+		owns = location:stockholm
+		controls = location:stockholm
+		custom_tooltip = {
+			text = swe_russia.4.partner_tt
+			OR = {
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+				location:novgorod.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		if = {
+			limit = {
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_partner }
+		}
+		else_if = {
+			limit = {
+				location:novgorod.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+			location:novgorod.owner = { save_scope_as = swe_russian_partner }
+		}
+		scope:swe_russian_partner ?= {
+			ruler_or_regent ?= {
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+					save_scope_as = swe_russian_ruler
+				}
+			}
+		}
+	}
+
+	# Open Ryssgården at Slussen and reciprocal Swedish yards in the east
+	option = {
+		name = swe_russia.4.a
+		historical_option = yes
+		ai_chance = {
+			base = 65
+		}
+
+		location:stockholm = {
+			add_location_modifier = { modifier = swe_ryssgarden years = modifier_duration_years_very_long }
+		}
+		if = {
+			limit = {
+				exists = scope:swe_russian_partner
+				location:stockholm = { swe_is_urban_trigger = yes }
+			}
+			location:stockholm = {
+				add_pop = {
+					culture = scope:swe_russian_partner.culture
+					religion = scope:swe_russian_partner.religion
+					type = pop_type:burghers
+					size = 0.05
+				}
+			}
+		}
+		scope:swe_russian_partner ?= {
+			add_opinion = { target = root modifier = swe_trading_yards_opened }
+			root = { add_favors = { target = scope:swe_russian_partner value = 10 } }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		}
+	}
+
+	# Confine Russian merchants to the eastern border staples
+	option = {
+		name = swe_russia.4.b
+		ai_chance = {
+			base = 35
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:swe_russian_partner ?= {
+			add_opinion = { target = root modifier = swe_trading_yards_closed }
+		}
+		if = {
+			limit = {
+				OR = {
+					owns = location:vyborg
+					owns = location:narva
+					owns = location:neva
+					owns = location:tallinn
+				}
+			}
+			custom_tooltip = {
+				text = swe_russia.4.b_tt
+				every_owned_location = {
+					limit = {
+						OR = {
+							this = location:vyborg
+							this = location:narva
+							this = location:neva
+							this = location:tallinn
+						}
+					}
+					add_location_modifier = { modifier = swe_eastern_staple_guard years = 15 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				owns = location:narva
+				OR = {
+					has_variable = swe_staple_is_narva
+					location:narva = { has_location_modifier = swe_russian_staple_narva }
+				}
+			}
+			location:narva = { change_prosperity = prosperity_weak_bonus }
+		}
+		else_if = {
+			limit = {
+				owns = location:neva
+				OR = {
+					has_variable = swe_staple_is_nyen
+					location:neva = { has_location_modifier = swe_russian_staple_nyen }
+				}
+			}
+			location:neva = { change_prosperity = prosperity_weak_bonus }
+		}
+		else_if = {
+			limit = {
+				owns = location:tallinn
+				OR = {
+					has_variable = swe_staple_is_reval
+					location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+				}
+			}
+			location:tallinn = { change_prosperity = prosperity_weak_bonus }
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		}
+	}
+}

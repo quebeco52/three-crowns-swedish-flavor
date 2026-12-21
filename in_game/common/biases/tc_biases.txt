@@ -29,3 +29,25 @@ swe_scanian_governor_resented = {
 	value = -25
 	yearly_decay = 2
 }
+
+# Northern Norway's ruler's opinion of us after swe_norway.6 (Treaty of Strömstad and the Lapp Codicil).
+swe_stromstad_treaty = {
+	value = 25
+	yearly_decay = 1
+}
+
+swe_stromstad_refused = {
+	value = -25
+	yearly_decay = 2
+}
+
+# Russia's opinion of us after swe_russia.4 (Ryssgården and the mutual trading yards of Stolbovo and Kardis).
+swe_trading_yards_opened = {
+	value = 25
+	yearly_decay = 1
+}
+
+swe_trading_yards_closed = {
+	value = -20
+	yearly_decay = 2
+}
