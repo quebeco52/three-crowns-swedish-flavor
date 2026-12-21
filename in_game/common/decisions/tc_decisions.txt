@@ -1147,9 +1147,12 @@ swe_karlskrona_decision = {
 					}
 				}
 			}
-			change_gold_effect = { scale = -4 }
+			change_gold_effect = { scale = -2 }
 			location:bregne = {
 				change_prosperity = prosperity_weak_bonus
+			}
+			location:ronneby = {
+				change_prosperity = prosperity_mild_bonus
 			}
 			if = {
 				limit = { location:ronneby = { swe_is_urban_trigger = yes } }
@@ -1807,11 +1810,13 @@ swe_gripsholm_decision = {
 			change_gold_effect = { scale = -6 }
 			location:strangnas = {
 				create_art = {
-					quality = 65
+					quality = 75
 					type = work_of_art_type:palace
 					key = swe_gripsholm
 				}
 			}
+			add_prestige = prestige_weak_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
 }

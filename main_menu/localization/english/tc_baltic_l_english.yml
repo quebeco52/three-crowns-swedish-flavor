@@ -155,6 +155,8 @@
  swe_baltic_licences: "Licent on the Baltic Trade"
  STATIC_MODIFIER_NAME_swe_open_baltic_trade: "An Open Baltic"
  STATIC_MODIFIER_DESC_swe_open_baltic_trade: "Swedish ports keep their tolls modest and the sea lanes open to peaceful traffic, earning goodwill and steady trade with every Baltic shore."
+ STATIC_MODIFIER_NAME_swe_baltic_licent_revenue: "The Baltic River Licents"
+ STATIC_MODIFIER_DESC_swe_baltic_licent_revenue: "Customs levied at every major river mouth on the Baltic flow straight into the Crown's war-chest."
 
  swe_dominium_maris_baltici_decision.title: "$swe_baltic.7.title$"
  swe_dominium_maris_baltici_decision.desc: "Proclaim Swedish mastery over the Baltic Sea and settle the standing order for foreign warships, the river-mouth licent and maritime trade."

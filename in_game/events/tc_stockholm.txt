@@ -426,6 +426,7 @@ swe_stockholm.4 = {
 			base = 25
 		}
 
+		add_political_influence = political_influence_weak_bonus
 		add_prestige = prestige_weak_penalty
 	}
 }
@@ -565,6 +566,7 @@ swe_stockholm.6 = {
 			base = 25
 		}
 
+		add_political_influence = political_influence_weak_bonus
 		add_prestige = prestige_weak_penalty
 		custom_tooltip = swe_stockholm.6.b_tt
 	}

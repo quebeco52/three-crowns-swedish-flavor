@@ -351,6 +351,7 @@ swe_ostergotland.3 = {
 		}
 
 		change_gold_effect = { scale = -1 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
 }

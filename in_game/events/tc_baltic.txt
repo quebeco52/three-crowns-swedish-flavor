@@ -817,6 +817,10 @@ swe_baltic.6 = {
 			base = 40
 		}
 
+		location:narva = {
+			change_prosperity = prosperity_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { location:narva = { swe_is_urban_trigger = yes } }
 			custom_tooltip = {
@@ -965,6 +969,7 @@ swe_baltic.7 = {
 		add_prestige = prestige_mild_bonus
 		# The first yield for the war-chest; the Licent below is the lasting revenue
 		change_gold_effect = { scale = 4 }
+		add_country_modifier = { modifier = swe_baltic_licent_revenue years = 20 }
 		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
 		if = {
 			limit = {

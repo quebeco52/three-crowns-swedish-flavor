@@ -423,6 +423,9 @@ swe_jamtland.3 = {
 			base = 25
 		}
 
+		location:froso = {
+			change_prosperity = prosperity_weak_bonus
+		}
 		custom_tooltip = {
 			text = swe_jamtland.3.b_tt
 			swe_pop_satisfaction_in = { location = location:froso type = peasants value = pop_satisfaction_weak_bonus }

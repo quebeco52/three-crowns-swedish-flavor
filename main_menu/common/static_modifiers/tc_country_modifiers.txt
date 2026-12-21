@@ -86,6 +86,15 @@ swe_dominium_maris_baltici = {
 	selling_efficiency = tiny_selling_efficiency_bonus
 }
 
+# Added by swe_baltic.7.b for 20 years when Sweden lays the Licent across all five Baltic river mouths.
+# Scaled from swe_kammarkollegium_bureaucracy / vanilla tax_income_efficiency anchors.
+swe_baltic_licent_revenue = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.05
+}
+
 # Added for 15 years by swe_council.10.a, when the Crown audits the noble arms muster (vapensyn) and strips shirking
 # frälse of their tax exemption. Crown power and levy size scaled from swe_donationer and vanilla's noble_levies.
 swe_vapensyn_enforced = {

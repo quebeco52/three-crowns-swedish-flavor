@@ -10,14 +10,12 @@ swe_uppsala_mote = {
 		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
 	}
 
-	can_revoke = {
-		"estate_power(estate_type:crown_estate)" >= 0.5
-	}
-
 	country_modifier = {
 		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_clergy_estate_power = 0.2
 		global_heretic_pop_conversion_speed_modifier = 0.1
+		tolerance_own = 0.5
+		stability_cost_efficiency = 0.1
 		tolerance_heretic = -0.2
 	}
 }

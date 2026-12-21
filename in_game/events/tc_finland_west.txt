@@ -794,6 +794,30 @@ swe_finland_west.8 = {
 			base = 25
 		}
 
+		location:ekenas = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:porvoo = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:raumo = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:bjorneborg = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
 		custom_tooltip = {
 			text = swe_finland_west.8.b_tt
 			swe_town_pop_satisfaction_in = { location = location:ekenas value = pop_satisfaction_weak_bonus }

@@ -148,7 +148,7 @@ swe_svealand.3 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -4 }
+		change_gold_effect = { scale = -2 }
 		# His smiths were immigrants. The migration's owner is Riga's owner, so Sweden needn't hold Riga. Urban
 		# Strängnäs draws Baltic German burghers from Riga; rural Strängnäs adds Baltic German labourers directly, since
 		# south_livonia_province holds almost no Baltic German labourers.
@@ -234,6 +234,9 @@ swe_svealand.3 = {
 			base = 25
 		}
 
+		location:strangnas = {
+			change_prosperity = prosperity_weak_bonus
+		}
 		if = {
 			limit = {
 				location:strangnas = { swe_is_urban_trigger = yes }

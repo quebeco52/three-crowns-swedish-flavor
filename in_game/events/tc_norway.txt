@@ -433,7 +433,7 @@ swe_norway.5 = {
 				limit = { has_location_modifier = swe_bryggen_monopoly }
 				remove_location_modifier = swe_bryggen_monopoly
 			}
-			add_location_modifier = { modifier = swe_bergen_burghers years = 15 }
+			add_location_modifier = { modifier = swe_bergen_burghers years = 30 }
 			change_prosperity = prosperity_weak_penalty
 		}
 		c:HSA ?= {

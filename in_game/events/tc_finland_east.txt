@@ -396,6 +396,7 @@ swe_finland_east.5 = {
 				key = swe_scondia_illustrata
 			}
 		}
+		add_prestige = prestige_weak_penalty
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -715,6 +716,9 @@ swe_finland_east.8 = {
 			base = 25
 		}
 
+		location:vyborg = {
+			change_prosperity = prosperity_weak_bonus
+		}
 		custom_tooltip = {
 			text = swe_finland_east.8.b_tt
 			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_bonus }

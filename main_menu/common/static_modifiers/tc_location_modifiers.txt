@@ -106,7 +106,6 @@ swe_olands_djurgard = {
 	local_crown_estate_power = 0.1
 	local_livestock_output_modifier = -0.1
 	local_monthly_food_modifier = monthly_food_productivity_weak_penalty
-	local_migration_attraction = -0.1
 	local_horses_output_modifier = 0.25
 }
 

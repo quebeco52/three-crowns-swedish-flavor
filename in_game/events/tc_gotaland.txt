@@ -523,10 +523,10 @@ swe_gotaland.7 = {
 
 		if = {
 			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
-			change_gold_effect = { scale = -3 }
+			change_gold_effect = { scale = -1.5 }
 		}
 		else = {
-			change_gold_effect = { scale = -4 }
+			change_gold_effect = { scale = -2 }
 		}
 		if = {
 			limit = {
@@ -597,6 +597,10 @@ swe_gotaland.7 = {
 			base = 25
 		}
 
+		location:allingsas = {
+			change_prosperity = prosperity_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {
 			text = swe_gotaland.7.b_tt
 			every_owned_location = {
@@ -1336,6 +1340,7 @@ swe_gotaland.17 = {
 		}
 
 		add_prestige = prestige_weak_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -1385,6 +1390,10 @@ swe_gotaland.18 = {
 			set_variable = { name = swe_olands_djurgard_new value = yes years = 20 }
 		}
 		add_prestige = prestige_mild_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_bonus
+		}
 		# The nobility lost its hunting on the island too
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
 		custom_tooltip = {
