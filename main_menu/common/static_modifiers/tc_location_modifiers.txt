@@ -347,6 +347,7 @@ swe_abo_diocese_north = {
 	game_data = {
 		category = location
 	}
+	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
 }
 
@@ -379,7 +380,6 @@ swe_reindeer_tax = {
 	}
 	local_unrest = 0.1
 	local_monthly_prosperity = -0.001
-	local_crown_estate_power = 0.1
 }
 
 # Added permanently by swe_lappmark.4 (swe_reindeer_herds) to the eight high-country locations, whichever option is
@@ -460,7 +460,6 @@ swe_kumo_castle_burden = {
 	game_data = {
 		category = location
 	}
-	local_crown_estate_power = 0.1
 	local_monthly_prosperity = -0.001
 }
 
@@ -658,6 +657,7 @@ swe_abo_one_see = {
 	game_data = {
 		category = location
 	}
+	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
 }
 
@@ -738,7 +738,6 @@ swe_oxen_ban = {
 		category = location
 	}
 	local_unrest = 0.1
-	local_crown_estate_power = 0.1
 	local_market_access = -0.25
 }
 
@@ -821,7 +820,6 @@ swe_klockskatt = {
 		category = location
 	}
 	local_unrest = 0.1
-	local_crown_estate_power = 0.1
 }
 
 # Added to falun for 50 years by swe_dalarna.2 when the miners get their letter, whose privileges still stood in
@@ -1122,6 +1120,7 @@ swe_vaxjo_bishops_town = {
 	game_data = {
 		category = location
 	}
+	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
 }
 
