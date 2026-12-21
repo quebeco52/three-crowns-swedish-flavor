@@ -19,7 +19,7 @@ swe_jamtland.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_1
+		monthly_chance = 0 # Fired by tc_pulse_jamtland_1
 	}
 
 	trigger = {
@@ -151,7 +151,7 @@ swe_jamtland.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_2
+		monthly_chance = 0 # Fired by tc_pulse_jamtland_2
 	}
 
 	trigger = {
@@ -363,7 +363,7 @@ swe_jamtland.3 = {
 		tag = SCA
 		from = 1784.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_3
+		monthly_chance = 0 # Fired by tc_pulse_jamtland_3
 	}
 
 	trigger = {

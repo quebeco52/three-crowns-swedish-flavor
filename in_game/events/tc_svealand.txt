@@ -17,7 +17,7 @@ swe_svealand.2 = {
 		tag = SCA
 		from = 1659.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_2
+		monthly_chance = 0 # Fired by tc_pulse_svealand_2
 	}
 
 	trigger = {
@@ -131,7 +131,7 @@ swe_svealand.3 = {
 		tag = SCA
 		from = 1652.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_3
+		monthly_chance = 0 # Fired by tc_pulse_svealand_3
 	}
 
 	trigger = {
@@ -268,7 +268,7 @@ swe_svealand.4 = {
 		tag = SCA
 		from = 1433.6.1
 		to = 1447.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_4
+		monthly_chance = 0 # Fired by tc_pulse_svealand_4
 	}
 
 	trigger = {
@@ -340,7 +340,7 @@ swe_svealand.7 = {
 		tag = SCA
 		from = 1478.1.1
 		to = 1509.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_7
+		monthly_chance = 0 # Fired by tc_pulse_svealand_7
 	}
 
 	trigger = {

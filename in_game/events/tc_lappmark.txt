@@ -19,7 +19,7 @@ swe_lappmark.1 = {
 		tag = SCA
 		from = 1344.1.1
 		to = 1365.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_1
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_1
 	}
 
 	trigger = {
@@ -105,7 +105,7 @@ swe_lappmark.3 = {
 		tag = SCA
 		from = 1340.1.1
 		to = 1400.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_3
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_3
 	}
 
 	trigger = {
@@ -228,7 +228,7 @@ swe_lappmark.4 = {
 		tag = SCA
 		from = 1600.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_4
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_4
 	}
 
 	trigger = {
@@ -356,7 +356,7 @@ swe_lappmark.5 = {
 		tag = SCA
 		from = 1615.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_5
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_5
 	}
 
 	trigger = {
@@ -556,7 +556,7 @@ swe_lappmark.6 = {
 		tag = SCA
 		from = 1635.1.1
 		to = 1750.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_6
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_6
 	}
 
 	trigger = {
@@ -810,7 +810,7 @@ swe_lappmark.8 = {
 		tag = SCA
 		from = 1647.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_lappmark_8
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_8
 	}
 
 	trigger = {

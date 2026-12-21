@@ -19,7 +19,7 @@ swe_council.1 = {
 		tag = SCA
 		from = 1387.1.1
 		to = 1420.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_1
+		monthly_chance = 0 # Fired by tc_pulse_council_1
 	}
 
 	trigger = {
@@ -128,7 +128,7 @@ swe_council.2 = {
 		tag = SCA
 		from = 1450.1.1
 		to = 1485.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_2
+		monthly_chance = 0 # Fired by tc_pulse_council_2
 	}
 
 	trigger = {
@@ -272,7 +272,7 @@ swe_council.7 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_7
+		monthly_chance = 0 # Fired by tc_pulse_council_7
 	}
 
 	trigger = {
@@ -428,7 +428,7 @@ swe_council.8 = {
 		tag = SCA
 		from = 1384.1.1
 		to = 1418.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_8
+		monthly_chance = 0 # Fired by tc_pulse_council_8
 	}
 
 	trigger = {
@@ -509,7 +509,7 @@ swe_council.9 = {
 		tag = SCA
 		from = 1398.1.1
 		to = 1465.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_9
+		monthly_chance = 0 # Fired by tc_pulse_council_9
 	}
 
 	trigger = {
@@ -589,7 +589,7 @@ swe_council.10 = {
 		tag = SCA
 		from = 1408.1.1
 		to = 1520.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_10
+		monthly_chance = 0 # Fired by tc_pulse_council_10
 	}
 
 	trigger = {

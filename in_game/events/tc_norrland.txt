@@ -17,7 +17,7 @@ swe_norrland.1 = {
 		tag = SCA
 		from = 1425.1.1
 		to = 1500.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_1
+		monthly_chance = 0 # Fired by tc_pulse_norrland_1
 	}
 
 	trigger = {
@@ -110,7 +110,7 @@ swe_norrland.2 = {
 		tag = SCA
 		from = 1555.1.1
 		to = 1620.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_2
+		monthly_chance = 0 # Fired by tc_pulse_norrland_2
 	}
 
 	trigger = {
@@ -231,7 +231,7 @@ swe_norrland.3 = {
 		tag = SCA
 		from = 1794.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_3
+		monthly_chance = 0 # Fired by tc_pulse_norrland_3
 	}
 
 	trigger = {
@@ -326,7 +326,7 @@ swe_norrland.6 = {
 		tag = SCA
 		from = 1726.1.1
 		to = 1780.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_norrland_6
+		monthly_chance = 0 # Fired by tc_pulse_norrland_6
 	}
 
 	trigger = {

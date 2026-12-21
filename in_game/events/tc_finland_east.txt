@@ -30,7 +30,7 @@ swe_finland_east.1 = {
 		tag = SCA
 		from = 1475.1.1
 		to = 1650.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_1
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_1
 	}
 
 	trigger = {
@@ -124,7 +124,7 @@ swe_finland_east.2 = {
 		tag = SCA
 		from = 1509.1.1
 		to = 1540.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_2
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_2
 	}
 
 	trigger = {
@@ -281,7 +281,7 @@ swe_finland_east.3 = {
 		tag = SCA
 		from = 1532.1.1
 		to = 1570.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_3
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_3
 	}
 
 	trigger = {
@@ -360,7 +360,7 @@ swe_finland_east.5 = {
 		tag = SCA
 		from = 1614.1.1
 		to = 1725.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_5
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_5
 	}
 
 	trigger = {
@@ -434,7 +434,7 @@ swe_finland_east.6 = {
 		tag = SCA
 		from = 1709.1.1
 		to = 1790.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_6
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_6
 	}
 
 	trigger = {
@@ -561,7 +561,7 @@ swe_finland_east.7 = {
 		tag = SCA
 		from = 1535.1.1
 		to = 1660.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_7
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_7
 	}
 
 	trigger = {
@@ -668,7 +668,7 @@ swe_finland_east.8 = {
 		tag = SCA
 		from = 1639.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_finland_east_8
+		monthly_chance = 0 # Fired by tc_pulse_finland_east_8
 	}
 
 	trigger = {

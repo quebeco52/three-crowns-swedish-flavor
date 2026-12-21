@@ -111,7 +111,7 @@ swe_church.1 = {
 		tag = SCA
 		from = 1540.1.1
 		to = 1700.1.1 # Late enough for a late Reformation
-		monthly_chance = 1 # Mostly fired by tc_pulse_church_1
+		monthly_chance = 0 # Fired by tc_pulse_church_1
 	}
 
 	trigger = {
@@ -219,7 +219,7 @@ swe_church.2 = {
 		tag = SCA
 		from = 1531.1.1
 		to = 1600.1.1 # Late enough for a late Reformation
-		monthly_chance = 1 # Mostly fired by tc_pulse_church_2
+		monthly_chance = 0 # Fired by tc_pulse_church_2
 	}
 
 	trigger = {
@@ -302,7 +302,7 @@ swe_church.3 = {
 		tag = SCA
 		from = 1568.1.1
 		to = 1592.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_church_3
+		monthly_chance = 0 # Fired by tc_pulse_church_3
 	}
 
 	trigger = {

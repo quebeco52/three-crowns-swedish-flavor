@@ -30,7 +30,7 @@ swe_scania.1 = {
 		tag = SCA
 		from = 1437.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_scania_1
+		monthly_chance = 0 # Fired by tc_pulse_scania_1
 	}
 
 	trigger = {
@@ -125,7 +125,7 @@ swe_scania.6 = {
 		tag = SCA
 		from = 1437.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_scania_6
+		monthly_chance = 0 # Fired by tc_pulse_scania_6
 	}
 
 	trigger = {
@@ -238,7 +238,7 @@ swe_scania.8 = {
 		tag = SCA
 		from = 1338.1.1
 		to = 1360.12.31
-		monthly_chance = 1 # Mostly fired by tc_pulse_scania_8
+		monthly_chance = 0 # Fired by tc_pulse_scania_8
 	}
 
 	trigger = {

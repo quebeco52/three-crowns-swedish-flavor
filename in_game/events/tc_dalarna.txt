@@ -18,7 +18,7 @@ swe_dalarna.1 = {
 		tag = SCA
 		from = 1529.1.1
 		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_dalarna_1
+		monthly_chance = 0 # Fired by tc_pulse_dalarna_1
 	}
 
 	trigger = {
@@ -110,7 +110,7 @@ swe_dalarna.2 = {
 		tag = SCA
 		from = 1345.1.1
 		to = 1400.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_dalarna_2
+		monthly_chance = 0 # Fired by tc_pulse_dalarna_2
 	}
 
 	trigger = {

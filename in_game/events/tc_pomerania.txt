@@ -16,7 +16,7 @@ swe_pomerania.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_pomerania_1
+		monthly_chance = 0 # Fired by tc_pulse_pomerania_1
 	}
 
 	trigger = {
@@ -103,7 +103,7 @@ swe_pomerania.2 = {
 		tag = SCA
 		from = 1456.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_pomerania_2
+		monthly_chance = 0 # Fired by tc_pulse_pomerania_2
 	}
 
 	trigger = {

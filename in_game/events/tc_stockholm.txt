@@ -382,7 +382,7 @@ swe_stockholm.4 = {
 		tag = SCA
 		from = 1487.1.1
 		to = 1520.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_stockholm_4
+		monthly_chance = 0 # Fired by tc_pulse_stockholm_4
 	}
 
 	trigger = {
@@ -447,7 +447,7 @@ swe_stockholm.5 = {
 		tag = SCA
 		from = 1533.4.1
 		to = 1550.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_stockholm_5
+		monthly_chance = 0 # Fired by tc_pulse_stockholm_5
 	}
 
 	trigger = {
@@ -587,7 +587,7 @@ swe_stockholm.7 = {
 		tag = SCA
 		from = 1535.1.1
 		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_stockholm_7
+		monthly_chance = 0 # Fired by tc_pulse_stockholm_7
 	}
 
 	trigger = {

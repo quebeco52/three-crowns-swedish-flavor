@@ -42,7 +42,7 @@ swe_ingria.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ingria_1
+		monthly_chance = 0 # Fired by tc_pulse_ingria_1
 	}
 
 	trigger = {
@@ -172,7 +172,7 @@ swe_ingria.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ingria_2
+		monthly_chance = 0 # Fired by tc_pulse_ingria_2
 	}
 
 	trigger = {
@@ -254,7 +254,7 @@ swe_ingria.3 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ingria_3
+		monthly_chance = 0 # Fired by tc_pulse_ingria_3
 	}
 
 	trigger = {

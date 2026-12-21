@@ -31,7 +31,7 @@ swe_baltic.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_baltic_1
+		monthly_chance = 0 # Fired by tc_pulse_baltic_1
 	}
 
 	trigger = {
@@ -183,7 +183,7 @@ swe_baltic.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_baltic_2
+		monthly_chance = 0 # Fired by tc_pulse_baltic_2
 	}
 
 	trigger = {
@@ -592,7 +592,7 @@ swe_baltic.5 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_baltic_5
+		monthly_chance = 0 # Fired by tc_pulse_baltic_5
 	}
 
 	trigger = {
@@ -745,7 +745,7 @@ swe_baltic.6 = {
 		tag = SCA
 		from = 1637.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_baltic_6
+		monthly_chance = 0 # Fired by tc_pulse_baltic_6
 	}
 
 	trigger = {

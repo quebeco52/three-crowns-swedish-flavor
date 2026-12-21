@@ -17,7 +17,7 @@ swe_gotaland.1 = {
 		tag = SCA
 		from = 1503.6.1
 		to = 1530.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_1
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_1
 	}
 
 	trigger = {
@@ -92,7 +92,7 @@ swe_gotaland.2 = {
 		tag = SCA
 		from = 1490.1.1
 		to = 1560.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_2
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_2
 	}
 
 	trigger = {
@@ -167,7 +167,7 @@ swe_gotaland.3 = {
 		tag = SCA
 		from = 1538.1.1
 		to = 1560.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_3
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_3
 	}
 
 	trigger = {
@@ -261,7 +261,7 @@ swe_gotaland.4 = {
 		tag = SCA
 		from = 1560.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_4
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_4
 	}
 
 	trigger = {
@@ -378,7 +378,7 @@ swe_gotaland.6 = {
 		tag = SCA
 		from = 1644.1.1
 		to = 1680.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_6
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_6
 	}
 
 	trigger = {
@@ -504,7 +504,7 @@ swe_gotaland.7 = {
 		tag = SCA
 		from = 1722.1.1
 		to = 1765.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_7
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_7
 	}
 
 	trigger = {
@@ -681,7 +681,7 @@ swe_gotaland.8 = {
 		tag = SCA
 		from = 1773.1.1
 		to = 1800.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_8
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_8
 	}
 
 	trigger = {
@@ -800,7 +800,7 @@ swe_gotaland.9 = {
 		tag = SCA
 		from = 1645.9.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_9
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_9
 	}
 
 	trigger = {
@@ -919,7 +919,7 @@ swe_gotaland.11 = {
 		tag = SCA
 		from = 1471.9.1
 		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_11
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_11
 	}
 
 	trigger = {
@@ -1004,7 +1004,7 @@ swe_gotaland.12 = {
 		tag = SCA
 		from = 1527.6.1
 		to = 1610.1.1 # Late enough for a late Reformation
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_12
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_12
 	}
 
 	trigger = {
@@ -1200,7 +1200,7 @@ swe_gotaland.16 = {
 		tag = SCA
 		from = 1559.6.1
 		to = 1620.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_16
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_16
 	}
 
 	trigger = {
@@ -1278,7 +1278,7 @@ swe_gotaland.17 = {
 		tag = SCA
 		from = 1570.1.1
 		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_17
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_17
 	}
 
 	trigger = {
@@ -1354,7 +1354,7 @@ swe_gotaland.18 = {
 		tag = SCA
 		from = 1567.1.1
 		to = 1640.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_18
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_18
 	}
 
 	trigger = {
@@ -1424,7 +1424,7 @@ swe_gotaland.19 = {
 		tag = SCA
 		from = 1587.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_19
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_19
 	}
 
 	trigger = {
@@ -1537,7 +1537,7 @@ swe_gotaland.20 = {
 		tag = SCA
 		from = 1619.6.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_20
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_20
 	}
 
 	trigger = {
@@ -1695,7 +1695,7 @@ swe_gotaland.21 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_gotaland_21
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_21
 	}
 
 	trigger = {

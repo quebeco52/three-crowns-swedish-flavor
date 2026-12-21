@@ -276,7 +276,7 @@ swe_russia.2 = {
 		tag = SCA
 		from = 1478.1.1
 		to = 1631.3.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_russia_2
+		monthly_chance = 0 # Fired by tc_pulse_russia_2
 	}
 
 	trigger = {
@@ -605,7 +605,7 @@ swe_russia.4 = {
 		tag = SCA
 		from = 1615.1.1
 		to = 1760.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_russia_4
+		monthly_chance = 0 # Fired by tc_pulse_russia_4
 	}
 
 	trigger = {
