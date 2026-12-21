@@ -114,6 +114,7 @@ swe_krigskollegium_bureaucracy = {
 				desc = "[bureaucracy_maintenance|e]"
 			}
 		}
+		siege_ability = 0.1
 		army_maintenance_efficiency = 0.1
 		fort_maintenance_efficiency = 0.2
 	}
@@ -248,6 +249,7 @@ swe_kommerskollegium_bureaucracy = {
 				desc = "[bureaucracy_maintenance|e]"
 			}
 		}
+		global_merchant_power = 0.1
 		max_tariff = 0.1
 		max_trade_subventions = 0.1
 	}

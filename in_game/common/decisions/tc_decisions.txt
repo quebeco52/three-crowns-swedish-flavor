@@ -941,7 +941,7 @@ swe_regeringsform_decision = {
 		}
 		modifier:has_a_parliamentary_system = yes
 		OR = {
-			political_influence >= 10
+			political_influence >= 25
 			custom_tooltip = {
 				text = swe_regeringsform_decision.council_regency_tt
 				AND = {
@@ -973,9 +973,10 @@ swe_regeringsform_decision = {
 					regency_type ?= regency_type:swe_council_regency
 				}
 				custom_tooltip = swe_regeringsform_decision.a_regency_tt
+				add_political_influence = political_influence_severe_penalty
 			}
 			else = {
-				add_political_influence = political_influence_mild_penalty
+				add_political_influence = political_influence_ultimate_penalty
 			}
 			set_variable = swe_regeringsform
 			add_reform = government_reform:swe_regeringsformen
@@ -1006,8 +1007,8 @@ swe_regeringsform_decision = {
 		}
 		effect = {
 			if = {
-				limit = { political_influence >= 5 }
-				add_political_influence = political_influence_mild_penalty
+				limit = { political_influence >= 25 }
+				add_political_influence = political_influence_ultimate_penalty
 			}
 			else = {
 				add_stability = stability_mild_penalty
