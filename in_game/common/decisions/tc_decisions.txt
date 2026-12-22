@@ -929,10 +929,8 @@ swe_regeringsform_decision = {
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}
-		owns = location:stockholm
-		controls = location:stockholm
-		location:stockholm = {
-			is_capital = yes
+		capital ?= {
+			controller ?= root
 			has_building_with_at_least_one_level = supreme_court
 		}
 		OR = {
@@ -1253,7 +1251,7 @@ swe_russian_staple_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
-		current_age_or_later = { age = age_4_reformation }
+		current_age_or_later = { age = age_3_discovery }
 		OR = {
 			owns = location:narva
 			owns = location:neva
@@ -1312,7 +1310,7 @@ swe_dvina_mouth_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
-		current_age_or_later = { age = age_4_reformation }
+		current_age_or_later = { age = age_3_discovery }
 		NOT = { has_variable = swe_dvina_mouth_settled }
 		OR = {
 			owns = location:arkhangelsk

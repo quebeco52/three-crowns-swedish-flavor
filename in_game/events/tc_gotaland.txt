@@ -376,8 +376,8 @@ swe_gotaland.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1644.1.1
-		to = 1680.1.1
+		from = 1537.1.1
+		to = 1837.1.1
 		monthly_chance = 0 # Fired by tc_pulse_gotaland_6
 	}
 

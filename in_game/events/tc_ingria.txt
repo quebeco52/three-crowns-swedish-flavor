@@ -1,8 +1,8 @@
 ﻿namespace = swe_ingria
 
-# Kexholms län and Ingermanland, ceded by Russia at Stolbovo (1617). Under pressure to turn Protestant, many Orthodox
-# Karelians and Ingrians left for Russia, and Finns from Savolax and Äyräpää took over their farms. Fires whenever a
-# Protestant Sweden holds Orthodox land there, not from 1617.
+# Kexholms län and Ingermanland, ceded by Russia at Stolbovo (1617). Under pressure to conform to the Swedish
+# church, many Orthodox Karelians and Ingrians left for Russia, and Finns from Savolax and Äyräpää took over their
+# farms. Fires whenever a Protestant or Catholic Sweden holds Orthodox land there, not from 1617.
 swe_ingria.1 = {
 	type = country_event
 	title = swe_ingria.1.title
@@ -47,7 +47,10 @@ swe_ingria.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		is_protestant = yes
+		OR = {
+			is_protestant = yes
+			religion = religion:catholic
+		}
 		custom_tooltip = {
 			text = swe_ingria.1.orthodox_tt
 			any_owned_location = {

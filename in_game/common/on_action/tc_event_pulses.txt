@@ -796,8 +796,8 @@ tc_pulse_gotaland_4 = {
 
 tc_pulse_gotaland_6 = {
 	trigger = {
-		current_date >= 1644.1.1
-		current_date < 1680.1.1
+		current_date >= 1537.1.1
+		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.6 }
 	}

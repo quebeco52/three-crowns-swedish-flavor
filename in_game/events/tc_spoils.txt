@@ -21,7 +21,7 @@ swe_spoils.1 = {
 						swe_is_urban_trigger = yes
 						any_pop = {
 							pop_type = pop_type:clergy
-							religion = religion:catholic
+							religion = scope:swe_spoils_library.dominant_religion
 						}
 					}
 				}
@@ -39,7 +39,7 @@ swe_spoils.1 = {
 						swe_is_urban_trigger = yes
 						any_pop = {
 							pop_type = pop_type:clergy
-							religion = religion:catholic
+							religion = scope:swe_spoils_library.dominant_religion
 						}
 					}
 				}
@@ -57,7 +57,7 @@ swe_spoils.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		is_protestant = yes
+		religion.group = religion_group:christian
 		owns = location:uppsala
 		exists = scope:target
 		NOT = { owns = scope:target }
@@ -65,7 +65,9 @@ swe_spoils.1 = {
 		scope:target = {
 			swe_spoils_library_trigger = yes
 			owner ?= { is_at_war_with = root }
-			dominant_religion ?= religion:catholic
+			exists = dominant_religion
+			dominant_religion.group = religion_group:christian
+			NOT = { dominant_religion ?= root.religion }
 		}
 	}
 
@@ -111,7 +113,7 @@ swe_spoils.1 = {
 					swe_is_urban_trigger = yes
 					any_pop = {
 						pop_type = pop_type:clergy
-						religion = religion:catholic
+						religion = scope:swe_spoils_library.dominant_religion
 					}
 				}
 				custom_tooltip = {
@@ -119,7 +121,7 @@ swe_spoils.1 = {
 					every_pop = {
 						limit = {
 							pop_type = pop_type:clergy
-							religion = religion:catholic
+							religion = scope:swe_spoils_library.dominant_religion
 						}
 						add_pop_satisfaction = pop_satisfaction_weak_penalty
 					}
@@ -129,7 +131,7 @@ swe_spoils.1 = {
 				custom_tooltip = {
 					text = swe_spoils.1.a_catholic_tt
 					every_pop = {
-						limit = { religion = religion:catholic }
+						limit = { religion = scope:swe_spoils_library.dominant_religion }
 						add_pop_satisfaction = pop_satisfaction_weak_penalty
 					}
 				}
@@ -151,7 +153,7 @@ swe_spoils.1 = {
 					swe_is_urban_trigger = yes
 					any_pop = {
 						pop_type = pop_type:clergy
-						religion = religion:catholic
+						religion = scope:swe_spoils_library.dominant_religion
 					}
 				}
 			}
@@ -164,7 +166,7 @@ swe_spoils.1 = {
 						swe_is_urban_trigger = yes
 						any_pop = {
 							pop_type = pop_type:clergy
-							religion = religion:catholic
+							religion = scope:swe_spoils_library.dominant_religion
 						}
 					}
 				}
@@ -186,7 +188,7 @@ swe_spoils.1 = {
 					swe_is_urban_trigger = yes
 					any_pop = {
 						pop_type = pop_type:clergy
-						religion = religion:catholic
+						religion = scope:swe_spoils_library.dominant_religion
 					}
 				}
 				custom_tooltip = {
@@ -194,7 +196,7 @@ swe_spoils.1 = {
 					every_pop = {
 						limit = {
 							pop_type = pop_type:clergy
-							religion = religion:catholic
+							religion = scope:swe_spoils_library.dominant_religion
 						}
 						add_pop_satisfaction = pop_satisfaction_weak_bonus
 					}
@@ -204,7 +206,7 @@ swe_spoils.1 = {
 				custom_tooltip = {
 					text = swe_spoils.1.b_catholic_tt
 					every_pop = {
-						limit = { religion = religion:catholic }
+						limit = { religion = scope:swe_spoils_library.dominant_religion }
 						add_pop_satisfaction = pop_satisfaction_weak_bonus
 					}
 				}

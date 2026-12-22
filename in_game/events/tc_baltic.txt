@@ -350,6 +350,10 @@ swe_baltic.4 = {
 		# Each option needs its port, so the text names only the ports we hold
 		first_valid = {
 			triggered_desc = {
+				trigger = { NOT = { exists = scope:swe_russian_hinterland } }
+				desc = swe_baltic.4.desc_owned
+			}
+			triggered_desc = {
 				trigger = {
 					owns = location:narva
 					owns = location:neva
@@ -403,7 +407,7 @@ swe_baltic.4 = {
 	trigger = {
 		has_or_had_tag = SWE
 		current_age_or_later = {
-			age = age_4_reformation
+			age = age_3_discovery
 		}
 		OR = {
 			owns = location:narva
@@ -424,8 +428,11 @@ swe_baltic.4 = {
 			}
 			location:novgorod.owner = { save_scope_as = swe_russian_hinterland }
 		}
-		else = {
-			location:moscow.owner ?= { save_scope_as = swe_russian_hinterland }
+		else_if = {
+			limit = {
+				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_hinterland }
 		}
 		# The same whichever town becomes the staple
 		every_owned_location = {

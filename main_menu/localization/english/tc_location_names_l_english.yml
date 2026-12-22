@@ -1191,7 +1191,7 @@
  k_omoks.swedish_dialect: "Laxsund" #founded: salmon in Discovery Passage
  maaqtusiis.swedish_dialect: "Hoppets vik" #translated: Spanish Esperanza Inlet, 1791
  tlatlasikwala.swedish_dialect: "Torskhamn" #founded: cod and lingcod; harbour 0.30
- ma_amtagila.swedish_dialect: "Nya Finland" #founded: Finnish colony Sointula on the tile, 1901
+ ma_amtagila.swedish_dialect: "Furuvik" #founded: coastal timber and harbour on northern Vancouver Island
  kwakwala_province.swedish_dialect: "Kwakiutland" #adapted: Kwakiutl people; Swedish land pattern
  tanakteuk.swedish_dialect: "Långfjärden" #founded: Knight Inlet, longest fjord on this coast
  quawshelah.swedish_dialect: "Grundudden" #founded: Cape Caution; Vancouver's ships grounded, 1792
@@ -1304,7 +1304,7 @@
  kawishiwi.swedish_dialect: "Lindsjön" #translated: Basswood Lake, voyageurs' Lac Bois Blanc
  # Alaska, the Yukon and the Arctic
  dena_ina_province.swedish_dialect: "Cooks Rivier" #Meares 1797
- kachemak.swedish_dialect: "Furuhjelmshamn" #founded: E. H. Furuhjelm ran the coal mine near here, 1855
+ kachemak.swedish_dialect: "Kolhamn" #founded: coal seams on Kachemak Bay; harbour 0.50
  kenai.swedish_dialect: "Kenai" #adapted: Russian name of the bay and post, 1790s
  dgheyaytnu.swedish_dialect: "Vändfjärden" #translated: Cook's River Turnagain, 1778
  k_enakatnu.swedish_dialect: "Älgbäcken" #founded: moose, forest river at Knik
@@ -1370,7 +1370,7 @@
  ta_an.swedish_dialect: "Vita hästen" #translated: White Horse rapids
  north_tutchone_province.swedish_dialect: "Norra Tutchoneland" #adapted: Tutchone people; compass word ours
  white_horse.swedish_dialect: "Vitån" #translated: White River
- carmacks.swedish_dialect: "Fort Selkirk" #adapted: Hudson's Bay post, Campbell 1848
+ carmacks.swedish_dialect: "Gaffelån" #founded: Pelly and Yukon river forks; fur country
  hucha_hudan.swedish_dialect: "Mårddalen" #founded: fur, hill valley
  donjek.swedish_dialect: "Askdalen" #founded: white volcanic ash of the White River
  han_hwechin_province.swedish_dialect: "Klondike" #adapted: gold rush region; a Swede knew the name
@@ -1380,7 +1380,7 @@
  mayo.swedish_dialect: "Guldhällen" #founded: gold, hills
  na_choo_ndek.swedish_dialect: "Storälven" #translated: Tutchone Na-Cho Nyäk, big river
  pelly_river_province.swedish_dialect: "Pellyfloden" #translated: Pelly River; compare Kopparfloden
- pelly_faro.swedish_dialect: "Nordenskiöldsån" #founded: Nordenskiold River, joins Yukon at Carmacks
+ pelly_faro.swedish_dialect: "Pellyforsen" #founded: rapids on the Pelly River; fur country
  pelly_river.swedish_dialect: "Ripkullen" #founded: ptarmigan, hills
  ross_river.swedish_dialect: "Mårdån" #founded: marten, plateau river
  tuchitua.swedish_dialect: "Renlaven" #founded: reindeer lichen on the plateau
@@ -1412,12 +1412,12 @@
  kamut.swedish_dialect: "Dystra sjöarna" #translated: Dismal Lakes, Dease and Simpson, 1838
  lower_mackenzie_province.swedish_dialect: "Nedre Mackenzie" #translated: Lower Mackenzie
  tsiigehtchik.swedish_dialect: "Skiljeudden" #translated: Franklin's Point Separation, 1826
- aklaviq.swedish_dialect: "Fort McPherson" #adapted: Hudson's Bay post on the Peel, 1840
+ aklaviq.swedish_dialect: "Peelskans" #founded: northern trading post on the Peel River
  inuviq.swedish_dialect: "Valön" #translated: Mackenzie's Whale Island, 1789
  tuktoyukiuq.swedish_dialect: "Renstenen" #translated: Tuktoyaktuk, resembling a caribou
  gwichin_province.swedish_dialect: "Gwichinland" #adapted: Gwich'in people
  circle.swedish_dialect: "Polcirkeln" #translated: Circle City, wrongly thought on the circle
- venetie.swedish_dialect: "Fort Yukon" #adapted: Hudson's Bay post, Murray 1847
+ venetie.swedish_dialect: "Yukonskans" #founded: northern post at the Yukon river bend
  birch_creek.swedish_dialect: "Björkån" #translated: Birch Creek
  chalkyitsik.swedish_dialect: "Metkroken" #translated: Jagiitsik, fish-hook place
  eagle.swedish_dialect: "Örnklippan" #translated: Eagle Bluff
@@ -1480,12 +1480,12 @@
  kuugaaluk.swedish_dialect: "Godahoppsviken" #translated: Kotzebue's Good Hope Bay, 1816
  kongashuk.swedish_dialect: "Sälhuken" #founded: seals, low sand spit at Cape Espenberg
  kavagmiut_province.swedish_dialect: "Behringssund" #Zoologi 1840, Behringssundet
- sinjik.swedish_dialect: "Elim" #adapted: Swedish Covenant mission, Alaska, 1914
+ sinjik.swedish_dialect: "Vintervik" #founded: sheltered fishing bay on Norton Sound
  nachirvik.swedish_dialect: "Nya Jokkmokk" #founded: Sami herders brought reindeer here, 1894
- kigluaik.swedish_dialect: "Vegahamn" #founded: Nordenskiöld's Vega at Port Clarence, 1879
+ kigluaik.swedish_dialect: "Guldhamn" #founded: gold-bearing coast at Port Clarence; harbour 0.30
  anakovik.swedish_dialect: "Cap Prins av Wales" #adapted: Cook's Cape Prince of Wales, 1778
  yupighyt_province.swedish_dialect: "S:t Lawrence" #adapted: Bering's name for the island, 1728
- sivuqaq.swedish_dialect: "Nordenskiöldsudden" #founded: Vega called at the island's northwest, 1879
+ sivuqaq.swedish_dialect: "Säludden" #founded: sea-mammal and fishing headland on S:t Lawrence Island
  savoonga.swedish_dialect: "Myrön" #founded: wet island tundra
  kitagnaq.swedish_dialect: "Isholmen" #founded: ice-bound; ivory
  st_matthew.swedish_dialect: "S:t Matthew" #adapted: Sindt's name, 1766; house spelling
@@ -2195,7 +2195,7 @@
  yam_pah_pa.swedish_dialect: "Rådsdalen" #translated: Council Valley, Idaho
  bear_river_province.swedish_dialect: "Björnfloden" #Bryant 1850
  morgan.swedish_dialect: "Ekoklyftan" #translated: Echo Canyon
- yoov_we_teuh.swedish_dialect: "Fort Bridger" #adapted: Bridger's post, 1843
+ yoov_we_teuh.swedish_dialect: "Bergpasset" #founded: high mountain crossing in the Rockies
  so_so_goiw.swedish_dialect: "Ölkällan" #translated: trappers' Beer Springs, Soda Springs
  randolph.swedish_dialect: "Stenfisken" #founded: fossil fish beds at Kemmerer
  boa_ogoi.swedish_dialect: "Pälsgömman" #translated: Cache Valley, trappers' fur caches, 1820s
@@ -2406,7 +2406,7 @@
  moehe_yoe.swedish_dialect: "Hjortfloden" #translated: Cheyenne Elk River, the Yellowstone
  ihkowom_iyo_he_province.swedish_dialect: "Roche Jaune" #adapted: French for the Yellowstone, 1790s
  ihkowom_iyo_he.swedish_dialect: "Getslätten" #founded: Lewis and Clark called the pronghorn goat
- ksai_yohe.swedish_dialect: "Lilla Bighorn" #adapted: Little Bighorn; battle of 1876 here
+ ksai_yohe.swedish_dialect: "Hornbäcken" #founded: tributary creek of the Bighorn valley
  mitsiadazi.swedish_dialect: "Fort Cass" #adapted: American Fur Company post at the Bighorn, 1832
  skaapirox.swedish_dialect: "Vindslätten" #founded: Judith Gap and Harlowton, a notably windy plain
  buaxaxxaashe.swedish_dialect: "Svavelkällan" #translated: White Sulphur Springs, Montana
@@ -2508,7 +2508,7 @@
  guichita.swedish_dialect: "Svarteken" #founded: blackjack oak of the Cross Timbers
  wewoka.swedish_dialect: "Skällvattnet" #translated: Creek Wewoka, barking water
  hawaastatkiicu_province.swedish_dialect: "Wichitaland" #adapted: land pattern; Wichita towns; Dragoons met them 1834
- hawaastatkiicu.swedish_dialect: "Oklahoma" #adapted: Choctaw for red people; coined 1866
+ hawaastatkiicu.swedish_dialect: "Rödslätten" #founded: red-earth prairies of the southern plains
  nigitai.swedish_dialect: "Wichitabergen" #translated: Wichita Mountains; Dragoons reached them, 1834
  kicpahat.swedish_dialect: "Kvartsberget" #translated: Quartz Mountain, Oklahoma
  gulvau.swedish_dialect: "Hjortkilen" #translated: Elk Creek, Elk City
@@ -3231,7 +3231,7 @@
  ishpeming.swedish_dialect: "Himlaberget" #translated, unconfirmed: Ojibwe ishpiming, on high
  keweenaw.swedish_dialect: "Kopparhamn" #translated: Copper Harbor, Keweenaw; Fort Wilkins 1844
  chicagon.swedish_dialect: "Kristallforsen" #translated: Crystal Falls, Iron County
- kenosha.swedish_dialect: "Nya Upsala" #Bremer 1853; Unonius's colony at Pine Lake, 1841
+ kenosha.swedish_dialect: "Furusjön" #founded: pine-ringed lakeshore of southeastern Wisconsin
  oconto.swedish_dialect: "Störviken" #founded: sturgeon in Green Bay
  peshtigo.swedish_dialect: "Järnberget" #translated: Iron Mountain, Menominee Range
  muhwaosipi.swedish_dialect: "Vargkilen" #translated: Wolf River; Menominee muhwao, wolf
@@ -3322,7 +3322,7 @@
  temagami.swedish_dialect: "Djupvattnet" #translated: Ojibwe Temagami, deep water by the shore
  wemitigoj.swedish_dialect: "Rivière des Français" #adapted: French River; the key means Frenchman
  eskimanetigon.swedish_dialect: "La Cloche" #adapted: French; fur post and ringing rocks
- matabichuan.swedish_dialect: "Kobolt" #translated: Cobalt, Ontario; silver camp 1903
+ matabichuan.swedish_dialect: "Tallforsen" #founded: pine rapids on the Timiskaming fur route
  matachewan.swedish_dialect: "Bergforsen" #founded: rapids over rock, Montreal River
  sessekinika.swedish_dialect: "Tallmark" #founded: jack pine flats north of Englehart
  opimika.swedish_dialect: "Lönnforsen" #translated: Les Érables rapids, upper Ottawa
@@ -3579,7 +3579,7 @@
  millinocket.swedish_dialect: "Holmsjön" #translated: Penobscot 'dotted with islands'
  katahdin.swedish_dialect: "Katahdin" #adapted: Maine's highest mountain; Turner's climb, 1804
  aroostook_province.swedish_dialect: "Nya Jämtland" #founded: Jemtland, part of Maine's Swedish colony, 1870
- aroostook.swedish_dialect: "Westmanland" #Swedish colony in Maine, W. W. Thomas's New Sweden, from 1870
+ aroostook.swedish_dialect: "Nya Västmanland" #founded: Swedish-named northern timber and fur tract
  meduxnekeag.swedish_dialect: "Timmerhult" #founded: logging country; the Aroostook War was over timber
  nicatous.swedish_dialect: "Hjortmossen" #founded: deer in the flat woods
  maatawamkeag.swedish_dialect: "Linneus" #adapted: Maine town of 1836, named after Linné
@@ -3662,7 +3662,7 @@
  xumani.swedish_dialect: "Hästskallen" #translated: Horsehead Crossing on the Pecos
  patarabueye.swedish_dialect: "Klarbäcken" #translated: Spanish Limpia, clean creek in the Davis hills
  chinaitih.swedish_dialect: "La Junta" #adapted: La Junta de los Rios, Spanish from the 1580s
- tahuunde.swedish_dialect: "Fladdermusgrottan" #founded: the great bat caves of the Guadalupes
+ tahuunde.swedish_dialect: "Kalkberget" #founded: limestone heights of the Guadalupe range
  tseichi.swedish_dialect: "Kaptenen" #translated: El Capitan, the Guadalupe landmark cliff
  tamaulipeco_province.swedish_dialect: "Nya Santander" #adapted: Nuevo Santander, Escandon's colony, 1748
  atanagunypacam.swedish_dialect: "Matamoros" #adapted: Spanish port town, so named in 1826
@@ -3695,9 +3695,9 @@
  tochpan_province.swedish_dialect: "Sayula" #adapted: Spanish alcaldia seat, chief town of this ground
  tlayolan.swedish_dialect: "Zapotlan" #adapted: Zapotlan el Grande, Spanish town
  tochpan.swedish_dialect: "Harbacken" #translated: Nahuatl tochtli, rabbit
- tlamazolan.swedish_dialect: "Paddbäcken" #translated: Nahuatl tamazolin, toad; a river town
+ tlamazolan.swedish_dialect: "Tamazula" #adapted: Spanish colonial town of Tamazula, Jalisco
  cuzalapa_province.swedish_dialect: "Amula" #adapted: Provincia de Amula, Spanish, 16th century
- cuzalapa.swedish_dialect: "Papegojlund" #founded: parrots of the Pacific forest
+ cuzalapa.swedish_dialect: "Söderlund" #founded: wooded Pacific slope valley in Amula
  amollan.swedish_dialect: "Stendalen" #founded: gems; a stony valley
  cocollan.swedish_dialect: "Trandalen" #translated: Spanish El Grullo, the crane
  cutzalan.swedish_dialect: "Sandnäs" #founded: sand by the lake
@@ -3744,7 +3744,7 @@
  cuitzeo_province.swedish_dialect: "Tierra Caliente" #adapted: Spanish name for the Balsas lowland
  cuitzeo.swedish_dialect: "Hetvallen" #founded: the hot Balsas plain
  churumekua.swedish_dialect: "Lilla helvetet" #translated: Spanish El Infiernillo, the Balsas gorge
- tuzantla.swedish_dialect: "Mullvadsbacken" #translated: Nahuatl tuzan, gopher; Spanish says mole
+ tuzantla.swedish_dialect: "Källbacken" #founded: highland springs and herb slopes of Michoacán
  caracuaro.swedish_dialect: "Margaretelund" #founded: Margareta; wooded hills
  puruaran.swedish_dialect: "Tobaksdalen" #founded: tobacco in the hot hills
  ihuatzio_province.swedish_dialect: "Acambaro" #adapted: Spanish town, 1526, chief town here
@@ -3759,7 +3759,7 @@
  angamacutiro.swedish_dialect: "Birgersfors" #founded: Birger Jarl; a river in forest
  xilotlan.swedish_dialect: "Skärvberget" #translated: Tepalcatepec, Nahuatl 'potsherd hill'
  erongaricuaro.swedish_dialect: "Väntan" #translated: Purepecha 'place of waiting'
- aguacana.swedish_dialect: "Krokodilån" #founded: crocodiles of the lower Balsas
+ aguacana.swedish_dialect: "Balsasdalen" #founded: river valley along the lower Balsas
  tinguindin.swedish_dialect: "Getkullen" #founded: goats on wooded hills
  tancitaro.swedish_dialect: "Storberget" #founded: the highest peak in Michoacan
  coliman_province.swedish_dialect: "Colima" #Svedelius 1876; chief town here

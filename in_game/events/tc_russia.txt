@@ -399,6 +399,10 @@ swe_russia.3 = {
 				desc = swe_russia.3.desc_staple_reval
 			}
 			triggered_desc = {
+				trigger = { NOT = { exists = scope:swe_russian_hinterland } }
+				desc = swe_russia.3.desc_owned
+			}
+			triggered_desc = {
 				desc = swe_russia.3.desc
 			}
 		}
@@ -411,7 +415,7 @@ swe_russia.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		current_age_or_later = {
-			age = age_4_reformation
+			age = age_3_discovery
 		}
 		owns = location:arkhangelsk
 		OR = {
@@ -448,8 +452,11 @@ swe_russia.3 = {
 			}
 			location:novgorod.owner = { save_scope_as = swe_russian_hinterland }
 		}
-		else = {
-			location:moscow.owner ?= { save_scope_as = swe_russian_hinterland }
+		else_if = {
+			limit = {
+				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_hinterland }
 		}
 	}
 
