@@ -45,12 +45,6 @@
  swe_avelsgard_decision.b_tt: "The peasant [pops|e] in every [location|e] with a fort that we own in [ShowAreaName('svealand_area')], [ShowAreaName('gotaland_area')], [ShowAreaName('norrland_area')] and [ShowAreaName('finland_area')] lose 5% [pop_satisfaction|e]."
  swe_avelsgard_decision.castle_tt: "We own at least 3 fortified [locations|e] in [ShowAreaName('svealand_area')], [ShowAreaName('gotaland_area')], [ShowAreaName('norrland_area')] or [ShowAreaName('finland_area')]."
 
- swe_goticism_decision.title: "Stones and Forefathers"
- swe_goticism_decision.desc: "Our scholars read in the old histories that the Goths who humbled Rome went out from this country, and that the kings of the Goths were the forefathers of ours. They point to the runestones along our roads and the great mounds outside [ShowLocationName('uppsala')] as proof. A royal antiquary, paid by the Crown to travel the realm, draw the stones and gather the coins, chronicles and old law books still lying in churches and manors, would set [ShowPolicyName('swe_goticism')] on a footing fit for the court and its noble houses. Yet a realm that looks to its forefathers for every answer may be slow to find new ones."
- swe_goticism_decision.desc.entry: "Appoint a royal antiquary to gather the realm's Gothic antiquities."
- swe_goticism_decision.historical_info: "On 20 May 1630 Gustav II Adolf created the office of riksantikvarie, royal antiquary, and gave it to Johannes Bureus, the rune scholar who had been his tutor. Bureus travelled the realm drawing runestones and collecting old coins, chronicles and law books. The office served Gothicism (göticism), the belief that the Goths of antiquity had come from Sweden. Johannes Magnus's history of the Gothic and Swedish kings, printed in 1554, had made it the Vasa kings' own: its invented king-list began with Magog, grandson of Noah, and Erik XIV and Karl IX took their high numbers from it. In 1666 the regency council of the young Karl XI issued an edict on old monuments and antiquities, often called the first antiquities law in the world. The riksantikvarie still heads the Swedish National Heritage Board."
- swe_goticism_decision.a: "Appoint a royal antiquary."
-
 
  swe_council.6.title: "The Bands of the Provinces"
  swe_council.6.entry: "$swe_council.6.title$"

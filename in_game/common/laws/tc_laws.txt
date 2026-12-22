@@ -2,13 +2,18 @@
 
 INJECT:mining_law = {
 
-	# Bergskollegium (swe_bergskollegium_decision): the Board of Mines ran the realm's iron and copper
-	# mines for the Crown. Scaled like vanilla's zimbabwe_mining_law and royal_fifth_law.
+	# Bergskollegium: the Board of Mines (Bergsamt 1637, Bergskollegium 1649) ran the realm's iron and
+	# copper mines for the Crown. Scaled like vanilla's zimbabwe_mining_law and royal_fifth_law.
 	swe_bergskollegium = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_bergskollegium }
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			owns = location:falun
+			produced_in_country:iron > 0
+			has_advance = mulltimmer_masugn
 		}
 		country_modifier = {
 			expand_rgo_mining_cost_modifier = -0.2
@@ -167,18 +172,19 @@ INJECT:distribution_of_power_law = {
 
 INJECT:press_law = {
 
-	# Tryckfrihetsförordningen (swe_tryckfrihet_decision): the Freedom of the Press Act of 1766 ended censorship
-	# of all but theology and opened official records to the public. Vanilla's free_press, with legislative
-	# efficiency for the public records in place of its move towards individualism.
+	# Tryckfrihetsförordningen: the Freedom of the Press Act of 1766 ended censorship of all but theology
+	# and opened official records to the public. Vanilla's free_press, with legislative efficiency for the
+	# public records in place of its move towards individualism.
 	swe_tryckfrihet = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_tryckfrihet }
 		}
 		allow = {
+			current_age_or_later = { age = age_6_revolutions }
 			modifier:has_a_parliamentary_system = yes
 			NOT = { parliament_type = parliament_type:autocratic_parliament }
+			has_embraced_institution = institution:enlightenment
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.1
@@ -197,14 +203,20 @@ INJECT:press_law = {
 
 INJECT:cultural_traditions_law = {
 
-	# Göticism (swe_goticism_decision): the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own
-	# by Johannes Magnus's history (1554) and given an office of state in 1630, when Gustav II Adolf made Johannes
-	# Bureus riksantikvarie. Shaped like vanilla's plc_sarmatism, Poland's origin myth in the same law.
+	# Göticism: the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own by
+	# Johannes Magnus's history (1554) and given an office of state in 1630, when Gustav II Adolf made
+	# Johannes Bureus riksantikvarie. Shaped like vanilla's plc_sarmatism in the same law.
 	swe_goticism = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_goticism }
+		}
+		allow = {
+			current_age_or_later = { age = age_4_reformation }
+			government_type = government_type:monarchy
+			owns = location:uppsala
+			has_embraced_institution = institution:printing_press
+			prestige >= 25
 		}
 		country_modifier = {
 			monthly_prestige = 0.15
@@ -466,16 +478,19 @@ INJECT:maritime_law = {
 
 INJECT:education_masses_law = {
 
-	# Kyrkolagen (swe_kyrkolagen_decision): the Church Law of 1686 required every Swede to learn to read,
-	# checked by parish priests at yearly household examinations (husförhör). Raises commoner literacy
-	# above basic_religious_education while staying below secular_education, at the cost of clerical clout
-	# and peasant grumbling. Anchor: basic_religious_education and scottish_presbyterian_education.
+	# Kyrkolagen: the Church Law of 1686 required every Swede to learn to read, checked by parish priests
+	# at yearly household examinations (husförhör). Raises commoner literacy above basic_religious_education
+	# while staying below secular_education, at the cost of clerical clout and peasant grumbling.
+	# Anchor: basic_religious_education and scottish_presbyterian_education.
 	swe_kyrkolagen = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
 			religion = religion:lutheran
-			has_unlocked_policy_trigger = { type = swe_kyrkolagen }
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			has_advance = swedish_absolutism
 		}
 		country_modifier = {
 			clergy_estate_target_satisfaction = small_permanent_target_satisfaction

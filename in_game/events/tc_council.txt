@@ -191,7 +191,7 @@ swe_council.2 = {
 	}
 }
 
-# swe_council.3 and .4 moved to swe_avelsgard_decision and swe_goticism_decision (tc_decisions.txt).
+# swe_council.3 moved to swe_avelsgard_decision (tc_decisions.txt); swe_council.4 folded into swe_goticism (tc_laws.txt).
 
 # Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
 # the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired

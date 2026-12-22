@@ -17,12 +17,6 @@
  swe_church.1.b: "Leave the Church without a confession."
  swe_church.1.b.entry: "The Church stayed without a confession."
 
- swe_kyrkolagen_decision.title: "The Church Law"
- swe_kyrkolagen_decision.desc: "The bishops have drawn up a new Church Law for the whole realm. Every parish would keep a register of its people, and each year the priest would visit every household to test whether its members can read and know their catechism. The [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] grumble at the priest coming into their homes, but the [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] say that a people who can read the word of God for themselves will not easily be led astray."
- swe_kyrkolagen_decision.desc.entry: "Issue a new Church Law requiring every parish to teach its people to read."
- swe_kyrkolagen_decision.historical_info: "The Church Law of 1686, issued under Karl XI, set out the order of the Swedish Church in detail. It required everyone to learn to read, so that they could study the Bible and the catechism themselves, and parish priests checked their progress at yearly household examinations recorded in the parish registers. By the end of the 18th century most Swedes could read, though far fewer could write."
- swe_kyrkolagen_decision.a: "Every Swede shall learn to read."
-
  swe_church.2.title: "Empty Benches"
  swe_church.2.entry: "$swe_church.2.title$"
  swe_church.2.desc: "Since the break with Rome the schools of our towns have been emptying. A master who once taught two hundred boys has fifty, and some benches are bare: parents keep their sons at home, and the parishes hold back the tithe and the alms that fed the poor scholars on their rounds. The pennies the old Church collected for masses could pay schoolmasters instead, though the parishes would feel it. Our chancery and counting-house want the best of the boys who are left, now rather than once they are ordained. The schools belonged to the bishops long before they were our concern, and their cathedral schools still stand."

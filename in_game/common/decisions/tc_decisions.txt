@@ -250,99 +250,6 @@ swe_lappmarksplakatet_decision = {
 	}
 }
 
-# Kyrkolagen: the Church Law of 1686 and its yearly household examinations. Unlocks and adopts
-# swe_kyrkolagen in education_masses_law. Needs swedish_absolutism, as the law came with
-# Karl XI's absolute monarchy.
-swe_kyrkolagen_decision = {
-	decision_category = religious_decisions
-	historical_info = swe_kyrkolagen_decision.historical_info
-	only_once = yes
-
-	potential = {
-		has_or_had_tag = SWE
-		religion = religion:lutheran
-		current_age_or_later = {
-			age = age_5_absolutism
-		}
-		NOT = { has_unlocked_policy_trigger = { type = swe_kyrkolagen } }
-	}
-
-	allow = {
-		has_advance = swedish_absolutism
-		political_influence >= 15
-	}
-
-	ai_will_do = { value = 100 }
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
-	}
-
-	option = {
-		name = swe_kyrkolagen_decision.a
-		ai_chance = { value = 100 }
-		effect = {
-			unlock_policy_effect = { type = swe_kyrkolagen }
-			add_policy = policy:swe_kyrkolagen
-			add_political_influence = political_influence_mild_penalty
-			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
-		}
-	}
-}
-
-# Bergskollegium: the Bergsamt of 1637, the Board of Mines from 1649. Unlocks and adopts
-# swe_bergskollegium in the mining law, like vanilla's ser_novo_brdo_mine_decision.
-# Needs Falun, the greatest mine of the realm.
-swe_bergskollegium_decision = {
-	decision_category = economy_decisions
-	historical_info = swe_bergskollegium_decision.historical_info
-	only_once = yes
-
-	potential = {
-		has_or_had_tag = SWE
-		current_age_or_later = {
-			age = age_5_absolutism
-		}
-		NOT = { has_unlocked_policy_trigger = { type = swe_bergskollegium } }
-	}
-
-	allow = {
-		owns = location:falun
-		produced_in_country:iron > 0
-		has_advance = mining_law_advance
-		has_advance = mulltimmer_masugn
-		political_influence >= 15
-	}
-
-	ai_will_do = { value = 100 }
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
-	}
-
-	option = {
-		name = swe_bergskollegium_decision.a
-		ai_chance = { value = 100 }
-		effect = {
-			add_political_influence = political_influence_mild_penalty
-			unlock_policy_effect = { type = swe_bergskollegium }
-			add_policy = policy:swe_bergskollegium
-			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
-		}
-	}
-}
-
 # Landslagen: Magnus Eriksson's national law code of about 1350 replaced the provincial laws. Unlocks and
 # adopts swe_landslag in the legal code law. Needs legalism and the seats of the three great provincial
 # laws, Uppsala, Linköping and Skara. Not before age_2_renaissance (1342), as Swedish land starts with
@@ -688,51 +595,6 @@ swe_riddarhusordningen_decision = {
 					}
 				}
 			}
-		}
-	}
-}
-
-# Tryckfrihetsförordningen: the Freedom of the Press Act of 1766, passed by the Riksdag over the objections
-# of the clergy. Unlocks and adopts swe_tryckfrihet in the press law. Needs a non-autocratic parliament and
-# the Enlightenment.
-swe_tryckfrihet_decision = {
-	decision_category = government_decisions
-	historical_info = swe_tryckfrihet_decision.historical_info
-	only_once = yes
-
-	potential = {
-		has_or_had_tag = SWE
-		current_age_or_later = {
-			age = age_6_revolutions
-		}
-		NOT = { has_unlocked_policy_trigger = { type = swe_tryckfrihet } }
-	}
-
-	allow = {
-		has_advance = newspapers_advance
-		modifier:has_a_parliamentary_system = yes
-		NOT = { parliament_type = parliament_type:autocratic_parliament }
-		has_embraced_institution = institution:enlightenment
-	}
-
-	ai_will_do = { value = 100 }
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
-	}
-
-	option = {
-		name = swe_tryckfrihet_decision.a
-		ai_chance = { value = 100 }
-		effect = {
-			unlock_policy_effect = { type = swe_tryckfrihet }
-			add_policy = policy:swe_tryckfrihet
-			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		}
 	}
 }
@@ -1622,54 +1484,6 @@ swe_avelsgard_decision = {
 					}
 				}
 			}
-		}
-	}
-}
-
-# Göticism: Gustav II Adolf created the office of riksantikvarie in 1630 for Johannes Bureus (raa.se).
-# Unlocks and adopts swe_goticism in cultural_traditions_law, like vanilla's Sarmatism.
-swe_goticism_decision = {
-	decision_category = country_specific_decisions
-	historical_info = swe_goticism_decision.historical_info
-	only_once = yes
-
-	potential = {
-		has_or_had_tag = SWE
-		current_age_or_later = { age = age_4_reformation }
-		NOT = { has_unlocked_policy_trigger = { type = swe_goticism } }
-	}
-
-	allow = {
-		is_subject = no
-		NOT = {
-			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
-		}
-		government_type = government_type:monarchy
-		owns = location:uppsala
-		controls = location:uppsala
-		has_embraced_institution = institution:printing_press
-		prestige >= 25
-	}
-
-	ai_will_do = { value = 75 }
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
-
-	option = {
-		name = swe_goticism_decision.a
-		ai_chance = { value = 100 }
-		effect = {
-			change_gold_effect = { scale = -2 }
-			unlock_policy_effect = { type = swe_goticism }
-			add_policy = policy:swe_goticism
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
 }
