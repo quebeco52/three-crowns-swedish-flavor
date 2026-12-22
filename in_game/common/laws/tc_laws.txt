@@ -12,7 +12,10 @@ INJECT:mining_law = {
 		allow = {
 			current_age_or_later = { age = age_5_absolutism }
 			owns = location:falun
-			produced_in_country:iron > 0
+			trigger_if = {
+				limit = { NOT = { has_policy = swe_bergskollegium } }
+				produced_in_country:iron > 0
+			}
 			has_advance = mulltimmer_masugn
 		}
 		country_modifier = {
@@ -216,7 +219,10 @@ INJECT:cultural_traditions_law = {
 			government_type = government_type:monarchy
 			owns = location:uppsala
 			has_embraced_institution = institution:printing_press
-			prestige >= 25
+			trigger_if = {
+				limit = { NOT = { has_policy = swe_goticism } }
+				prestige >= 25
+			}
 		}
 		country_modifier = {
 			monthly_prestige = 0.15

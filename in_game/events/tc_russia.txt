@@ -289,6 +289,9 @@ swe_russia.2 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		location:novgorod = { is_capital = no }
 		location:novgorod.owner ?= {
 			NOT = { this = root }
@@ -594,6 +597,38 @@ swe_russia.4 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_staples_one
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+				}
+				desc = swe_russia.4.desc_one
+			}
+			triggered_desc = {
+				trigger = {
 					OR = {
 						owns = location:vyborg
 						owns = location:narva
@@ -624,6 +659,9 @@ swe_russia.4 = {
 	trigger = {
 		has_or_had_tag = SWE
 		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		owns = location:stockholm
 		controls = location:stockholm
 		custom_tooltip = {
@@ -660,6 +698,7 @@ swe_russia.4 = {
 				}
 			}
 			location:moscow.owner = { save_scope_as = swe_russian_partner }
+			location:moscow = { save_scope_as = swe_russian_yard_city }
 		}
 		else_if = {
 			limit = {
@@ -672,6 +711,7 @@ swe_russia.4 = {
 				}
 			}
 			location:novgorod.owner = { save_scope_as = swe_russian_partner }
+			location:novgorod = { save_scope_as = swe_russian_yard_city }
 		}
 		scope:swe_russian_partner ?= {
 			ruler_or_regent ?= {
@@ -713,9 +753,12 @@ swe_russia.4 = {
 				}
 			}
 		}
+		if = {
+			limit = { exists = scope:swe_russian_partner }
+			add_favors = { target = scope:swe_russian_partner value = 10 }
+		}
 		scope:swe_russian_partner ?= {
 			add_opinion = { target = root modifier = swe_trading_yards_opened }
-			root = { add_favors = { target = scope:swe_russian_partner value = 10 } }
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 		if = {
@@ -724,9 +767,32 @@ swe_russia.4 = {
 		}
 	}
 
-	# Confine Russian merchants to the eastern border staples
+	# Confine Russian merchants to the eastern border staples (or refuse the Stockholm yard if we hold none)
 	option = {
-		name = swe_russia.4.b
+		name = {
+			text = swe_russia.4.b
+			trigger = {
+				OR = {
+					owns = location:vyborg
+					owns = location:narva
+					owns = location:neva
+					owns = location:tallinn
+				}
+			}
+		}
+		name = {
+			text = swe_russia.4.b_no_staples
+			trigger = {
+				NOT = {
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+			}
+		}
 		ai_chance = {
 			base = 35
 		}

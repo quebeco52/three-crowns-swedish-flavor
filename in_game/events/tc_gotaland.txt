@@ -1670,10 +1670,26 @@ swe_gotaland.20 = {
 				}
 			}
 		}
-		# The peddlers' trade goes to the chartered town, Skara, the only town in the province at the start
-		location:skara = {
-			if = {
-				limit = { owner ?= root }
+		# The peddlers' trade goes to the chartered town: Skara if we own it as a town, otherwise our largest other town in Västergötland
+		if = {
+			limit = {
+				owns = location:skara
+				location:skara = { swe_is_urban_trigger = yes }
+			}
+			location:skara = {
+				swe_grant_market = yes
+			}
+		}
+		else = {
+			ordered_owned_location = {
+				limit = {
+					province_definition = province_definition:vastergotland_province
+					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
+				}
+				order_by = population
+				max = 1
+				check_range_bounds = no
 				swe_grant_market = yes
 			}
 		}

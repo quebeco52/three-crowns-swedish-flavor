@@ -188,13 +188,16 @@ swe_denmark.2 = {
 				add_liberty_desire = liberty_desire_mild_plus
 			}
 		}
-		custom_tooltip = {
-			text = swe_denmark.2.danes_angry_tt
-			every_owned_location = {
-				limit = { dominant_culture ?= culture:danish }
-				every_pop = {
-					limit = { culture = culture:danish }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+		if = {
+			limit = { any_owned_location = { dominant_culture ?= culture:danish } }
+			custom_tooltip = {
+				text = swe_denmark.2.danes_angry_tt
+				every_owned_location = {
+					limit = { dominant_culture ?= culture:danish }
+					every_pop = {
+						limit = { culture = culture:danish }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -217,13 +220,16 @@ swe_denmark.2 = {
 				add_liberty_desire = liberty_desire_mild_plus
 			}
 		}
-		custom_tooltip = {
-			text = swe_denmark.2.danes_angry_tt
-			every_owned_location = {
-				limit = { dominant_culture ?= culture:danish }
-				every_pop = {
-					limit = { culture = culture:danish }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+		if = {
+			limit = { any_owned_location = { dominant_culture ?= culture:danish } }
+			custom_tooltip = {
+				text = swe_denmark.2.danes_angry_tt
+				every_owned_location = {
+					limit = { dominant_culture ?= culture:danish }
+					every_pop = {
+						limit = { culture = culture:danish }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -246,13 +252,16 @@ swe_denmark.2 = {
 				add_liberty_desire = liberty_desire_mild_minus
 			}
 		}
-		custom_tooltip = {
-			text = swe_denmark.2.c_tt
-			every_owned_location = {
-				limit = { dominant_culture ?= culture:danish }
-				every_pop = {
-					limit = { culture = culture:danish }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+		if = {
+			limit = { any_owned_location = { dominant_culture ?= culture:danish } }
+			custom_tooltip = {
+				text = swe_denmark.2.c_tt
+				every_owned_location = {
+					limit = { dominant_culture ?= culture:danish }
+					every_pop = {
+						limit = { culture = culture:danish }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}

@@ -726,7 +726,7 @@ swe_stockholm_palace_decision = {
 				}
 				if = {
 					limit = { has_building = building_type:grand_palace }
-					destroy_building = "building(building_type:grand_palace|root)"
+					destroy_all_buildings_of_type = building_type:grand_palace
 				}
 				if = {
 					limit = {

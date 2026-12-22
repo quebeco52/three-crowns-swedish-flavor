@@ -87,13 +87,14 @@ swe_swedish_law = {
 }
 
 # Added by swe_ingria.1 for 20 years to the Orthodox locations of Kexholm and Ingria. Conversion from vanilla's
-# dev_nasibi, unrest from lit_destruction_of_romuva_sites.
+# dev_nasibi, unrest from lit_destruction_of_romuva_sites, mild separatism from border-province resistance.
 swe_lutheran_parishes = {
 	game_data = {
 		category = location
 	}
-	local_pop_conversion_speed_modifier = 0.1
+	local_pop_conversion_speed_modifier = 0.15
 	local_unrest = 0.1
+	local_separatism = 0.05
 }
 
 # The royal game park on Öland: the Crown kept the island's game and forests, and the deer grazed the peasants'
@@ -313,7 +314,7 @@ swe_ragunda_crown_land = {
 	local_raw_material_output = 0.1
 }
 
-# Added permanently to soderala by swe_norrland.6 when the Crown backs the Flor manufactory. Fiber crops scaled down
+# Added for 50 years to soderala by swe_norrland.6 when the Crown backs the Flor manufactory. Fiber crops scaled down
 # from vanilla's nile_delta_fiber_crops_base, as this is one manufactory's district.
 swe_flor_manufactory = {
 	game_data = {
@@ -344,13 +345,14 @@ swe_uppsala_mission = {
 }
 
 # Added to abo for 25 years by swe_lappmark.1 when the far north is left to the Bishop of Åbo. Clergy power from
-# vanilla's kie_patriarch_controlled_metropolitan.
+# vanilla's kie_patriarch_controlled_metropolitan; prosperity scaled from christian_holy_site for the northern tithes.
 swe_abo_diocese_north = {
 	game_data = {
 		category = location
 	}
 	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
+	local_monthly_prosperity = 0.0005
 }
 
 # Added for 50 years by swe_lappmark.3.a to gratesk (or pitea, lulea or umea if gratesk is unowned). Settlers followed
@@ -656,13 +658,14 @@ swe_viborg_see = {
 }
 
 # Added to abo for 25 years by swe_finland_east.7 when Finland keeps one bishop. Clergy power from vanilla's
-# kie_patriarch_controlled_metropolitan.
+# kie_patriarch_controlled_metropolitan; monthly literacy from swe_visingsborg_county for the undivided chapter.
 swe_abo_one_see = {
 	game_data = {
 		category = location
 	}
 	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
+	local_monthly_literacy = 0.02
 }
 
 # Added to vyborg for 50 years by swe_finland_east.8 when the gymnasium is founded; it taught there for 69 years.
@@ -675,14 +678,16 @@ swe_gymnasium_wiburgense = {
 	local_max_literacy = 5
 }
 
-# Added to malmo for 10 years by swe_scania.6 after executions; the plotters were the town's own. Unrest from
-# vanilla's PRU_quitzow_repressed_modifier.
+# Added to malmo for 10 years by swe_scania.6 after executions; the plotters were the town's own. Burgher growth
+# penalty (sorts ahead of local_burghers_estate_power so the icon stays red) reflects the purged patrician families;
+# unrest from vanilla's PRU_quitzow_repressed_modifier.
 swe_malmo_plot_crushed = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.1
+	local_burghers_pop_growth = -0.05
 	local_burghers_estate_power = -0.25
+	local_unrest = 0.1
 }
 
 # Added to malmo for 10 years by swe_scania.6 after a pardon. Prosperity scaled down from christian_holy_site.
@@ -725,15 +730,16 @@ swe_sunnerbo_judge = {
 	local_unrest = 0.1
 }
 
-# Added to ljungby for 15 years by swe_gotaland.2 when the district picks its judge. Enfranchisement from vanilla's
-# scandinavian_bergslag_privileges.
+# Added to ljungby for 15 years by swe_gotaland.2 when the district picks its judge and buys its own law book.
+# Peasant literacy scaled from swe_norwegian_law; enfranchisement from vanilla's scandinavian_bergslag_privileges.
 swe_sunnerbo_local_judge = {
 	game_data = {
 		category = location
 	}
+	local_peasants_max_literacy = 2
 	local_peasant_enfranchisment = 0.05
 	local_max_control = -0.05
-	local_unrest = -0.1
+	local_unrest = -0.05
 }
 
 # Added for 10 years by swe_gotaland.3 to Sweden's locations in Tiohärad when the oxen ban is enforced. Unrest
@@ -788,14 +794,15 @@ swe_town_monopoly_enforced = {
 	local_burghers_estate_power = 0.1
 }
 
-# Added to sodertalje for 25 years by swe_svealand.2 when the men dig through. Harbour from vanilla's
-# surveyed_safe_harbour, market access from market_charter.
+# Added to sodertalje for 25 years by swe_svealand.2 when the men dig through. Market access from market_charter,
+# harbour from vanilla's surveyed_safe_harbour, embark efficiency for boats passing between lake and sea.
 swe_sodertalje_cut = {
 	game_data = {
 		category = location
 	}
-	harbor_suitability = 0.2
 	local_market_access = 0.1
+	harbor_suitability = 0.2
+	local_trade_embark_disembark_efficiency = 0.25
 }
 
 # Added to strangnas for 25 years by swe_svealand.3 when the smith comes, bringing skilled men to build with.
@@ -1032,8 +1039,9 @@ swe_war_booty_library = {
 	local_max_literacy = 5
 }
 
-# Added to narva for 30 years by swe_baltic.6 when the Julfa merchants get their hostel and warehouse there (1687).
-# The values of the Russian staple modifiers, another trade the Crown drew to its own port.
+# Added to narva for 30 years (40 years if Narva is the Russian staple) by swe_baltic.6 when the Julfa merchants get
+# their hostel and warehouse there (1687). Promotion speed from vanilla's studium_privileges; merchant capacity modifier
+# from swe_baltic_town_privileges.
 swe_julfa_factory = {
 	game_data = {
 		category = location
@@ -1123,13 +1131,14 @@ swe_boras_privileges = {
 }
 
 # Added to vaxjo for 50 years by swe_gotaland.13 when the bishop takes the fines for country trade (1342). Clergy
-# power from vanilla's parish_church.
+# power from vanilla's parish_church; merchant power from market_village, halved, for the bishop's chartered market.
 swe_vaxjo_bishops_town = {
 	game_data = {
 		category = location
 	}
 	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
+	local_merchant_power = 0.05
 }
 
 # Added to vaxjo for 50 years by swe_gotaland.13 when the Crown keeps the fines and a bailiff enforcing the town
@@ -1516,7 +1525,7 @@ swe_bryggen_monopoly = {
 	local_merchant_capacity_modifier = 0.15
 }
 
-# Added to bergen for 15 years by swe_norway.5.b when the Crown ends the Bryggen monopoly and opens the stockfish
+# Added to bergen for 30 years by swe_norway.5.b when the Crown ends the Bryggen monopoly and opens the stockfish
 # wharf to native burghers. Crown power (sorts ahead of local_burghers_estate_power so the icon stays green) from
 # fontainebleau_hunting_lodge; fish output from scandinavian_fishing_privileges.
 swe_bergen_burghers = {
@@ -1564,14 +1573,15 @@ swe_noteborg_crossing = {
 }
 
 # Added to neva for 30 years by swe_ingria.2.a when Sweden charters Nyen's wharves at the Neva mouth. Complements
-# swe_russian_staple_nyen (swe_baltic.4.b) without duplicating its sailors bonus.
+# swe_russian_staple_nyen (swe_baltic.4.b) without stacking flat merchant capacity or sailors; merchant power from
+# vanilla's market_village.
 swe_nyen_wharves = {
 	game_data = {
 		category = location
 	}
 	local_crown_estate_power = 0.1
 	local_maritime_presence = 0.1
-	local_merchant_capacity = 0.25
+	local_merchant_power = 0.1
 }
 
 # Added for 50 years by swe_ingria.2.b to Sweden's locations in Lopskaya when Ingria is parcelled out as noble
@@ -1587,7 +1597,8 @@ swe_ingrian_fiefs = {
 }
 
 # Added to narva for 20 years by swe_ingria.3.a when both banks of the Narva are united under Narva's town council
-# and customs. Crown power from fontainebleau_hunting_lodge; trade terms scaled from swe_russian_staple_narva.
+# and customs. Crown power from fontainebleau_hunting_lodge; market access from swe_russian_staple_narva; production
+# efficiency from swe_sundsvall_charter.
 swe_narva_united_council = {
 	game_data = {
 		category = location

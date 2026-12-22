@@ -381,14 +381,14 @@ swe_council.7 = {
 				add_opinion = { target = root modifier = swe_nor_own_king_granted }
 				add_stability = stability_mild_bonus
 			}
+			# The king stays at home, governing one realm with a loyal dynastic ally on the western border
+			add_stability = stability_severe_bonus
+			add_prestige = prestige_severe_bonus
+			add_political_influence = political_influence_severe_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		}
 		custom_tooltip = swe_council.7.a_tt
-		# The king stays at home, governing one realm with a loyal dynastic ally on the western border
-		add_stability = stability_severe_bonus
-		add_prestige = prestige_severe_bonus
-		add_political_influence = political_influence_severe_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 	}
 
 	option = {

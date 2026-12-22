@@ -1,6 +1,6 @@
 ﻿# Our historical events also fire from here, outside the queue. Each month the game makes one draw per country
 # and fires the first open queued event (our tc_ files, then vanilla) whose chance beats it, so a queue of our
-# events would shut out vanilla's. Each event keeps its dynamic_historical_event block at 1% for the Historical
+# events would shut out vanilla's. Each event keeps its dynamic_historical_event block at 0% for the Historical
 # Events panel and fires from its own child here via effect = { random = { ... } } (independent rolls instead
 # of random_events' shared monthly draw); both routes share one fire-once record. This hook ignores the
 # event's from/to and tag list, so each child repeats its event's window and must be kept in step with it.

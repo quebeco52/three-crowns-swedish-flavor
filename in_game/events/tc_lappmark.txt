@@ -774,7 +774,7 @@ swe_lappmark.7 = {
 
 # The land rise moves Luleå (1649, Länsstyrelsen Norrbotten) and Piteå (by 1668, after the fire of 1666, sv.wiki);
 # Piteå Museum names land rise as the cause of both. One event for the two, around Luleå's date, with the modifiers of
-# swe_finland_west.7. It needs both towns, as the text names both. Each moves inside its location, so no rename.
+# swe_finland_west.7. It needs both locations, as the text names both, with separate descriptions if either or both are still rural. Each moves inside its location, so no rename.
 swe_lappmark.8 = {
 	type = country_event
 	title = swe_lappmark.8.title

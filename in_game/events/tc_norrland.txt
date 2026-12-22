@@ -383,7 +383,7 @@ swe_norrland.6 = {
 			change_raw_material = goods:fiber_crops
 			if = {
 				limit = { swe_is_urban_trigger = yes }
-				add_location_modifier = { modifier = swe_flor_manufactory months = -1 }
+				add_location_modifier = { modifier = swe_flor_manufactory years = modifier_duration_years_very_long }
 			}
 			else = {
 				add_location_modifier = { modifier = swe_flor_manufactory_rural years = modifier_duration_years_very_long }

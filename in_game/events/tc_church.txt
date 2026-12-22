@@ -78,6 +78,22 @@ swe_church.1 = {
 			}
 			triggered_desc = {
 				trigger = {
+					NOT = { government_type = government_type:monarchy }
+					OR = {
+						has_country_modifier = swe_red_book_liturgy
+						has_variable = swe_red_book_imposed
+					}
+				}
+				desc = swe_church.1.desc_red_book_nonmon
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = { government_type = government_type:monarchy }
+				}
+				desc = swe_church.1.desc_nonmon
+			}
+			triggered_desc = {
+				trigger = {
 					OR = {
 						has_country_modifier = swe_red_book_liturgy
 						has_variable = swe_red_book_imposed

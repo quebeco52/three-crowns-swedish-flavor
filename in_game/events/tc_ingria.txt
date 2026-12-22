@@ -255,6 +255,29 @@ swe_ingria.2 = {
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
+
+	# Under Reduktionen: keep the Neva under royal bailiffs without funding new wharves
+	option = {
+		name = swe_ingria.2.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 30
+		}
+
+		change_gold_effect = { scale = 1 }
+		location:oreshek = {
+			if = {
+				limit = { has_fort = yes }
+				add_location_modifier = { modifier = swe_noteborg_lock years = 10 }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_noteborg_crossing years = 10 }
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
 }
 
 # Both banks of the Narva. Ivan III built Ivangorod directly opposite Narva in 1492. After Sweden took both banks

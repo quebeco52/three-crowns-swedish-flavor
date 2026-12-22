@@ -96,4 +96,4 @@
  swe_norway.6.b.entry: "We refused to fix the northern mountain border."
  swe_norway.6.b_tt: "The [ShowCultureName('sapmi')] [pops|e] in our lappmark [locations|e] (or the peasant and tribal [pops|e] if none remain) lose 5% [pop_satisfaction|e]."
  swe_norway.6.lappmark_tt: "We own at least one [location|e] in the five lappmarks."
- swe_norway.6.border_tt: "[ShowLocationName('nidaros')] is held outside our realm by a country at peace with us."
+ swe_norway.6.border_tt: "[ShowLocationName('nidaros')] is held outside our realm by a neighbouring country at peace with us."
