@@ -19,3 +19,25 @@ swe_uppsala_mote = {
 		tolerance_heretic = -0.2
 	}
 }
+
+# Collegium Regium: Catholic Counter-Reformation counterpart to swe_uppsala_mote, unlocked by swe_church.4.a.
+# Grounds royal and episcopal scholarship in Stockholm's royal college and the Birgittine convent schools,
+# trading Lutheran stability efficiency for higher clerical learning while preserving global_clergy_estate_power.
+swe_collegium_regium = {
+	estate = clergy_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		religion = religion:catholic
+		has_variable = swe_collegium_regium_unlocked
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_clergy_estate_power = 0.2
+		global_clergy_max_literacy = 5
+		global_heretic_pop_conversion_speed_modifier = 0.1
+		tolerance_own = 0.5
+		tolerance_heretic = -0.2
+	}
+}

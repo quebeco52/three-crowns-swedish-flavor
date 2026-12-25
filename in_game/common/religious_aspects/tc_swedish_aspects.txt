@@ -1,0 +1,59 @@
+﻿# Earned Swedish religious aspects, anchored on vanilla protestant.txt and calvinist.txt.
+# Each aspect is hidden until earned by a Swedish confessional milestone and excludes its opposite.
+
+# Uppsala Orthodoxy: earned by upholding Uppsala mötes beslut (swe_uppsala_mote) in a Lutheran realm.
+swe_aspect_uppsala_orthodoxy = {
+	religion = lutheran
+
+	visible = {
+		has_or_had_tag = SWE
+		has_estate_privilege = estate_privilege:swe_uppsala_mote
+	}
+
+	enabled = {
+		has_estate_privilege = estate_privilege:swe_uppsala_mote
+		NOT = { has_religious_aspect = religious_aspect:swe_aspect_nordic_concord }
+	}
+
+	modifier = {
+		tolerance_own = 1
+		global_heretic_pop_conversion_speed_modifier = 0.15
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		monthly_towards_spiritualist = societal_value_monthly_move
+	}
+
+	opinions = {
+		swe_aspect_uppsala_orthodoxy = 10
+		swe_aspect_nordic_concord = -10
+	}
+}
+
+# Nordic Concord: earned by defying Uppsala's uniformity (swe_church.1.b) or promulgating Toleransediktet (swe_church.6.a).
+swe_aspect_nordic_concord = {
+	religion = lutheran
+	religion = calvinist
+
+	visible = {
+		has_or_had_tag = SWE
+		OR = {
+			has_variable = swe_uppsala_defied
+			has_variable = swe_toleransediktet_enacted
+		}
+	}
+
+	enabled = {
+		NOT = { has_religious_aspect = religious_aspect:swe_aspect_uppsala_orthodoxy }
+	}
+
+	modifier = {
+		tolerance_heretic = 1
+		global_institution_growth_modifier = 0.1
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+		monthly_towards_humanist = societal_value_monthly_move
+	}
+
+	opinions = {
+		swe_aspect_nordic_concord = 10
+		swe_aspect_uppsala_orthodoxy = -10
+	}
+}

@@ -484,6 +484,7 @@ swe_arvforeningen_decision = {
 			age = age_4_reformation
 		}
 		has_estate_privilege = estate_privilege:swe_konungabalken
+		NOT = { has_variable = swe_riksradets_stadga_unlocked }
 	}
 
 	allow = {
@@ -536,6 +537,118 @@ swe_arvforeningen_decision = {
 			change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
 			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+}
+
+# Riksrådets stadga: conciliar constitutional rival to swe_arvforeningen_decision for an elective
+# Swedish monarchy that keeps swe_konungabalken into the Age of Reformation. Unlocks and enacts
+# swe_riksradets_stadga in nobles_rights_laws, with extra resonance if the realm turned away the Vasa
+# dynastic offer (swe_vasa.2.b). Mutually exclusive with swe_arvforeningen_decision.
+swe_riksradets_stadga_decision = {
+	decision_category = government_decisions
+	historical_info = swe_riksradets_stadga_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_age_or_later = {
+			age = age_4_reformation
+		}
+		has_estate_privilege = estate_privilege:swe_konungabalken
+		NOT = { has_variable = swe_riksradets_stadga_unlocked }
+	}
+
+	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		has_advance = nobles_rights_laws_advance
+		modifier:has_a_parliamentary_system = yes
+		capital ?= { controller ?= root }
+		estate_satisfaction:nobles_estate >= 0.5
+		political_influence >= 15
+	}
+
+	ai_will_do = {
+		value = 20
+		add = {
+			if = {
+				limit = {
+					dynamic_historical_event_fired = swe_vasa.2
+					NOT = { swe_is_vasa_dynasty_trigger = yes }
+				}
+				add = 60
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = swe_riksradets_stadga_decision.a
+		ai_chance = { value = 75 }
+		effect = {
+			if = {
+				limit = { has_policy = swe_sekreterare } # Bare key: decisions load before laws
+				remove_policy = policy:swe_sekreterare
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			}
+			set_variable = swe_riksradets_stadga_unlocked
+			add_policy = policy:swe_riksradets_stadga
+			add_political_influence = political_influence_mild_penalty
+			add_stability = stability_mild_bonus
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			if = {
+				limit = {
+					dynamic_historical_event_fired = swe_vasa.2
+					NOT = { swe_is_vasa_dynasty_trigger = yes }
+				}
+				custom_tooltip = swe_riksradets_stadga_decision.non_vasa_tt
+				add_prestige = prestige_mild_bonus
+				add_legitimacy = legitimacy_mild_bonus
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			}
+		}
+	}
+
+	option = {
+		name = swe_riksradets_stadga_decision.b
+		ai_chance = { value = 25 }
+		effect = {
+			if = {
+				limit = { has_policy = swe_sekreterare } # Bare key: decisions load before laws
+				remove_policy = policy:swe_sekreterare
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			}
+			set_variable = swe_riksradets_stadga_unlocked
+			add_policy = policy:swe_riksradets_stadga
+			add_political_influence = political_influence_mild_penalty
+			change_gold_effect = { scale = -2 }
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+			if = {
+				limit = {
+					dynamic_historical_event_fired = swe_vasa.2
+					NOT = { swe_is_vasa_dynasty_trigger = yes }
+				}
+				custom_tooltip = swe_riksradets_stadga_decision.non_vasa_tt
+				add_prestige = prestige_mild_bonus
+				add_legitimacy = legitimacy_mild_bonus
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			}
 		}
 	}
 }
@@ -1507,6 +1620,9 @@ swe_crown_wilderness_decision = {
 					}
 				}
 			}
+			hidden_effect = {
+				set_variable = swe_crown_wilderness_enacted
+			}
 		}
 	}
 
@@ -1530,6 +1646,9 @@ swe_crown_wilderness_decision = {
 						add_pop_satisfaction = pop_satisfaction_weak_bonus
 					}
 				}
+			}
+			hidden_effect = {
+				set_variable = swe_crown_wilderness_enacted
 			}
 		}
 	}
@@ -1591,6 +1710,9 @@ swe_avelsgard_decision = {
 						add_pop_satisfaction = pop_satisfaction_mild_penalty
 					}
 				}
+			}
+			hidden_effect = {
+				set_variable = swe_avelsgard_enacted
 			}
 		}
 	}

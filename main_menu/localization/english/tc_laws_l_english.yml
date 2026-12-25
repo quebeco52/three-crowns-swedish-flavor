@@ -35,6 +35,17 @@
  swe_arvforeningen_decision.a: "Let the crown pass by blood."
  swe_arvforeningen_decision.b: "Confirm the estates' charter alongside the succession."
 
+ swe_riksradets_stadga: "Riksrådets stadga"
+ swe_riksradets_stadga_desc: "The Council of the Realm governs beside the elected monarch under a sworn constitutional charter. High councillors audit the chancery, review treaties and guard the law of the land, trading royal prerogative for steady cabinet work, parliamentary discipline and standing abroad."
+
+ swe_riksradets_stadga_decision.title: "The Council's Constitutional Charter"
+ swe_riksradets_stadga_decision.desc: "Under [ShowEstatePrivilegeName('swe_konungabalken')], Sweden remains an elective realm, and the great lords of the council press us to codify that settlement rather than yield the throne to a hereditary house. Sealing [ShowPolicyName('swe_riksradets_stadga')] with the high [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] steadies the realm and binds the council to the throne at the price of decentralisation and royal prerogative; binding the charter to all four estates costs silver from the treasury but wins the goodwill of townsmen and freeholders alongside the lords. Once sealed, the crown cannot be made hereditary at Västerås."
+ swe_riksradets_stadga_decision.desc.entry: "Codify elective kingship under a permanent constitutional charter of the Council of the Realm."
+ swe_riksradets_stadga_decision.historical_info: "Throughout the fifteenth and sixteenth centuries, Sweden's council aristocracy (rådsaristokratin) sought written royal charters (konungaförsäkringar) binding the king to rule with the advice and consent of the Council of the Realm, from the Kalmar Recess of 1483 to Erik Sparre's constitutional treatise Pro lege, rege et grege in the 1580s. Had Gustav Vasa or a successor left the elective Konungabalken intact rather than forcing through the Hereditary Union of Västerås in 1544, Sweden's constitution would have matured around permanent conciliar governance rather than hereditary absolutism."
+ swe_riksradets_stadga_decision.a: "Seal the charter with the Council."
+ swe_riksradets_stadga_decision.b: "Bind the charter to all four estates."
+ swe_riksradets_stadga_decision.non_vasa_tt: "Having turned aside the Vasa dynastic bid, the Council rallies behind our elective house, raising [prestige|e], [legitimacy|e] and noble loyalty."
+
  swe_riddarhuset: "Riddarhusordningen"
  swe_riddarhuset_desc: "The nobility meet in their own house in [ShowLocationName('stockholm')] in three classes. The counts and barons sit in the first, the knights whose forefathers sat on the Council of the Realm in the second, and the rest in the third. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
 
@@ -105,3 +116,5 @@
  swe_ekregalet_desc: "Every oak on the land of the [ShowEstateTypeName('peasants_estate')] and the Church belongs to the Crown and is kept for our shipyards. A farmer who fells one pays a fine, though it stands in his own field. The oaks on noble land remain the nobles' own."
  swe_kyrkolagen: "Kyrkolagen"
  swe_kyrkolagen_desc: "Every parish keeps a register of its people, and each year the priest visits every household to test whether its members can read and know their catechism. Under the watchful eye of the [ShowEstateTypeName('clergy_estate')], reading spreads from manor and vicarage to every farmstead in the realm."
+ swe_katolsk_skolordning: "Katolsk skolordning"
+ swe_katolsk_skolordning_desc: "Sweden's bishops and religious orders organise the cathedral chapters and convent academies into a single diocesan school system. Latin disputation, canon law and humanities flourish among the [ShowEstateTypeName('clergy_estate')], nobility and townsmen under Rome's scholarly discipline."

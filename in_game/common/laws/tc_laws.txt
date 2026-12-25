@@ -107,6 +107,36 @@ INJECT:nobles_rights_laws = {
 		}
 		years = 2
 	}
+
+	# Riksrådets stadga (swe_riksradets_stadga_decision): conciliar constitutional charter for an elective
+	# monarchy under Konungabalken, binding Crown policy to the Council of the Realm rather than hereditary
+	# succession. Balanced against vanilla's strengthen_nobles_rights_policy and our swe_riddarhuset.
+	swe_riksradets_stadga = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			has_variable = swe_riksradets_stadga_unlocked
+		}
+		allow = {
+			government_type = government_type:monarchy
+			modifier:has_a_parliamentary_system = yes
+			has_estate_privilege = estate_privilege:swe_konungabalken
+			NOT = { has_policy = swe_sekreterare } # Bare key, as in vanilla laws
+		}
+		country_modifier = {
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_nobles_estate_power = 0.1
+			global_crown_estate_power = -0.1
+			country_cabinet_efficiency = 0.1
+			diplomatic_reputation = 1
+			legislative_efficiency = 0.1
+			monthly_towards_decentralization = societal_value_minor_monthly_move
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 2
+	}
 }
 
 INJECT:distribution_of_power_law = {
@@ -259,6 +289,7 @@ INJECT:cabinet_laws = {
 		}
 		allow = {
 			NOT = { has_policy = swe_riddarhuset } # Bare key, as in vanilla laws
+			NOT = { has_policy = swe_riksradets_stadga }
 			NOT = { has_reform = government_reform:swe_age_of_freedom }
 		}
 		country_modifier = {
@@ -520,6 +551,33 @@ INJECT:education_masses_law = {
 			peasants_estate_target_satisfaction = -0.025
 			global_max_literacy = 8
 			monthly_towards_spiritualist = societal_value_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
+		}
+		years = 2
+	}
+
+	# Katolsk skolordning: Catholic Age 5 counterpart to Lutheran Kyrkolagen, expanding Sweden's cathedral
+	# chapters and convent academies into a realm-wide Latin and vernacular school network under the bishops.
+	swe_katolsk_skolordning = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			religion = religion:catholic
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			has_advance = swedish_absolutism
+		}
+		country_modifier = {
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_clergy_estate_power = 0.1
+			global_clergy_max_literacy = 10
+			global_nobles_max_literacy = 8
+			global_burghers_max_literacy = 8
+			research_speed_modifier = 0.05
+			monthly_towards_traditionalist = societal_value_monthly_move
 		}
 		estate_preferences = {
 			clergy_estate

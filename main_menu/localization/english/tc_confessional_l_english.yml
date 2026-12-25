@@ -1,0 +1,9 @@
+﻿l_english:
+ swe_collegium_regium: "Collegium Regium"
+ swe_collegium_regium_desc: "Chartered in [ShowLocationName('stockholm')] alongside the revived Birgittine schools at [ShowLocationName('vadstena')], the royal Catholic college trains Swedish priests in Counter-Reformation theology and Latin letters. The [ShowEstateTypeName('clergy_estate')] guard orthodoxy from pulpit and lecture hall alike."
+
+ swe_aspect_uppsala_orthodoxy: "Uppsala Orthodoxy"
+ swe_aspect_uppsala_orthodoxy_desc: "Bound by [ShowEstatePrivilegeName('swe_uppsala_mote')], Sweden's bishops enforce strict adherence to the Augsburg Confession across every cathedral chapter and parish, fortifying orthodox unity against rival doctrines."
+
+ swe_aspect_nordic_concord: "Nordic Concord"
+ swe_aspect_nordic_concord_desc: "Choosing conscience over confessional coercion, the Swedish church admits dissenting Christians to worship and commerce in peace, drawing foreign scholars, artisans and new ideas into the realm."

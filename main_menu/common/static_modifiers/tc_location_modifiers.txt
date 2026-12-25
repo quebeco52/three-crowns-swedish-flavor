@@ -611,6 +611,28 @@ swe_eramaa_commons = {
 	local_wild_game_output_modifier = 0.15
 }
 
+# Added by swe_norrland.9 (Stora dödsåren) when the Crown opens grain magazines across northern Sweden and
+# Finland during the Little Ice Age. Crown power (#260) leads so the icon stays green.
+swe_crown_grain_magazines = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.05
+	local_monthly_food_modifier = monthly_food_productivity_mild_bonus
+	local_unrest = -0.05
+}
+
+# Added by swe_norrland.9 (Stora dödsåren) when the northern parishes are left to weather the frosts on bark
+# bread alone. Prosperity (#665) leads so the icon stays red.
+swe_bark_bread_years = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = -0.0005
+	local_population_growth = -0.002
+	local_monthly_food_modifier = monthly_food_productivity_weak_penalty
+}
+
 # Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg, Savolax and Kexholm (korela) provinces
 # when the see is founded. Conversion without unrest: a bishop and priests came, not force.
 swe_viborg_see = {

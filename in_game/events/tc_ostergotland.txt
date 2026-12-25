@@ -182,12 +182,28 @@ swe_ostergotland.2 = {
 # the regency proclaimed the founding on 3 August 1637 (older works give Kristina's grant of 1646), and the first men
 # moved into the nuns' ranges in the winter of 1640-41 (Petersson, Sårade soldater 2016; Riksdag army pension report
 # 1913; sv.wiki Vadstena kloster). Option b follows the 1913 report: most crippled men stayed in their parishes on grain from the
-# fund. Values from vanilla's parliaments.38.b. If .2.b kept the manor with the Crown, the desc speaks of the manor.
+# fund. Values from vanilla's parliaments.38.b. If .2.b kept the manor with the Crown, the desc speaks of the manor;
+# if Sweden stayed Catholic and Birgitta's abbey still stands, the sisters offer an endowed veterans' hospice beside it.
 swe_ostergotland.3 = {
 	type = country_event
 	title = swe_ostergotland.3.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+				}
+				desc = swe_ostergotland.3.desc_catholic_krigskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+				}
+				desc = swe_ostergotland.3.desc_catholic
+			}
 			triggered_desc = {
 				trigger = {
 					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
@@ -223,10 +239,6 @@ swe_ostergotland.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		religion.group = religion_group:christian
-		OR = {
-			NOT = { religion = religion:catholic }
-			has_variable = swe_vadstena_kept_by_crown
-		}
 		owns = location:vadstena
 		OR = {
 			at_war = yes
@@ -245,7 +257,22 @@ swe_ostergotland.3 = {
 	}
 
 	option = {
-		name = swe_ostergotland.3.a
+		name = {
+			text = swe_ostergotland.3.a_catholic
+			trigger = {
+				religion = religion:catholic
+				NOT = { has_variable = swe_vadstena_kept_by_crown }
+			}
+		}
+		name = {
+			text = swe_ostergotland.3.a
+			trigger = {
+				OR = {
+					NOT = { religion = religion:catholic }
+					has_variable = swe_vadstena_kept_by_crown
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
@@ -259,6 +286,13 @@ swe_ostergotland.3 = {
 		else = {
 			change_gold_effect = { scale = -2 }
 			add_army_tradition = army_tradition_weak_bonus
+		}
+		if = {
+			limit = {
+				religion = religion:catholic
+				NOT = { has_variable = swe_vadstena_kept_by_crown }
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		}
 		add_country_modifier = { modifier = swe_krigsmanshus years = 25 }
 	}

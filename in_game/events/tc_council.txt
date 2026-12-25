@@ -792,3 +792,382 @@ swe_council.10 = {
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
 	}
 }
+
+# Riksföreståndarskapet: constitutional settlement when Sweden becomes a republic (Sture-lineage Four-Estates
+# Protectorate vs Aristocratic Senate of the Riksråd). Fired by tc_on_republic_transition (on_government_type_change).
+swe_council.11 = {
+	type = country_event
+	title = swe_council.11.title
+	desc = swe_council.11.desc
+	outcome = neutral
+	historical_info = swe_council.11.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_on_republic_transition (on_government_type_change)
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:republic
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.11.a
+		historical_option = yes
+		ai_chance = {
+			base = 60
+		}
+
+		add_republican_tradition = republican_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+	}
+
+	option = {
+		name = swe_council.11.b
+		ai_chance = {
+			base = 40
+		}
+
+		add_stability = stability_mild_bonus
+		add_political_influence = political_influence_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+	}
+}
+
+# The Council's Remonstrance (repeatable, 1437-1750). Fires on purely domestic Swedish constitutional state:
+# a council regency (swe_council_regency), junior partner status in any union, or keeping elective Konungabalken
+# into Age 4+. 25-year cooldown (swe_council_remonstrance_cd); fired by tc_pulse_council_12.
+swe_council.12 = {
+	type = country_event
+	title = swe_council.12.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_regent = yes
+					regency_type ?= regency_type:swe_council_regency
+				}
+				desc = swe_council.12.desc_regency
+			}
+			triggered_desc = {
+				trigger = {
+					union ?= {
+						country_has_special_status = { type = special_status:junior_partner country = root }
+					}
+				}
+				desc = swe_council.12.desc_union
+			}
+			triggered_desc = {
+				desc = swe_council.12.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.12.historical_info
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_date >= 1437.1.1
+		current_date < 1750.1.1
+		NOT = { has_variable = swe_council_remonstrance_cd }
+		OR = {
+			AND = {
+				has_regent = yes
+				regency_type ?= regency_type:swe_council_regency
+			}
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+			AND = {
+				current_age_or_later = { age = age_4_reformation }
+				has_estate_privilege = estate_privilege:swe_konungabalken
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		set_variable = { name = swe_council_remonstrance_cd value = yes years = 25 }
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.12.a
+		ai_chance = {
+			base = 40
+		}
+
+		change_gold_effect = { scale = -2 }
+		add_stability = stability_weak_bonus
+		add_legitimacy = legitimacy_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+	}
+
+	option = {
+		name = swe_council.12.b
+		historical_option = yes
+		ai_chance = {
+			base = 35
+		}
+
+		add_political_influence = political_influence_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
+	}
+
+	option = {
+		name = swe_council.12.c
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+	}
+}
+
+# Reckoning After Defeat: constitutional Crown-vs-Estates crisis after losing a war in Age 4+. Distinct from
+# vanilla's Hats/Caps party events (flavor_swe.34-37). Fired by tc_on_losing_war_reckoning (on_losing_war).
+swe_council.13 = {
+	type = country_event
+	title = swe_council.13.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { government_type = government_type:republic }
+				desc = swe_council.13.desc_republic
+			}
+			triggered_desc = {
+				desc = swe_council.13.desc
+			}
+		}
+	}
+	outcome = negative
+	historical_info = swe_council.13.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1537.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_on_losing_war_reckoning (on_losing_war)
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+	}
+
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.13.a
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		add_stability = stability_mild_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		else_if = {
+			limit = { government_type = government_type:republic }
+			add_republican_tradition = republican_tradition_weak_bonus
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		}
+	}
+
+	option = {
+		name = swe_council.13.b
+		ai_chance = {
+			base = 45
+		}
+
+		add_army_tradition = army_tradition_mild_bonus
+		add_political_influence = political_influence_mild_bonus
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		}
+	}
+}
+
+# The German War-Chest: home-front war-financing dilemma during situation:war_of_religions (subsidy treaties such as
+# Bärwalde 1631, copper/iron export tolls, or noble frälseköp/donationer war-pledges). Fired by tc_pulse_council_14.
+swe_council.14 = {
+	type = country_event
+	title = swe_council.14.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_colleges
+			}
+			triggered_desc = {
+				desc = swe_council.14.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.14.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1590.1.1
+		to = 1720.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_14
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		is_situation_active = situation:war_of_religions
+		at_war = yes
+	}
+
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.14.a
+		historical_option = yes
+		ai_chance = {
+			base = 45
+		}
+
+		change_gold_effect = { scale = 6 }
+		add_prestige = prestige_mild_penalty
+		add_political_influence = political_influence_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = swe_council.14.b
+		ai_chance = {
+			base = 35
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+					has_policy = swe_bergskollegium
+				}
+			}
+			change_gold_effect = { scale = 6 }
+			add_war_exhaustion = war_exhaustion_weak_bonus
+		}
+		else = {
+			change_gold_effect = { scale = 4 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_council.14.b_tt
+			every_owned_location = {
+				limit = {
+					OR = {
+						raw_material = goods:copper
+						raw_material = goods:iron
+					}
+				}
+				every_pop = {
+					limit = {
+						OR = {
+							pop_type = pop_type:laborers
+							pop_type = pop_type:peasants
+						}
+					}
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
+		}
+	}
+
+	option = {
+		name = swe_council.14.c
+		ai_chance = {
+			base = 20
+		}
+
+		change_gold_effect = { scale = 4 }
+		add_manpower = { value = root.monthly_manpower multiply = 6 }
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
+	}
+}

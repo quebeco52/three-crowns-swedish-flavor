@@ -47,6 +47,14 @@ on_colonial_charter_finished = {
 	on_actions = { tc_on_colonial_charter_finished_fasttrack }
 }
 
+on_government_type_change = {
+	on_actions = { tc_on_republic_transition }
+}
+
+on_losing_war = {
+	on_actions = { tc_on_losing_war_reckoning }
+}
+
 # Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
 # The cheap outer trigger follows vanilla's advice in country_yearly.txt.
 tc_yearly_country_pulse = {
@@ -553,6 +561,56 @@ tc_on_colonial_charter_finished_fasttrack = {
 				id = swe_lappmark.6
 				days = { 10 30 }
 			}
+		}
+	}
+}
+
+# Riksföreståndarskapet (swe_council.11): fires 15-45 days after Sweden flips to a Republic.
+# root = country, scope:from = old government_type, scope:to = new government_type.
+tc_on_republic_transition = {
+	trigger = {
+		has_or_had_tag = SWE
+		game_is_initialized = yes
+		trigger_if = {
+			limit = { exists = scope:to }
+			scope:to = government_type:republic
+		}
+		trigger_else = {
+			government_type = government_type:republic
+		}
+		trigger_if = {
+			limit = { exists = scope:from }
+			scope:from != government_type:republic
+		}
+		NOT = { dynamic_historical_event_fired = swe_council.11 }
+	}
+
+	effect = {
+		trigger_event_silently = {
+			id = swe_council.11
+			days = { 15 45 }
+		}
+	}
+}
+
+# Reckoning After Defeat (swe_council.13): fires 15-45 days after Sweden loses a war in Age 4+.
+# root = country, scope:winner = country, scope:loser = country, scope:war = war.
+tc_on_losing_war_reckoning = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		trigger_if = {
+			limit = { exists = scope:loser }
+			scope:loser = root
+		}
+		NOT = { dynamic_historical_event_fired = swe_council.13 }
+	}
+
+	effect = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		trigger_event_silently = {
+			id = swe_council.13
+			days = { 15 45 }
 		}
 	}
 }

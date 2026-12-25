@@ -22,12 +22,16 @@ tc_monthly_country_pulse = {
 		tc_pulse_church_3
 		tc_pulse_church_1
 		tc_pulse_church_2
+		tc_pulse_church_4
+		tc_pulse_church_5
 		tc_pulse_council_1
 		tc_pulse_council_2
 		tc_pulse_council_7
 		tc_pulse_council_8
 		tc_pulse_council_9
 		tc_pulse_council_10
+		tc_pulse_council_12
+		tc_pulse_council_14
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
 		tc_pulse_finland_east_1
@@ -72,6 +76,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_norrland_3
 		tc_pulse_norrland_6
 		tc_pulse_norrland_8
+		tc_pulse_norrland_9
 		tc_pulse_norway_2
 		tc_pulse_norway_5
 		tc_pulse_norway_6
@@ -227,6 +232,67 @@ tc_pulse_church_2 = {
 	}
 }
 
+tc_pulse_church_4 = {
+	trigger = {
+		current_date >= 1570.1.1
+		current_date < 1680.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_church.4 }
+		religion = religion:catholic
+		NOT = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+		capital ?= {
+			owner ?= root
+			swe_is_urban_trigger = yes
+		}
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_church.4 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_church.4 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_church_5 = {
+	trigger = {
+		current_date >= 1593.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_church.5 }
+		religion.group = religion_group:christian
+		OR = {
+			religion = religion:calvinist
+			societal_value:spiritualist_vs_humanist >= 25
+			has_variable = swe_uppsala_defied
+			AND = {
+				current_age = age_6_revolutions
+				OR = {
+					has_policy = swe_tryckfrihet
+					any_owned_location = { has_town_rights = town_rights_type:swe_frihamn_rights }
+				}
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 2
+			trigger_event_silently = { id = swe_church.5 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_church.5 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
 tc_pulse_council_1 = {
 	trigger = {
 		current_date >= 1387.1.1
@@ -360,6 +426,63 @@ tc_pulse_council_10 = {
 			if = {
 				limit = { dynamic_historical_event_fired = swe_council.10 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+# Repeatable Estates-vs-Crown loop (1437-1750); swe_council.12 sets 25y swe_council_remonstrance_cd in immediate.
+tc_pulse_council_12 = {
+	trigger = {
+		current_date >= 1437.1.1
+		current_date < 1750.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { has_variable = swe_council_remonstrance_cd }
+		government_type = government_type:monarchy
+		OR = {
+			AND = {
+				has_regent = yes
+				regency_type ?= regency_type:swe_council_regency
+			}
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+			AND = {
+				current_age_or_later = { age = age_4_reformation }
+				has_estate_privilege = estate_privilege:swe_konungabalken
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_council.12 }
+			if = {
+				limit = { has_variable = swe_council_remonstrance_cd }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_council_14 = {
+	trigger = {
+		current_date >= 1590.1.1
+		current_date < 1720.1.1
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_council.14 }
+		is_situation_active = situation:war_of_religions
+		at_war = yes
+	}
+	effect = {
+		random = {
+			chance = 10
+			trigger_event_silently = { id = swe_council.14 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.14 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
@@ -1216,6 +1339,35 @@ tc_pulse_norrland_6 = {
 			trigger_event_silently = { id = swe_norrland.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norrland.6 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_norrland_9 = {
+	trigger = {
+		current_date >= 1645.1.1
+		current_date < 1725.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_norrland.9 }
+		is_situation_active = situation:little_ice_age
+		any_owned_location = {
+			OR = {
+				area = area:norrland_area
+				swe_osterbotten_trigger = yes
+				swe_crown_wilderness_lands_trigger = yes
+			}
+		}
+	}
+	effect = {
+		random = {
+			chance = 6
+			trigger_event_silently = { id = swe_norrland.9 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_norrland.9 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
