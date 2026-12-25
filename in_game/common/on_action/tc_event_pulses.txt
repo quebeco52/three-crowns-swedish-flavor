@@ -4,9 +4,9 @@
 # Events panel and fires from its own child here via effect = { random = { ... } } (independent rolls instead
 # of random_events' shared monthly draw); both routes share one fire-once record. This hook ignores the
 # event's from/to and tag list, so each child repeats its event's window and must be kept in step with it.
-# Conquest pulses share a 12-month cooldown (swe_conquest_event_cd) and regional pulses (including long-window
-# council_9/council_10) share a 7-month cooldown (swe_regional_pulse_cd); urgent Crown, Church, diplomatic,
-# wartime and short-window pulses are exempt.
+# Conquest pulses share an 18-month cooldown (swe_conquest_event_cd), regional pulses (including long-window
+# Crown/Church/diplomatic pulses) share a 12-month cooldown (swe_regional_pulse_cd), and both buckets share a
+# 6-month cross-bucket spacing floor (swe_pulse_spacing_cd); urgent, major, wartime and racing pulses are exempt.
 
 monthly_country_pulse = {
 	on_actions = { tc_monthly_country_pulse }
@@ -17,7 +17,6 @@ tc_monthly_country_pulse = {
 	on_actions = {
 		tc_pulse_baltic_1
 		tc_pulse_baltic_2
-		tc_pulse_baltic_5
 		tc_pulse_baltic_6
 		# church_3 before church_1 so its immediate sets swe_red_book_recent before church_1 can roll
 		tc_pulse_church_3
@@ -39,34 +38,28 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_east_5
 		tc_pulse_finland_east_6
 		tc_pulse_finland_east_7
-		tc_pulse_finland_east_8
 		tc_pulse_finland_west_1
 		tc_pulse_finland_west_2
 		tc_pulse_finland_west_3
 		tc_pulse_finland_west_4
 		tc_pulse_finland_west_5
 		tc_pulse_finland_west_6
-		tc_pulse_finland_west_7
 		tc_pulse_finland_west_8
 		tc_pulse_finland_west_9
-		tc_pulse_finland_west_10
 		tc_pulse_germany_1
 		tc_pulse_germany_3
 		tc_pulse_gotaland_1
-		tc_pulse_gotaland_2
 		tc_pulse_gotaland_3
 		# gotaland_20 before gotaland_4 so gotaland_20 sets its fired flag before gotaland_4 can roll in the same month
 		tc_pulse_gotaland_20
 		tc_pulse_gotaland_4
 		tc_pulse_gotaland_6
-		tc_pulse_gotaland_7
 		tc_pulse_gotaland_8
 		tc_pulse_gotaland_9
 		tc_pulse_gotaland_11
 		tc_pulse_gotaland_12
 		tc_pulse_gotaland_13
 		tc_pulse_gotaland_16
-		tc_pulse_gotaland_17
 		tc_pulse_gotaland_18
 		tc_pulse_gotaland_19
 		tc_pulse_gotaland_21
@@ -75,25 +68,19 @@ tc_monthly_country_pulse = {
 		tc_pulse_ingria_3
 		tc_pulse_jamtland_1
 		tc_pulse_jamtland_2
-		tc_pulse_jamtland_3
 		tc_pulse_lappmark_1
-		tc_pulse_lappmark_3
 		tc_pulse_lappmark_4
 		tc_pulse_lappmark_5
 		tc_pulse_lappmark_6
 		tc_pulse_lappmark_7
-		tc_pulse_lappmark_8
-		tc_pulse_lithuania_1
 		tc_pulse_norrland_1
 		tc_pulse_norrland_2
 		tc_pulse_norrland_3
 		tc_pulse_norrland_6
 		tc_pulse_norrland_8
 		tc_pulse_norway_2
-		tc_pulse_norway_4
 		tc_pulse_norway_5
 		tc_pulse_norway_6
-		tc_pulse_ostergotland_1
 		tc_pulse_ostergotland_2
 		tc_pulse_ostergotland_3
 		tc_pulse_pomerania_1
@@ -104,13 +91,10 @@ tc_monthly_country_pulse = {
 		tc_pulse_scania_1
 		tc_pulse_scania_6
 		tc_pulse_scania_8
-		tc_pulse_stockholm_4
 		tc_pulse_stockholm_5
 		tc_pulse_stockholm_7
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
-		tc_pulse_svealand_4
-		tc_pulse_svealand_7
 		tc_pulse_svealand_8
 	}
 }
@@ -120,15 +104,17 @@ tc_pulse_baltic_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_baltic.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_baltic.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -139,34 +125,17 @@ tc_pulse_baltic_2 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.2 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_baltic.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_baltic.2 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
-			}
-		}
-	}
-}
-
-tc_pulse_baltic_5 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { dynamic_historical_event_fired = swe_baltic.5 }
-	}
-	effect = {
-		random = {
-			chance = 10
-			trigger_event_silently = { id = swe_baltic.5 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_baltic.5 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -177,15 +146,17 @@ tc_pulse_baltic_6 = {
 		current_date >= 1637.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.6 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_baltic.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_baltic.6 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -195,12 +166,19 @@ tc_pulse_church_3 = {
 	trigger = {
 		current_date >= 1568.1.1
 		current_date < 1592.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_church.3 }
 	}
 	effect = {
 		random = {
 			chance = 5
 			trigger_event_silently = { id = swe_church.3 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_church.3 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -239,12 +217,19 @@ tc_pulse_church_2 = {
 	trigger = {
 		current_date >= 1531.1.1
 		current_date < 1600.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_church.2 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_church.2 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_church.2 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -267,12 +252,19 @@ tc_pulse_council_2 = {
 	trigger = {
 		current_date >= 1450.1.1
 		current_date < 1485.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.2 }
 	}
 	effect = {
 		random = {
 			chance = 5
 			trigger_event_silently = { id = swe_council.2 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.2 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -295,12 +287,19 @@ tc_pulse_council_8 = {
 	trigger = {
 		current_date >= 1384.1.1
 		current_date < 1418.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.8 }
 	}
 	effect = {
 		random = {
 			chance = 3
 			trigger_event_silently = { id = swe_council.8 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.8 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -310,15 +309,17 @@ tc_pulse_council_9 = {
 		current_date >= 1398.1.1
 		current_date < 1465.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.9 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_council.9 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_council.9 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -329,15 +330,17 @@ tc_pulse_council_10 = {
 		current_date >= 1408.1.1
 		current_date < 1520.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.10 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_council.10 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_council.10 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -348,6 +351,7 @@ tc_pulse_dalarna_1 = {
 		current_date >= 1529.1.1
 		current_date < 1600.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_dalarna.1 }
 	}
 	effect = {
@@ -356,7 +360,8 @@ tc_pulse_dalarna_1 = {
 			trigger_event_silently = { id = swe_dalarna.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_dalarna.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -367,15 +372,17 @@ tc_pulse_dalarna_2 = {
 		current_date >= 1345.1.1
 		current_date < 1400.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_dalarna.2 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_dalarna.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_dalarna.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -386,15 +393,17 @@ tc_pulse_denmark_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_denmark.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_denmark.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_denmark.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -405,15 +414,17 @@ tc_pulse_finland_east_1 = {
 		current_date >= 1475.1.1
 		current_date < 1650.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_east.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -423,12 +434,19 @@ tc_pulse_finland_east_2 = {
 	trigger = {
 		current_date >= 1509.1.1
 		current_date < 1540.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.2 }
 	}
 	effect = {
 		random = {
 			chance = 3
 			trigger_event_silently = { id = swe_finland_east.2 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_finland_east.2 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -438,6 +456,7 @@ tc_pulse_finland_east_3 = {
 		current_date >= 1532.1.1
 		current_date < 1570.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.3 }
 	}
 	effect = {
@@ -446,7 +465,8 @@ tc_pulse_finland_east_3 = {
 			trigger_event_silently = { id = swe_finland_east.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -457,15 +477,17 @@ tc_pulse_finland_east_5 = {
 		current_date >= 1614.1.1
 		current_date < 1725.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.5 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_east.5 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -476,15 +498,17 @@ tc_pulse_finland_east_6 = {
 		current_date >= 1709.1.1
 		current_date < 1790.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.6 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_east.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -495,6 +519,7 @@ tc_pulse_finland_east_7 = {
 		current_date >= 1535.1.1
 		current_date < 1660.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_east.7 }
 	}
 	effect = {
@@ -503,26 +528,8 @@ tc_pulse_finland_east_7 = {
 			trigger_event_silently = { id = swe_finland_east.7 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.7 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_finland_east_8 = {
-	trigger = {
-		current_date >= 1639.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_finland_east.8 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_finland_east.8 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_finland_east.8 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -533,6 +540,7 @@ tc_pulse_finland_west_1 = {
 		current_date >= 1365.1.1
 		current_date < 1385.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.1 }
 	}
 	effect = {
@@ -541,7 +549,8 @@ tc_pulse_finland_west_1 = {
 			trigger_event_silently = { id = swe_finland_west.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -552,6 +561,7 @@ tc_pulse_finland_west_2 = {
 		current_date >= 1396.1.1
 		current_date < 1420.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.2 }
 	}
 	effect = {
@@ -560,7 +570,8 @@ tc_pulse_finland_west_2 = {
 			trigger_event_silently = { id = swe_finland_west.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -571,6 +582,7 @@ tc_pulse_finland_west_3 = {
 		current_date >= 1430.1.1
 		current_date < 1490.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.3 }
 	}
 	effect = {
@@ -579,7 +591,8 @@ tc_pulse_finland_west_3 = {
 			trigger_event_silently = { id = swe_finland_west.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -590,6 +603,7 @@ tc_pulse_finland_west_4 = {
 		current_date >= 1585.1.1
 		current_date < 1665.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.4 }
 	}
 	effect = {
@@ -598,7 +612,8 @@ tc_pulse_finland_west_4 = {
 			trigger_event_silently = { id = swe_finland_west.4 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.4 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -609,15 +624,17 @@ tc_pulse_finland_west_5 = {
 		current_date >= 1614.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.5 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_west.5 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -628,34 +645,17 @@ tc_pulse_finland_west_6 = {
 		current_date >= 1640.1.1
 		current_date < 1720.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.6 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_west.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_finland_west_7 = {
-	trigger = {
-		current_date >= 1556.1.1
-		current_date < 1600.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_finland_west.7 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_finland_west.7 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_finland_west.7 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -666,15 +666,17 @@ tc_pulse_finland_west_8 = {
 		current_date >= 1548.1.1
 		current_date < 1600.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.8 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_finland_west.8 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_west.8 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -685,15 +687,17 @@ tc_pulse_germany_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_germany.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_germany.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_germany.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -704,15 +708,17 @@ tc_pulse_germany_3 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_germany.3 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_germany.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_germany.3 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -723,6 +729,7 @@ tc_pulse_gotaland_1 = {
 		current_date >= 1503.6.1
 		current_date < 1530.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.1 }
 	}
 	effect = {
@@ -731,26 +738,8 @@ tc_pulse_gotaland_1 = {
 			trigger_event_silently = { id = swe_gotaland.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_gotaland_2 = {
-	trigger = {
-		current_date >= 1490.1.1
-		current_date < 1560.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_gotaland.2 }
-	}
-	effect = {
-		random = {
-			chance = 8
-			trigger_event_silently = { id = swe_gotaland.2 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_gotaland.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -761,6 +750,7 @@ tc_pulse_gotaland_3 = {
 		current_date >= 1538.1.1
 		current_date < 1560.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.3 }
 	}
 	effect = {
@@ -769,7 +759,8 @@ tc_pulse_gotaland_3 = {
 			trigger_event_silently = { id = swe_gotaland.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -780,15 +771,17 @@ tc_pulse_gotaland_4 = {
 		current_date >= 1560.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.4 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.4 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.4 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -796,37 +789,20 @@ tc_pulse_gotaland_4 = {
 
 tc_pulse_gotaland_6 = {
 	trigger = {
-		current_date >= 1537.1.1
+		current_date >= 1635.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.6 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_gotaland_7 = {
-	trigger = {
-		current_date >= 1722.1.1
-		current_date < 1765.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_gotaland.7 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_gotaland.7 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_gotaland.7 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -837,6 +813,7 @@ tc_pulse_gotaland_8 = {
 		current_date >= 1773.1.1
 		current_date < 1800.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.8 }
 	}
 	effect = {
@@ -845,7 +822,8 @@ tc_pulse_gotaland_8 = {
 			trigger_event_silently = { id = swe_gotaland.8 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.8 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -856,15 +834,17 @@ tc_pulse_gotaland_9 = {
 		current_date >= 1645.9.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.9 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.9 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -875,15 +855,17 @@ tc_pulse_gotaland_11 = {
 		current_date >= 1471.9.1
 		current_date < 1600.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.11 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.11 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.11 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -894,6 +876,7 @@ tc_pulse_gotaland_12 = {
 		current_date >= 1527.6.1
 		current_date < 1610.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.12 }
 	}
 	effect = {
@@ -902,7 +885,8 @@ tc_pulse_gotaland_12 = {
 			trigger_event_silently = { id = swe_gotaland.12 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.12 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -913,34 +897,17 @@ tc_pulse_gotaland_16 = {
 		current_date >= 1559.6.1
 		current_date < 1620.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.16 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.16 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.16 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_gotaland_17 = {
-	trigger = {
-		current_date >= 1570.1.1
-		current_date < 1600.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_gotaland.17 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_gotaland.17 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_gotaland.17 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -951,15 +918,17 @@ tc_pulse_gotaland_18 = {
 		current_date >= 1567.1.1
 		current_date < 1640.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.18 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.18 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.18 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -970,6 +939,7 @@ tc_pulse_gotaland_19 = {
 		current_date >= 1587.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.19 }
 	}
 	effect = {
@@ -978,7 +948,8 @@ tc_pulse_gotaland_19 = {
 			trigger_event_silently = { id = swe_gotaland.19 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.19 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -989,15 +960,17 @@ tc_pulse_gotaland_20 = {
 		current_date >= 1619.6.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.20 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.20 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.20 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1008,15 +981,17 @@ tc_pulse_gotaland_21 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.21 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_gotaland.21 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_gotaland.21 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1027,15 +1002,17 @@ tc_pulse_ingria_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ingria.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_ingria.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ingria.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1046,15 +1023,17 @@ tc_pulse_ingria_2 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ingria.2 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_ingria.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ingria.2 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1065,15 +1044,17 @@ tc_pulse_ingria_3 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ingria.3 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_ingria.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ingria.3 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1084,15 +1065,17 @@ tc_pulse_jamtland_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_jamtland.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_jamtland.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_jamtland.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1112,30 +1095,12 @@ tc_pulse_jamtland_2 = {
 	}
 }
 
-tc_pulse_jamtland_3 = {
-	trigger = {
-		current_date >= 1784.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_jamtland.3 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_jamtland.3 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_jamtland.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
 tc_pulse_lappmark_1 = {
 	trigger = {
 		current_date >= 1344.1.1
 		current_date < 1365.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.1 }
 	}
 	effect = {
@@ -1144,26 +1109,8 @@ tc_pulse_lappmark_1 = {
 			trigger_event_silently = { id = swe_lappmark.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_lappmark.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_lappmark_3 = {
-	trigger = {
-		current_date >= 1340.1.1
-		current_date < 1400.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_lappmark.3 }
-	}
-	effect = {
-		random = {
-			chance = 2
-			trigger_event_silently = { id = swe_lappmark.3 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_lappmark.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1174,15 +1121,17 @@ tc_pulse_lappmark_4 = {
 		current_date >= 1600.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.4 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_lappmark.4 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_lappmark.4 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1193,15 +1142,17 @@ tc_pulse_lappmark_5 = {
 		current_date >= 1615.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.5 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_lappmark.5 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_lappmark.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1212,53 +1163,17 @@ tc_pulse_lappmark_6 = {
 		current_date >= 1635.1.1
 		current_date < 1750.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_lappmark.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_lappmark.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_lappmark_8 = {
-	trigger = {
-		current_date >= 1647.1.1
-		current_date < 1700.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_lappmark.8 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_lappmark.8 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_lappmark.8 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_lithuania_1 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { dynamic_historical_event_fired = swe_lithuania.1 }
-	}
-	effect = {
-		random = {
-			chance = 10
-			trigger_event_silently = { id = swe_lithuania.1 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_lithuania.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1269,6 +1184,7 @@ tc_pulse_norrland_1 = {
 		current_date >= 1425.1.1
 		current_date < 1500.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.1 }
 	}
 	effect = {
@@ -1277,7 +1193,8 @@ tc_pulse_norrland_1 = {
 			trigger_event_silently = { id = swe_norrland.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norrland.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1288,15 +1205,17 @@ tc_pulse_norrland_2 = {
 		current_date >= 1555.1.1
 		current_date < 1620.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.2 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_norrland.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norrland.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1307,6 +1226,7 @@ tc_pulse_norrland_3 = {
 		current_date >= 1794.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.3 }
 	}
 	effect = {
@@ -1315,7 +1235,8 @@ tc_pulse_norrland_3 = {
 			trigger_event_silently = { id = swe_norrland.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norrland.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1326,15 +1247,17 @@ tc_pulse_norrland_6 = {
 		current_date >= 1726.1.1
 		current_date < 1780.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.6 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_norrland.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norrland.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1345,34 +1268,17 @@ tc_pulse_norway_2 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norway.2 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_norway.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norway.2 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
-			}
-		}
-	}
-}
-
-tc_pulse_norway_4 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { dynamic_historical_event_fired = swe_norway.4 }
-	}
-	effect = {
-		random = {
-			chance = 10
-			trigger_event_silently = { id = swe_norway.4 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_norway.4 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1383,15 +1289,17 @@ tc_pulse_norway_5 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norway.5 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_norway.5 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norway.5 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1402,6 +1310,7 @@ tc_pulse_norway_6 = {
 		current_date >= 1749.1.1
 		current_date < 1820.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norway.6 }
 	}
 	effect = {
@@ -1410,26 +1319,8 @@ tc_pulse_norway_6 = {
 			trigger_event_silently = { id = swe_norway.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_norway.6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_ostergotland_1 = {
-	trigger = {
-		current_date >= 1487.1.1
-		current_date < 1520.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_ostergotland.1 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_ostergotland.1 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_ostergotland.1 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1440,15 +1331,17 @@ tc_pulse_ostergotland_2 = {
 		current_date >= 1368.8.1
 		current_date < 1430.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ostergotland.2 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_ostergotland.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ostergotland.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1459,6 +1352,7 @@ tc_pulse_ostergotland_3 = {
 		current_date >= 1622.1.1
 		current_date < 1720.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ostergotland.3 }
 	}
 	effect = {
@@ -1467,7 +1361,8 @@ tc_pulse_ostergotland_3 = {
 			trigger_event_silently = { id = swe_ostergotland.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ostergotland.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1478,15 +1373,17 @@ tc_pulse_pomerania_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_pomerania.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_pomerania.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_pomerania.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1497,15 +1394,17 @@ tc_pulse_pomerania_2 = {
 		current_date >= 1456.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_pomerania.2 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_pomerania.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_pomerania.2 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1516,15 +1415,17 @@ tc_pulse_prussia_1 = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_prussia.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_prussia.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_prussia.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1534,12 +1435,19 @@ tc_pulse_russia_2 = {
 	trigger = {
 		current_date >= 1478.1.1
 		current_date < 1631.3.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_russia.2 }
 	}
 	effect = {
 		random = {
 			chance = 7
 			trigger_event_silently = { id = swe_russia.2 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_russia.2 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
@@ -1549,6 +1457,7 @@ tc_pulse_russia_4 = {
 		current_date >= 1615.1.1
 		current_date < 1760.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_russia.4 }
 	}
 	effect = {
@@ -1557,7 +1466,8 @@ tc_pulse_russia_4 = {
 			trigger_event_silently = { id = swe_russia.4 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_russia.4 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1568,15 +1478,17 @@ tc_pulse_scania_1 = {
 		current_date >= 1437.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_scania.1 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_scania.1 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_scania.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1587,15 +1499,17 @@ tc_pulse_scania_6 = {
 		current_date >= 1437.1.1
 		current_date < 1837.1.1
 		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_scania.6 }
 	}
 	effect = {
 		random = {
-			chance = 10
+			chance = 5
 			trigger_event_silently = { id = swe_scania.6 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_scania.6 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 12 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1616,53 +1530,43 @@ tc_pulse_scania_8 = {
 	}
 }
 
-tc_pulse_stockholm_4 = {
-	trigger = {
-		current_date >= 1487.1.1
-		current_date < 1520.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_stockholm.4 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_stockholm.4 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_stockholm.4 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
 tc_pulse_stockholm_5 = {
 	trigger = {
 		current_date >= 1533.4.1
 		current_date < 1550.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_stockholm.5 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 4
 			trigger_event_silently = { id = swe_stockholm.5 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_stockholm.5 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }
 
 tc_pulse_stockholm_7 = {
 	trigger = {
-		current_date >= 1535.1.1
+		current_date >= 1545.1.1
 		current_date < 1600.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_stockholm.7 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_stockholm.7 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_stockholm.7 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1673,6 +1577,7 @@ tc_pulse_svealand_2 = {
 		current_date >= 1659.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_svealand.2 }
 	}
 	effect = {
@@ -1681,7 +1586,8 @@ tc_pulse_svealand_2 = {
 			trigger_event_silently = { id = swe_svealand.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_svealand.2 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1692,58 +1598,28 @@ tc_pulse_svealand_3 = {
 		current_date >= 1652.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_svealand.3 }
 	}
 	effect = {
 		random = {
-			chance = 3
+			chance = 2
 			trigger_event_silently = { id = swe_svealand.3 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_svealand.3 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
 }
 
-tc_pulse_svealand_4 = {
-	trigger = {
-		current_date >= 1433.6.1
-		current_date < 1447.1.1
-		NOT = { dynamic_historical_event_fired = swe_svealand.4 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_svealand.4 }
-		}
-	}
-}
-
-tc_pulse_svealand_7 = {
-	trigger = {
-		current_date >= 1478.1.1
-		current_date < 1509.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { dynamic_historical_event_fired = swe_svealand.7 }
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_svealand.7 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_svealand.7 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-# Already-urban fallback pulses for the six non-DHE town charters primarily fired by tc_on_location_founded_town.
+# Already-urban fallback pulses for the five non-DHE town charters primarily fired by tc_on_location_founded_town.
 # Guarded by global variables set in each event's immediate (dynamic_historical_event_fired only tracks DHEs).
 tc_pulse_svealand_8 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_global_variable = swe_svealand_8_fired }
 		owns = location:tingvalla
 		location:tingvalla = { swe_is_urban_trigger = yes }
@@ -1754,7 +1630,8 @@ tc_pulse_svealand_8 = {
 			trigger_event_silently = { id = swe_svealand.8 }
 			if = {
 				limit = { has_global_variable = swe_svealand_8_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1763,6 +1640,7 @@ tc_pulse_svealand_8 = {
 tc_pulse_finland_west_9 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_global_variable = swe_finland_west_9_fired }
 		owns = location:korsholm
 		location:korsholm = { swe_is_urban_trigger = yes }
@@ -1773,7 +1651,8 @@ tc_pulse_finland_west_9 = {
 			trigger_event_silently = { id = swe_finland_west.9 }
 			if = {
 				limit = { has_global_variable = swe_finland_west_9_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1782,6 +1661,7 @@ tc_pulse_finland_west_9 = {
 tc_pulse_norrland_8 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_global_variable = swe_norrland_8_fired }
 		owns = location:selanger
 		location:selanger = { swe_is_urban_trigger = yes }
@@ -1792,31 +1672,8 @@ tc_pulse_norrland_8 = {
 			trigger_event_silently = { id = swe_norrland.8 }
 			if = {
 				limit = { has_global_variable = swe_norrland_8_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
-			}
-		}
-	}
-}
-
-tc_pulse_finland_west_10 = {
-	trigger = {
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { has_global_variable = swe_finland_west_10_fired }
-		has_embraced_institution = institution:renaissance
-		owns = location:koppo
-		location:koppo = { swe_is_urban_trigger = yes }
-		OR = {
-			owns = location:bjorneborg
-			owns = location:korsholm
-		}
-	}
-	effect = {
-		random = {
-			chance = 3
-			trigger_event_silently = { id = swe_finland_west.10 }
-			if = {
-				limit = { has_global_variable = swe_finland_west_10_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1825,6 +1682,7 @@ tc_pulse_finland_west_10 = {
 tc_pulse_gotaland_13 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_global_variable = swe_gotaland_13_fired }
 		religion.group = religion_group:christian
 		owns = location:vaxjo
@@ -1836,7 +1694,8 @@ tc_pulse_gotaland_13 = {
 			trigger_event_silently = { id = swe_gotaland.13 }
 			if = {
 				limit = { has_global_variable = swe_gotaland_13_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}
@@ -1845,6 +1704,7 @@ tc_pulse_gotaland_13 = {
 tc_pulse_lappmark_7 = {
 	trigger = {
 		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_global_variable = swe_lappmark_7_fired }
 		owns = location:tornea
 		location:tornea = { swe_is_urban_trigger = yes }
@@ -1855,7 +1715,8 @@ tc_pulse_lappmark_7 = {
 			trigger_event_silently = { id = swe_lappmark.7 }
 			if = {
 				limit = { has_global_variable = swe_lappmark_7_fired }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
 	}

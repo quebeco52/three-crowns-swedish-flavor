@@ -540,10 +540,10 @@ swe_russia.3 = {
 		location:arkhangelsk = {
 			if = {
 				limit = { swe_is_urban_trigger = yes }
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_riga_licent years = 25 }
 			}
 			else = {
-				add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_riga_licent_rural years = 25 }
 			}
 		}
 		if = {
@@ -737,7 +737,7 @@ swe_russia.4 = {
 		}
 
 		location:stockholm = {
-			add_location_modifier = { modifier = swe_ryssgarden years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_ryssgarden years = 25 }
 		}
 		if = {
 			limit = {

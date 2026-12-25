@@ -314,7 +314,7 @@ swe_finland_east.3 = {
 					limit = { has_location_modifier = swe_viborg_lady }
 					remove_location_modifier = swe_viborg_lady
 				}
-				add_location_modifier = { modifier = swe_viborg_royal_governor years = 50 }
+				add_location_modifier = { modifier = swe_viborg_royal_governor years = 25 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -334,7 +334,7 @@ swe_finland_east.3 = {
 					limit = { has_location_modifier = swe_viborg_lady }
 					remove_location_modifier = swe_viborg_lady
 				}
-				add_location_modifier = { modifier = swe_viborg_margraves years = 50 }
+				add_location_modifier = { modifier = swe_viborg_margraves years = 25 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
@@ -408,8 +408,9 @@ swe_finland_east.5 = {
 		}
 
 		location:uppsala = {
-			add_location_modifier = { modifier = swe_messenius_at_uppsala years = 20 }
+			change_prosperity = prosperity_weak_bonus
 		}
+		add_research_progress = research_progress_mild_bonus
 		culture = {
 			add_cultural_tradition = cultural_tradition_weak_bonus
 		}
@@ -510,7 +511,7 @@ swe_finland_east.6 = {
 		}
 
 		location:kajana = {
-			add_location_modifier = { modifier = swe_kajana_border_trade years = 10 }
+			change_prosperity = prosperity_mild_bonus
 		}
 		if = {
 			limit = { location:kajana = { swe_is_urban_trigger = yes } }
@@ -611,9 +612,6 @@ swe_finland_east.7 = {
 				add_location_modifier = { modifier = swe_viborg_see years = 20 }
 			}
 		}
-		hidden_effect = {
-			set_variable = swe_viborg_see_founded
-		}
 	}
 
 	option = {
@@ -626,102 +624,6 @@ swe_finland_east.7 = {
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:abo = {
 			add_location_modifier = { modifier = swe_abo_one_see years = 25 }
-		}
-	}
-}
-
-# Gymnasium Wiburgense, proposed by Per Brahe and inaugurated on 10 August 1641, the second in Finland after Åbo. The
-# German burghers kept a school of their own and often complained of the town school to the governor (Tilli, VSKS
-# Toimite 14). Literacy from vanilla's studium_privileges, which only a city can have, and Viborg starts as a town.
-swe_finland_east.8 = {
-	type = country_event
-	title = swe_finland_east.8.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					has_variable = swe_viborg_see_founded
-					dynamic_historical_event_fired = flavor_swe.10
-				}
-				desc = swe_finland_east.8.desc_see_brahe
-			}
-			triggered_desc = {
-				trigger = { dynamic_historical_event_fired = flavor_swe.10 }
-				desc = swe_finland_east.8.desc_brahe
-			}
-			triggered_desc = {
-				trigger = { has_variable = swe_viborg_see_founded }
-				desc = swe_finland_east.8.desc_see
-			}
-			triggered_desc = {
-				desc = swe_finland_east.8.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_finland_east.8.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1639.1.1
-		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_pulse_finland_east_8
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		religion.group = religion_group:christian
-		owns = location:abo
-		owns = location:vyborg
-		location:vyborg = { swe_is_urban_trigger = yes }
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
-	}
-
-	option = {
-		name = swe_finland_east.8.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		if = {
-			limit = { dynamic_historical_event_fired = flavor_swe.10 }
-			change_gold_effect = { scale = -1 }
-		}
-		else = {
-			change_gold_effect = { scale = -2 }
-		}
-		location:vyborg = {
-			add_location_modifier = { modifier = swe_gymnasium_wiburgense years = 50 }
-		}
-		custom_tooltip = {
-			text = swe_finland_east.8.a_tt
-			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_penalty }
-		}
-	}
-
-	option = {
-		name = swe_finland_east.8.b
-		ai_chance = {
-			base = 25
-		}
-
-		location:vyborg = {
-			change_prosperity = prosperity_weak_bonus
-		}
-		custom_tooltip = {
-			text = swe_finland_east.8.b_tt
-			swe_town_pop_satisfaction_in = { location = location:vyborg value = pop_satisfaction_weak_bonus }
 		}
 	}
 }

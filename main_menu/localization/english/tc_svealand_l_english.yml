@@ -32,18 +32,6 @@
  swe_svealand.3.b_urban_tt: "The burgher [pops|e] of [ShowLocationName('strangnas')] gain 5% [pop_satisfaction|e]."
  swe_svealand.3.b_rural_tt: "The labourer [pops|e] of [ShowLocationName('strangnas')] gain 5% [pop_satisfaction|e]."
 
- swe_uppsala_domkyrka: "Uppsala domkyrka"
- swe_uppsala_domkyrka_desc: "The cathedral of Saint Lars and Saint Erik at Uppsala, a century and a half in the building."
-
- swe_svealand.4.title: "The Cathedral at Uppsala"
- swe_svealand.4.entry: "$swe_svealand.4.title$"
- swe_svealand.4.desc: "The cathedral of [ShowLocationName('uppsala')] has been a century and a half in the building. Mass has been sung in its choir for generations, the nave is roofed at last, and the chapter has begun on the west front. The archbishop now means to consecrate the church as it stands, without its towers. Silver from us would raise them in our time and not our grandchildren's. King Magnus once helped by asking the province for a third of its tithe, which cost him nothing, and the Church has gone on building for a hundred years since."
- swe_svealand.4.historical_info: "Work on the present cathedral began in the 1270s, and in 1287 the master mason Étienne de Bonneuil was engaged in Paris to lead it. The choir was in use from the 1310s, the nave was begun in the 1360s and the body of the church was roofed by about 1400. In 1331 Magnus Eriksson asked Uppland and Gästrikland for a third of their church tithe for three years towards the building, and in 1338 he ruled that its builders and masons should answer in court only to his bailiff at Stockholm. Archbishop Olof Larsson, whom the chapter had elected against the wishes of Erik of Pomerania, consecrated the church in June 1435 while it still had no towers. Work on the west front and the towers went on into the early 16th century. For nearly three centuries most Swedish monarchs were crowned there."
- swe_svealand.4.a: "Give the chapter the silver."
- swe_svealand.4.a.entry: "The Crown paid towards the towers of Uppsala Cathedral."
- swe_svealand.4.b: "The Church has managed this far."
- swe_svealand.4.b.entry: "Uppsala Cathedral was consecrated without the Crown's money."
-
  swe_uppsala_charter_decision.title: "The Professors at Uppsala"
  swe_uppsala_charter_decision.desc: "Higher learning at [ShowLocationName('uppsala')] has no steady income of its own, and our priests must go abroad to Wittenberg and Rostock beyond the cathedral schools. The [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] ask that the Crown charter and endow a university at [ShowLocationNameWithNoTooltip('uppsala')] from the tithes of named parishes, keep a common table for poor students, and let it examine our schoolmasters so that every school teaches to the same plan. The building or those tithes would come out of our treasury."
  swe_uppsala_charter_decision.desc.entry: "Charter and endow the university at Uppsala."
@@ -61,18 +49,6 @@
  swe_gripsholm_decision.historical_info: "Gripsholm takes its name from Bo Jonsson Grip, who had a stronghold there in the 14th century. In the 1490s Sten Sture the Elder gave the estate to the Carthusians, whose church at Mariefred was consecrated in 1504, and in 1526 the Crown took the charterhouse. Gustav Vasa began the present castle in 1537 under Henrik von Köllen, as part of a new defence of the realm and as a royal residence. Its building material, above all the charterhouse's brick, was taken from the monastery in the 1530s. Mariefred got its town rights in 1605, and its church of 1621-24 may stand partly on the charterhouse's last walls."
  swe_gripsholm_decision.a: "Take the monks' brick."
  swe_gripsholm_decision.b: "Burn new brick."
-
- swe_harkeberga_valv: "Härkeberga kyrkas valv"
- swe_harkeberga_valv_desc: "The vaults of a village church in Uppland, painted from end to end with Bible stories, saints, devils and dancing peasants, and never whitewashed."
-
- swe_svealand.7.title: "Painted Vaults"
- swe_svealand.7.entry: "$swe_svealand.7.title$"
- swe_svealand.7.desc: "A painter from [ShowLocationName('stockholm')] and his journeymen spend their summers painting the vaults of the village churches round Lake Mälaren. This year they are at Härkeberga, a parish near [ShowLocationName('enkoping')], and the vaults are filling with Bible stories, saints, devils and dancing peasants. The farmers and a few donors are paying, and the parish can afford only a little cinnabar, which costs far more than the red lead that darkens with the years. A gift from us would pay for the better colours."
- swe_svealand.7.historical_info: "Albertus Pictor, born in Immenhausen near Kassel, became a burgher of Arboga in 1465 and of Stockholm in 1473, working as both church painter in summer and pearl embroiderer in winter. His workshop painted over thirty churches around Lake Mälaren, nine still bearing his signature; at Lid he painted himself beside a plea to remember Albertus. The vaults at Härkeberga, dated to the 1480s and attributed to him on style, have never been limewashed. Donors usually funded such cycles, often as penance. Albertus last appears in June 1509 playing the organ at a funeral mass in Stockholm's Storkyrkan, whose Soul Choir he had painted in the 1490s."
- swe_svealand.7.a: "The parish's purse will do."
- swe_svealand.7.a.entry: "The vaults at Härkeberga were painted at the parish's cost."
- swe_svealand.7.b: "Pay for the cinnabar."
- swe_svealand.7.b.entry: "The Crown paid for the colours at Härkeberga."
 
  karlstad: "Karlstad"
 

@@ -19,7 +19,7 @@
  swe_scania.1.a_tt: "Every [location|e] in [ShowAreaName('skaneland_area')] where [ShowCultureName('danish')] culture dominates gains [ShowModifier('swe_forsvenskning')] for 20 years."
  swe_scania.1.b: "Let Skåneland keep its ways."
  swe_scania.1.b.entry: "Skåneland kept its ways."
- swe_scania.1.b_tt: "Every [location|e] in [ShowAreaName('skaneland_area')] where [ShowCultureName('danish')] culture dominates gains [ShowModifier('swe_scanian_law')] for 50 years."
+ swe_scania.1.b_tt: "Every [location|e] in [ShowAreaName('skaneland_area')] where [ShowCultureName('danish')] culture dominates gains [ShowModifier('swe_scanian_law')] for 25 years."
 
  swe_scania.6.title: "The Malmö Plot"
  swe_scania.6.entry: "$swe_scania.6.title$"

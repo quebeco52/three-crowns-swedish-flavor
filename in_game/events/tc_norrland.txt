@@ -95,7 +95,7 @@ swe_norrland.1 = {
 }
 
 # Gustav Vasa gives the fishermen of Gefle the Norrland coast, 1557, for every tenth barrel of salted herring. The
-# monopoly lasted until 1766; the modifiers run 50 years. Gefle, Hudiksvall and Härnösand are vanilla's fish
+# monopoly lasted until 1766; the modifier runs 25 years. Gefle, Hudiksvall and Härnösand are vanilla's fish
 # locations on this coast.
 swe_norrland.2 = {
 	type = country_event
@@ -132,18 +132,18 @@ swe_norrland.2 = {
 		}
 
 		location:gefle = {
-			add_location_modifier = { modifier = swe_gavle_fishermen years = 50 }
+			add_location_modifier = { modifier = swe_gavle_fishermen years = 25 }
 		}
 		location:hudiksvall = {
 			if = {
 				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_gavle_fishing_grounds years = 50 }
+				change_prosperity = prosperity_weak_penalty
 			}
 		}
 		location:harnosand = {
 			if = {
 				limit = { owner ?= root }
-				add_location_modifier = { modifier = swe_gavle_fishing_grounds years = 50 }
+				change_prosperity = prosperity_weak_penalty
 			}
 		}
 		if = {
@@ -290,7 +290,7 @@ swe_norrland.3 = {
 				limit = { is_full_expanded_rgo = no }
 				change_max_raw_material_workers = 2
 			}
-			add_location_modifier = { modifier = swe_ragunda_crown_land years = 50 }
+			add_location_modifier = { modifier = swe_ragunda_crown_land years = 25 }
 		}
 		custom_tooltip = {
 			text = swe_norrland.3.b_tt
@@ -383,10 +383,10 @@ swe_norrland.6 = {
 			change_raw_material = goods:fiber_crops
 			if = {
 				limit = { swe_is_urban_trigger = yes }
-				add_location_modifier = { modifier = swe_flor_manufactory years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_flor_manufactory years = 25 }
 			}
 			else = {
-				add_location_modifier = { modifier = swe_flor_manufactory_rural years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_flor_manufactory_rural years = 25 }
 			}
 		}
 		if = {
@@ -446,7 +446,7 @@ swe_norrland.8 = {
 		location:selanger = {
 			rename_location = sundsvall
 			change_development = development_mild_bonus
-			add_location_modifier = { modifier = swe_sundsvall_charter years = 30 }
+			add_location_modifier = { modifier = swe_sundsvall_charter years = 25 }
 		}
 		# The neighbouring parishes lose their trade. Medelpad has no province of its own; its two locations,
 		# selanger and havero, sit in halsingland_province.
@@ -478,7 +478,7 @@ swe_norrland.8 = {
 
 		location:selanger = {
 			change_prosperity = prosperity_mild_bonus
-			add_location_modifier = { modifier = swe_medelpad_parish_trade years = 30 }
+			add_location_modifier = { modifier = swe_medelpad_parish_trade years = 25 }
 		}
 		custom_tooltip = {
 			text = swe_norrland.8.b_tt

@@ -50,7 +50,7 @@ swe_finland.1 = {
 			text = swe_finland.1.a_tt
 			every_owned_location = {
 				limit = { area = area:finland_area }
-				add_location_modifier = { modifier = swe_finland_at_mora years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_finland_at_mora years = 25 }
 			}
 		}
 		hidden_effect = {

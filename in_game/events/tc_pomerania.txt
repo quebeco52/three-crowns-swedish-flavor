@@ -55,7 +55,7 @@ swe_pomerania.1 = {
 					area = area:pomerania_area
 					NOT = { has_location_modifier = swe_pomeranian_emancipation }
 				}
-				add_location_modifier = { modifier = swe_pomeranian_emancipation years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_pomeranian_emancipation years = 25 }
 				if = {
 					limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
 					add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 20 }
@@ -80,7 +80,7 @@ swe_pomerania.1 = {
 					area = area:pomerania_area
 					NOT = { has_location_modifier = swe_pomeranian_estates }
 				}
-				add_location_modifier = { modifier = swe_pomeranian_estates years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_pomeranian_estates years = 25 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
@@ -132,10 +132,10 @@ swe_pomerania.2 = {
 
 		change_gold_effect = { scale = -2 }
 		location:stralsund = {
-			add_location_modifier = { modifier = swe_stralsund_liberties years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_stralsund_liberties years = 25 }
 		}
 		location:wolgast = {
-			add_location_modifier = { modifier = swe_greifswald_patronage years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_greifswald_patronage years = 25 }
 		}
 		if = {
 			limit = { location:stralsund = { swe_is_urban_trigger = yes } }

@@ -91,7 +91,7 @@ swe_scania.1 = {
 					area = area:skaneland_area
 					dominant_culture ?= culture:danish
 				}
-				add_location_modifier = { modifier = swe_scanian_law years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_scanian_law years = 25 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }

@@ -173,6 +173,10 @@ swe_church.1 = {
 		}
 
 		unlock_estate_privilege_effect = { type = swe_uppsala_mote }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:clergy_enforced_unity }
+			revoke_estate_privilege = estate_privilege:clergy_enforced_unity
+		}
 		grant_estate_privilege = estate_privilege:swe_uppsala_mote
 		if = {
 			limit = { has_country_modifier = swe_red_book_liturgy }

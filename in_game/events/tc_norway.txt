@@ -71,11 +71,11 @@ swe_norway.2 = {
 			change_gold_effect = { scale = 2 }
 		}
 		add_prestige = prestige_weak_bonus
+		add_political_influence = political_influence_weak_bonus
 		custom_tooltip = {
 			text = swe_norway.2.a_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:finnmark_province }
-				add_location_modifier = { modifier = swe_finnmark_bailiffs years = 20 }
 				# The people who pay the tax: fishermen and farmers, and the Sámi where they are still tribesmen
 				every_pop = {
 					limit = {
@@ -218,117 +218,6 @@ swe_norway.3 = {
 				}
 				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
 			}
-		}
-	}
-}
-
-# Bohuslän, ceded at Roskilde (1658). Left out of swe_norway_trigger like Jämtland, so it gets its own integration
-# event on direct ownership. Sweden confirmed Norwegian law (Norske Lov) and the provincial lagting at first before
-# extending Swedish law and church order in 1681-83 and ending the old Bohus river toll (Lönnroth; SBL; NE).
-swe_norway.4 = {
-	type = country_event
-	title = swe_norway.4.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { owns = location:utlandet }
-				desc = swe_norway.4.desc_gota
-			}
-			triggered_desc = {
-				desc = swe_norway.4.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_norway.4.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_pulse_norway_4
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:konghalla
-		province_definition:bohus_province = {
-			any_location_in_province_definition = {
-				owner ?= root
-				dominant_culture ?= culture:norwegian
-			}
-		}
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
-
-	# Extend Swedish law and turn the Bohus coast into a Crown western gateway (1681-83)
-	option = {
-		name = swe_norway.4.a
-		historical_option = yes
-		ai_chance = {
-			base = 70
-		}
-
-		custom_tooltip = {
-			text = swe_norway.4.a_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:bohus_province }
-				if = {
-					limit = {
-						dominant_culture ?= culture:norwegian
-						NOT = { has_location_modifier = swe_forsvenskning }
-					}
-					add_location_modifier = { modifier = swe_forsvenskning years = 20 }
-				}
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
-				}
-			}
-		}
-		location:konghalla = {
-			add_location_modifier = { modifier = swe_bohus_crown_port years = 20 }
-		}
-		if = {
-			limit = { owns = location:utlandet }
-			location:utlandet = {
-				change_development = development_mild_bonus
-				change_prosperity = prosperity_weak_bonus
-			}
-		}
-	}
-
-	# Keep Norwegian law and the Bohuslän lagting, as promised in 1658
-	option = {
-		name = swe_norway.4.b
-		ai_chance = {
-			base = 30
-		}
-
-		custom_tooltip = {
-			text = swe_norway.4.b_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:bohus_province }
-				add_location_modifier = { modifier = swe_bohus_lagting years = modifier_duration_years_very_long }
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
-				}
-			}
-		}
-		location:konghalla = {
-			change_development = development_weak_bonus
-			change_prosperity = prosperity_mild_bonus
 		}
 	}
 }
@@ -585,7 +474,7 @@ swe_norway.6 = {
 			text = swe_norway.6.a_tt
 			every_owned_location = {
 				limit = { swe_lappmarks_trigger = yes }
-				add_location_modifier = { modifier = swe_lapp_codicil years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_lapp_codicil years = 25 }
 			}
 			if = {
 				limit = {

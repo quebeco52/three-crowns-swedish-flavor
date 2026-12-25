@@ -71,7 +71,7 @@ swe_prussia.1 = {
 							NOT = { has_location_modifier = swe_riga_licent }
 							NOT = { has_location_modifier = swe_riga_licent_rural }
 						}
-						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+						add_location_modifier = { modifier = swe_riga_licent years = 25 }
 					}
 					every_pop = {
 						limit = { pop_type = pop_type:burghers }
@@ -84,7 +84,7 @@ swe_prussia.1 = {
 							NOT = { has_location_modifier = swe_riga_licent }
 							NOT = { has_location_modifier = swe_riga_licent_rural }
 						}
-						add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+						add_location_modifier = { modifier = swe_riga_licent_rural years = 25 }
 					}
 					every_pop = {
 						limit = { pop_type = pop_type:laborers }
@@ -122,7 +122,7 @@ swe_prussia.1 = {
 							NOT = { has_location_modifier = swe_baltic_town_privileges }
 							NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
 						}
-						add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+						add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
 					}
 					every_pop = {
 						limit = { pop_type = pop_type:burghers }
@@ -135,7 +135,7 @@ swe_prussia.1 = {
 							NOT = { has_location_modifier = swe_baltic_town_privileges }
 							NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
 						}
-						add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+						add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
 					}
 					every_pop = {
 						limit = { pop_type = pop_type:laborers }

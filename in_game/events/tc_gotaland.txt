@@ -77,81 +77,6 @@ swe_gotaland.1 = {
 	}
 }
 
-# Sunnerbo protests against its new judge, 1507 (Cederholm). Ljungby stands in for Sunnerbo. Knut Arvidsson stayed
-# judge, so keeping him is the historical option.
-swe_gotaland.2 = {
-	type = country_event
-	title = swe_gotaland.2.title
-	desc = swe_gotaland.2.desc
-	outcome = neutral
-	historical_info = swe_gotaland.2.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1490.1.1
-		to = 1560.1.1
-		monthly_chance = 0 # Fired by tc_pulse_gotaland_2
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:ljungby
-		OR = {
-			at_war = yes
-			months_since_war <= 36
-		}
-	}
-
-	illustration_tags = {
-		10 = angry
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
-	}
-
-	option = {
-		name = swe_gotaland.2.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		location:ljungby = {
-			add_location_modifier = { modifier = swe_sunnerbo_judge years = 10 }
-		}
-		custom_tooltip = {
-			text = swe_gotaland.2.a_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:tioharad_province }
-				every_pop = {
-					limit = { pop_type = pop_type:nobles }
-					add_pop_satisfaction = pop_satisfaction_mild_bonus
-				}
-			}
-			swe_pop_satisfaction_in = { location = location:ljungby type = peasants value = pop_satisfaction_weak_penalty }
-		}
-	}
-
-	option = {
-		name = swe_gotaland.2.b
-		ai_chance = {
-			base = 25
-		}
-
-		location:ljungby = {
-			add_location_modifier = { modifier = swe_sunnerbo_local_judge years = 15 }
-		}
-		custom_tooltip = {
-			text = swe_gotaland.2.b_tt
-			swe_pop_satisfaction_in = { location = location:ljungby type = peasants value = pop_satisfaction_mild_bonus }
-		}
-	}
-}
-
 # The ban on exporting oxen, which helped set off the Dacke rising of 1542-43. The ban was meant to feed the miners and
 # smiths of Bergslagen, so enforcing it also helps the mines there.
 swe_gotaland.3 = {
@@ -298,13 +223,13 @@ swe_gotaland.4 = {
 		location:skene = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_knallar } }
-				add_location_modifier = { modifier = swe_knallar years = 70 }
+				add_location_modifier = { modifier = swe_knallar years = 25 }
 			}
 		}
 		location:bogesund = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_knallar } }
-				add_location_modifier = { modifier = swe_knallar years = 70 }
+				add_location_modifier = { modifier = swe_knallar years = 25 }
 			}
 		}
 		set_variable = swe_knallar_tolerated
@@ -376,7 +301,7 @@ swe_gotaland.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1537.1.1
+		from = 1635.1.1
 		to = 1837.1.1
 		monthly_chance = 0 # Fired by tc_pulse_gotaland_6
 	}
@@ -446,173 +371,6 @@ swe_gotaland.6 = {
 		custom_tooltip = {
 			text = swe_gotaland.6.b_visby_tt
 			swe_pop_satisfaction_in = { location = location:visby type = burghers value = pop_satisfaction_weak_penalty }
-		}
-	}
-}
-
-# Jonas Alströmer's manufactories at Alingsås, privileged in 1724 and refused renewal in 1765-66 (SBL). If Alingsås is
-# a town or city it gets swe_alingsas_manufaktur and English burghers; if rural, it gets swe_alingsas_manufaktur_rural
-# and English labourers. Vanilla's flavor_swe.34 is the national version. His workers came from abroad, London among
-# other places (vastsverige.com), hence the migration.
-swe_gotaland.7 = {
-	type = country_event
-	title = swe_gotaland.7.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
-					dynamic_historical_event_fired = swe_gotaland.20
-					has_variable = swe_boras_founded
-				}
-				desc = swe_gotaland.7.desc_kommerskollegium_boras
-			}
-			triggered_desc = {
-				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
-				desc = swe_gotaland.7.desc_kommerskollegium
-			}
-			triggered_desc = {
-				trigger = {
-					has_reform = government_reform:swe_age_of_freedom
-					dynamic_historical_event_fired = swe_gotaland.20
-					has_variable = swe_boras_founded
-				}
-				desc = swe_gotaland.7.desc_liberty_boras
-			}
-			triggered_desc = {
-				trigger = { has_reform = government_reform:swe_age_of_freedom }
-				desc = swe_gotaland.7.desc_liberty
-			}
-			triggered_desc = {
-				trigger = {
-					dynamic_historical_event_fired = swe_gotaland.20
-					has_variable = swe_boras_founded
-				}
-				desc = swe_gotaland.7.desc_boras
-			}
-			triggered_desc = {
-				desc = swe_gotaland.7.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_gotaland.7.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1722.1.1
-		to = 1765.1.1
-		monthly_chance = 0 # Fired by tc_pulse_gotaland_7
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:allingsas
-	}
-
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_cloth.dds"
-
-	option = {
-		name = swe_gotaland.7.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		if = {
-			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
-			change_gold_effect = { scale = -1.5 }
-		}
-		else = {
-			change_gold_effect = { scale = -2 }
-		}
-		if = {
-			limit = {
-				location:allingsas = { swe_is_urban_trigger = yes }
-			}
-			location:allingsas = {
-				add_location_modifier = { modifier = swe_alingsas_manufaktur years = 40 }
-			}
-			if = {
-				limit = {
-					location:london = {
-						has_owner = yes
-						dominant_culture ?= culture:english
-					}
-				}
-				add_migration = {
-					# The source's owner, since owner = this creates nothing from a location we don't own
-					owner = location:london.owner
-					from = location:london.province_definition
-					to_location = location:allingsas
-					culture = culture:english
-					type = pop_type:burghers
-					amount = 0.02 # Per month
-					months = 24
-				}
-			}
-		}
-		else = {
-			location:allingsas = {
-				add_location_modifier = { modifier = swe_alingsas_manufaktur_rural years = 40 }
-			}
-			if = {
-				limit = {
-					location:london = {
-						has_owner = yes
-						dominant_culture ?= culture:english
-					}
-				}
-				add_migration = {
-					owner = location:london.owner
-					from = location:london.province_definition
-					to_location = location:allingsas
-					culture = culture:english
-					type = pop_type:laborers
-					amount = 0.02 # Per month
-					months = 24
-				}
-			}
-		}
-		custom_tooltip = {
-			text = swe_gotaland.7.a_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:vastergotland_province }
-				if = {
-					limit = { swe_is_urban_trigger = yes }
-					every_pop = {
-						limit = { pop_type = pop_type:burghers }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
-				}
-			}
-		}
-	}
-
-	option = {
-		name = swe_gotaland.7.b
-		ai_chance = {
-			base = 25
-		}
-
-		location:allingsas = {
-			change_prosperity = prosperity_weak_bonus
-		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-		custom_tooltip = {
-			text = swe_gotaland.7.b_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:vastergotland_province }
-				if = {
-					limit = { swe_is_urban_trigger = yes }
-					every_pop = {
-						limit = { pop_type = pop_type:burghers }
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
-					}
-				}
-			}
 		}
 	}
 }
@@ -849,10 +607,6 @@ swe_gotaland.9 = {
 			add_navy_tradition = navy_tradition_weak_bonus
 		}
 		location:kalmar = {
-			if = {
-				limit = { has_location_modifier = swe_kalmar_bastions }
-				remove_location_modifier = swe_kalmar_bastions
-			}
 			add_location_modifier = { modifier = swe_kvarnholmen months = -1 }
 		}
 		custom_tooltip = {
@@ -966,7 +720,7 @@ swe_gotaland.11 = {
 			change_prosperity = prosperity_mild_penalty
 		}
 		location:utlandet = {
-			add_location_modifier = { modifier = swe_nya_lodose years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_nya_lodose years = 25 }
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
@@ -984,9 +738,9 @@ swe_gotaland.11 = {
 		}
 
 		location:lodose = {
-			add_location_modifier = { modifier = swe_bohus_toll years = 20 }
 			change_prosperity = prosperity_weak_bonus
 		}
+		add_prestige = prestige_weak_penalty
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }
@@ -1117,7 +871,7 @@ swe_gotaland.13 = {
 
 		location:vaxjo = {
 			swe_grant_market = yes
-			add_location_modifier = { modifier = swe_vaxjo_bishops_town years = 50 }
+			add_location_modifier = { modifier = swe_vaxjo_bishops_town years = 25 }
 		}
 		swe_move_town_pops = { from = location:albo to = location:vaxjo amount = 0.01 months = 24 }
 		swe_move_town_pops = { from = location:konga to = location:vaxjo amount = 0.01 months = 24 }
@@ -1139,7 +893,7 @@ swe_gotaland.13 = {
 
 		location:vaxjo = {
 			swe_grant_market = yes
-			add_location_modifier = { modifier = swe_vaxjo_bailiff years = 50 }
+			add_location_modifier = { modifier = swe_vaxjo_bailiff years = 25 }
 		}
 		swe_move_town_pops = { from = location:albo to = location:vaxjo amount = 0.01 months = 24 }
 		swe_move_town_pops = { from = location:konga to = location:vaxjo amount = 0.01 months = 24 }
@@ -1249,98 +1003,6 @@ swe_gotaland.16 = {
 			change_prosperity = prosperity_weak_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-	}
-}
-
-# Johan III's Italian builders. The Pahr family, of North Italian origin, was summoned from Mecklenburg in 1572-73.
-# Dominicus Pahr led the work at Borgholm and Kalmar from 1575 to 1580, designed the interiors of the green and golden
-# halls and put forward plans to fortify Kalmar town (SBL; NDB, the only source for the plans). Any monarch from 1570.
-# The hall is a palace, as vanilla's vladislav_hall; the walls are random_event.74's local_fortress.
-swe_gotaland.17 = {
-	type = country_event
-	title = swe_gotaland.17.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					location:bregne.owner ?= { swe_is_swedish_realm_trigger = yes }
-					location:ronneby.owner ?= { swe_is_swedish_realm_trigger = yes }
-				}
-				desc = swe_gotaland.17.desc_skaneland
-			}
-			triggered_desc = {
-				desc = swe_gotaland.17.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_gotaland.17.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1570.1.1
-		to = 1600.1.1
-		monthly_chance = 0 # Fired by tc_pulse_gotaland_17
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		government_type = government_type:monarchy
-		owns = location:kalmar
-		# Fort defence needs a fort; Kalmar has a castle from 1337
-		location:kalmar = { has_fort = yes }
-	}
-
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_gotaland.17.a
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		change_gold_effect = { scale = -6 }
-		location:kalmar = {
-			create_art = {
-				quality = 75
-				type = work_of_art_type:palace
-				key = swe_gyllene_salen
-			}
-		}
-		add_prestige = prestige_weak_bonus
-	}
-
-	option = {
-		name = swe_gotaland.17.b
-		ai_chance = {
-			base = 30
-		}
-
-		change_gold_effect = { scale = -3 }
-		location:kalmar = {
-			add_location_modifier = { modifier = swe_kalmar_bastions years = 50 }
-		}
-	}
-
-	option = {
-		name = swe_gotaland.17.c
-		ai_chance = {
-			base = 10
-		}
-
-		add_prestige = prestige_weak_penalty
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -1494,7 +1156,7 @@ swe_gotaland.19 = {
 # Borås, 1620-22. The district complained to Gustav II Adolf of how the neighbouring towns treated its peddlers, and he
 # told them to stop trading or found a town, chartered in 1621-22 (sv.wiki Borås, citing Millqvist 1991). skene stands
 # in for Borås, as it does for the peddlers' district in swe_gotaland.4, which this follows but doesn't need. Option b
-# repeats swe_gotaland.4.b, with a market for Skara. swe_boras_founded picks swe_gotaland.7's text.
+# repeats swe_gotaland.4.b, with a market for Skara.
 swe_gotaland.20 = {
 	type = country_event
 	title = swe_gotaland.20.title
@@ -1638,7 +1300,6 @@ swe_gotaland.20 = {
 				}
 			}
 		}
-		set_variable = swe_boras_founded
 	}
 
 	option = {
@@ -1786,7 +1447,7 @@ swe_gotaland.21 = {
 			text = swe_gotaland.21.b_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:gotland_province }
-				add_location_modifier = { modifier = swe_gotland_crown_law years = 20 }
+				add_location_modifier = { modifier = swe_forsvenskning years = 20 }
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
 					add_pop_satisfaction = pop_satisfaction_weak_penalty

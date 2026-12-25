@@ -99,8 +99,8 @@ swe_council.1 = {
 	}
 }
 
-# Karl Knutsson's räfst, November 1453 to March 1454 (SBL). The modifier goes on the judges' eight stops. The clergy
-# penalty rests on the protest of the archbishop and three bishops in January 1454.
+# Karl Knutsson's räfst, November 1453 to March 1454 (SBL). The clergy penalty rests on the protest of the archbishop
+# and three bishops in January 1454.
 swe_council.2 = {
 	type = country_event
 	title = swe_council.2.title
@@ -157,23 +157,13 @@ swe_council.2 = {
 			base = 75
 		}
 
-		custom_tooltip = {
-			text = swe_council.2.a_tt
-			every_owned_location = {
-				limit = {
-					OR = {
-						this = location:vaxjo
-						this = location:jonkoping
-						this = location:skara
-						this = location:orebro
-						this = location:vasteras
-						this = location:uppsala
-						this = location:strangnas
-						this = location:linkoping
-					}
-				}
-				add_location_modifier = { modifier = swe_rafst years = 20 }
-			}
+		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_bonus
+		}
+		else = {
+			add_prestige = prestige_mild_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }

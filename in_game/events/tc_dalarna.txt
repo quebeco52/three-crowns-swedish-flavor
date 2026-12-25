@@ -55,7 +55,7 @@ swe_dalarna.1 = {
 			text = swe_dalarna.1.a_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:dalarna_province }
-				add_location_modifier = { modifier = swe_klockskatt years = 10 }
+				change_prosperity = prosperity_weak_penalty
 				# The anger stays in Dalarna
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -132,7 +132,7 @@ swe_dalarna.2 = {
 		}
 
 		location:falun = {
-			add_location_modifier = { modifier = swe_kopparberg_charter years = 50 }
+			add_location_modifier = { modifier = swe_kopparberg_charter years = 25 }
 		}
 	}
 

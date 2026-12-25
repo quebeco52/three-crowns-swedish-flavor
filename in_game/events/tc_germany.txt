@@ -69,7 +69,7 @@ swe_germany.1 = {
 		change_gold_effect = { scale = 2 }
 		add_prestige = prestige_weak_bonus
 		location:bremen = {
-			add_location_modifier = { modifier = swe_bremen_homage years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_bremen_homage years = 25 }
 		}
 		custom_tooltip = {
 			text = swe_germany.1.a_tt
@@ -90,7 +90,7 @@ swe_germany.1 = {
 		location:bremen = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
-				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
 			}
 			change_prosperity = prosperity_weak_bonus
 		}
@@ -258,7 +258,7 @@ swe_germany.3 = {
 		# Renamed first and the modifier added after, in the same scope
 		location:gestenthorpe = {
 			rename_location = carlsburg
-			add_location_modifier = { modifier = swe_carlsburg years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_carlsburg years = 25 }
 		}
 	}
 

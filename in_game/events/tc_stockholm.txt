@@ -48,7 +48,7 @@ swe_stockholm.1 = {
 		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
-			has_building = building_type:swe_tre_kronor
+			has_building_with_at_least_one_level = swe_tre_kronor
 		}
 		# A union king lies in state in the senior partner's capital
 		NOT = {
@@ -367,70 +367,6 @@ swe_stockholm.2 = {
 
 # swe_stockholm.3 moved to swe_serafimerorden_decision (tc_decisions.txt).
 
-# Saint George and the dragon in Storkyrkan, consecrated on New Year's Eve 1489 (SBL, Bernt Notke). The statue names no
-# artist, since Notke's authorship is only attributed; create_art works without one. Cost from vanilla's statue events.
-swe_stockholm.4 = {
-	type = country_event
-	title = swe_stockholm.4.title
-	desc = swe_stockholm.4.desc
-	outcome = positive
-	historical_info = swe_stockholm.4.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1487.1.1
-		to = 1520.1.1
-		monthly_chance = 0 # Fired by tc_pulse_stockholm_4
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		religion = religion:catholic
-		owns = location:stockholm
-	}
-
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_stockholm.4.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		change_gold_effect = { scale = -3 }
-		location:stockholm = {
-			create_art = {
-				quality = 80
-				type = work_of_art_type:statue
-				key = swe_st_goran
-			}
-		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
-		add_prestige = prestige_weak_bonus
-	}
-
-	option = {
-		name = swe_stockholm.4.b
-		ai_chance = {
-			base = 25
-		}
-
-		add_political_influence = political_influence_weak_bonus
-		add_prestige = prestige_weak_penalty
-	}
-}
-
 # Sun dogs over Stockholm, 20 April 1535. Olaus Petri read them as omens of rebellion and overthrow and hung a panel of
 # them in Storkyrkan (SBL, Olaus Petri), though Gillgren (2009) doubts the link to Olaus. The panel there now is a copy
 # from 1636 or a little before (sv.wiki Vädersolstavlan). The painter is unknown, so the painting names no artist.
@@ -587,7 +523,7 @@ swe_stockholm.7 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1535.1.1
+		from = 1545.1.1
 		to = 1600.1.1
 		monthly_chance = 0 # Fired by tc_pulse_stockholm_7
 	}

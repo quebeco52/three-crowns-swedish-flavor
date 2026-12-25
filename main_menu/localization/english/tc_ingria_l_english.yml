@@ -18,10 +18,6 @@
  swe_ingria.1.b.entry: "The Orthodox kept their faith."
  swe_ingria.1.orthodox_tt: "We own at least 3 [locations|e] in [ShowProvinceDefinitionName('korela_province')], [ShowProvinceDefinitionName('lopskaya_province')] or [ShowProvinceDefinitionName('vodskaya_province')] where [ShowReligionName('orthodox')] is the dominant [religion|e]."
 
- STATIC_MODIFIER_NAME_swe_noteborg_lock: "The Lock of Lake Ladoga"
- STATIC_MODIFIER_DESC_swe_noteborg_lock: "Garrisoned walls on the island at Nöteborg bar the outlet of Lake Ladoga against hostile forces and hold the Neva for the Crown."
- STATIC_MODIFIER_NAME_swe_noteborg_crossing: "The Nöteborg Crossing"
- STATIC_MODIFIER_DESC_swe_noteborg_crossing: "Crown bailiffs and river patrols guard the outlet of Lake Ladoga, making any march across the Neva costly."
  STATIC_MODIFIER_NAME_swe_nyen_wharves: "The Neva Wharves"
  STATIC_MODIFIER_DESC_swe_nyen_wharves: "Chartered quays at the mouth of the Neva draw timber, tar and hemp down from Lake Ladoga to the Gulf of Finland under royal customs."
  STATIC_MODIFIER_NAME_swe_ingrian_fiefs: "Ingrian Frontier Fiefs"
@@ -42,7 +38,7 @@
  swe_ingria.2.a.entry: "We strengthened the Neva river lock and chartered wharves at the mouth of the Neva."
  swe_ingria.2.b: "Parcel the Neva hinterland out as noble fiefs."
  swe_ingria.2.b.entry: "We parcelled the Neva hinterland out as noble frontier fiefs."
- swe_ingria.2.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('lopskaya_province')] gains [ShowModifier('swe_ingrian_fiefs')] for 50 years."
+ swe_ingria.2.b_tt: "Every [location|e] we own in [ShowProvinceDefinitionName('lopskaya_province')] gains [ShowModifier('swe_ingrian_fiefs')] for 30 years."
  swe_ingria.2.c: "Hold the river under royal bailiffs and spare the treasury."
  swe_ingria.2.c.entry: "We kept the Neva under royal bailiffs without chartering wharves at the river mouth."
 

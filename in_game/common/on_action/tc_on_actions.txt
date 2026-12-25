@@ -103,9 +103,11 @@ tc_on_new_ruler = {
 		}
 	}
 
-	events = {
-		delay = { days = { 60 120 } }
-		swe_eriksgata.1
+	effect = {
+		trigger_event_silently = {
+			id = swe_eriksgata.1
+			days = { 60 120 }
+		}
 	}
 }
 
@@ -131,17 +133,19 @@ tc_on_new_ruler_finland = {
 		}
 	}
 
-	events = {
-		delay = { days = { 10 25 } }
-		swe_finland.1
+	effect = {
+		trigger_event_silently = {
+			id = swe_finland.1
+			days = { 10 25 }
+		}
 	}
 }
 
 # Town-founding events: fires the matching Swedish charter event when Sweden upgrades one of its historical
-# town sites from rural_settlement to town/city. Six charters (Karlstad, Vasa, Sundsvall, Kristinestad,
-# Växjö, Torneå) have no DHE blocks and also have already-urban fallback pulses in tc_event_pulses.txt
-# (coordinated via global variables set in each event's immediate); Helsingfors, Östersund and Borås keep
-# dated pulses as rural fallbacks and keep their minimum date gates (keeping skene from locking out swe_gotaland.4).
+# town sites from rural_settlement to town/city. Five charters (Karlstad, Vasa, Sundsvall, Växjö, Torneå)
+# have no DHE blocks and also have already-urban fallback pulses in tc_event_pulses.txt (coordinated via
+# global variables set in each event's immediate); Helsingfors and Borås keep dated pulses as rural
+# fallbacks and keep their minimum date gates (keeping skene from locking out swe_gotaland.4).
 # root = location, scope:old_rank = location_rank, scope:actor = country.
 tc_on_location_founded_town = {
 	trigger = {
@@ -157,8 +161,6 @@ tc_on_location_founded_town = {
 			this = location:tingvalla
 			this = location:korsholm
 			this = location:selanger
-			this = location:froso
-			this = location:koppo
 			this = location:skene
 			this = location:vaxjo
 			this = location:tornea
@@ -202,30 +204,6 @@ tc_on_location_founded_town = {
 				if = {
 					limit = { NOT = { has_global_variable = swe_norrland_8_fired } }
 					trigger_event_silently = { id = swe_norrland.8 }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				this = location:froso
-				current_date >= 1700.1.1
-			}
-			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_jamtland.3 } }
-					trigger_event_silently = { id = swe_jamtland.3 }
-				}
-			}
-		}
-		else_if = {
-			limit = { this = location:koppo }
-			owner ?= {
-				if = {
-					limit = {
-						NOT = { has_global_variable = swe_finland_west_10_fired }
-						has_embraced_institution = institution:renaissance
-					}
-					trigger_event_silently = { id = swe_finland_west.10 }
 				}
 			}
 		}
@@ -295,9 +273,11 @@ tc_on_new_ruler_regalia = {
 		}
 	}
 
-	events = {
-		delay = { days = { 80 120 } }
-		swe_stockholm.6
+	effect = {
+		trigger_event_silently = {
+			id = swe_stockholm.6
+			days = { 80 120 }
+		}
 	}
 }
 
@@ -339,9 +319,11 @@ tc_on_ruler_death_funeral = {
 		}
 	}
 
-	events = {
-		delay = { days = { 30 60 } }
-		swe_stockholm.2
+	effect = {
+		trigger_event_silently = {
+			id = swe_stockholm.2
+			days = { 30 60 }
+		}
 	}
 }
 
@@ -358,11 +340,16 @@ tc_on_location_spoils = {
 		scope:target.owner ?= { is_at_war_with = root }
 	}
 
-	events = {
-		swe_spoils.1
-		delay = { days = { 5 10 } }
-		swe_spoils.2
-		swe_germany.2
+	effect = {
+		trigger_event_silently = { id = swe_spoils.1 }
+		trigger_event_silently = {
+			id = swe_spoils.2
+			days = { 5 10 }
+		}
+		trigger_event_silently = {
+			id = swe_germany.2
+			days = { 5 10 }
+		}
 	}
 }
 

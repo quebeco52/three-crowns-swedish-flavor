@@ -97,32 +97,6 @@ swe_prussian_port_trigger = {
 	}
 }
 
-# Courland, Semigallia and Selonia, the duchy Karl XII occupied in 1701 (swe_baltic.5)
-swe_courland_trigger = {
-	OR = {
-		province_definition = province_definition:courland_province
-		province_definition = province_definition:semigalia_province
-		province_definition = province_definition:selonia_province
-	}
-}
-
-# Windau and Libau, the duchy's harbours on the open sea, where Sweden took the licent from 1630. Libau has no
-# location of its own, so grobina stands in for it (swe_baltic.5)
-swe_courland_harbour_trigger = {
-	OR = {
-		this = location:ventspils
-		this = location:grobina
-	}
-}
-
-# Lithuania proper and Samogitia, whose lords made Karl X Gustav their Grand Duke at Kėdainiai in 1655 (swe_lithuania.1)
-swe_lithuania_trigger = {
-	OR = {
-		area = area:lithuania_area
-		area = area:samogitia_area
-	}
-}
-
 # A Baltic port that can't challenge our navy: unowned, held by our realm, or by a country with fewer ships than root,
 # the country checking. Vanilla's test in flavor_dan.68, with the realm in place of root alone (swe_baltic.7).
 swe_baltic_port_no_rival_trigger = {

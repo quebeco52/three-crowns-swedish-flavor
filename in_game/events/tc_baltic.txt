@@ -77,7 +77,7 @@ swe_baltic.1 = {
 					NOT = { this = location:tallinn }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
-				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_baltic_privileges years = 30 }
 			}
 		}
 		# Reval was a Hanseatic town under Lübeck law: its council, not the knighthood, kept the privileges
@@ -89,10 +89,10 @@ swe_baltic.1 = {
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
 				}
 				else = {
-					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
 				}
 			}
 		}
@@ -152,6 +152,60 @@ swe_baltic.1 = {
 			custom_tooltip = {
 				text = swe_baltic.1.b_reval_rural_tt
 				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_penalty }
+			}
+		}
+	}
+
+	# Under Reduktionen: reclaim the rural manors on Crown leases while confirming Reval's Lübeck charter
+	option = {
+		name = swe_baltic.1.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 50
+		}
+
+		change_gold_effect = { scale = -1 }
+		add_stability = stability_weak_bonus
+		custom_tooltip = {
+			text = swe_baltic.1.c_tt
+			every_owned_location = {
+				limit = {
+					swe_estonia_trigger = yes
+					NOT = { this = location:tallinn }
+				}
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:tallinn = {
+			if = {
+				limit = {
+					NOT = { has_location_modifier = swe_baltic_town_privileges }
+					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+				}
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { location:tallinn = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
 			}
 		}
 	}
@@ -229,7 +283,7 @@ swe_baltic.2 = {
 					NOT = { this = location:riga }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
-				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_baltic_privileges years = 30 }
 			}
 		}
 		location:riga = {
@@ -248,10 +302,10 @@ swe_baltic.2 = {
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
 				}
 				else = {
-					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
 				}
 			}
 		}
@@ -315,10 +369,10 @@ swe_baltic.2 = {
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_riga_licent years = 25 }
 				}
 				else = {
-					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_riga_licent_rural years = 25 }
 				}
 			}
 		}
@@ -334,6 +388,72 @@ swe_baltic.2 = {
 			custom_tooltip = {
 				text = swe_baltic.2.b_riga_rural_tt
 				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
+			}
+		}
+	}
+
+	# Under Reduktionen: enforce Swedish law on the Livonian barons while sparing Riga's Hanseatic charter
+	option = {
+		name = swe_baltic.2.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 50
+		}
+
+		custom_tooltip = {
+			text = swe_baltic.2.c_tt
+			every_owned_location = {
+				limit = {
+					swe_livonia_trigger = yes
+					NOT = { this = location:riga }
+					NOT = { has_location_modifier = swe_swedish_law }
+				}
+				add_location_modifier = { modifier = swe_swedish_law years = 20 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
+			}
+		}
+		location:riga = {
+			if = {
+				limit = { has_location_modifier = swe_riga_licent }
+				remove_location_modifier = swe_riga_licent
+			}
+			if = {
+				limit = { has_location_modifier = swe_riga_licent_rural }
+				remove_location_modifier = swe_riga_licent_rural
+			}
+			if = {
+				limit = {
+					NOT = { has_location_modifier = swe_baltic_town_privileges }
+					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+				}
+			}
+			change_prosperity = prosperity_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { location:riga = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
 			}
 		}
 	}
@@ -570,142 +690,6 @@ swe_baltic.4 = {
 	}
 }
 
-# Courland. Sweden took the licent at Windau and Libau under the Truce of Altmark, against dukes who kept their dues
-# low to draw trade, and Karl XII occupied the duchy in 1701, when its estates paid heavy contributions to his army
-# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. Requires a
-# Courland harbour for the toll options, and the description says whether we also hold Mitau.
-swe_baltic.5 = {
-	type = country_event
-	title = swe_baltic.5.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					owns = location:jelgava
-				}
-				desc = swe_baltic.5.desc
-			}
-			triggered_desc = {
-				desc = swe_baltic.5.desc_harbours_only
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_baltic.5.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_pulse_baltic_5
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		OR = {
-			owns = location:ventspils
-			owns = location:grobina
-		}
-	}
-
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
-
-	immediate = {
-		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
-
-	# Contributions, as under Karl XII
-	option = {
-		name = swe_baltic.5.a
-		historical_option = yes
-		ai_chance = {
-			base = 40
-		}
-
-		change_gold_effect = { scale = 4 }
-		custom_tooltip = {
-			text = swe_baltic.5.a_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_trigger = yes
-					NOT = { has_location_modifier = swe_war_contributions }
-				}
-				add_location_modifier = { modifier = swe_war_contributions years = 10 }
-			}
-		}
-	}
-
-	# The licent, as in the 1630s
-	option = {
-		name = swe_baltic.5.b
-		ai_chance = {
-			base = 35
-		}
-
-		change_gold_effect = { scale = 1 }
-		custom_tooltip = {
-			text = swe_baltic.5.b_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_harbour_trigger = yes
-				}
-				if = {
-					limit = { swe_is_urban_trigger = yes }
-					if = {
-						limit = {
-							NOT = { has_location_modifier = swe_riga_licent }
-							NOT = { has_location_modifier = swe_riga_licent_rural }
-						}
-						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
-					}
-					every_pop = {
-						limit = { pop_type = pop_type:burghers }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
-				}
-				else = {
-					if = {
-						limit = {
-							NOT = { has_location_modifier = swe_riga_licent }
-							NOT = { has_location_modifier = swe_riga_licent_rural }
-						}
-						add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
-					}
-					every_pop = {
-						limit = { pop_type = pop_type:laborers }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
-				}
-			}
-		}
-	}
-
-	# The dukes' low dues
-	option = {
-		name = swe_baltic.5.c
-		ai_chance = {
-			base = 25
-		}
-
-		custom_tooltip = {
-			text = swe_baltic.5.c_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_harbour_trigger = yes
-					NOT = { has_location_modifier = swe_courland_low_dues }
-				}
-				add_location_modifier = { modifier = swe_courland_low_dues years = modifier_duration_years_very_long }
-			}
-		}
-	}
-}
-
 # Silk from Isfahan. Karl XI sent Ludvig Fabritius to the Shah to draw the Persian silk trade through Russia to Narva,
 # and in 1687 the Crown contracted with the Armenian merchants of New Julfa: two years free of toll and a hostel and
 # warehouse at Narva (Bakhchinyan; en.wiki Ludvig Fabritius). From the age of absolutism, since New Julfa dates from
@@ -796,11 +780,11 @@ swe_baltic.6 = {
 						}
 					}
 				}
-				add_location_modifier = { modifier = swe_julfa_factory years = 40 }
+				add_location_modifier = { modifier = swe_julfa_factory years = 25 }
 				change_prosperity = prosperity_weak_bonus
 			}
 			else = {
-				add_location_modifier = { modifier = swe_julfa_factory years = 30 }
+				add_location_modifier = { modifier = swe_julfa_factory years = 20 }
 			}
 			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
 			if = {

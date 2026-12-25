@@ -220,16 +220,16 @@ swe_ingria.2 = {
 		location:oreshek = {
 			if = {
 				limit = { has_fort = yes }
-				add_location_modifier = { modifier = swe_noteborg_lock years = 20 }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
 			}
 			else = {
-				add_location_modifier = { modifier = swe_noteborg_crossing years = 20 }
+				add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
 			}
 		}
 		location:neva = {
 			change_development = development_mild_bonus
 			change_prosperity = prosperity_weak_bonus
-			add_location_modifier = { modifier = swe_nyen_wharves years = 30 }
+			add_location_modifier = { modifier = swe_nyen_wharves years = 20 }
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
@@ -250,7 +250,7 @@ swe_ingria.2 = {
 			text = swe_ingria.2.b_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:lopskaya_province }
-				add_location_modifier = { modifier = swe_ingrian_fiefs years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_ingrian_fiefs years = 30 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
@@ -270,10 +270,10 @@ swe_ingria.2 = {
 		location:oreshek = {
 			if = {
 				limit = { has_fort = yes }
-				add_location_modifier = { modifier = swe_noteborg_lock years = 10 }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 10 }
 			}
 			else = {
-				add_location_modifier = { modifier = swe_noteborg_crossing years = 10 }
+				add_location_modifier = { modifier = swe_olofsborg_line years = 10 }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
