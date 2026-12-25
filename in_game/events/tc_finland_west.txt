@@ -334,6 +334,8 @@ swe_finland_west.4 = {
 			base = 25
 		}
 
+		change_gold_effect = { scale = 2 }
+		add_army_tradition = army_tradition_weak_bonus
 		custom_tooltip = {
 			text = swe_finland_west.4.b_tt
 			every_owned_location = {

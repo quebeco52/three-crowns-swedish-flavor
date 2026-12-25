@@ -5,6 +5,8 @@
  STATIC_MODIFIER_DESC_swe_rademacher_forges: "A royal manufactory draws foreign smiths here to make knives, scissors, needles, locks and nails under a monopoly on fine work."
  STATIC_MODIFIER_NAME_swe_rademacher_forges_rural: "The Fine Smiths"
  STATIC_MODIFIER_DESC_swe_rademacher_forges_rural: "Foreign smiths work here under royal privilege, training local labourers in fine metalworking and helping build up the settlement."
+ STATIC_MODIFIER_NAME_swe_tingvalla_open_quays: "Tingvalla's Open Quays"
+ STATIC_MODIFIER_DESC_swe_tingvalla_open_quays: "Värmland's timber, pelts and iron move briskly across Tingvalla's wharves under looser burgher liberties and a lighter royal hand."
 
  swe_svealand.2.title: "High Water on Mälaren"
  swe_svealand.2.entry: "$swe_svealand.2.title$"

@@ -365,71 +365,7 @@ swe_stockholm.2 = {
 	}
 }
 
-# swe_stockholm.3 moved to swe_serafimerorden_decision (tc_decisions.txt).
-
-# Sun dogs over Stockholm, 20 April 1535. Olaus Petri read them as omens of rebellion and overthrow and hung a panel of
-# them in Storkyrkan (SBL, Olaus Petri), though Gillgren (2009) doubts the link to Olaus. The panel there now is a copy
-# from 1636 or a little before (sv.wiki Vädersolstavlan). The painter is unknown, so the painting names no artist.
-# Stability cost a step below vanilla's comet sighting (random_event.1), since only one town saw this sky.
-swe_stockholm.5 = {
-	type = country_event
-	title = swe_stockholm.5.title
-	desc = swe_stockholm.5.desc
-	outcome = neutral
-	historical_info = swe_stockholm.5.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1533.4.1
-		to = 1550.1.1
-		monthly_chance = 0 # Fired by tc_pulse_stockholm_5
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		religion.group = religion_group:christian
-		owns = location:stockholm
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_stockholm.5.a
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		location:stockholm = {
-			create_art = {
-				quality = 60
-				type = work_of_art_type:painting
-				key = swe_vadersolstavlan
-			}
-		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
-		add_stability = stability_weak_penalty
-	}
-
-	option = {
-		name = swe_stockholm.5.b
-		ai_chance = {
-			base = 40
-		}
-
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
-	}
-}
+# swe_stockholm.3 moved to swe_serafimerorden_decision (tc_decisions.txt); swe_stockholm.5 folded into swe_stockholm.7.
 
 # The regalia. Erik XIV was crowned at Uppsala in 1561 with a new crown, orb and key made in Stockholm (Kungliga
 # slotten); the crown was the first Swedish one closed with arches (Klackenberg 2023). Fired by tc_on_new_ruler_regalia

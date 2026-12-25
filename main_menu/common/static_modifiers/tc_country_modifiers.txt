@@ -119,3 +119,13 @@ swe_red_book_liturgy = {
 	tolerance_heretic = 0.25
 	clergy_estate_target_satisfaction = -0.05
 }
+
+# Added for 15 years by swe_council.9.b when the Crown keeps the old free-post and billeting duty (skjutsfärd and
+# gästning) on the peasantry instead of funding royal relay inns. Movement speed half of vanilla country.txt:3119.
+swe_royal_billeting = {
+	game_data = {
+		category = country
+	}
+	army_movement_speed = 0.05
+	levy_maintenance_modifier = -0.05
+}

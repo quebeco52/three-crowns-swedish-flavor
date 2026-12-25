@@ -365,7 +365,7 @@ swe_russia.2 = {
 # The Dvina mouth: fired by swe_dvina_mouth_decision. Archangel (1584) became Russia's gate to western Europe, and
 # Sweden wanted that trade through its own ports (en.wiki Treaty of Teusina; Nyström 1937). In 1701 seven ships under
 # Carl Henrik von Löwe sailed to destroy the port, but two ran aground under the new fort of Novodvinsk (de.wiki Angriff
-# auf Archangelsk). Option b's licent at Archangel is our inference from the Baltic licent, not history.
+# auf Archangelsk).
 swe_russia.3 = {
 	type = country_event
 	title = swe_russia.3.title
@@ -468,7 +468,7 @@ swe_russia.3 = {
 		name = swe_russia.3.a
 		historical_option = yes
 		ai_chance = {
-			base = 40
+			base = 60
 		}
 
 		location:arkhangelsk = {
@@ -529,43 +529,11 @@ swe_russia.3 = {
 		}
 	}
 
-	# The licent, as at Riga and in Prussia
-	option = {
-		name = swe_russia.3.b
-		ai_chance = {
-			base = 35
-		}
-
-		change_gold_effect = { scale = 2 }
-		location:arkhangelsk = {
-			if = {
-				limit = { swe_is_urban_trigger = yes }
-				add_location_modifier = { modifier = swe_riga_licent years = 25 }
-			}
-			else = {
-				add_location_modifier = { modifier = swe_riga_licent_rural years = 25 }
-			}
-		}
-		if = {
-			limit = { location:arkhangelsk = { swe_is_urban_trigger = yes } }
-			custom_tooltip = {
-				text = swe_russia.3.b_urban_tt
-				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
-			}
-		}
-		else = {
-			custom_tooltip = {
-				text = swe_russia.3.b_rural_tt
-				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
-			}
-		}
-	}
-
 	# Leave the convoys alone
 	option = {
 		name = swe_russia.3.c
 		ai_chance = {
-			base = 25
+			base = 40
 		}
 
 		location:arkhangelsk = {

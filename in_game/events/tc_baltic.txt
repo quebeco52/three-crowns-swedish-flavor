@@ -224,6 +224,10 @@ swe_baltic.2 = {
 				desc = swe_baltic.2.desc_reduktion
 			}
 			triggered_desc = {
+				trigger = { owns = location:tartu }
+				desc = swe_baltic.2.desc_tartu
+			}
+			triggered_desc = {
 				desc = swe_baltic.2.desc
 			}
 		}
@@ -275,6 +279,10 @@ swe_baltic.2 = {
 			base = 75
 		}
 
+		if = {
+			limit = { owns = location:tartu }
+			change_gold_effect = { scale = -3 }
+		}
 		custom_tooltip = {
 			text = swe_baltic.2.a_tt
 			every_owned_location = {
@@ -307,6 +315,21 @@ swe_baltic.2 = {
 				else = {
 					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
 				}
+			}
+		}
+		if = {
+			limit = { owns = location:tartu }
+			location:tartu = {
+				add_location_modifier = { modifier = swe_dorpat_academy years = 25 }
+			}
+		}
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
@@ -376,6 +399,15 @@ swe_baltic.2 = {
 				}
 			}
 		}
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				add_opinion = { target = root modifier = swe_denies_hsa }
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		if = {
 			limit = { location:riga = { swe_is_urban_trigger = yes } }
@@ -440,6 +472,15 @@ swe_baltic.2 = {
 				}
 			}
 			change_prosperity = prosperity_weak_bonus
+		}
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
@@ -597,6 +638,16 @@ swe_baltic.4 = {
 		location:tallinn = {
 			if = {
 				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_penalty
+			}
+		}
+		# If Sweden also holds Ivangorod across the river, unite both banks under Narva's staple customs (1645-46)
+		if = {
+			limit = { owns = location:ivangorod }
+			custom_tooltip = swe_baltic.4.a_ivangorod_tt
+			location:narva = { change_development = development_weak_bonus }
+			location:ivangorod = {
+				change_integration_progress = integration_progress_mild_bonus
 				change_prosperity = prosperity_weak_penalty
 			}
 		}

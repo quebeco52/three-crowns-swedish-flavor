@@ -62,16 +62,17 @@ swe_lappmark.1 = {
 					any_pop = { NOT = { religion = root.religion } }
 				}
 				add_location_modifier = { modifier = swe_uppsala_mission years = 20 }
-				# About 20 were baptised, so a small share at once, and the modifier does the rest
+				# About 20 were baptised, so a modest share at once, and the modifier does the rest
 				every_pop = {
 					limit = { NOT = { religion = root.religion } }
 					split_pop = {
-						fraction = 0.05
+						fraction = 0.10
 						religion = root.religion
 					}
 				}
 			}
 		}
+		add_prestige = prestige_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -81,7 +82,6 @@ swe_lappmark.1 = {
 			base = 25
 		}
 
-		add_stability = stability_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:abo = {
 			add_location_modifier = { modifier = swe_abo_diocese_north years = 25 }
@@ -490,6 +490,9 @@ swe_lappmark.6 = {
 		}
 
 		swe_open_silbojock = yes
+		location:silbojock = {
+			add_location_modifier = { modifier = swe_silbojock_forced_ore years = 15 }
+		}
 		custom_tooltip = {
 			text = swe_lappmark.6.a_tt
 			every_owned_location = {
@@ -567,6 +570,9 @@ swe_lappmark.6 = {
 
 		change_gold_effect = { scale = -4 }
 		swe_open_silbojock = yes
+		location:silbojock = {
+			add_location_modifier = { modifier = swe_silbojock_free_smelting years = 15 }
+		}
 	}
 
 	# The same refusal as flavor_swe.39.b, hidden once the mine is open

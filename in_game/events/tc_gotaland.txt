@@ -171,12 +171,26 @@ swe_gotaland.3 = {
 	}
 }
 
-# The knallar of Sjuhäradsbygden, peddling against the town monopoly from the mid-1500s, with special laws from the
-# 1680s. Skene and Bogesund stand in for the district.
+# The knallar of Sjuhäradsbygden and Borås (1620-22). Peddlers around skene and bogesund traded against the town
+# monopoly until Gustav II Adolf told them to stop by midsummer or found Borås (chartered 1621-22, sv.wiki Borås,
+# citing Millqvist 1991). Fired by tc_pulse_gotaland_4 (1590-1700) or tc_on_location_founded_town when skene becomes a
+# town. Option a grants swe_uppstad_rights when skene is urban and eligible, falling back to swe_boras_privileges.
 swe_gotaland.4 = {
 	type = country_event
 	title = swe_gotaland.4.title
-	desc = swe_gotaland.4.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:skene = { swe_is_urban_trigger = yes }
+				}
+				desc = swe_gotaland.4.desc_urban
+			}
+			triggered_desc = {
+				desc = swe_gotaland.4.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.4.historical_info
 
@@ -184,24 +198,22 @@ swe_gotaland.4 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1560.1.1
+		from = 1590.1.1
 		to = 1700.1.1
-		monthly_chance = 0 # Fired by tc_pulse_gotaland_4
+		monthly_chance = 0 # Fired by tc_pulse_gotaland_4 and tc_on_location_founded_town
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:skene
-		owns = location:bogesund
 		custom_tooltip = {
 			text = swe_gotaland.4.urban_tt
 			any_owned_location = {
 				province_definition = province_definition:vastergotland_province
 				swe_is_urban_trigger = yes
+				NOT = { this = location:skene }
 			}
 		}
-		# Not once swe_gotaland.20 has settled the question with Borås
-		NOT = { dynamic_historical_event_fired = swe_gotaland.20 }
 	}
 
 	illustration_tags = {
@@ -214,27 +226,81 @@ swe_gotaland.4 = {
 	}
 
 	option = {
-		name = swe_gotaland.4.a
+		name = {
+			text = swe_gotaland.4.a
+			trigger = {
+				location:skene = { NOT = { swe_is_urban_trigger = yes } }
+			}
+		}
+		name = {
+			text = swe_gotaland.4.a_urban
+			trigger = {
+				location:skene = { swe_is_urban_trigger = yes }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
-			base = 75
+			base = 65
+		}
+
+		change_gold_effect = { scale = -4 }
+		location:skene = {
+			rename_location = boras
+			if = {
+				limit = {
+					swe_is_urban_trigger = yes
+					is_port = no
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_uppstad_rights
+						has_town_rights = town_rights_type:market_charter
+						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
+					}
+				}
+				grant_town_rights = town_rights_type:swe_uppstad_rights
+			}
+			else = {
+				add_location_modifier = { modifier = swe_boras_privileges years = 25 }
+			}
+			swe_grant_market = yes
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_mild_bonus
+		}
+		custom_tooltip = {
+			text = swe_gotaland.4.a_tt
+			every_owned_location = {
+				limit = {
+					province_definition = province_definition:vastergotland_province
+					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
+				}
+				every_pop = {
+					limit = { pop_type = pop_type:burghers }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
+		}
+	}
+
+	option = {
+		name = swe_gotaland.4.b
+		ai_chance = {
+			base = 20
 		}
 
 		location:skene = {
-			if = {
-				limit = { NOT = { has_location_modifier = swe_knallar } }
-				add_location_modifier = { modifier = swe_knallar years = 25 }
-			}
+			add_location_modifier = { modifier = swe_knallar years = 25 }
 		}
 		location:bogesund = {
 			if = {
-				limit = { NOT = { has_location_modifier = swe_knallar } }
+				limit = { owner ?= root }
 				add_location_modifier = { modifier = swe_knallar years = 25 }
 			}
 		}
-		set_variable = swe_knallar_tolerated
 		custom_tooltip = {
-			text = swe_gotaland.4.a_tt
+			text = swe_gotaland.4.b_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:vastergotland_province }
 				every_pop = {
@@ -253,31 +319,40 @@ swe_gotaland.4 = {
 	}
 
 	option = {
-		name = swe_gotaland.4.b
+		name = swe_gotaland.4.c
 		ai_chance = {
-			base = 25
+			base = 15
 		}
 
 		location:skene = {
-			if = {
-				limit = { NOT = { has_location_modifier = swe_town_monopoly_enforced } }
-				add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
-			}
+			add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
 		}
 		location:bogesund = {
 			if = {
-				limit = { NOT = { has_location_modifier = swe_town_monopoly_enforced } }
+				limit = { owner ?= root }
 				add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
 			}
 		}
 		# The customs the peddlers' goods never paid
 		change_gold_effect = { scale = 2 }
+		ordered_owned_location = {
+			limit = {
+				province_definition = province_definition:vastergotland_province
+				swe_is_urban_trigger = yes
+				NOT = { this = location:skene }
+			}
+			order_by = population
+			max = 1
+			check_range_bounds = no
+			swe_grant_market = yes
+		}
 		custom_tooltip = {
-			text = swe_gotaland.4.b_tt
+			text = swe_gotaland.4.c_tt
 			every_owned_location = {
 				limit = {
 					province_definition = province_definition:vastergotland_province
 					swe_is_urban_trigger = yes
+					NOT = { this = location:skene }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
@@ -487,6 +562,24 @@ swe_gotaland.8 = {
 				change_development = development_weak_bonus
 			}
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
+		else_if = {
+			limit = {
+				location:konghalla = {
+					swe_is_urban_trigger = yes
+					is_port = yes
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_frihamn_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
+					}
+				}
+			}
+			location:konghalla = {
+				grant_town_rights = town_rights_type:swe_frihamn_rights
+			}
 		}
 		else = {
 			location:konghalla = {
@@ -596,10 +689,10 @@ swe_gotaland.9 = {
 
 		if = {
 			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
-			change_gold_effect = { scale = -3 }
+			change_gold_effect = { scale = -4.5 }
 		}
 		else = {
-			change_gold_effect = { scale = -4 }
+			change_gold_effect = { scale = -6 }
 		}
 		if = {
 			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
@@ -607,14 +700,16 @@ swe_gotaland.9 = {
 			add_navy_tradition = navy_tradition_weak_bonus
 		}
 		location:kalmar = {
+			change_prosperity = prosperity_mild_penalty
 			add_location_modifier = { modifier = swe_kvarnholmen months = -1 }
+			add_location_modifier = { modifier = swe_kalmar_rebuilding years = 10 }
 		}
 		custom_tooltip = {
 			text = swe_gotaland.9.a_tt
 			location:kalmar = {
 				every_pop = {
 					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
 				}
 			}
 		}
@@ -629,6 +724,7 @@ swe_gotaland.9 = {
 		# Rebuilding over intact stone cellars and quays spares the Crown's purse and recovers the fire's hit quickly
 		location:kalmar = {
 			change_prosperity = prosperity_mild_bonus
+			add_location_modifier = { modifier = swe_kalmar_recovery years = 20 }
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {
@@ -871,7 +967,24 @@ swe_gotaland.13 = {
 
 		location:vaxjo = {
 			swe_grant_market = yes
-			add_location_modifier = { modifier = swe_vaxjo_bishops_town years = 25 }
+			if = {
+				limit = {
+					swe_is_urban_trigger = yes
+					is_port = no
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_uppstad_rights
+						has_town_rights = town_rights_type:market_charter
+						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
+					}
+				}
+				grant_town_rights = town_rights_type:swe_uppstad_rights
+			}
+			else = {
+				add_location_modifier = { modifier = swe_vaxjo_bishops_town years = 25 }
+			}
 		}
 		swe_move_town_pops = { from = location:albo to = location:vaxjo amount = 0.01 months = 24 }
 		swe_move_town_pops = { from = location:konga to = location:vaxjo amount = 0.01 months = 24 }
@@ -1150,224 +1263,6 @@ swe_gotaland.19 = {
 			swe_pop_satisfaction_in = { location = location:oland type = peasants value = pop_satisfaction_mild_penalty }
 		}
 		custom_tooltip = swe_gotaland.19.b_tt
-	}
-}
-
-# Borås, 1620-22. The district complained to Gustav II Adolf of how the neighbouring towns treated its peddlers, and he
-# told them to stop trading or found a town, chartered in 1621-22 (sv.wiki Borås, citing Millqvist 1991). skene stands
-# in for Borås, as it does for the peddlers' district in swe_gotaland.4, which this follows but doesn't need. Option b
-# repeats swe_gotaland.4.b, with a market for Skara.
-swe_gotaland.20 = {
-	type = country_event
-	title = swe_gotaland.20.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					location:skene = { swe_is_urban_trigger = yes }
-					OR = {
-						location:skene = { has_location_modifier = swe_knallar }
-						has_variable = swe_knallar_tolerated
-					}
-				}
-				desc = swe_gotaland.20.desc_urban_tolerated
-			}
-			triggered_desc = {
-				trigger = {
-					location:skene = { swe_is_urban_trigger = yes }
-					dynamic_historical_event_fired = swe_gotaland.4
-				}
-				desc = swe_gotaland.20.desc_urban_knallar
-			}
-			triggered_desc = {
-				trigger = {
-					location:skene = { swe_is_urban_trigger = yes }
-				}
-				desc = swe_gotaland.20.desc_urban
-			}
-			triggered_desc = {
-				trigger = {
-					OR = {
-						location:skene = { has_location_modifier = swe_knallar }
-						has_variable = swe_knallar_tolerated
-					}
-				}
-				desc = swe_gotaland.20.desc_tolerated
-			}
-			triggered_desc = {
-				trigger = {
-					dynamic_historical_event_fired = swe_gotaland.4
-				}
-				desc = swe_gotaland.20.desc_knallar
-			}
-			triggered_desc = {
-				desc = swe_gotaland.20.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_gotaland.20.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1619.6.1
-		to = 1700.1.1
-		monthly_chance = 0 # Fired by tc_pulse_gotaland_20
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:skene
-		custom_tooltip = {
-			text = swe_gotaland.20.urban_tt
-			any_owned_location = {
-				province_definition = province_definition:vastergotland_province
-				swe_is_urban_trigger = yes
-				NOT = { this = location:skene }
-			}
-		}
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
-	}
-
-	option = {
-		name = {
-			text = swe_gotaland.20.a
-			trigger = {
-				location:skene = { NOT = { swe_is_urban_trigger = yes } }
-			}
-		}
-		name = {
-			text = swe_gotaland.20.a_urban
-			trigger = {
-				location:skene = { swe_is_urban_trigger = yes }
-			}
-		}
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		change_gold_effect = { scale = -4 }
-		location:skene = {
-			rename_location = boras
-			if = {
-				limit = { has_location_modifier = swe_knallar }
-				remove_location_modifier = swe_knallar
-			}
-			if = {
-				limit = { has_location_modifier = swe_town_monopoly_enforced }
-				remove_location_modifier = swe_town_monopoly_enforced
-			}
-			add_location_modifier = { modifier = swe_boras_privileges years = 20 }
-			swe_grant_market = yes
-			change_development = development_mild_bonus
-			change_prosperity = prosperity_mild_bonus
-		}
-		location:bogesund = {
-			if = {
-				limit = { owner ?= root }
-				if = {
-					limit = { has_location_modifier = swe_knallar }
-					remove_location_modifier = swe_knallar
-				}
-				if = {
-					limit = { has_location_modifier = swe_town_monopoly_enforced }
-					remove_location_modifier = swe_town_monopoly_enforced
-				}
-			}
-		}
-		custom_tooltip = {
-			text = swe_gotaland.20.a_tt
-			every_owned_location = {
-				limit = {
-					province_definition = province_definition:vastergotland_province
-					swe_is_urban_trigger = yes
-					NOT = { this = location:skene }
-				}
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
-				}
-			}
-		}
-	}
-
-	option = {
-		name = swe_gotaland.20.b
-		ai_chance = {
-			base = 25
-		}
-
-		location:skene = {
-			if = {
-				limit = { has_location_modifier = swe_knallar }
-				remove_location_modifier = swe_knallar
-			}
-			if = {
-				limit = { NOT = { has_location_modifier = swe_town_monopoly_enforced } }
-				add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
-			}
-		}
-		location:bogesund = {
-			if = {
-				limit = { owner ?= root }
-				if = {
-					limit = { has_location_modifier = swe_knallar }
-					remove_location_modifier = swe_knallar
-				}
-				if = {
-					limit = { NOT = { has_location_modifier = swe_town_monopoly_enforced } }
-					add_location_modifier = { modifier = swe_town_monopoly_enforced years = 10 }
-				}
-			}
-		}
-		# The peddlers' trade goes to the chartered town: Skara if we own it as a town, otherwise our largest other town in Västergötland
-		if = {
-			limit = {
-				owns = location:skara
-				location:skara = { swe_is_urban_trigger = yes }
-			}
-			location:skara = {
-				swe_grant_market = yes
-			}
-		}
-		else = {
-			ordered_owned_location = {
-				limit = {
-					province_definition = province_definition:vastergotland_province
-					swe_is_urban_trigger = yes
-					NOT = { this = location:skene }
-				}
-				order_by = population
-				max = 1
-				check_range_bounds = no
-				swe_grant_market = yes
-			}
-		}
-		custom_tooltip = {
-			text = swe_gotaland.20.b_tt
-			every_owned_location = {
-				limit = {
-					province_definition = province_definition:vastergotland_province
-					swe_is_urban_trigger = yes
-					NOT = { this = location:skene }
-				}
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
-				}
-			}
-		}
 	}
 }
 

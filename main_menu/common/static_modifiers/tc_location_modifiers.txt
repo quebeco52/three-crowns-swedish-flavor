@@ -54,7 +54,7 @@ swe_lappmark_border = {
 }
 
 # Added for 20 years by swe_scania.1 (Skåneland), swe_jamtland.1 and .2 (Jämtland and Idre), swe_lappmark.5 (Sámi
-# locations), swe_gotaland.21 (Gotland), swe_denmark.1 (Zealand) and swe_norway.3.b (Norway). Scaled down from
+# locations), swe_gotaland.21 (Gotland), swe_denmark.2 (Zealand) and swe_norway.3.b (Norway). Scaled down from
 # vanilla's saints_enforced; crown power from fontainebleau_hunting_lodge.
 swe_forsvenskning = {
 	game_data = {
@@ -153,9 +153,9 @@ swe_baltic_privileges = {
 	local_integration_speed = 0.10
 }
 
-# A self-governing Hanseatic town. Added for 50 years to Reval by swe_baltic.1, to Riga by swe_baltic.2,
-# to the Prussian ports by swe_prussia.1 and to Bremen by swe_germany.1.b. Promotion from vanilla's
-# studium_privileges, max control penalty from cnc_refused_to_pay_taxes, culture terms from swe_baltic_privileges.
+# A self-governing Hanseatic town. Added for 25 years to Reval by swe_baltic.1 and to Riga by swe_baltic.2.
+# Promotion from vanilla's studium_privileges, max control penalty from cnc_refused_to_pay_taxes, culture terms
+# from swe_baltic_privileges.
 swe_baltic_town_privileges = {
 	game_data = {
 		category = location
@@ -167,7 +167,7 @@ swe_baltic_town_privileges = {
 	local_integration_speed = 0.10
 }
 
-# Added for 50 years by swe_baltic.1.a (Reval), swe_baltic.2.a (Riga) and swe_prussia.1.b (Prussian ports) when rural.
+# Added for 25 years by swe_baltic.1 (Reval) and swe_baltic.2 (Riga) when rural.
 # Sailors from vanilla's scandinavian_fishing_privileges, flat merchant capacity from pomor_outpost, control and
 # culture terms from swe_baltic_town_privileges.
 swe_baltic_town_privileges_rural = {
@@ -182,8 +182,7 @@ swe_baltic_town_privileges_rural = {
 }
 
 # The Licent, the Crown's toll on the trade of the Baltic ports from the 1620s. Added for 25 years to riga by
-# swe_baltic.2, and when urban to the Prussian ports by swe_prussia.1 and Arkhangelsk by swe_russia.3.b (50 years
-# on the five river mouths by swe_baltic.7.b). Opposite of the swe_tyska_radet privilege.
+# swe_baltic.2 (50 years on the five river mouths by swe_baltic.7.b). Opposite of the swe_tyska_radet privilege.
 swe_riga_licent = {
 	game_data = {
 		category = location
@@ -282,8 +281,8 @@ swe_gavle_fishermen = {
 	game_data = {
 		category = location
 	}
+	local_crown_estate_power = 0.15
 	local_fish_output_modifier = 0.25
-	local_crown_estate_power = 0.1
 }
 
 # Added to ragunda for 25 years by swe_norrland.3 when the Crown takes the drained lakebed as royal farmland.
@@ -327,7 +326,8 @@ swe_uppsala_mission = {
 }
 
 # Added to abo for 25 years by swe_lappmark.1 when the far north is left to the Bishop of Åbo. Clergy power from
-# vanilla's kie_patriarch_controlled_metropolitan; prosperity scaled from christian_holy_site for the northern tithes.
+# vanilla's kie_patriarch_controlled_metropolitan; prosperity scaled from christian_holy_site for the northern tithes;
+# control penalty for leaving northern administration in episcopal hands.
 swe_abo_diocese_north = {
 	game_data = {
 		category = location
@@ -335,6 +335,7 @@ swe_abo_diocese_north = {
 	local_clergy_max_literacy = 2.5
 	local_clergy_estate_power = 0.25
 	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
 }
 
 # Added for 10 years by swe_lappmark.4 to Sweden's far-north locations with Sámi pops (or all our far-north
@@ -464,14 +465,19 @@ swe_free_osterbotten = {
 	local_nobles_estate_power = -0.1
 }
 
-# Added for 50 years by swe_finland_west.4 to Sweden's locations in Österbotten when the fiefs are granted: free
-# farmers become tenants. Enfranchisement from vanilla's mining_charter.
+# Added for 30 years by swe_finland_west.4 to Sweden's locations in Österbotten when the fiefs are granted: free
+# farmers become tenants, while the noble baronies furnish soldiers and levies for the Crown. Noble literacy (sorts
+# ahead of local_nobles_estate_power so the icon stays green) from swe_visingsborg_county; enfranchisement from
+# vanilla's mining_charter; military terms scaled from swe_ingrian_fiefs. Removed by swe_reduktion.
 swe_osterbotten_fiefs = {
 	game_data = {
 		category = location
 	}
+	local_nobles_max_literacy = 2.5
 	local_nobles_estate_power = 0.1
 	local_peasant_enfranchisment = -0.1
+	local_manpower_modifier = 0.15
+	local_levy_size_modifier = 0.15
 }
 
 # Added to kastelholm, ekenas and sjundea for 20 years by swe_finland_west.5 when the law is enforced: the ships lie
@@ -535,12 +541,17 @@ swe_olofsborg_quiet_border = {
 	local_merchant_capacity = 0.25
 }
 
-# Added for 15 years by swe_finland_east.2 to our locations in Vyborg province after the widow gets better terms.
+# Added for 15 years by swe_finland_east.2 to our locations in Vyborg province after the widow keeps the castle
+# on generous terms: the eastern march stays well-held under local stewardship at a cost to royal control.
+# Prosperity sorts ahead of local_max_control so the icon stays green.
 swe_viborg_lady = {
 	game_data = {
 		category = location
 	}
-	local_crown_estate_power = -0.1
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_hostile_attrition = 1
+	local_defensive = 0.10
 }
 
 # Added for 10 years by swe_finland_east.2 to Sweden's locations in Vyborg province when the gates are forced.
@@ -679,9 +690,8 @@ swe_oxen_trade = {
 	local_merchant_capacity = 0.1
 }
 
-# Added to skene and bogesund for 70 years by swe_gotaland.4 when the peddlers may trade, removed from skene and
-# bogesund by swe_gotaland.20. Prosperity (sorts ahead of local_market_access, green icon) and rural market access
-# reflect household wares moving directly to country buyers.
+# Added to skene and bogesund for 25 years by swe_gotaland.4.b when the peddlers may trade. Prosperity (sorts ahead
+# of local_market_access, green icon) and rural market access reflect household wares moving directly to country buyers.
 swe_knallar = {
 	game_data = {
 		category = location
@@ -819,7 +829,7 @@ swe_ronneby_privileges_revoked = {
 	local_migration_attraction = -0.2
 }
 
-# Added for 10 years when occupied land pays for the army (e.g. swe_denmark.1's brandskat on Zealand). Flat
+# Added for 10 years when occupied land pays for the army (swe_denmark.2.b's brandskat on Zealand). Flat
 # development drain from vanilla's chastening_of_venice (sorts first, red icon; avoids negative percentage
 # stacking past -100% with devastation/looted); prosperity decay half of vanilla's looted.
 swe_war_contributions = {
@@ -906,9 +916,8 @@ swe_forfeited_estates = {
 	local_nobles_estate_power = -0.1
 }
 
-# Added to skene for 20 years by swe_gotaland.20 when Borås is founded, in place of swe_knallar there, along with a
-# market (swe_grant_market): the start a new town gets, not its charter. Promotion speed from vanilla's
-# studium_privileges, so the new town grows its own burghers.
+# Added to skene for 25 years by swe_gotaland.4.a when Borås is founded and cannot take swe_uppstad_rights, along
+# with a market (swe_grant_market). Promotion speed from vanilla's studium_privileges, so the new town grows burghers.
 swe_boras_privileges = {
 	game_data = {
 		category = location
@@ -996,10 +1005,10 @@ swe_bremen_homage = {
 	local_burghers_estate_power = -0.25
 }
 
-# Added for 50 years by swe_germany.3 to gestenthorpe, renamed carlsburg in the same option, when Carlsburg is built
-# (1672): the start a new town gets, not its charter. The privileges of 1674 were written to draw settlers of every
-# Christian nation, who paid no land tax or toll. Migration from vanilla's free_town_charter; control penalty from
-# cnc_refused_to_pay_taxes. No development, since the settlers never came.
+# Added for 25 years by swe_germany.1.c to gestenthorpe, renamed carlsburg in the same option, when Carlsburg is
+# built (1672): the start a new town gets, not its charter. The privileges of 1674 were written to draw settlers of
+# every Christian nation, who paid no land tax or toll. Migration from vanilla's free_town_charter; control penalty
+# from cnc_refused_to_pay_taxes. No development, since the settlers never came.
 swe_carlsburg = {
 	game_data = {
 		category = location
@@ -1010,9 +1019,9 @@ swe_carlsburg = {
 }
 
 # Added for 50 years by swe_norway.3 to Sweden's locations in Norway when the Crown leaves the kingdom its own law
-# and assembly, as in 1814: free farmers and coastal seamen. Peasant literacy (vanilla unique_buildings; sorts ahead
-# of local_peasants_estate_power so the icon stays green); sailors from scandinavian_fishing_privileges; culture terms
-# from lat_compromise_with_greek_populace.
+# and assembly, as in 1814: free farmers and coastal seamen under Norwegian self-rule. Peasant literacy (vanilla
+# unique_buildings; sorts ahead of local_peasants_estate_power and local_max_control so the icon stays green);
+# sailors from scandinavian_fishing_privileges; culture terms from lat_compromise_with_greek_populace.
 swe_norwegian_law = {
 	game_data = {
 		category = location
@@ -1021,11 +1030,12 @@ swe_norwegian_law = {
 	local_peasants_estate_power = 0.25
 	local_sailors_modifier = 0.1
 	local_pop_assimilation_speed_modifier = -0.25
+	local_max_control = -0.05
 	local_integration_speed = 0.15
 }
 
-# Added for 25 years by swe_baltic.2.b, swe_prussia.1.a and swe_russia.3.b (50 years by swe_baltic.7.b) when a toll
-# port is rural. Crown power from swe_riga_licent; merchant capacity from vanilla's pomor_outpost, reversed.
+# Added for 25 years by swe_baltic.2.b (50 years by swe_baltic.7.b) when a toll port is rural.
+# Crown power from swe_riga_licent; merchant capacity from vanilla's pomor_outpost, reversed.
 swe_riga_licent_rural = {
 	game_data = {
 		category = location
@@ -1180,20 +1190,22 @@ swe_gastgiverier = {
 	local_monthly_development = 0.001
 }
 
-# Added for 50 years by swe_pomerania.2.a to Stralsund when the Crown confirms its Hanseatic civic liberties and
-# exemption from royal troop levies. Trade values scaled from swe_baltic_town_privileges and pomor_outpost;
-# local_levy_size_modifier sorts after merchant modifiers so the icon stays green.
+# Added for 25 years by swe_pomerania.2.a to Stralsund when the Crown confirms its Hanseatic civic liberties and
+# exemption from royal troop levies. Prosperity (sorts ahead of local_max_control so the icon stays green) from
+# swe_white_sea_convoys; trade values scaled from swe_baltic_town_privileges and pomor_outpost.
 swe_stralsund_liberties = {
 	game_data = {
 		category = location
 	}
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
 	local_merchant_power = 0.1
 	local_merchant_capacity = 0.5
 	local_merchant_capacity_modifier = 0.10
 	local_levy_size_modifier = -0.15
 }
 
-# Added for 50 years by swe_pomerania.2.a to Wolgast (the coastal Vorpommern tile covering Greifswald, which has no
+# Added for 25 years by swe_pomerania.2.a to Wolgast (the coastal Vorpommern tile covering Greifswald, which has no
 # tile of its own) when the Crown patronises the University of Greifswald. Scaled from swe_uppsala_charter and
 # vanilla's lettered_cloister_modifier.
 swe_greifswald_patronage = {
@@ -1207,7 +1219,8 @@ swe_greifswald_patronage = {
 }
 
 # Added for 20 years by swe_pomerania.2.b to Stralsund and Wolgast when the Crown turns the Pomeranian coast into a
-# garrison and levy depot. Crown power from fontainebleau_hunting_lodge, manpower scaled from swe_viborg_margraves.
+# fortified garrison and levy bridgehead. Crown power from fontainebleau_hunting_lodge, manpower scaled from
+# swe_viborg_margraves, fort defence from swe_olofsborg_fort.
 swe_pomeranian_garrison = {
 	game_data = {
 		category = location
@@ -1215,6 +1228,7 @@ swe_pomeranian_garrison = {
 	local_crown_estate_power = 0.15
 	local_manpower_modifier = 0.15
 	local_monthly_prosperity = -0.001
+	local_defensive = 0.15
 }
 
 # Added for 20 years by swe_gotaland.21.a to Sweden's locations in Gotland when the Crown confirms Gutalagen and the
@@ -1293,33 +1307,7 @@ swe_ingrian_fiefs = {
 	local_levy_size_modifier = 0.1
 }
 
-# Added to narva for 20 years by swe_ingria.3.a when both banks of the Narva are united under Narva's town council
-# and customs. Crown power from fontainebleau_hunting_lodge; market access from swe_russian_staple_narva; production
-# efficiency from swe_sundsvall_charter.
-swe_narva_united_council = {
-	game_data = {
-		category = location
-	}
-	local_crown_estate_power = 0.15
-	local_market_access = 0.1
-	local_production_efficiency = 0.05
-}
-
-# Added to ivangorod for 20 years by swe_ingria.3.b when Ivangorod keeps its own Russian burgher charter across the
-# river from Narva. RGO capacity (sorts ahead of local_max_control so the icon stays green) from swe_lappmark_border;
-# prosperity from swe_white_sea_convoys; merchant capacity from pomor_outpost; fur output from swe_lappmark_border.
-swe_ivangorod_charter = {
-	game_data = {
-		category = location
-	}
-	local_max_rgo_size_modifier = 0.1
-	local_monthly_prosperity = 0.0005
-	local_max_control = -0.05
-	local_merchant_capacity = 0.25
-	local_fur_output_modifier = 0.15
-}
-
-# Added to stockholm for 50 years by swe_russia.4.a when Ryssgården opens at Slussen alongside reciprocal Swedish
+# Added to stockholm for 25 years by swe_russia.4.a when Ryssgården opens at Slussen alongside reciprocal Swedish
 # trading yards in Russia. Prosperity from swe_white_sea_convoys; merchant capacity from pomor_outpost and
 # swe_stralsund_liberties.
 swe_ryssgarden = {
@@ -1340,4 +1328,130 @@ swe_eastern_staple_guard = {
 	}
 	local_crown_estate_power = 0.1
 	local_merchant_capacity_modifier = 0.1
+}
+
+# Added to kalmar for 10 years by swe_gotaland.9.a while the town clears its old lots and rebuilds on Kvarnholmen.
+swe_kalmar_rebuilding = {
+	game_data = {
+		category = location
+	}
+	local_merchant_capacity = -0.25
+}
+
+# Added to kalmar for 20 years by swe_gotaland.9.b when the burghers rebuild on their old quays beside the castle.
+swe_kalmar_recovery = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_merchant_power = 0.1
+}
+
+# Added for 25 years by swe_norrland.2.b to owned hudiksvall and harnosand when the coastal towns keep their own
+# herring grounds instead of yielding them to Gefle. Prosperity sorts ahead of local_max_control (green icon).
+swe_norrland_coastal_fisheries = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_fish_output_modifier = 0.15
+}
+
+# Added to ragunda for 25 years by swe_norrland.3.a when the parish farmers take over the drained silt bed of
+# Ragundasjön. Enfranchisement sorts ahead of local_max_control (green icon).
+swe_ragunda_silt_plain = {
+	game_data = {
+		category = location
+	}
+	local_peasant_enfranchisment = 0.05
+	local_max_control = -0.05
+	local_monthly_food_modifier = monthly_food_productivity_mild_bonus
+}
+
+# Added to silbojock for 15 years by swe_lappmark.6.a when forced haulage keeps the Nasafjäll smelters fed.
+swe_silbojock_forced_ore = {
+	game_data = {
+		category = location
+	}
+	local_silver_output_modifier = 0.15
+}
+
+# Added to silbojock for 15 years by swe_lappmark.6.b when hired carters keep the Nasafjäll smelter running without
+# conscripting Sámi reindeer teams.
+swe_silbojock_free_smelting = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_silver_output_modifier = 0.10
+}
+
+# Added to tingvalla for 25 years by swe_svealand.8.b when Värmland's river landings stay open outside a royal
+# uppstad charter. Prosperity sorts ahead of local_max_control (green icon).
+swe_tingvalla_open_quays = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_merchant_power = 0.1
+	local_merchant_capacity = 0.25
+}
+
+# Added to bremen for 25 years by swe_germany.1.b when the Crown confirms Bremen's Imperial and Hanseatic liberties.
+# Promotion sorts ahead of local_max_control (green icon).
+swe_bremen_liberties = {
+	game_data = {
+		category = location
+	}
+	local_pop_promotion_speed_modifier = 0.1
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_merchant_capacity = 0.5
+	local_merchant_capacity_modifier = 0.1
+}
+
+# Added to tartu for 25 years by swe_baltic.2.a when the Crown endows Academia Gustaviana at Dorpat (1632).
+# Scaled from swe_greifswald_patronage.
+swe_dorpat_academy = {
+	game_data = {
+		category = location
+	}
+	local_cultural_tradition = 0.05
+	local_monthly_literacy = 0.05
+	local_max_literacy = 5
+	local_institution_growth_modifier = 0.10
+}
+
+# Added for 15 years by swe_prussia.1.a to owned Prussian ports under Oxenstierna's Altmark war tolls (1629-35).
+swe_prussian_tolls = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = -0.001
+	local_merchant_capacity = -0.25
+	local_merchant_capacity_modifier = -0.10
+}
+
+# Added for 25 years by swe_prussia.1.b to owned Prussian ports when Sweden charters them as low-toll Baltic staples.
+# Prosperity sorts ahead of local_max_control (green icon).
+swe_prussian_staples = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_merchant_capacity = 0.5
+	local_market_access = 0.05
+}
+
+# Added to lund for 25 years by swe_scania.1.a when the Crown endows Swedish teaching and parish integration in Lund.
+swe_lund_integration = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.05
+	local_max_literacy = 5
+	local_institution_growth_modifier = 0.10
 }

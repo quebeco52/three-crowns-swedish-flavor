@@ -30,7 +30,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_council_10
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
-		tc_pulse_denmark_1
 		tc_pulse_finland_east_1
 		# _3 before _2 so _3 sets its fired flag before _2 can roll in the same month
 		tc_pulse_finland_east_3
@@ -47,11 +46,8 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_west_8
 		tc_pulse_finland_west_9
 		tc_pulse_germany_1
-		tc_pulse_germany_3
 		tc_pulse_gotaland_1
 		tc_pulse_gotaland_3
-		# gotaland_20 before gotaland_4 so gotaland_20 sets its fired flag before gotaland_4 can roll in the same month
-		tc_pulse_gotaland_20
 		tc_pulse_gotaland_4
 		tc_pulse_gotaland_6
 		tc_pulse_gotaland_8
@@ -65,7 +61,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_gotaland_21
 		tc_pulse_ingria_1
 		tc_pulse_ingria_2
-		tc_pulse_ingria_3
 		tc_pulse_jamtland_1
 		tc_pulse_jamtland_2
 		tc_pulse_lappmark_1
@@ -91,7 +86,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_scania_1
 		tc_pulse_scania_6
 		tc_pulse_scania_8
-		tc_pulse_stockholm_5
 		tc_pulse_stockholm_7
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
@@ -382,27 +376,6 @@ tc_pulse_dalarna_2 = {
 			if = {
 				limit = { dynamic_historical_event_fired = swe_dalarna.2 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
-		}
-	}
-}
-
-tc_pulse_denmark_1 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_denmark.1 }
-	}
-	effect = {
-		random = {
-			chance = 5
-			trigger_event_silently = { id = swe_denmark.1 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_denmark.1 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
@@ -703,27 +676,6 @@ tc_pulse_germany_1 = {
 	}
 }
 
-tc_pulse_germany_3 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_germany.3 }
-	}
-	effect = {
-		random = {
-			chance = 5
-			trigger_event_silently = { id = swe_germany.3 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_germany.3 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
-		}
-	}
-}
-
 tc_pulse_gotaland_1 = {
 	trigger = {
 		current_date >= 1503.6.1
@@ -768,7 +720,7 @@ tc_pulse_gotaland_3 = {
 
 tc_pulse_gotaland_4 = {
 	trigger = {
-		current_date >= 1560.1.1
+		current_date >= 1590.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
@@ -955,27 +907,6 @@ tc_pulse_gotaland_19 = {
 	}
 }
 
-tc_pulse_gotaland_20 = {
-	trigger = {
-		current_date >= 1619.6.1
-		current_date < 1700.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_gotaland.20 }
-	}
-	effect = {
-		random = {
-			chance = 2
-			trigger_event_silently = { id = swe_gotaland.20 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_gotaland.20 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
-		}
-	}
-}
-
 tc_pulse_gotaland_21 = {
 	trigger = {
 		current_date >= 1337.1.1
@@ -1032,27 +963,6 @@ tc_pulse_ingria_2 = {
 			trigger_event_silently = { id = swe_ingria.2 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_ingria.2 }
-				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
-		}
-	}
-}
-
-tc_pulse_ingria_3 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { has_variable = swe_conquest_event_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_ingria.3 }
-	}
-	effect = {
-		random = {
-			chance = 5
-			trigger_event_silently = { id = swe_ingria.3 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_ingria.3 }
 				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
@@ -1526,27 +1436,6 @@ tc_pulse_scania_8 = {
 		random = {
 			chance = 5
 			trigger_event_silently = { id = swe_scania.8 }
-		}
-	}
-}
-
-tc_pulse_stockholm_5 = {
-	trigger = {
-		current_date >= 1533.4.1
-		current_date < 1550.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_stockholm.5 }
-	}
-	effect = {
-		random = {
-			chance = 4
-			trigger_event_silently = { id = swe_stockholm.5 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_stockholm.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
 		}
 	}
 }

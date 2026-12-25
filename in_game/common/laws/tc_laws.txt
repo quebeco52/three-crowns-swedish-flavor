@@ -412,6 +412,20 @@ swe_kronans_jord_law = {
 				}
 				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
 			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_pomeranian_estates
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_pomeranian_estates
+					}
+					remove_location_modifier = swe_pomeranian_estates
+				}
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
 		}
 		country_modifier = {
 			nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty

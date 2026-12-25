@@ -130,7 +130,7 @@ swe_pomerania.2 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -2 }
+		change_gold_effect = { scale = -4 }
 		location:stralsund = {
 			add_location_modifier = { modifier = swe_stralsund_liberties years = 25 }
 		}
@@ -171,6 +171,8 @@ swe_pomerania.2 = {
 			base = 25
 		}
 
+		change_gold_effect = { scale = 2 }
+		add_army_tradition = army_tradition_weak_bonus
 		location:stralsund = {
 			add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
 		}

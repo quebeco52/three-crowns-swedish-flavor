@@ -145,7 +145,7 @@ tc_on_new_ruler_finland = {
 # town sites from rural_settlement to town/city. Five charters (Karlstad, Vasa, Sundsvall, Växjö, Torneå)
 # have no DHE blocks and also have already-urban fallback pulses in tc_event_pulses.txt (coordinated via
 # global variables set in each event's immediate); Helsingfors and Borås keep dated pulses as rural
-# fallbacks and keep their minimum date gates (keeping skene from locking out swe_gotaland.4).
+# fallbacks and keep their minimum date gates (Helsingfors from 1500, Borås from 1550).
 # root = location, scope:old_rank = location_rank, scope:actor = country.
 tc_on_location_founded_town = {
 	trigger = {
@@ -208,18 +208,14 @@ tc_on_location_founded_town = {
 			}
 		}
 		else_if = {
-			limit = { this = location:skene }
+			limit = {
+				this = location:skene
+				current_date >= 1550.1.1
+			}
 			owner ?= {
-				# Do not fire before 1619.6.1 unless swe_gotaland.4 already fired, so early urbanization never locks it out
 				if = {
-					limit = {
-						NOT = { dynamic_historical_event_fired = swe_gotaland.20 }
-						OR = {
-							dynamic_historical_event_fired = swe_gotaland.4
-							current_date >= 1619.6.1
-						}
-					}
-					trigger_event_silently = { id = swe_gotaland.20 }
+					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.4 } }
+					trigger_event_silently = { id = swe_gotaland.4 }
 				}
 			}
 		}

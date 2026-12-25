@@ -55,6 +55,20 @@ swe_finland_east.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		province_definition:korela_province = {
+			random_location_in_province_definition = {
+				limit = {
+					has_owner = yes
+					owner ?= {
+						country_exists = this
+						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
+						NOT = { in_union_with = root }
+					}
+				}
+				owner ?= { save_scope_as = swe_olofsborg_rival }
+			}
+		}
 	}
 
 	option = {
@@ -75,6 +89,9 @@ swe_finland_east.1 = {
 			}
 		}
 		add_prestige = prestige_mild_bonus
+		scope:swe_olofsborg_rival ?= {
+			add_opinion = { target = root modifier = opinion_displeased }
+		}
 	}
 
 	option = {
@@ -85,6 +102,9 @@ swe_finland_east.1 = {
 
 		location:olofsborg = {
 			add_location_modifier = { modifier = swe_olofsborg_quiet_border years = 10 }
+		}
+		scope:swe_olofsborg_rival ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
 		}
 	}
 }

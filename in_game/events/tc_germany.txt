@@ -6,12 +6,25 @@
 # The council of Bremen. Westphalia (1648) gave Sweden the duchy of Bremen without saying whether the city, free since
 # the Linz diploma of 1646, went with it. The city swore homage to the king as duke in 1654 and gave up its immediacy
 # at Habenhausen in 1666 until the end of the century, but was never brought into the duchy (Lundqvist 1893; Eichberg
-# 1975; en.wiki Swedish wars on Bremen). swe_germany.3 covers the rival town Sweden built at the mouth of the river.
+# 1975; en.wiki Swedish wars on Bremen). Option c covers Carlsburg (1672-83), the rival outport Henrik Horn laid out
+# at the mouth of the Geeste when Bremen resisted Swedish authority.
 swe_germany.1 = {
 	type = country_event
 	title = swe_germany.1.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					owns = location:gestenthorpe
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_geeste
+			}
 			triggered_desc = {
 				trigger = {
 					exists = international_organization:hre
@@ -22,6 +35,10 @@ swe_germany.1 = {
 					}
 				}
 				desc = swe_germany.1.desc
+			}
+			triggered_desc = {
+				trigger = { owns = location:gestenthorpe }
+				desc = swe_germany.1.desc_hanseatic_geeste
 			}
 			triggered_desc = {
 				desc = swe_germany.1.desc_hanseatic
@@ -63,7 +80,7 @@ swe_germany.1 = {
 		name = swe_germany.1.a
 		historical_option = yes
 		ai_chance = {
-			base = 60
+			base = 50
 		}
 
 		change_gold_effect = { scale = 2 }
@@ -75,32 +92,77 @@ swe_germany.1 = {
 			text = swe_germany.1.a_tt
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_penalty }
 		}
-		hidden_effect = {
-			set_variable = swe_bremen_homage_taken
+		international_organization:hre ?= {
+			if = {
+				limit = {
+					exists = leader_country
+					location:bremen = { is_owned_by_international_organization = international_organization:hre }
+					leader_country = { NOT = { this = root } }
+				}
+				leader_country = {
+					add_opinion = { target = root modifier = claimed_our_land }
+				}
+			}
+		}
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				add_opinion = { target = root modifier = swe_denies_hsa }
+			}
 		}
 	}
 
-	# The city's freedoms, which it has kept under every lord
+	# The city's Imperial and Hanseatic liberties
 	option = {
 		name = swe_germany.1.b
 		ai_chance = {
-			base = 40
+			base = 30
 		}
 
 		location:bremen = {
-			if = {
-				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
-				add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
-			}
+			add_location_modifier = { modifier = swe_bremen_liberties years = 25 }
 			change_prosperity = prosperity_weak_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
 		custom_tooltip = {
 			text = swe_germany.1.b_tt
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_bonus }
 		}
-		hidden_effect = {
-			set_variable = swe_bremen_freedoms_kept
+	}
+
+	# Bypass Bremen: lay out Carlsburg on the Geeste (1672)
+	option = {
+		name = swe_germany.1.c
+		trigger = {
+			owns = location:gestenthorpe
+		}
+		ai_chance = {
+			base = 20
+		}
+
+		change_gold_effect = { scale = -2 }
+		location:gestenthorpe = {
+			rename_location = carlsburg
+			add_location_modifier = { modifier = swe_carlsburg years = 25 }
+		}
+		location:bremen = {
+			change_prosperity = prosperity_weak_penalty
+		}
+		custom_tooltip = {
+			text = swe_germany.1.a_tt
+			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_penalty }
 		}
 	}
 }
@@ -182,100 +244,5 @@ swe_germany.2 = {
 		scope:swe_wurzburg_owner ?= {
 			add_opinion = { target = root modifier = opinion_displeased }
 		}
-	}
-}
-
-# The mouth of the Geeste. Having failed to take Bremen in 1666, Sweden tried to win the quarrel with trade: Henrik Horn
-# broke ground for Carlsburg in 1672, but the settlers didn't come, and Karl XI's economies had the works pulled down
-# from 1683 (Eichberg 1975; en.wiki Carlsburg, Weser). Also fires if Sweden owns Bremen, framed as an outer-Weser
-# outport. The Swedish name sits on the carlsburg key, so it shows only once the town is founded.
-swe_germany.3 = {
-	type = country_event
-	title = swe_germany.3.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
-					has_variable = swe_bremen_freedoms_kept
-				}
-				desc = swe_germany.3.desc_bremen_freedoms
-			}
-			triggered_desc = {
-				trigger = {
-					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
-					has_variable = swe_bremen_homage_taken
-				}
-				desc = swe_germany.3.desc_bremen_homage
-			}
-			triggered_desc = {
-				trigger = {
-					location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
-				}
-				desc = swe_germany.3.desc_bremen_owned
-			}
-			triggered_desc = {
-				desc = swe_germany.3.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_germany.3.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_pulse_germany_3
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:gestenthorpe
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	# Carlsburg, 1672
-	option = {
-		name = swe_germany.3.a
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		change_gold_effect = { scale = -2 }
-		# Renamed first and the modifier added after, in the same scope
-		location:gestenthorpe = {
-			rename_location = carlsburg
-			add_location_modifier = { modifier = swe_carlsburg years = 25 }
-		}
-	}
-
-	# The marsh, as Karl XI's economies left it from 1683: villages and existing Weser merchants left undisturbed
-	option = {
-		name = swe_germany.3.b
-		ai_chance = {
-			base = 40
-		}
-
-		location:gestenthorpe = {
-			change_prosperity = prosperity_mild_bonus
-		}
-		custom_tooltip = {
-			text = swe_germany.3.b_tt
-			swe_pop_satisfaction_in = { location = location:gestenthorpe type = peasants value = pop_satisfaction_mild_bonus }
-		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }

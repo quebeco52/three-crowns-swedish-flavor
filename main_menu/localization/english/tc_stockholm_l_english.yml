@@ -55,18 +55,6 @@
  swe_serafimerorden_decision.a: "Found the order."
  swe_serafimerorden_decision_riddarholmen_tt: "[ShowLocationName('stockholm')] has a finished [ShowBuildingTypeName('swe_riddarholmskyrkan')] (established by burying a monarch there from the Age of Reformation) or we are in the Age of Revolutions."
 
- swe_vadersolstavlan: "Vädersolstavlan"
- swe_vadersolstavlan_desc: "A painted panel in Storkyrkan, Stockholm, showing the ring of false suns that stood over the town one morning, with the town itself small beneath them."
-
- swe_stockholm.5.title: "The Sky over Stockholm"
- swe_stockholm.5.entry: "$swe_stockholm.5.title$"
- swe_stockholm.5.desc: "For two hours one morning, a ring of false suns stood around the true sun in the sky over [ShowLocationName('stockholm')]. The preachers of the great church have told their congregations what it means: a warning from God of rebellion, and of rulers cast down. One of them now wants the sky painted on a panel and hung in the church, so that every congregation after this one sees the sign too. The [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] would count it a fitting witness to God's works. A sermon is forgotten by the next Sunday, however, and a panel on the wall would go on preaching this one for as long as the wood lasts."
- swe_stockholm.5.historical_info: "On 20 April 1535, from about seven until nine in the morning, sun dogs and rings of light were seen in the sky over Stockholm. The reformer Olaus Petri read them as omens of rebellion and violent overthrow, and had them painted on a panel that he hung in Storkyrkan. By 1539 Gustav Vasa was complaining that Olaus had attacked him from the pulpit for years. At Örebro that winter Olaus was sentenced to death for keeping quiet about a plot against the king, and the city of Stockholm paid his ransom. The panel in Storkyrkan today was painted in 1636 or a little before, as a copy of a lost original, and is one of the oldest known pictures of the city. Some historians doubt that the original had anything to do with Olaus."
- swe_stockholm.5.a: "Let it hang in the great church."
- swe_stockholm.5.a.entry: "The panel of the false suns was hung in Stockholm's great church."
- swe_stockholm.5.b: "The sky has cleared. So can the wall."
- swe_stockholm.5.b.entry: "The panel of the false suns was not hung."
-
  swe_riksregalierna: "Riksregalierna"
  swe_riksregalierna_desc: "The regalia of the realm: a crown of gold closed with arches and set with pearls, emeralds, diamonds and rubies, with a sceptre, an orb and a key."
 
@@ -87,8 +75,8 @@
 
  swe_stockholm.7.title: "The Realm's Chronicle"
  swe_stockholm.7.entry: "$swe_stockholm.7.title$"
- swe_stockholm.7.desc: "One of our learned churchmen has written the history of the realm in Swedish, and it is being copied from hand to hand. It flatters no one: a ruler who taxed hard is called a hard taxer, and the rulers nearer our own day fare no better. We can gather in the copies and have the history written again by a bishop who keeps closer to the Crown's own account, though finding every copy will mean searching the houses of the [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')]. Or we can let it be copied. A chronicle that spares no ruler will still be read long after a court chronicle has been shelved."
- swe_stockholm.7.historical_info: "Olaus Petri's Swedish chronicle survives in two versions, ending in 1512 and 1520. Gustav Vasa used the earlier text against him at his 1539 trial and in 1541 instructed him on how history ought to be written. Olaus instead revised it into a sharp attack on royal taxation, framed through the reign of Magnus Ladulås. When a copy reached the king in 1554, two years after Olaus's death, he ordered his sons Johan and Erik to search houses and seize the work. Over a hundred manuscript copies survived all the same, and it was printed in full at Uppsala in 1818. The royal answer was written by Peder Swart, bishop of Västerås, covering 1496 to 1533; Swart died in 1562 and his chronicle was printed in 1870."
+ swe_stockholm.7.desc: "After years of preaching warnings from the pulpit of [ShowLocationName('stockholm')], even reading a ring of false suns over the town as God's omen against tyrannical kings, one of our learned churchmen has written the history of the realm in Swedish, and it is being copied from hand to hand. It flatters no one: a ruler who taxed hard is called a hard taxer, and the rulers nearer our own day fare no better. We can gather in the copies and have the history written again by a bishop who keeps closer to the Crown's own account, though finding every copy will mean searching the houses of the [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')]. Or we can let it be copied. A chronicle that spares no ruler will still be read long after a court chronicle has been shelved."
+ swe_stockholm.7.historical_info: "Olaus Petri clashed with Gustav Vasa from the pulpit of Storkyrkan, where tradition links him to Vädersolstavlan, the 1535 parhelion panel read as an omen of overthrow, and through his Swedish chronicle, which survives in versions ending in 1512 and 1520. Gustav used the earlier text against him at his 1539 trial and in 1541 instructed him on how history ought to be written, only for Olaus to revise it into a sharp attack on royal taxation framed through Magnus Ladulås. When a copy reached the king in 1554, two years after Olaus's death, he ordered his sons Johan and Erik to search houses and seize the work. Over a hundred manuscript copies survived all the same, and it was printed in full at Uppsala in 1818; the royal answer was written by Peder Swart, bishop of Västerås, covering 1496 to 1533."
  swe_stockholm.7.a: "Gather the copies. A bishop will write it again."
  swe_stockholm.7.a.entry: "The Crown seized the chronicle and had its own written."
  swe_stockholm.7.b: "Let it be copied."
