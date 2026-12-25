@@ -575,6 +575,8 @@ swe_gotaland.8 = {
 						has_town_rights = town_rights_type:swe_frihamn_rights
 						has_town_rights = town_rights_type:swedish_city_rights
 						has_town_rights = town_rights_type:free_town_charter
+						has_town_rights = town_rights_type:staple_port
+						has_town_rights = town_rights_type:royal_staple_rights
 					}
 				}
 			}
