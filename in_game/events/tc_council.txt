@@ -506,6 +506,8 @@ swe_council.9 = {
 		has_or_had_tag = SWE
 		owns = location:stockholm
 		owns = location:uppsala
+		at_war = no
+		stability >= 0
 	}
 
 	illustration_tags = {
@@ -587,6 +589,11 @@ swe_council.10 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		has_estate_privilege = estate_privilege:swe_konungabalken
+		OR = {
+			at_war = yes
+			months_since_war <= 36
+			"estate_power(estate_type:nobles_estate)" >= 0.20
+		}
 	}
 
 	illustration_tags = {

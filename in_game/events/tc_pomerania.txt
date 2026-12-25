@@ -108,6 +108,7 @@ swe_pomerania.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		at_war = no
 		owns = location:stralsund
 		owns = location:wolgast
 		current_date >= 1456.1.1

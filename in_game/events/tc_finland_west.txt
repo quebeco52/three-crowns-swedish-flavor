@@ -118,6 +118,11 @@ swe_finland_west.2 = {
 		has_or_had_tag = SWE
 		owns = location:korsholm
 		controls = location:korsholm
+		OR = {
+			at_war = yes
+			months_since_war <= 36
+			dynamic_historical_event_fired = flavor_swe_teu.1
+		}
 	}
 
 	illustration_tags = {

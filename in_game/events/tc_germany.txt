@@ -59,6 +59,7 @@ swe_germany.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		at_war = no
 		owns = location:bremen
 		location:bremen = {
 			swe_is_urban_trigger = yes

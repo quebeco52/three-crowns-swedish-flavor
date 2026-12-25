@@ -193,6 +193,7 @@ swe_ingria.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		at_war = no
 		owns = location:oreshek
 		owns = location:neva
 		controls = location:oreshek

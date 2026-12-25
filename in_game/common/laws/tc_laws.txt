@@ -176,8 +176,10 @@ INJECT:distribution_of_power_law = {
 INJECT:press_law = {
 
 	# Tryckfrihetsförordningen: the Freedom of the Press Act of 1766 ended censorship of all but theology
-	# and opened official records to the public. Vanilla's free_press, with legislative efficiency for the
-	# public records in place of its move towards individualism.
+	# and wrote the principle of public access (offentlighetsprincipen) into constitutional law. Distinct
+	# from vanilla's free_press: slightly lower max literacy (theology stayed censored), but open official
+	# records sharpen lawmaking and curb estate enrichment at the cost of exposing state papers to foreign
+	# eyes (counter_espionage).
 	swe_tryckfrihet = {
 		unique = yes
 		potential = {
@@ -191,11 +193,13 @@ INJECT:press_law = {
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.1
-			global_max_literacy = 10
-			monthly_towards_liberalism = societal_value_monthly_move
-			monthly_towards_free_subjects = societal_value_monthly_move
-			legislative_efficiency = 0.05
+			global_max_literacy = 8
+			legislative_efficiency = 0.1
+			estate_enrichment = -0.1
+			counter_espionage = -0.15
 			monthly_political_influence_gain_modifier = -0.1
+			monthly_towards_liberalism = societal_value_monthly_move
+			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
 			burghers_estate

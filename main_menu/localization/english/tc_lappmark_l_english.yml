@@ -33,6 +33,7 @@
 
  swe_lappmark.4.title: "The Herds of the High Country"
  swe_lappmark.4.entry: "$swe_lappmark.4.title$"
+ swe_lappmark.4.lappmark_tt: "We own a [location|e] in the Lappmarks."
  swe_lappmark.4.desc: "Across the high fells above the tree line, the [ShowCultureName('sapmi')] no longer live by snare and fish-weir as their fathers did. Whole households now move with vast herds of reindeer from summer pasture to winter lichen, while only the forest families keep to the old mixed life. Our lappfogdar have begun counting every household's beasts on their rolls: taxing by the head of deer will fill the northern chest with silver, though a crust of ice over the winter grazing can strip a herd overnight without lightening what the roll demands. Keeping the old customary dues spares the herders and leaves the valleys quiet and thriving, at the price of silver left uncollected."
  swe_lappmark.4.historical_info: "Sámi in the Lule valley moved gradually towards reindeer herding as their main livelihood, perhaps starting around the 11th century. By the 1600s and 1700s many had switched entirely, though fishing and hunting stayed important. In 1602 the lappfogde Karl Unesson recorded each taxpaying household and its reindeer in Ume Lappmark. State taxes in the 1600s and 1700s are thought to have hit the herding economy hard, especially in winters of poor grazing. Reindeer nomadism reached its peak in the mid to late 1700s."
  swe_lappmark.4.a: "Tax the herds."

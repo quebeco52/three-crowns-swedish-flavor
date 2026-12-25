@@ -120,6 +120,10 @@ swe_norrland.2 = {
 			owns = location:hudiksvall
 			owns = location:harnosand
 		}
+		OR = {
+			location:gefle = { swe_is_urban_trigger = yes }
+			at_war = no
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fish.dds"
@@ -330,6 +334,13 @@ swe_norrland.6 = {
 		owns = location:hudiksvall
 		owns = location:alfta
 		owns = location:soderala
+		OR = {
+			has_embraced_institution = institution:manufactories
+			AND = {
+				at_war = no
+				stability >= 0
+			}
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fiber_crops.dds"

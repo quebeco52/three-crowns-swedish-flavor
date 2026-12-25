@@ -137,6 +137,10 @@ swe_svealand.3 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:strangnas
+		OR = {
+			produced_in_country:iron > 0
+			has_embraced_institution = institution:manufactories
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_tools.dds"

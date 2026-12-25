@@ -272,6 +272,7 @@ swe_norway.5 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		at_war = no
 		owns = location:bergen
 		controls = location:bergen
 	}

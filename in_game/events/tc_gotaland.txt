@@ -524,6 +524,7 @@ swe_gotaland.8 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:konghalla
+		location:konghalla = { swe_is_urban_trigger = yes }
 	}
 
 	illustration_tags = {
@@ -1079,6 +1080,7 @@ swe_gotaland.16 = {
 		has_ruler = yes
 		government_type = government_type:monarchy
 		owns = location:jonkoping
+		NOT = { has_policy = swe_reduktion }
 	}
 
 	illustration_tags = {

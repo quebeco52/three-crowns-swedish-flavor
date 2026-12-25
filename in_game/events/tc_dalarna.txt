@@ -116,6 +116,10 @@ swe_dalarna.2 = {
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:falun
+		OR = {
+			location:falun = { rgo_level >= 2 }
+			produced_in_country:copper > 0
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_copper.dds"

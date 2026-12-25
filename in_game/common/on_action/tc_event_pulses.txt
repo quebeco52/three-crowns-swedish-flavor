@@ -305,6 +305,8 @@ tc_pulse_council_9 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.9 }
+		at_war = no
+		stability >= 0
 	}
 	effect = {
 		random = {
@@ -326,6 +328,11 @@ tc_pulse_council_10 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.10 }
+		OR = {
+			at_war = yes
+			months_since_war <= 36
+			"estate_power(estate_type:nobles_estate)" >= 0.20
+		}
 	}
 	effect = {
 		random = {
@@ -368,6 +375,10 @@ tc_pulse_dalarna_2 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_dalarna.2 }
+		OR = {
+			location:falun = { rgo_level >= 2 }
+			produced_in_country:copper > 0
+		}
 	}
 	effect = {
 		random = {
@@ -536,6 +547,11 @@ tc_pulse_finland_west_2 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.2 }
+		OR = {
+			at_war = yes
+			months_since_war <= 36
+			dynamic_historical_event_fired = flavor_swe_teu.1
+		}
 	}
 	effect = {
 		random = {
@@ -662,6 +678,7 @@ tc_pulse_germany_1 = {
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_germany.1 }
+		at_war = no
 	}
 	effect = {
 		random = {
@@ -767,6 +784,7 @@ tc_pulse_gotaland_8 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.8 }
+		location:konghalla = { swe_is_urban_trigger = yes }
 	}
 	effect = {
 		random = {
@@ -851,6 +869,7 @@ tc_pulse_gotaland_16 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.16 }
+		NOT = { has_policy = swe_reduktion }
 	}
 	effect = {
 		random = {
@@ -956,6 +975,7 @@ tc_pulse_ingria_2 = {
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_ingria.2 }
+		at_war = no
 	}
 	effect = {
 		random = {
@@ -1033,6 +1053,7 @@ tc_pulse_lappmark_4 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.4 }
+		any_owned_location = { swe_lappmarks_trigger = yes }
 	}
 	effect = {
 		random = {
@@ -1117,6 +1138,10 @@ tc_pulse_norrland_2 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.2 }
+		OR = {
+			location:gefle = { swe_is_urban_trigger = yes }
+			at_war = no
+		}
 	}
 	effect = {
 		random = {
@@ -1159,6 +1184,13 @@ tc_pulse_norrland_6 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.6 }
+		OR = {
+			has_embraced_institution = institution:manufactories
+			AND = {
+				at_war = no
+				stability >= 0
+			}
+		}
 	}
 	effect = {
 		random = {
@@ -1201,6 +1233,7 @@ tc_pulse_norway_5 = {
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norway.5 }
+		at_war = no
 	}
 	effect = {
 		random = {
@@ -1306,6 +1339,7 @@ tc_pulse_pomerania_2 = {
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_pomerania.2 }
+		at_war = no
 	}
 	effect = {
 		random = {
@@ -1489,6 +1523,10 @@ tc_pulse_svealand_3 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_svealand.3 }
+		OR = {
+			produced_in_country:iron > 0
+			has_embraced_institution = institution:manufactories
+		}
 	}
 	effect = {
 		random = {
