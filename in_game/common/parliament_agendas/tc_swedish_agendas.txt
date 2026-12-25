@@ -1,0 +1,388 @@
+﻿# Swedish Four-Estate Riksdag parliament agendas, anchored on vanilla 00_common.txt and 01_societal_values.txt.
+# Each agenda is gated on has_or_had_tag = SWE and tied to Swedish laws, privileges, or constitutional reforms.
+# Bare keys are used in has_policy and has_law checks per EU5 1.4 load-order rules.
+
+# 1. Peasant estate: demand crown-farm rent relief and freehold security under Kronans jord.
+swe_pa_skattekop_relief = {
+	type = country
+	estate = peasants_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_law = swe_kronans_jord_law
+		NOT = { has_policy = swe_skattekop }
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -2 }
+		change_societal_value = {
+			type = serfdom_vs_free_subjects
+			value = societal_value_tiny_move_to_right
+		}
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_mild_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 15
+}
+
+# 2. Noble estate: protest the rule of non-noble chancery secretaries under Sekreterarregementet.
+swe_pa_curb_secretaries = {
+	type = country
+	estate = nobles_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_policy = swe_sekreterare
+	}
+
+	on_accept = {
+		add_political_influence = political_influence_weak_penalty
+		change_societal_value = {
+			type = aristocracy_vs_plutocracy
+			value = societal_value_tiny_move_to_left
+		}
+		change_societal_value = {
+			type = centralization_vs_decentralization
+			value = societal_value_tiny_move_to_right
+		}
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_mild_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+	}
+	chance = 15
+}
+
+# 3. Noble estate: seek confirmation of crown-farm donations and noble rents.
+swe_pa_confirm_donations = {
+	type = country
+	estate = nobles_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		OR = {
+			has_policy = swe_donationer
+			AND = {
+				has_policy = swe_kronogods
+				OR = {
+					current_age = age_4_reformation
+					current_age = age_5_absolutism
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -2 }
+		change_societal_value = {
+			type = aristocracy_vs_plutocracy
+			value = societal_value_tiny_move_to_left
+		}
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_mild_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 15
+}
+
+# 4. Burgher estate: enforce staple and uppstad town-charter trade monopolies.
+swe_pa_uppstad_charters = {
+	type = country
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		OR = {
+			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			any_owned_location = {
+				has_town_rights = town_rights_type:swe_uppstad_rights
+			}
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = {
+				type = mercantilism_vs_free_trade
+				value = societal_value_tiny_move_to_left
+			}
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_mild_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 15
+}
+
+# 5. Clergy estate: uphold Lutheran orthodoxy and parish examination under Uppsala möte or Kyrkolagen.
+swe_pa_uppsala_orthodoxy = {
+	type = country
+	estate = clergy_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		OR = {
+			has_estate_privilege = estate_privilege:swe_uppsala_mote
+			has_policy = swe_kyrkolagen
+		}
+	}
+
+	on_accept = {
+		change_societal_value = {
+			type = spiritualist_vs_humanist
+			value = societal_value_tiny_move_to_left
+		}
+		change_societal_value = {
+			type = traditionalist_vs_innovative
+			value = societal_value_tiny_move_to_left
+		}
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+	}
+	chance = 15
+}
+
+# 6. Burgher estate (Age of Freedom — Hat party): manufactory subsidies and activist foreign policy.
+swe_pa_hats_subsidies = {
+	type = country
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_reform = government_reform:swe_age_of_freedom
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -3 }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = {
+				type = mercantilism_vs_free_trade
+				value = societal_value_tiny_move_to_left
+			}
+		}
+		change_societal_value = {
+			type = belligerent_vs_conciliatory
+			value = societal_value_tiny_move_to_left
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 15
+}
+
+# 7. Peasant estate (Age of Freedom — Cap party): retrenchment, peace, and freer trade.
+swe_pa_caps_retrenchment = {
+	type = country
+	estate = peasants_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_reform = government_reform:swe_age_of_freedom
+	}
+
+	on_accept = {
+		add_army_tradition = army_tradition_weak_penalty
+		change_societal_value = {
+			type = belligerent_vs_conciliatory
+			value = societal_value_tiny_move_to_right
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = {
+				type = mercantilism_vs_free_trade
+				value = societal_value_tiny_move_to_right
+			}
+		}
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+	}
+	chance = 15
+}
+
+# 8. Burgher estate (Tryckfrihetsförordningen — offentlighetsprincipen): publish the chancery ledgers.
+swe_pa_chancery_ledgers = {
+	type = country
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_policy = swe_tryckfrihet
+	}
+
+	on_accept = {
+		add_political_influence = political_influence_weak_penalty
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = {
+				type = absolutism_vs_liberalism
+				value = societal_value_tiny_move_to_right
+			}
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+	}
+	chance = 15
+}

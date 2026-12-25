@@ -153,6 +153,7 @@
  swe_baltic.7.navy_tt: "No country outside our realm that holds a port on the Baltic has as many ships as we do."
  swe_baltic.7.a_amiralitetskollegium_tt: "[ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] coordinates the Baltic patrol squadrons, raising our [navy_tradition|e] further."
  swe_baltic.7.a_tt: "Every country outside our realm that holds a port on the Baltic gains [ShowBiasValue('swe_closed_baltic')] [antagonism|e] towards us."
+ swe_baltic.7.b_licent_auto_tt: "Enacts $AUTO_MODIFIER_NAME_swe_baltic_licent_auto$, granting +1% [tax_efficiency|e] for each of [ShowLocationName('neva')], [ShowLocationName('narva')], [ShowLocationName('riga')], [ShowLocationName('gdansk')] and [ShowLocationName('stettin')] held by us or our subjects (up to +5%)."
  swe_baltic.7.b_tt: "Each of [ShowLocationName('neva')], [ShowLocationName('narva')], [ShowLocationName('riga')], [ShowLocationName('gdansk')] and [ShowLocationName('stettin')] held by our realm that is not already tolled gains [ShowModifier('swe_riga_licent')] as a town or [ShowModifier('swe_riga_licent_rural')] as a rural harbour for 50 years, replacing any [ShowModifier('swe_baltic_town_privileges')] or [ShowModifier('swe_baltic_town_privileges_rural')]."
  swe_baltic.7.b_antagonism_tt: "Every country outside our realm that holds a port on the Baltic gains [ShowBiasValue('swe_baltic_licences')] [antagonism|e] towards us."
  swe_baltic.7.c_tt: "Every country outside our realm that holds a port on the Baltic gains [ShowBiasValue('opinion_pleased')] [opinion|e] of us."
@@ -160,8 +161,8 @@
  swe_baltic_licences: "Licent on the Baltic Trade"
  STATIC_MODIFIER_NAME_swe_open_baltic_trade: "An Open Baltic"
  STATIC_MODIFIER_DESC_swe_open_baltic_trade: "Swedish ports keep their tolls modest and the sea lanes open to peaceful traffic, earning goodwill and steady trade with every Baltic shore."
- STATIC_MODIFIER_NAME_swe_baltic_licent_revenue: "The Baltic River Licents"
- STATIC_MODIFIER_DESC_swe_baltic_licent_revenue: "Customs levied at every major river mouth on the Baltic flow straight into the Crown's war-chest."
+ AUTO_MODIFIER_NAME_swe_baltic_licent_auto: "The Baltic River Licents"
+ AUTO_MODIFIER_DESC_swe_baltic_licent_auto: "Customs levied at the great river mouths of the Baltic flow straight into the Crown's treasury, scaling with each of Neva, Narva, Riga, Danzig and Stettin held by our realm."
 
  swe_dominium_maris_baltici_decision.title: "$swe_baltic.7.title$"
  swe_dominium_maris_baltici_decision.desc: "Proclaim Swedish mastery over the Baltic Sea and settle the standing order for foreign warships, the river-mouth licent and maritime trade."

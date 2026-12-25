@@ -1195,9 +1195,12 @@ swe_baltic.7 = {
 		}
 
 		add_prestige = prestige_mild_bonus
-		# The first yield for the war-chest; the Licent below is the lasting revenue
+		# The first yield for the war-chest; swe_baltic_licent_auto scales with the five river mouths we hold
 		change_gold_effect = { scale = 4 }
-		add_country_modifier = { modifier = swe_baltic_licent_revenue years = 20 }
+		custom_tooltip = {
+			text = swe_baltic.7.b_licent_auto_tt
+			set_variable = swe_baltic_licents_adopted
+		}
 		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
 		if = {
 			limit = {
