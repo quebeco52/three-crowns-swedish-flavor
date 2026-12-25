@@ -74,7 +74,7 @@ swe_pop_satisfaction_in = {
 
 # Changes satisfaction of burghers when the location is urban (town+), or laborers when rural, if we own it.
 # Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by swe_baltic.1, .2, .6, swe_scania.6,
-# swe_karlskrona_decision, swe_finland_west.5, .6, .8, swe_finland_east.6 and swe_russia.3.
+# swe_karlskrona_decision, swe_finland_west.5, .6, .8 and swe_russia.3.
 swe_town_pop_satisfaction_in = {
 	$location$ = {
 		if = {

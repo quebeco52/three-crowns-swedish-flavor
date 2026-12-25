@@ -258,6 +258,30 @@ swe_eriksgata.1 = {
 			}
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		}
+		if = {
+			limit = {
+				owns = location:abo
+				controls = location:abo
+				OR = {
+					has_variable = swe_finland_at_mora_right
+					any_owned_location = {
+						area = area:finland_area
+						has_location_modifier = swe_finland_at_mora
+					}
+				}
+			}
+			add_legitimacy = legitimacy_weak_bonus
+			custom_tooltip = {
+				text = swe_eriksgata.1.a_finland_tt
+				every_owned_location = {
+					limit = { area = area:finland_area }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+		}
 	}
 
 	option = {
@@ -315,6 +339,29 @@ swe_eriksgata.1 = {
 				add_legitimacy = legitimacy_weak_penalty
 				add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 			}
+			if = {
+				limit = {
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				add_legitimacy = legitimacy_weak_penalty
+				custom_tooltip = {
+					text = swe_eriksgata.1.b_finland_tt
+					every_owned_location = {
+						limit = { area = area:finland_area }
+						every_pop = {
+							limit = { pop_type = pop_type:peasants }
+							add_pop_satisfaction = pop_satisfaction_weak_penalty
+						}
+					}
+				}
+			}
 			hidden_effect = { set_variable = swe_eriksgata_skipped }
 		}
 		else = {
@@ -348,6 +395,23 @@ swe_eriksgata.1 = {
 		change_gold_effect = { scale = -1.5 }
 		add_legitimacy = legitimacy_weak_bonus
 		add_political_influence = political_influence_weak_bonus
+		if = {
+			limit = {
+				owns = location:abo
+				controls = location:abo
+				OR = {
+					has_variable = swe_finland_at_mora_right
+					any_owned_location = {
+						area = area:finland_area
+						has_location_modifier = swe_finland_at_mora
+					}
+				}
+			}
+			custom_tooltip = {
+				text = swe_eriksgata.1.c_finland_tt
+				swe_pop_satisfaction_in = { location = location:abo type = peasants value = pop_satisfaction_weak_bonus }
+			}
+		}
 		hidden_effect = {
 			if = {
 				limit = { has_variable = swe_eriksgata_skipped }

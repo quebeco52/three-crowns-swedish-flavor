@@ -65,6 +65,9 @@ swe_dalarna.1 = {
 		}
 		change_gold_effect = { scale = 4 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		hidden_effect = {
+			set_variable = swe_klockupproret_crushed
+		}
 	}
 
 	option = {
@@ -91,6 +94,9 @@ swe_dalarna.1 = {
 				}
 			}
 		}
+		hidden_effect = {
+			set_variable = swe_klockupproret_compromised
+		}
 	}
 }
 
@@ -109,17 +115,14 @@ swe_dalarna.2 = {
 		tag = SWE
 		tag = SCA
 		from = 1345.1.1
-		to = 1400.1.1
+		to = 1450.1.1
 		monthly_chance = 0 # Fired by tc_pulse_dalarna_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:falun
-		OR = {
-			location:falun = { rgo_level >= 2 }
-			produced_in_country:copper > 0
-		}
+		location:falun = { rgo_level >= 2 }
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_copper.dds"

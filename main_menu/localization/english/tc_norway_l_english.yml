@@ -22,6 +22,7 @@
  swe_norway.3.title: "The Crown of Norway"
  swe_norway.3.entry: "$swe_norway.3.title$"
  swe_norway.3.desc: "No crown rules in Norway now but ours. In [ShowLocationName('nidaros')] the cathedral stands over Saint Olav's grave, and Norwegian kings have been crowned under its roof. If we go north and take the crown there, swearing to keep Norway's own law and assembly, the journey and the feast will cost us, and our bailiffs will have to consult the Norwegian lawmen at a lighter reach in the valleys. The farmers will remember that we asked. Or we can save ourselves the journey: collect Norwegian dues straight into the royal chest, judge Norwegian suits by Swedish law, and fold [ShowLocationName('oslo')] and [ShowLocationName('bergen')] directly into [ROOT.GetCountry.GetCapital.GetName]'s administration like any Swedish province. The Norwegians have lived under their own law for a long time, and they will not thank us for taking it."
+ swe_norway.3.desc_non_monarchy: "No crown rules in Norway now, and the kingdom's old laws and coastal cities answer to [ROOT.GetCountry.GetName]. In [ShowLocationName('nidaros')] the cathedral still stands over Saint Olav's grave, where Norway's estates have gathered for centuries. If we send envoys north to swear to uphold Norway's own law and assembly, the ceremony will cost us silver, and our bailiffs will have to consult the Norwegian lawmen at a lighter reach in the valleys. The farmers will remember that we asked. Or we can save ourselves the journey: collect Norwegian dues straight into our treasury, judge Norwegian suits by Swedish law, and fold [ShowLocationName('oslo')] and [ShowLocationName('bergen')] directly into [ROOT.GetCountry.GetCapital.GetName]'s administration like any Swedish province. The Norwegians have lived under their own law for a long time, and they will not thank us for taking it."
  swe_norway.3.historical_info: "Magnus Eriksson inherited Norway in 1319, and Karl Knutsson was crowned in Nidaros Cathedral on 20 November 1449 before yielding his claim at Halmstad in 1450. Swedish troops briefly took Trondheim in 1564, and Roskilde gave Sweden Trondhjems len from 1658 until Copenhagen returned it in 1660. At Kiel in January 1814 Denmark ceded Norway to the King of Sweden, whereupon the Norwegians adopted the Eidsvoll constitution and elected Christian Frederik. After a short summer campaign, the Convention of Moss of August 1814 ended the war on terms leaving Norway its constitution and Storting in personal union with Sweden. The Storting elected Karl XIII in November, and Karl XIV Johan was crowned at Nidaros in September 1818."
  swe_norway.3.a: "Go north to [ShowLocationNameWithNoTooltip('nidaros')]."
  swe_norway.3.a.entry: "We took the crown of Norway at Nidaros and left the kingdom its own law."
@@ -35,10 +36,10 @@
  swe_norway.3.no_norwegian_crown_tt: "Norway no longer exists as a country."
 
  swe_crown_of_norway_decision.title: "$swe_norway.3.title$"
- swe_crown_of_norway_decision.desc: "Settle the constitutional future of Norway, choosing between a separate coronation under Norwegian law at [ShowLocationName('nidaros')] and direct administration from [ROOT.GetCountry.GetCapital.GetName]."
- swe_crown_of_norway_decision.desc.entry: "Settle how Norway is to be crowned and governed under our realm."
+ swe_crown_of_norway_decision.desc: "Settle the constitutional future of Norway, choosing between confirming Norwegian law and assembly at [ShowLocationName('nidaros')] and direct administration from [ROOT.GetCountry.GetCapital.GetName]."
+ swe_crown_of_norway_decision.desc.entry: "Settle how Norway is to be governed under our realm."
  swe_crown_of_norway_decision.historical_info: "$swe_norway.3.historical_info$"
- swe_crown_of_norway_decision.a: "Claim the crown of Norway."
+ swe_crown_of_norway_decision.a: "Settle the rule of Norway."
 
  STATIC_MODIFIER_NAME_swe_bryggen_monopoly: "The Bryggen Monopoly"
  STATIC_MODIFIER_DESC_swe_bryggen_monopoly: "German merchants at the Bryggen wharf hold the staple monopoly over northern Norway's stockfish trade, filling Bergen's harbour with Baltic ships at the price of royal oversight."

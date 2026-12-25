@@ -314,7 +314,6 @@ swe_kronans_jord_law = {
 
 	potential = {
 		has_or_had_tag = SWE
-		government_type = government_type:monarchy
 		current_age_or_later = {
 			age = age_4_reformation
 		}
@@ -483,7 +482,6 @@ INJECT:maritime_law = {
 			}
 		}
 		allow = {
-			government_type = government_type:monarchy
 			num_of_ports > 0
 		}
 		country_modifier = {

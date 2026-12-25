@@ -35,6 +35,18 @@ on_ending_war = {
 	on_actions = { tc_on_ending_war_fanikor }
 }
 
+on_building_built = {
+	on_actions = { tc_on_building_built_fasttrack }
+}
+
+on_siege_lost = {
+	on_actions = { tc_on_siege_lost_kalmar }
+}
+
+on_colonial_charter_finished = {
+	on_actions = { tc_on_colonial_charter_finished_fasttrack }
+}
+
 # Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
 # The cheap outer trigger follows vanilla's advice in country_yearly.txt.
 tc_yearly_country_pulse = {
@@ -56,7 +68,6 @@ tc_yearly_country_pulse = {
 tc_yearly_kronans_jord_init = {
 	trigger = {
 		has_or_had_tag = SWE
-		government_type = government_type:monarchy
 		current_age_or_later = { age = age_4_reformation }
 		NOT = { has_variable = swe_kronans_jord_initialized }
 		NOT = { has_law = swe_kronans_jord_law }
@@ -382,6 +393,167 @@ tc_on_ending_war_fanikor_delayed = {
 
 	events = {
 		swe_council.6
+	}
+}
+
+# Building completions: fast-track Rademacher's Eskilstuna works (swe_svealand.3, 1652-1700) on Swedish
+# tools_workshop / iron_foundry completion, and Kalmar's move to Kvarnholmen (swe_gotaland.9, from 1600)
+# on bastion / star_fort completion in Kalmar, respecting 6m spacing / 12m regional CDs.
+# root = building.
+tc_on_building_built_fasttrack = {
+	trigger = {
+		root.owner ?= { has_or_had_tag = SWE }
+		OR = {
+			building_type = building_type:tools_workshop
+			building_type = building_type:iron_foundry
+			AND = {
+				root.location ?= { this = location:kalmar }
+				OR = {
+					building_type = building_type:bastion
+					building_type = building_type:star_fort
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					building_type = building_type:tools_workshop
+					building_type = building_type:iron_foundry
+				}
+				current_date >= 1652.1.1
+				current_date < 1700.1.1
+				root.owner ?= {
+					owns = location:strangnas
+					NOT = { dynamic_historical_event_fired = swe_svealand.3 }
+					NOT = { has_variable = swe_pulse_spacing_cd }
+				}
+			}
+			root.owner ?= {
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				trigger_event_silently = {
+					id = swe_svealand.3
+					days = { 10 30 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				root.location ?= { this = location:kalmar }
+				OR = {
+					building_type = building_type:bastion
+					building_type = building_type:star_fort
+				}
+				current_date >= 1600.1.1
+				root.owner ?= {
+					owns = location:kalmar
+					location:kalmar = { swe_is_urban_trigger = yes }
+					NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
+					NOT = { has_variable = swe_pulse_spacing_cd }
+				}
+			}
+			root.owner ?= {
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				trigger_event_silently = {
+					id = swe_gotaland.9
+					days = { 10 30 }
+				}
+			}
+		}
+	}
+}
+
+# Kalmar falls to siege (swe_gotaland.9): fast-tracks the move to Kvarnholmen from 1580 when Kalmar is taken.
+# root = country (defender), scope:target = location.
+tc_on_siege_lost_kalmar = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1580.1.1
+		exists = scope:target
+		scope:target = { this = location:kalmar }
+		owns = location:kalmar
+		location:kalmar = { swe_is_urban_trigger = yes }
+		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		set_variable = { name = swe_kalmar_besieged value = yes months = 6 }
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		trigger_event_silently = {
+			id = swe_gotaland.9
+			days = { 10 30 }
+		}
+	}
+}
+
+# Eastern & Lappmark charter completions: fast-track Olofsborg (swe_finland_east.1, from 1470) on Savolax/Karelia
+# charters and Nasafjäll (swe_lappmark.6, from 1630) on Lappmark charters, respecting 6m spacing / 12m regional CDs.
+# root = country, scope:target = province, scope:actor = country.
+tc_on_colonial_charter_finished_fasttrack = {
+	trigger = {
+		has_or_had_tag = SWE
+		exists = scope:target
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		scope:target = {
+			OR = {
+				province_definition = province_definition:savolax_province
+				area = area:karelia_area
+				swe_lappmarks_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				current_date >= 1470.1.1
+				scope:target = {
+					OR = {
+						province_definition = province_definition:savolax_province
+						area = area:karelia_area
+					}
+				}
+				owns = location:olofsborg
+				controls = location:olofsborg
+				province_definition:korela_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+				NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
+			}
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+			trigger_event_silently = {
+				id = swe_finland_east.1
+				days = { 10 30 }
+			}
+		}
+		else_if = {
+			limit = {
+				current_date >= 1630.1.1
+				scope:target = { swe_lappmarks_trigger = yes }
+				owns = location:silbojock
+				OR = {
+					NOT = { dynamic_historical_event_fired = flavor_swe.39 }
+					location:silbojock = { raw_material = goods:silver }
+				}
+				NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
+			}
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+			trigger_event_silently = {
+				id = swe_lappmark.6
+				days = { 10 30 }
+			}
+		}
 	}
 }
 

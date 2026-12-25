@@ -12,6 +12,17 @@ swe_russia.1 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					religion = religion:orthodox
+					exists = scope:swe_moscow_holder
+				}
+				desc = swe_russia.1.desc_orthodox_subject
+			}
+			triggered_desc = {
+				trigger = { religion = religion:orthodox }
+				desc = swe_russia.1.desc_orthodox
+			}
+			triggered_desc = {
 				trigger = { exists = scope:swe_moscow_holder }
 				desc = swe_russia.1.desc_subject
 			}
@@ -38,7 +49,6 @@ swe_russia.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		NOT = { religion = religion:orthodox }
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -168,6 +178,10 @@ swe_russia.1 = {
 			}
 		}
 		if = {
+			limit = { religion = religion:orthodox }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		}
+		if = {
 			limit = { any_owned_location = { region = region:russian_region } }
 			custom_tooltip = {
 				text = swe_russia.1.a_tt
@@ -218,16 +232,32 @@ swe_russia.1 = {
 		}
 	}
 
-	# The churches left alone, as St Sophia was in 1611-17
+	# The churches left alone, as St Sophia was in 1611-17 (or honoured in full communion if Sweden is Orthodox)
 	option = {
-		name = swe_russia.1.c
+		name = {
+			text = swe_russia.1.c_orthodox
+			trigger = { religion = religion:orthodox }
+		}
+		name = {
+			text = swe_russia.1.c
+			trigger = { NOT = { religion = religion:orthodox } }
+		}
 		ai_chance = {
 			base = 30
 		}
 
-		add_prestige = prestige_mild_bonus
-		add_stability = stability_mild_bonus
-		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+		if = {
+			limit = { religion = religion:orthodox }
+			add_prestige = prestige_severe_bonus
+			add_stability = stability_mild_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		}
+		else = {
+			add_prestige = prestige_mild_bonus
+			add_stability = stability_mild_bonus
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+		}
 		scope:swe_moscow_holder ?= {
 			add_opinion = {
 				target = root
@@ -250,13 +280,28 @@ swe_russia.1 = {
 		}
 		if = {
 			limit = { any_owned_location = { region = region:russian_region } }
-			custom_tooltip = {
-				text = swe_russia.1.c_tt
-				every_owned_location = {
-					limit = { region = region:russian_region }
-					every_pop = {
-						limit = { religion = religion:orthodox }
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
+			if = {
+				limit = { religion = religion:orthodox }
+				custom_tooltip = {
+					text = swe_russia.1.c_orthodox_tt
+					every_owned_location = {
+						limit = { region = region:russian_region }
+						every_pop = {
+							limit = { religion = religion:orthodox }
+							add_pop_satisfaction = pop_satisfaction_mild_bonus
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = {
+					text = swe_russia.1.c_tt
+					every_owned_location = {
+						limit = { region = region:russian_region }
+						every_pop = {
+							limit = { religion = religion:orthodox }
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
 					}
 				}
 			}
@@ -565,6 +610,7 @@ swe_russia.4 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					capital ?= { this = location:stockholm }
 					exists = scope:swe_russian_partner
 					exists = scope:swe_russian_yard_city
 					NOT = {
@@ -584,6 +630,7 @@ swe_russia.4 = {
 			}
 			triggered_desc = {
 				trigger = {
+					capital ?= { this = location:stockholm }
 					exists = scope:swe_russian_partner
 					exists = scope:swe_russian_yard_city
 					NOT = {
@@ -597,6 +644,7 @@ swe_russia.4 = {
 			}
 			triggered_desc = {
 				trigger = {
+					capital ?= { this = location:stockholm }
 					OR = {
 						owns = location:vyborg
 						owns = location:narva
@@ -607,7 +655,56 @@ swe_russia.4 = {
 				desc = swe_russia.4.desc_staples
 			}
 			triggered_desc = {
+				trigger = {
+					capital ?= { this = location:stockholm }
+				}
 				desc = swe_russia.4.desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_capital_staples_one
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+				}
+				desc = swe_russia.4.desc_capital_one
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_capital_staples
+			}
+			triggered_desc = {
+				desc = swe_russia.4.desc_capital
 			}
 		}
 	}
@@ -630,8 +727,11 @@ swe_russia.4 = {
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}
-		owns = location:stockholm
-		controls = location:stockholm
+		capital ?= {
+			owner ?= root
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 		custom_tooltip = {
 			text = swe_russia.4.partner_tt
 			OR = {
@@ -696,23 +796,30 @@ swe_russia.4 = {
 		}
 	}
 
-	# Open Ryssgården at Slussen and reciprocal Swedish yards in the east
+	# Open Ryssgården in our capital (at Slussen in Stockholm) and reciprocal Swedish yards in the east
 	option = {
-		name = swe_russia.4.a
+		name = {
+			text = swe_russia.4.a
+			trigger = { capital ?= { this = location:stockholm } }
+		}
+		name = {
+			text = swe_russia.4.a_capital
+			trigger = { NOT = { capital ?= { this = location:stockholm } } }
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 65
 		}
 
-		location:stockholm = {
+		capital ?= {
 			add_location_modifier = { modifier = swe_ryssgarden years = 25 }
 		}
 		if = {
 			limit = {
 				exists = scope:swe_russian_partner
-				location:stockholm = { swe_is_urban_trigger = yes }
+				capital ?= { swe_is_urban_trigger = yes }
 			}
-			location:stockholm = {
+			capital ?= {
 				add_pop = {
 					culture = scope:swe_russian_partner.culture
 					religion = scope:swe_russian_partner.religion
@@ -722,6 +829,15 @@ swe_russia.4 = {
 			}
 		}
 		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_russia.4.a_dominium_tt
+			add_prestige = prestige_weak_bonus
+			if = {
+				limit = { exists = scope:swe_russian_partner }
+				add_favors = { target = scope:swe_russian_partner value = 15 }
+			}
+		}
+		else_if = {
 			limit = { exists = scope:swe_russian_partner }
 			add_favors = { target = scope:swe_russian_partner value = 10 }
 		}
@@ -735,7 +851,7 @@ swe_russia.4 = {
 		}
 	}
 
-	# Confine Russian merchants to the eastern border staples (or refuse the Stockholm yard if we hold none)
+	# Confine Russian merchants to the eastern border staples (or refuse the capital yard if we hold none)
 	option = {
 		name = {
 			text = swe_russia.4.b
@@ -765,7 +881,14 @@ swe_russia.4 = {
 			base = 35
 		}
 
-		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_russia.4.b_dominium_tt
+			change_gold_effect = { scale = 3 }
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		scope:swe_russian_partner ?= {
 			add_opinion = { target = root modifier = swe_trading_yards_closed }

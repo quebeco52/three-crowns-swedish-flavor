@@ -586,7 +586,7 @@ swe_viborg_margraves = {
 	local_max_control = -0.1
 }
 
-# Added for 25 years by swe_crown_wilderness_decision to Savolax, Kajanaland and the four northern Tavastland locations, unless
+# Added for 25 years by swe_crown_wilderness_decision.a to Savolax, Kajanaland and the four northern Tavastland locations, unless
 # a foreign country holds the location. Population growth from vanilla's surplus_food_modifier.
 swe_crown_wilderness = {
 	game_data = {
@@ -594,6 +594,21 @@ swe_crown_wilderness = {
 	}
 	local_migration_attraction = 0.2
 	local_population_growth = 0.002
+}
+
+# Added for 25 years by swe_crown_wilderness_decision.b to our owned locations in Tavastland, Savolax and Kajanaland
+# when the Crown confirms the Tavastian families' traditional erämaat hunting and fishing commons. Peasant
+# enfranchisement (#537) sorts ahead of local_max_control (#673) so the icon stays green.
+swe_eramaa_commons = {
+	game_data = {
+		category = location
+	}
+	local_peasant_enfranchisment = 0.05
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_monthly_food = 0.25
+	local_fur_output_modifier = 0.15
+	local_wild_game_output_modifier = 0.15
 }
 
 # Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg, Savolax and Kexholm (korela) provinces
@@ -1231,17 +1246,19 @@ swe_pomeranian_garrison = {
 	local_defensive = 0.15
 }
 
-# Added for 20 years by swe_gotaland.21.a to Sweden's locations in Gotland when the Crown confirms Gutalagen and the
-# Gutnalting. Enfranchisement from swe_finland_at_mora (sorts ahead of assimilation so the icon stays green);
-# prosperity and assimilation from swe_scanian_law, max control from cnc_refused_to_pay_taxes.
+# Added for 20 years by swe_gotaland.21.a to Sweden's locations in Gotland when the Crown confirms Gutalagen, the
+# Gutnalting and the Visby Sea Law. Enfranchisement (#537) sorts ahead of assimilation and max control so the icon
+# stays green; prosperity and assimilation from swe_scanian_law, maritime terms from scandinavian_fishing_privileges.
 swe_gutalagen_confirmed = {
 	game_data = {
 		category = location
 	}
 	local_peasant_enfranchisment = 0.05
+	local_sailors_modifier = 0.1
 	local_pop_assimilation_speed_modifier = -0.25
 	local_monthly_prosperity = 0.0005
 	local_max_control = -0.10
+	local_maritime_presence = 0.05
 }
 
 # Seeded permanently on bergen in tc_on_game_start (pre-1754) for the Hanseatic stockfish monopoly at Bryggen;

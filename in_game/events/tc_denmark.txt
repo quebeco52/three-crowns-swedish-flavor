@@ -42,8 +42,10 @@ swe_denmark.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		owns = location:stockholm
-		controls = location:stockholm
+		capital ?= {
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 		custom_tooltip = {
 			text = swe_denmark.2.kobenhavn_tt
 			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }

@@ -197,6 +197,21 @@ swe_stockholm.2 = {
 						owns = location:uppsala
 						controls = location:uppsala
 					}
+					OR = {
+						has_variable = swe_dominium_maris_baltici_claimed
+						has_variable = swe_three_crowns_claimed
+						has_variable = swe_crown_of_norway_claimed
+						has_variable = swe_novgorod_moscow_claimed
+					}
+				}
+				desc = swe_stockholm.2.desc_empire_stockholm_only
+			}
+			triggered_desc = {
+				trigger = {
+					NAND = {
+						owns = location:uppsala
+						controls = location:uppsala
+					}
 				}
 				desc = swe_stockholm.2.desc_stockholm_only
 			}
@@ -211,6 +226,17 @@ swe_stockholm.2 = {
 					country_has_order = chivalric_order:swe_order_of_the_seraphim
 				}
 				desc = swe_stockholm.2.desc_seraphim
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_variable = swe_dominium_maris_baltici_claimed
+						has_variable = swe_three_crowns_claimed
+						has_variable = swe_crown_of_norway_claimed
+						has_variable = swe_novgorod_moscow_claimed
+					}
+				}
+				desc = swe_stockholm.2.desc_empire
 			}
 			triggered_desc = {
 				desc = swe_stockholm.2.desc
@@ -320,6 +346,18 @@ swe_stockholm.2 = {
 		if = {
 			limit = { country_has_order = chivalric_order:swe_order_of_the_seraphim }
 			add_prestige = prestige_weak_bonus
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = swe_dominium_maris_baltici_claimed
+					has_variable = swe_three_crowns_claimed
+					has_variable = swe_crown_of_norway_claimed
+					has_variable = swe_novgorod_moscow_claimed
+				}
+			}
+			custom_tooltip = swe_stockholm.2.a_milestone_tt
+			add_political_influence = political_influence_weak_bonus
 		}
 		if = {
 			limit = {
@@ -451,7 +489,40 @@ swe_stockholm.6 = {
 swe_stockholm.7 = {
 	type = country_event
 	title = swe_stockholm.7.title
-	desc = swe_stockholm.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_goticism
+					OR = {
+						has_variable = swe_dominium_maris_baltici_claimed
+						has_variable = swe_three_crowns_claimed
+						has_variable = swe_crown_of_norway_claimed
+						has_variable = swe_novgorod_moscow_claimed
+					}
+				}
+				desc = swe_stockholm.7.desc_goticism_empire
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_goticism }
+				desc = swe_stockholm.7.desc_goticism
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_variable = swe_dominium_maris_baltici_claimed
+						has_variable = swe_three_crowns_claimed
+						has_variable = swe_crown_of_norway_claimed
+						has_variable = swe_novgorod_moscow_claimed
+					}
+				}
+				desc = swe_stockholm.7.desc_empire
+			}
+			triggered_desc = {
+				desc = swe_stockholm.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_stockholm.7.historical_info
 
@@ -469,6 +540,11 @@ swe_stockholm.7 = {
 		government_type = government_type:monarchy
 		has_ruler = yes
 		owns = location:stockholm
+		OR = {
+			has_embraced_institution = institution:printing_press
+			is_protestant = yes
+			location:stockholm = { has_building_with_at_least_one_level = printing_press_shop }
+		}
 	}
 
 	illustration_tags = {
@@ -488,12 +564,40 @@ swe_stockholm.7 = {
 			base = 60
 		}
 
-		location:stockholm = {
-			create_art = {
-				quality = 55
-				type = work_of_art_type:chronicle
-				key = swe_konungens_kronika
+		if = {
+			limit = { has_policy = swe_goticism }
+			location:stockholm = {
+				create_art = {
+					quality = 70
+					type = work_of_art_type:chronicle
+					key = swe_konungens_kronika
+				}
 			}
+			add_prestige = prestige_mild_bonus
+			culture = {
+				add_cultural_tradition = cultural_tradition_weak_bonus
+			}
+		}
+		else = {
+			location:stockholm = {
+				create_art = {
+					quality = 55
+					type = work_of_art_type:chronicle
+					key = swe_konungens_kronika
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = swe_dominium_maris_baltici_claimed
+					has_variable = swe_three_crowns_claimed
+					has_variable = swe_crown_of_norway_claimed
+					has_variable = swe_novgorod_moscow_claimed
+				}
+			}
+			custom_tooltip = swe_stockholm.7.a_milestone_tt
+			add_prestige = prestige_weak_bonus
 		}
 		add_legitimacy = legitimacy_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
@@ -505,12 +609,36 @@ swe_stockholm.7 = {
 			base = 40
 		}
 
-		location:stockholm = {
-			create_art = {
-				quality = 75
-				type = work_of_art_type:chronicle
-				key = swe_svenska_kronika
+		if = {
+			limit = {
+				OR = {
+					has_variable = swe_dominium_maris_baltici_claimed
+					has_variable = swe_three_crowns_claimed
+					has_variable = swe_crown_of_norway_claimed
+					has_variable = swe_novgorod_moscow_claimed
+				}
 			}
+			location:stockholm = {
+				create_art = {
+					quality = 80
+					type = work_of_art_type:chronicle
+					key = swe_svenska_kronika
+				}
+			}
+		}
+		else = {
+			location:stockholm = {
+				create_art = {
+					quality = 75
+					type = work_of_art_type:chronicle
+					key = swe_svenska_kronika
+				}
+			}
+		}
+		if = {
+			limit = { has_policy = swe_goticism }
+			add_prestige = prestige_weak_penalty
+			add_research_progress = research_progress_weak_bonus
 		}
 		add_legitimacy = legitimacy_mild_penalty
 		culture = {

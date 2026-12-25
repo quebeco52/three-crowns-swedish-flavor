@@ -120,7 +120,17 @@ swe_norway.2 = {
 swe_norway.3 = {
 	type = country_event
 	title = swe_norway.3.title
-	desc = swe_norway.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { government_type = government_type:monarchy }
+				desc = swe_norway.3.desc
+			}
+			triggered_desc = {
+				desc = swe_norway.3.desc_non_monarchy
+			}
+		}
+	}
 	outcome = positive
 	historical_info = swe_norway.3.historical_info
 
@@ -138,7 +148,6 @@ swe_norway.3 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		government_type = government_type:monarchy
 		custom_tooltip = {
 			text = swe_norway.3.oslo_tt
 			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -185,7 +194,17 @@ swe_norway.3 = {
 
 		change_gold_effect = { scale = -2 }
 		add_prestige = prestige_severe_bonus
-		add_legitimacy = legitimacy_mild_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_bonus
+		}
+		else_if = {
+			limit = { government_type = government_type:republic }
+			add_republican_tradition = republican_tradition_mild_bonus
+		}
+		else = {
+			add_prestige = prestige_weak_bonus
+		}
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
 		custom_tooltip = {
 			text = swe_norway.3.a_tt

@@ -50,6 +50,7 @@
  swe_lappmarksplakatet_decision.a_tt: "Every [location|e] we own in the lappmarks gains [ShowModifier('swe_lappmark_settlers')] for 15 years, and the [ShowCultureName('sapmi')] [pops|e] (or the peasant and tribesmen [pops|e] if none remain) there lose 10% [pop_satisfaction|e]."
  swe_lappmarksplakatet_decision.b: "Draw the Lappmark border."
  swe_lappmarksplakatet_decision.b_tt: "Every [location|e] we own in the lappmarks gains [ShowModifier('swe_lappmark_border')] for 15 years, and the [ShowCultureName('sapmi')] [pops|e] (or the peasant and tribesmen [pops|e] if none remain) there gain 5% [pop_satisfaction|e]."
+ swe_lappmarksplakatet_decision.lappmark_tt: "We own at least two [locations|e] in the five lappmarks."
 
  swe_norrland.1.title: "Faxeholm Burns"
  swe_norrland.1.entry: "$swe_norrland.1.title$"
@@ -104,6 +105,7 @@
  swe_norrland.8.title: "Timber and Butter on the Sund"
  swe_norrland.8.entry: "$swe_norrland.8.title$"
  swe_norrland.8.desc: "At the head of the shallow bay of [ShowLocationName('selanger')], our new town stands beside the old royal parish landing, yet the farmers of Medelpad still load butter, timber and dried fish into their own boats and sail past its quays. Sealing a royal charter as Sundsvall and laying out its streets and royal customs house will draw silver from our chest to bring the valley's craftsmen and trade under the Crown's scales, though the inland parishes resent answering to a mayor. Leaving the bay's wharves open to parish boats instead spares the treasury and keeps local traffic flowing, at the price of looser royal oversight on the shore."
+ swe_norrland.8.desc_bottniska: "At the head of the shallow bay of [ShowLocationName('selanger')], our new town stands beside the old royal parish landing, yet Medelpad's farmers still load butter, timber and dried fish into their own boats in defiance of [ShowEstatePrivilegeName('swe_bottniska_handelstvanget')]. Sealing a royal charter as Sundsvall fits neatly into the Bothnian staple, cutting the treasury's outlay in half and pleasing the realm's [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')], though the inland parishes resent answering to a mayor. Leaving the bay open to parish boats spares our chest and keeps farmers content, at the price of looser oversight and burgher complaints over untaxed cargoes slipping past Stockholm."
  swe_norrland.8.historical_info: "Sundsvall was founded on the land of Selånger parish in 1621. It was one of several Norrland towns founded by Gustav II Adolf to bring the trade of the north under royal control, against the wishes of the neighbouring parishes. The site was poor: the land rose and the bay grew shallow, and by 1646 Axel Oxenstierna was looking into moving the town closer to the sea."
  swe_norrland.8.a: "Charter Sundsvall."
  swe_norrland.8.a.entry: "Sundsvall received a royal charter."

@@ -35,7 +35,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_east_3
 		tc_pulse_finland_east_2
 		tc_pulse_finland_east_5
-		tc_pulse_finland_east_6
 		tc_pulse_finland_east_7
 		tc_pulse_finland_west_1
 		tc_pulse_finland_west_2
@@ -284,6 +283,12 @@ tc_pulse_council_8 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.8 }
+		OR = {
+			num_loans >= 1
+			at_war = yes
+			"estate_power(estate_type:nobles_estate)" >= 0.30
+			"estate_power(estate_type:clergy_estate)" >= 0.25
+		}
 	}
 	effect = {
 		random = {
@@ -307,6 +312,20 @@ tc_pulse_council_9 = {
 		NOT = { dynamic_historical_event_fired = swe_council.9 }
 		at_war = no
 		stability >= 0
+		any_owned_location = {
+			has_road_to_capital = yes
+			OR = {
+				this = location:uppsala
+				this = location:vasteras
+				this = location:orebro
+				this = location:strangnas
+				this = location:linkoping
+				this = location:jonkoping
+				this = location:skara
+				this = location:vaxjo
+				this = location:nykoping
+			}
+		}
 	}
 	effect = {
 		random = {
@@ -330,8 +349,8 @@ tc_pulse_council_10 = {
 		NOT = { dynamic_historical_event_fired = swe_council.10 }
 		OR = {
 			at_war = yes
-			months_since_war <= 36
-			"estate_power(estate_type:nobles_estate)" >= 0.20
+			months_since_war <= 24
+			"estate_power(estate_type:nobles_estate)" >= 0.35
 		}
 	}
 	effect = {
@@ -371,14 +390,11 @@ tc_pulse_dalarna_1 = {
 tc_pulse_dalarna_2 = {
 	trigger = {
 		current_date >= 1345.1.1
-		current_date < 1400.1.1
+		current_date < 1450.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_dalarna.2 }
-		OR = {
-			location:falun = { rgo_level >= 2 }
-			produced_in_country:copper > 0
-		}
+		location:falun = { rgo_level >= 2 }
 	}
 	effect = {
 		random = {
@@ -395,7 +411,7 @@ tc_pulse_dalarna_2 = {
 
 tc_pulse_finland_east_1 = {
 	trigger = {
-		current_date >= 1475.1.1
+		current_date >= 1470.1.1
 		current_date < 1650.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
@@ -470,27 +486,6 @@ tc_pulse_finland_east_5 = {
 			trigger_event_silently = { id = swe_finland_east.5 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_finland_east.5 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			}
-		}
-	}
-}
-
-tc_pulse_finland_east_6 = {
-	trigger = {
-		current_date >= 1709.1.1
-		current_date < 1790.1.1
-		NOT = { has_variable = swe_regional_pulse_cd }
-		NOT = { has_variable = swe_pulse_spacing_cd }
-		NOT = { dynamic_historical_event_fired = swe_finland_east.6 }
-	}
-	effect = {
-		random = {
-			chance = 2
-			trigger_event_silently = { id = swe_finland_east.6 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_finland_east.6 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
@@ -615,6 +610,11 @@ tc_pulse_finland_west_5 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.5 }
+		OR = {
+			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			societal_value:mercantilism_vs_free_trade < -10
+			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+		}
 	}
 	effect = {
 		random = {
@@ -636,6 +636,13 @@ tc_pulse_finland_west_6 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.6 }
+		OR = {
+			has_policy = swe_bergskollegium
+			any_owned_location = {
+				raw_material = goods:iron
+				rgo_level >= 4
+			}
+		}
 	}
 	effect = {
 		random = {
@@ -763,6 +770,11 @@ tc_pulse_gotaland_6 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.6 }
+		OR = {
+			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			societal_value:mercantilism_vs_free_trade < -10
+			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+		}
 	}
 	effect = {
 		random = {
@@ -869,7 +881,11 @@ tc_pulse_gotaland_16 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.16 }
-		NOT = { has_policy = swe_reduktion }
+		OR = {
+			has_policy = swe_donationer
+			"estate_power(estate_type:nobles_estate)" >= 0.30
+			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+		}
 	}
 	effect = {
 		random = {
@@ -1053,7 +1069,10 @@ tc_pulse_lappmark_4 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_lappmark.4 }
-		any_owned_location = { swe_lappmarks_trigger = yes }
+		any_owned_location = {
+			count >= 2
+			swe_lappmarks_trigger = yes
+		}
 	}
 	effect = {
 		random = {
@@ -1134,13 +1153,14 @@ tc_pulse_norrland_1 = {
 tc_pulse_norrland_2 = {
 	trigger = {
 		current_date >= 1555.1.1
-		current_date < 1620.1.1
+		current_date < 1660.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norrland.2 }
 		OR = {
 			location:gefle = { swe_is_urban_trigger = yes }
-			at_war = no
+			location:gefle = { rgo_level >= 2 }
+			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
 		}
 	}
 	effect = {
@@ -1186,10 +1206,8 @@ tc_pulse_norrland_6 = {
 		NOT = { dynamic_historical_event_fired = swe_norrland.6 }
 		OR = {
 			has_embraced_institution = institution:manufactories
-			AND = {
-				at_war = no
-				stability >= 0
-			}
+			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+			location:soderala = { swe_is_urban_trigger = yes }
 		}
 	}
 	effect = {
@@ -1403,6 +1421,11 @@ tc_pulse_russia_4 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_russia.4 }
+		capital ?= {
+			owner ?= root
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 	}
 	effect = {
 		random = {
@@ -1481,6 +1504,11 @@ tc_pulse_stockholm_7 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_stockholm.7 }
+		OR = {
+			has_embraced_institution = institution:printing_press
+			is_protestant = yes
+			location:stockholm = { has_building_with_at_least_one_level = printing_press_shop }
+		}
 	}
 	effect = {
 		random = {
@@ -1524,8 +1552,15 @@ tc_pulse_svealand_3 = {
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_svealand.3 }
 		OR = {
-			produced_in_country:iron > 0
+			location:strangnas = { swe_is_urban_trigger = yes }
 			has_embraced_institution = institution:manufactories
+			has_policy = swe_bergskollegium
+			any_owned_location = {
+				OR = {
+					has_building_with_at_least_one_level = tools_workshop
+					has_building_with_at_least_one_level = iron_foundry
+				}
+			}
 		}
 	}
 	effect = {

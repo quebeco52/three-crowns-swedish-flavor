@@ -16,6 +16,44 @@ swe_spoils.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					has_policy = swe_goticism # Bare key, as in script-facts.md
+					location:uppsala = { has_building_with_at_least_one_level = university }
+					scope:swe_spoils_library ?= {
+						swe_is_urban_trigger = yes
+						any_pop = {
+							pop_type = pop_type:clergy
+							religion = scope:swe_spoils_library.dominant_religion
+						}
+					}
+				}
+				desc = swe_spoils.1.desc_goticism
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_goticism
+					location:uppsala = { has_building_with_at_least_one_level = university }
+				}
+				desc = swe_spoils.1.desc_goticism_rural
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_goticism
+					scope:swe_spoils_library ?= {
+						swe_is_urban_trigger = yes
+						any_pop = {
+							pop_type = pop_type:clergy
+							religion = scope:swe_spoils_library.dominant_religion
+						}
+					}
+				}
+				desc = swe_spoils.1.desc_goticism_no_uni
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_goticism }
+				desc = swe_spoils.1.desc_goticism_no_uni_rural
+			}
+			triggered_desc = {
+				trigger = {
 					location:uppsala = { has_building_with_at_least_one_level = university }
 					scope:swe_spoils_library ?= {
 						swe_is_urban_trigger = yes
@@ -140,6 +178,14 @@ swe_spoils.1 = {
 		location:uppsala = {
 			add_location_modifier = { modifier = swe_war_booty_library months = -1 }
 		}
+		if = {
+			limit = { has_policy = swe_goticism }
+			custom_tooltip = swe_spoils.1.a_goticism_tt
+			add_prestige = prestige_mild_bonus
+			culture = {
+				add_cultural_tradition = cultural_tradition_weak_bonus
+			}
+		}
 		scope:swe_spoils_owner ?= {
 			add_opinion = { target = root modifier = opinion_displeased }
 		}
@@ -222,7 +268,17 @@ swe_spoils.1 = {
 swe_spoils.2 = {
 	type = country_event
 	title = swe_spoils.2.title
-	desc = swe_spoils.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { capital ?= { this = location:stockholm } }
+				desc = swe_spoils.2.desc
+			}
+			triggered_desc = {
+				desc = swe_spoils.2.desc_capital
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_spoils.2.historical_info
 
@@ -230,7 +286,10 @@ swe_spoils.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		owns = location:stockholm
+		capital ?= {
+			owner ?= root
+			swe_is_urban_trigger = yes
+		}
 		NOT = { exists = work_of_art:swe_de_vries_bronzes }
 		exists = scope:target
 		NOT = { owns = scope:target }
@@ -273,7 +332,7 @@ swe_spoils.2 = {
 
 		change_gold_effect = { scale = -4 }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
-		location:stockholm = {
+		capital ?= {
 			create_art = {
 				quality = 80
 				type = work_of_art_type:statue

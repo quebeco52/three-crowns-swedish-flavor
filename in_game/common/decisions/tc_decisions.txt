@@ -126,6 +126,13 @@ swe_lappmarksplakatet_decision = {
 	allow = {
 		has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget }
 		at_war = no
+		custom_tooltip = {
+			text = swe_lappmarksplakatet_decision.lappmark_tt
+			any_owned_location = {
+				count >= 2
+				swe_lappmarks_trigger = yes
+			}
+		}
 	}
 
 	ai_will_do = { value = 100 }
@@ -352,7 +359,10 @@ swe_riksmote_decision = {
 		NOT = { parliament_type = parliament_type:autocratic_parliament }
 		NOT = { has_country_modifier = supreme_authority_modifier }
 		at_war = no
-		owns = location:stockholm
+		capital ?= {
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 		political_influence >= 15
 	}
 
@@ -549,10 +559,8 @@ swe_riddarhusordningen_decision = {
 
 	allow = {
 		government_type = government_type:monarchy
-		owns = location:stockholm
-		controls = location:stockholm
-		location:stockholm = {
-			is_capital = yes
+		capital ?= {
+			controller ?= root
 			swe_is_urban_trigger = yes
 		}
 		has_advance = nobles_rights_laws_advance
@@ -584,6 +592,8 @@ swe_riddarhusordningen_decision = {
 			add_policy = policy:swe_riddarhuset
 			if = {
 				limit = {
+					owns = location:stockholm
+					controls = location:stockholm
 					total_building_levels_including_construction:swe_riddarhuspalatset < 1
 					location:stockholm = {
 						NOT = { has_building = building_type:swe_riddarhuspalatset }
@@ -593,6 +603,20 @@ swe_riddarhusordningen_decision = {
 					construct_building = {
 						building_type = building_type:swe_riddarhuspalatset
 					}
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = {
+						AND = {
+							owns = location:stockholm
+							controls = location:stockholm
+						}
+					}
+				}
+				capital ?= {
+					change_development = development_weak_bonus
+					change_prosperity = prosperity_weak_bonus
 				}
 			}
 		}
@@ -842,8 +866,23 @@ swe_regeringsform_decision = {
 			add_reform = government_reform:swe_regeringsformen
 			add_bureaucracy = bureaucracy_type:swe_kammarkollegium_bureaucracy
 			custom_tooltip = swe_regeringsform_decision.a_tt
-			# The great officers of the realm and the high nobility filled the colleges
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			# The great officers of the realm and the high nobility filled the colleges;
+			# bare keys: decisions load before laws
+			if = {
+				limit = { has_policy = swe_riddarhuset }
+				custom_tooltip = swe_regeringsform_decision.riddarhuset_a_tt
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+				add_stability = stability_weak_bonus
+			}
+			else_if = {
+				limit = { has_policy = swe_sekreterare }
+				custom_tooltip = swe_regeringsform_decision.sekreterare_a_tt
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			}
+			else = {
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			}
 		}
 	}
 
@@ -873,7 +912,21 @@ swe_regeringsform_decision = {
 			else = {
 				add_stability = stability_mild_penalty
 			}
-			change_gold_effect = { scale = -1.5 }
+			if = {
+				limit = { has_policy = swe_sekreterare } # Bare key: decisions load before laws
+				custom_tooltip = swe_regeringsform_decision.sekreterare_b_tt
+				change_gold_effect = { scale = -0.75 }
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			}
+			else_if = {
+				limit = { has_policy = swe_riddarhuset } # Bare key: decisions load before laws
+				custom_tooltip = swe_regeringsform_decision.riddarhuset_b_tt
+				change_gold_effect = { scale = -1.5 }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
+			else = {
+				change_gold_effect = { scale = -1.5 }
+			}
 			set_variable = swe_regeringsform
 			add_reform = government_reform:swe_regeringsformen
 			add_bureaucracy = bureaucracy_type:swe_kammarkollegium_bureaucracy
@@ -942,12 +995,37 @@ swe_karlskrona_decision = {
 		ai_chance = { value = 75 }
 		effect = {
 			if = {
+				limit = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+					has_policy = swe_ekregalet # Bare key: decisions load before laws
+				}
+				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_ekregalet_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.55
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
 				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
 				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_tt
 				location:bregne = {
 					construct_building = {
 						building_type = building_type:swe_karlskrona_varv
 						cost_multiplier = 0.75
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_policy = swe_ekregalet } # Bare key: decisions load before laws
+				custom_tooltip = swe_karlskrona_decision.ekregalet_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.80
 						cost_multiplier_reason = "royal_sponsorship"
 					}
 				}
@@ -990,12 +1068,37 @@ swe_karlskrona_decision = {
 		ai_chance = { value = 25 }
 		effect = {
 			if = {
+				limit = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+					has_policy = swe_ekregalet # Bare key: decisions load before laws
+				}
+				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_ekregalet_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.55
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
 				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
 				custom_tooltip = swe_karlskrona_decision.amiralitetskollegium_tt
 				location:bregne = {
 					construct_building = {
 						building_type = building_type:swe_karlskrona_varv
 						cost_multiplier = 0.75
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_policy = swe_ekregalet } # Bare key: decisions load before laws
+				custom_tooltip = swe_karlskrona_decision.ekregalet_tt
+				location:bregne = {
+					construct_building = {
+						building_type = building_type:swe_karlskrona_varv
+						cost_multiplier = 0.80
 						cost_multiplier_reason = "royal_sponsorship"
 					}
 				}
@@ -1307,7 +1410,7 @@ swe_crown_wilderness_decision = {
 
 	option = {
 		name = swe_crown_wilderness_decision.a
-		ai_chance = { value = 100 }
+		ai_chance = { value = 70 }
 		effect = {
 			if = {
 				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy }
@@ -1401,6 +1504,30 @@ swe_crown_wilderness_decision = {
 					every_pop = {
 						limit = { pop_type = pop_type:peasants }
 						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
+		}
+	}
+
+	# Confirm the Tavastian and inland families' traditional erämaat hunting and fishing commons
+	option = {
+		name = swe_crown_wilderness_decision.b
+		ai_chance = { value = 30 }
+		effect = {
+			custom_tooltip = {
+				text = swe_crown_wilderness_decision.b_tt
+				every_owned_location = {
+					limit = {
+						OR = {
+							swe_crown_wilderness_lands_trigger = yes
+							province_definition = province_definition:tavastland_province
+						}
+					}
+					add_location_modifier = { modifier = swe_eramaa_commons years = 25 mode = add_and_extend }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
 					}
 				}
 			}
@@ -1529,17 +1656,33 @@ swe_uppsala_charter_decision = {
 		ai_chance = { value = 100 }
 		effect = {
 			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				custom_tooltip = swe_uppsala_charter_decision.uppsala_mote_tt
+			}
+			if = {
 				limit = {
 					modifier:university_construction_blocked = no
 					NOT = {
 						location:uppsala = { has_building = building_type:university }
 					}
 				}
-				location:uppsala = {
-					construct_building = {
-						building_type = building_type:university
-						cost_multiplier = 0.50
-						cost_multiplier_reason = "academic_cheap_sponsorship"
+				if = {
+					limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+					location:uppsala = {
+						construct_building = {
+							building_type = building_type:university
+							cost_multiplier = 0.35
+							cost_multiplier_reason = "academic_cheap_sponsorship"
+						}
+					}
+				}
+				else = {
+					location:uppsala = {
+						construct_building = {
+							building_type = building_type:university
+							cost_multiplier = 0.50
+							cost_multiplier_reason = "academic_cheap_sponsorship"
+						}
 					}
 				}
 			}
@@ -1549,7 +1692,17 @@ swe_uppsala_charter_decision = {
 					change_prosperity = prosperity_severe_bonus
 				}
 				# The tithes of the chairs' parishes no longer reach the treasury
-				change_gold_effect = { scale = -3 }
+				if = {
+					limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+					change_gold_effect = { scale = -2 }
+				}
+				else = {
+					change_gold_effect = { scale = -3 }
+				}
+			}
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 			}
 			add_research_progress = research_progress_mild_bonus
 			location:uppsala = {
@@ -1733,7 +1886,6 @@ swe_crown_of_norway_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
-		government_type = government_type:monarchy
 		NOT = { has_variable = swe_crown_of_norway_claimed }
 		OR = {
 			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -1808,8 +1960,10 @@ swe_three_crowns_decision = {
 	}
 
 	allow = {
-		owns = location:stockholm
-		controls = location:stockholm
+		capital ?= {
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 		custom_tooltip = {
 			text = swe_denmark.2.kobenhavn_tt
 			location:kobenhavn.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -1849,8 +2003,8 @@ swe_three_crowns_decision = {
 	}
 }
 
-# Novgorod and Moscow: exposes the milestone prerequisites and fires swe_russia.1 when a non-Orthodox
-# Swedish realm holds both Novgorod and Moscow.
+# Novgorod and Moscow: exposes the milestone prerequisites and fires swe_russia.1 when a Swedish
+# realm holds both Novgorod and Moscow.
 swe_novgorod_moscow_decision = {
 	decision_category = expansion_decisions
 	historical_info = swe_novgorod_moscow_decision.historical_info
@@ -1858,7 +2012,6 @@ swe_novgorod_moscow_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
-		NOT = { religion = religion:orthodox }
 		NOT = { has_variable = swe_novgorod_moscow_claimed }
 		OR = {
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }

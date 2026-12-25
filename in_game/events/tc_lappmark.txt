@@ -116,7 +116,10 @@ swe_lappmark.4 = {
 		}
 		custom_tooltip = {
 			text = swe_lappmark.4.lappmark_tt
-			any_owned_location = { swe_lappmarks_trigger = yes }
+			any_owned_location = {
+				count >= 2
+				swe_lappmarks_trigger = yes
+			}
 		}
 	}
 
@@ -383,13 +386,56 @@ swe_lappmark.5 = {
 
 # The silver road: Sámi were forced to haul ore and supplies from Nasafjäll to the coast. Vanilla's flavor_swe.39 only
 # runs 1630-35 and needs Sweden to own Silbojock by then, so this event opens the mine if that one never did, and
-# option c refuses it again (not if vanilla's flavor_swe.39 already refused the mine).
+# option c refuses it again (not if vanilla's flavor_swe.39 already refused the mine). Fast-tracked by
+# on_colonial_charter_finished in tc_on_actions.txt or fired by tc_pulse_lappmark_6 (1635-1750).
 swe_lappmark.6 = {
 	type = country_event
 	title = swe_lappmark.6.title
 	desc = {
 		first_valid = {
 			# Vanilla's flavor_swe.39.a may have opened the mine already, which hides option c
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_bergskollegium
+					location:silbojock = { raw_material = goods:silver }
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+				desc = swe_lappmark.6.desc_open_bergskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_bergskollegium
+					location:silbojock = { raw_material = goods:silver }
+				}
+				desc = swe_lappmark.6.desc_open_settled_bergskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_bergskollegium
+					any_owned_location = {
+						OR = {
+							province_definition = province_definition:pite_lappmark_province
+							province_definition = province_definition:ume_lappmark_province
+							province_definition = province_definition:lule_lappmark_province
+						}
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+				desc = swe_lappmark.6.desc_bergskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_bergskollegium
+				}
+				desc = swe_lappmark.6.desc_settled_bergskollegium
+			}
 			triggered_desc = {
 				trigger = {
 					location:silbojock = { raw_material = goods:silver }
@@ -437,7 +483,7 @@ swe_lappmark.6 = {
 		tag = SCA
 		from = 1635.1.1
 		to = 1750.1.1
-		monthly_chance = 0 # Fired by tc_pulse_lappmark_6
+		monthly_chance = 0 # Fired by tc_pulse_lappmark_6 and on_colonial_charter_finished
 	}
 
 	trigger = {
@@ -572,10 +618,20 @@ swe_lappmark.6 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -4 }
+		if = {
+			limit = { has_policy = swe_bergskollegium }
+			change_gold_effect = { scale = -2 }
+		}
+		else = {
+			change_gold_effect = { scale = -4 }
+		}
 		swe_open_silbojock = yes
 		location:silbojock = {
 			add_location_modifier = { modifier = swe_silbojock_free_smelting years = 15 }
+			if = {
+				limit = { root = { has_policy = swe_bergskollegium } }
+				change_prosperity = prosperity_weak_bonus
+			}
 		}
 	}
 
@@ -601,7 +657,17 @@ swe_lappmark.6 = {
 swe_lappmark.7 = {
 	type = country_event
 	title = swe_lappmark.7.title
-	desc = swe_lappmark.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+				desc = swe_lappmark.7.desc_bottniska
+			}
+			triggered_desc = {
+				desc = swe_lappmark.7.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_lappmark.7.historical_info
 
@@ -629,7 +695,14 @@ swe_lappmark.7 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = 3 }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+			change_gold_effect = { scale = 4 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		else = {
+			change_gold_effect = { scale = 3 }
+		}
 		add_prestige = prestige_weak_bonus
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_crown_town months = -1 }
@@ -651,6 +724,10 @@ swe_lappmark.7 = {
 		add_prestige = prestige_weak_penalty
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
+			if = {
+				limit = { root = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget } }
+				change_prosperity = prosperity_weak_bonus
+			}
 		}
 		custom_tooltip = {
 			text = swe_lappmark.7.b_tt

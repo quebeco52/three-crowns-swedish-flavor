@@ -11,6 +11,34 @@ swe_ingria.1 = {
 			# swe_orthodox_exodus sends settlers only from a Savolax we own, and emigrates Orthodox only if a foreign Orthodox refuge exists
 			triggered_desc = {
 				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					exists = scope:swe_exodus_dest
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_uppsala_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					exists = scope:swe_exodus_dest
+				}
+				desc = swe_ingria.1.desc_uppsala
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_uppsala_no_exodus_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+				}
+				desc = swe_ingria.1.desc_uppsala_no_exodus
+			}
+			triggered_desc = {
+				trigger = {
 					exists = scope:swe_exodus_dest
 					any_owned_location = { province_definition = province_definition:savolax_province }
 				}
@@ -115,24 +143,48 @@ swe_ingria.1 = {
 			base = 75
 		}
 
-		custom_tooltip = {
-			text = swe_ingria.1.a_tt
-			every_owned_location = {
-				limit = {
-					swe_kexholm_ingria_trigger = yes
-					dominant_religion ?= religion:orthodox
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			custom_tooltip = {
+				text = swe_ingria.1.a_uppsala_tt
+				every_owned_location = {
+					limit = {
+						swe_kexholm_ingria_trigger = yes
+						dominant_religion ?= religion:orthodox
+					}
+					add_location_modifier = { modifier = swe_lutheran_parishes years = 25 }
 				}
-				add_location_modifier = { modifier = swe_lutheran_parishes years = 20 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_ingria.1.a_tt
+				every_owned_location = {
+					limit = {
+						swe_kexholm_ingria_trigger = yes
+						dominant_religion ?= religion:orthodox
+					}
+					add_location_modifier = { modifier = swe_lutheran_parishes years = 20 }
+				}
 			}
 		}
 		swe_orthodox_exodus = { province = korela_province }
 		swe_orthodox_exodus = { province = lopskaya_province }
 		swe_orthodox_exodus = { province = vodskaya_province }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
-		# The lords who held estates in Ingria lost the peasants who left
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		# The size D009's flavor_gra.7 uses for re-converting Córdoba
-		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			# The lords who held estates in Ingria lost the peasants who left
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+			# The lords who held estates in Ingria lost the peasants who left
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			# The size D009's flavor_gra.7 uses for re-converting Córdoba
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		}
 	}
 
 	option = {
@@ -142,7 +194,15 @@ swe_ingria.1 = {
 		}
 
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			custom_tooltip = swe_ingria.1.b_uppsala_tt
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_weak_penalty
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
 	}
 }
