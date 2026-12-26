@@ -292,7 +292,20 @@ swe_norway.5 = {
 		controls = location:bergen
 	}
 
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fish.dds"
+	image = "gfx/interface/illustrations/events/tc_bryggen_kontor.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
+	}
 
 	# Confirm the Bryggen monopoly for steady customs and Baltic grain imports
 	option = {
@@ -313,15 +326,22 @@ swe_norway.5 = {
 				add_location_modifier = { modifier = swe_bryggen_monopoly months = -1 }
 			}
 		}
-		c:HSA ?= {
+		if = {
+			limit = { exists = scope:swe_hansa }
 			if = {
-				limit = {
-					country_exists = this
-					NOT = { swe_is_swedish_realm_trigger = yes }
-					NOT = { is_at_war_with = root }
+				limit = { NOT = { is_at_war_with = scope:swe_hansa } }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = opinion_pleased }
 				}
-				add_opinion = { target = root modifier = opinion_pleased }
-				root = { add_favors = { target = c:HSA value = 10 } }
+				add_favors = { target = scope:swe_hansa value = 10 }
+			}
+			location:bergen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_bryggen_kontor_confirmed_mp
+				}
 			}
 		}
 		if = {
@@ -355,12 +375,32 @@ swe_norway.5 = {
 			add_location_modifier = { modifier = swe_bergen_burghers years = 30 }
 			change_prosperity = prosperity_weak_penalty
 		}
-		c:HSA ?= {
-			if = {
-				limit = {
-					country_exists = this
-					NOT = { swe_is_swedish_realm_trigger = yes }
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:bergen = {
+				every_buildings_in_location = {
+					limit = {
+						owner ?= scope:swe_hansa
+						OR = {
+							building_type = building_type:hanseatic_kontor
+							building_type = building_type:merchant_guild_chapel
+						}
+					}
+					save_temporary_scope_as = target_building
+					prev = {
+						destroy_building_forcefully = scope:target_building
+					}
 				}
+			}
+			location:bergen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_mild_penalty
+					months = 240
+					key = swe_bryggen_kontor_evicted_mp
+				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = swe_denies_hsa }
 			}
 		}

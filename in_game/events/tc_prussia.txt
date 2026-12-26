@@ -32,7 +32,7 @@ swe_prussia.1 = {
 		}
 	}
 
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_wheat.dds"
+	image = "gfx/interface/illustrations/events/tc_prussian_ports.dds"
 
 	# Squeeze the Vistula and Pregel tolls for the royal war-chest (Altmark 1629-35)
 	option = {

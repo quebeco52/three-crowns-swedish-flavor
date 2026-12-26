@@ -50,6 +50,8 @@
 
  swe_stromstad_treaty: "Settled the Mountain Border"
  swe_stromstad_refused: "Kept the Mountain Border Disputed"
+ swe_bryggen_kontor_confirmed_mp: "Bryggen Kontor Confirmed"
+ swe_bryggen_kontor_evicted_mp: "Bryggen Kontor Evicted"
 
  swe_norway.5.title: "The Kontor at Bryggen"
  swe_norway.5.entry: "$swe_norway.5.title$"

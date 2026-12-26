@@ -305,13 +305,9 @@ swe_spoils.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_de_vries_bronzes.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		scope:target ?= {
 			save_scope_as = swe_spoils_bronzes
