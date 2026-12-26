@@ -49,6 +49,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_west_8
 		tc_pulse_finland_west_9
 		tc_pulse_germany_1
+		tc_pulse_germany_3
 		tc_pulse_gotaland_1
 		tc_pulse_gotaland_3
 		tc_pulse_gotaland_4
@@ -820,6 +821,27 @@ tc_pulse_germany_1 = {
 				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
+		}
+	}
+}
+
+# Milestone: exempt from routine conquest cooldowns
+tc_pulse_germany_3 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+		NOT = { dynamic_historical_event_fired = swe_germany.3 }
+		at_war = no
+		owns = location:lubeck
+		controls = location:lubeck
+		location:lubeck = {
+			swe_is_urban_trigger = yes
+		}
+	}
+	effect = {
+		random = {
+			chance = 10
+			trigger_event_silently = { id = swe_germany.3 }
 		}
 	}
 }

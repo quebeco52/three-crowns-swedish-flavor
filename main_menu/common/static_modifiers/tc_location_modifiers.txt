@@ -1537,3 +1537,30 @@ swe_lund_integration = {
 	local_max_literacy = 5
 	local_institution_growth_modifier = 0.10
 }
+
+# Added to lubeck for 50 years by swe_germany.3.a when Sweden evicts the Hansa and brings the Trave trade under
+# royal customs. Estate shift from swe_riga_licent; maritime presence from swe_russian_staple_nyen; merchant power
+# scaled up from swe_russian_staple_narva for a milestone port. local_crown_estate_power (#260) keeps the icon green.
+swe_lubeck_royal_customs = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.25
+	local_burghers_estate_power = -0.25
+	local_maritime_presence = 0.1
+	local_merchant_power = 0.15
+}
+
+# Added to lubeck for 50 years by swe_germany.3.b when Sweden charters the Hanseatic entrepôt under the Crown.
+# Stepped up from swe_bremen_liberties for a milestone hub; local_pop_promotion_speed_modifier (#639) and
+# local_monthly_prosperity (#665) sort ahead of local_max_control (#673) so the icon stays green.
+swe_lubeck_chartered_entrepot = {
+	game_data = {
+		category = location
+	}
+	local_pop_promotion_speed_modifier = 0.1
+	local_monthly_prosperity = 0.001
+	local_max_control = -0.10
+	local_merchant_capacity = 0.75
+	local_merchant_capacity_modifier = 0.15
+}

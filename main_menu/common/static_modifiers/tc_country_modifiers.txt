@@ -151,3 +151,26 @@ swe_soderkompaniet_factory = {
 	merchant_maintenance_efficiency = 0.10
 	global_merchant_power = 0.05
 }
+
+# Added for 50 years by swe_germany.3.a when Sweden evicts the Hansa from Lübeck and breaks the League's hold on
+# northern trade. Scaled from swe_open_baltic_trade and swe_soderkompaniet_factory; merchant_maintenance_efficiency
+# (#534) sorts ahead of global_merchant_power (#852) so the icon stays green.
+swe_hansa_broken = {
+	game_data = {
+		category = country
+	}
+	merchant_maintenance_efficiency = 0.10
+	global_merchant_power = 0.05
+}
+
+# Added for 50 years by swe_germany.3.b when Sweden charters Lübeck's Hanseatic entrepôt under the Swedish Crown.
+# Diplomatic reputation from vanilla's diplomatic_approach; selling efficiency from swe_dominium_maris_baltici;
+# burghers_estate_target_satisfaction (#311) keeps the icon green.
+swe_hanseatic_protectorate = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = 0.025
+	diplomatic_reputation = 1
+	selling_efficiency = tiny_selling_efficiency_bonus
+}

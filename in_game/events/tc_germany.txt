@@ -247,3 +247,244 @@ swe_germany.2 = {
 		}
 	}
 }
+
+# The Head of the Hansa, a milestone on taking Lübeck. For two centuries Sweden struggled against Lübeck's Hanseatic
+# grip on Baltic trade — from Stockholm's German councillors and Gustav Vasa's 1523 debt through the Count's Feud
+# (1534-36), which broke Lübeck's monopoly in northern waters (Roberts; Svalenius; Dollinger). Fires on direct
+# ownership of Lübeck (1337-1837), evicting HSA's buildings from Lübeck or chartering the entrepôt under the Crown,
+# with a fallback for Lübeck's old Hanseatic council if HSA is already gone.
+swe_germany.3 = {
+	type = country_event
+	title = swe_germany.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { this = root }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+								}
+							}
+						}
+					}
+					has_estate_privilege = estate_privilege:swe_tyska_radet
+				}
+				desc = swe_germany.3.desc_hsa_radet
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { this = root }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+								}
+							}
+						}
+					}
+				}
+				desc = swe_germany.3.desc_hsa
+			}
+			triggered_desc = {
+				desc = swe_germany.3.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_germany.3.historical_info
+
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital ?= {
+			OR = {
+				region = region:scandinavian_region
+				region = region:north_german_region
+				region = region:baltic_region
+			}
+		}
+	}
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_germany_3
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:lubeck
+		controls = location:lubeck
+		location:lubeck = {
+			swe_is_urban_trigger = yes
+		}
+	}
+
+	image = "gfx/interface/illustrations/events/tc_lubeck_hansa.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { this = root }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
+	}
+
+	# Evict the Hansa from Lübeck and bring the Trave trade under Swedish royal customs
+	option = {
+		name = swe_germany.3.a
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = 3 }
+		add_country_modifier = {
+			modifier = swe_hansa_broken
+			years = modifier_duration_years_very_long
+			mode = add_and_extend
+		}
+		location:lubeck = {
+			add_location_modifier = {
+				modifier = swe_lubeck_royal_customs
+				years = modifier_duration_years_very_long
+			}
+			change_prosperity = prosperity_mild_penalty
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:lubeck = {
+				every_buildings_in_location = {
+					limit = {
+						owner ?= scope:swe_hansa
+						OR = {
+							building_type = building_type:hanseatic_town_hall
+							building_type = building_type:hanseatic_kontor
+							building_type = building_type:merchant_guild_chapel
+						}
+					}
+					save_temporary_scope_as = target_building
+					prev = {
+						destroy_building_forcefully = scope:target_building
+					}
+				}
+			}
+			location:lubeck.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_severe_penalty
+					months = 240
+					key = swe_lubeck_hansa_evicted_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = swe_denies_hsa }
+			}
+		}
+		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
+		if = {
+			limit = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_germany.3.a_tt
+			swe_pop_satisfaction_in = { location = location:lubeck type = burghers value = pop_satisfaction_mild_penalty }
+		}
+		international_organization:hre ?= {
+			if = {
+				limit = {
+					exists = leader_country
+					location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+					leader_country = { NOT = { this = root } }
+				}
+				leader_country = {
+					add_opinion = { target = root modifier = claimed_our_land }
+				}
+			}
+		}
+	}
+
+	# Charter the Hanseatic entrepôt under the Swedish Crown
+	option = {
+		name = swe_germany.3.b
+		ai_chance = {
+			base = 45
+		}
+
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = {
+			modifier = swe_hanseatic_protectorate
+			years = modifier_duration_years_very_long
+			mode = add_and_extend
+		}
+		location:lubeck = {
+			add_location_modifier = {
+				modifier = swe_lubeck_chartered_entrepot
+				years = modifier_duration_years_very_long
+			}
+			change_prosperity = prosperity_mild_bonus
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:lubeck.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_lubeck_hansa_chartered_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = swe_allows_hsa }
+			}
+			if = {
+				limit = { NOT = { is_at_war_with = scope:swe_hansa } }
+				add_favors = { target = scope:swe_hansa value = 15 }
+			}
+		}
+		if = {
+			limit = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_germany.3.b_tt
+			swe_pop_satisfaction_in = { location = location:lubeck type = burghers value = pop_satisfaction_mild_bonus }
+		}
+	}
+}
