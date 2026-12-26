@@ -30,3 +30,23 @@
  swe_pa_chancery_ledgers: "Print the Chancery Ledgers"
  swe_pa_chancery_ledgers_simple: "Open State Ledgers"
  swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the assembly print the exchange-office accounts and treasury books for public scrutiny."
+
+ swe_pa_birkarl_trade: "Confirm the Birkarl Circuits"
+ swe_pa_birkarl_trade_simple: "Confirm Birkarl Rights"
+ swe_pa_birkarl_trade_desc: "The [ShowEstateTypeName('peasants_estate')] of the northern rivers press the assembly to confirm [ShowEstatePrivilegeName('swe_birkarl_rights')] and hold royal bailiffs back from their customary fur trade in the northern valleys."
+
+ swe_pa_tyska_radet: "Confirm the Shared Town Councils"
+ swe_pa_tyska_radet_simple: "Uphold Shared Councils"
+ swe_pa_tyska_radet_desc: "Invoking [ShowEstatePrivilegeName('swe_tyska_radet')], the [ShowEstateTypeName('burghers_estate')] ask the estates in assembly to ratify the shared German and Swedish benches of the town councils and remit port customs on Baltic cargoes."
+
+ swe_pa_council_charter: "Swear the Council Charter"
+ swe_pa_council_charter_simple: "Swear Council Charter"
+ swe_pa_council_charter_desc: "The [ShowEstateTypeName('nobles_estate')] call on the monarch to renew the conciliar oath before the estates in assembly, binding royal appointments, castle fiefs and foreign treaties to the advice of the Council of the Realm."
+
+ swe_pa_collegium_regium: "Endow the Cathedral Colleges"
+ swe_pa_collegium_regium_simple: "Fund Cathedral Colleges"
+ swe_pa_collegium_regium_desc: "The [ShowEstateTypeName('clergy_estate')] ask the estates in assembly to grant royal alms to the cathedral chapters, convent schools and seminary chairs that uphold Catholic learning and parish discipline across the dioceses."
+
+ swe_pa_fri_seglation: "Open the Foreign Voyages"
+ swe_pa_fri_seglation_simple: "Expand Free Shipping"
+ swe_pa_fri_seglation_desc: "The [ShowEstateTypeName('burghers_estate')] urge the estates in assembly to lower harbour tolls and uphold direct foreign sailing for coastal and free-port merchants, freeing timber, tar and iron cargoes from staple restraint."

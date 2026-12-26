@@ -375,3 +375,254 @@ swe_pa_chancery_ledgers = {
 	}
 	chance = 10
 }
+
+# 9. Peasant estate (Ages 1-3): confirm Birkarl northern fur-trade circuits against bailiff arrears.
+swe_pa_birkarl_trade = {
+	type = country
+	estate = peasants_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_estate_privilege = estate_privilege:swe_birkarl_rights
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		change_societal_value = {
+			type = centralization_vs_decentralization
+			value = societal_value_tiny_move_to_right
+		}
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}
+
+# 10. Burgher estate (Ages 1-3): ratify the shared German-Swedish town councils and port franchises.
+swe_pa_tyska_radet = {
+	type = country
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		has_estate_privilege = estate_privilege:swe_tyska_radet
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		change_societal_value = {
+			type = aristocracy_vs_plutocracy
+			value = societal_value_tiny_move_to_right
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_2_renaissance } }
+			change_societal_value = {
+				type = outward_vs_inward
+				value = societal_value_tiny_move_to_left
+			}
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}
+
+# 11. Noble estate (Ages 1-3 & Conciliar path): renew the conciliar charter under Konungabalken or Riksrådets stadga.
+swe_pa_council_charter = {
+	type = country
+	estate = nobles_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		OR = {
+			has_estate_privilege = estate_privilege:swe_konungabalken
+			has_policy = swe_riksradets_stadga
+		}
+	}
+
+	on_accept = {
+		add_legitimacy = legitimacy_weak_penalty
+		change_societal_value = {
+			type = aristocracy_vs_plutocracy
+			value = societal_value_tiny_move_to_left
+		}
+		change_societal_value = {
+			type = centralization_vs_decentralization
+			value = societal_value_tiny_move_to_right
+		}
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+	}
+	chance = 10
+}
+
+# 12. Clergy estate (Catholic alt-history path): endow cathedral chapters and diocesan colleges under Collegium Regium or Katolsk skolordning.
+swe_pa_collegium_regium = {
+	type = country
+	estate = clergy_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		OR = {
+			has_estate_privilege = estate_privilege:swe_collegium_regium
+			has_policy = swe_katolsk_skolordning
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -2 }
+		change_societal_value = {
+			type = spiritualist_vs_humanist
+			value = societal_value_tiny_move_to_left
+		}
+		change_societal_value = {
+			type = traditionalist_vs_innovative
+			value = societal_value_tiny_move_to_left
+		}
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}
+
+# 13. Burgher estate (Free-trade / Bothnian sailing path): lower port tolls under Fri seglation or Frihamn charters.
+swe_pa_fri_seglation = {
+	type = country
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		OR = {
+			has_estate_privilege = estate_privilege:swe_fri_seglation
+			any_owned_location = {
+				has_town_rights = town_rights_type:swe_frihamn_rights
+			}
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = {
+				type = mercantilism_vs_free_trade
+				value = societal_value_tiny_move_to_right
+			}
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_2_renaissance } }
+			change_societal_value = {
+				type = outward_vs_inward
+				value = societal_value_tiny_move_to_left
+			}
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}

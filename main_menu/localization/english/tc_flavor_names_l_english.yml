@@ -1,0 +1,15 @@
+﻿l_english:
+ # Swedish standing-regiment nicknames (tc_subunit_nicknames.txt)
+ subunit_nickname_swe_livgardet: "Livgardet"
+ subunit_nickname_swe_livdrabanterna: "Livdrabanterna"
+ subunit_nickname_swe_dalregementet: "Dalregementet"
+ subunit_nickname_swe_upplands: "Upplands regemente"
+ subunit_nickname_swe_smalands_ryttare: "Smålands ryttare"
+ subunit_nickname_swe_smalands: "Smålands"
+ subunit_nickname_swe_finska: "Finska"
+ subunit_nickname_swe_gula_brigaden: "Gula brigaden"
+ subunit_nickname_swe_bla_brigaden: "Blå brigaden"
+
+ # Swedish regent title (tc_regent_names.txt; _female inherited by country_flavor_regent_female)
+ country_flavor_regent_swe_riksforestandare: "Riksföreståndare"
+ country_flavor_regent_swe_riksforestandare_female: "Riksföreståndare"

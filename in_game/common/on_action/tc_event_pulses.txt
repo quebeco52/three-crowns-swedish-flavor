@@ -92,6 +92,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_scania_1
 		tc_pulse_scania_6
 		tc_pulse_scania_8
+		tc_pulse_scania_9
 		tc_pulse_stockholm_7
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
@@ -1696,6 +1697,27 @@ tc_pulse_scania_8 = {
 		random = {
 			chance = 5
 			trigger_event_silently = { id = swe_scania.8 }
+		}
+	}
+}
+
+tc_pulse_scania_9 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_scania.9 }
+	}
+	effect = {
+		random = {
+			chance = 5
+			trigger_event_silently = { id = swe_scania.9 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_scania.9 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }

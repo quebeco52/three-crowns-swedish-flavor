@@ -89,3 +89,16 @@
  STATIC_MODIFIER_NAME_swe_scanian_governor: "The Royal Governor"
  STATIC_MODIFIER_DESC_swe_scanian_governor: "The Crown's governor rules Skåne without new charters, and takes the dues in full."
  swe_scanian_governor_resented: "Ruled Without Our Charters"
+
+ STATIC_MODIFIER_NAME_swe_helsingborg_shore_customs: "Helsingborg Shore-Customs"
+ STATIC_MODIFIER_DESC_swe_helsingborg_shore_customs: "Swedish customs officers and patrol vessels watch the narrows from Helsingborg, collecting anchorage dues and drawing Sound shipping onto the eastern shore."
+ swe_sound_toll_exemption_mp: "Sound Toll Exemption"
+
+ swe_scania.9.title: "The Sound Toll"
+ swe_scania.9.entry: "$swe_scania.9.title$"
+ swe_scania.9.desc: "Our garrisons hold [ShowLocationName('helsingborg')] and [ShowLocationName('malmo')], giving us the entire eastern bank of the Sound, yet across the narrow water [swe_sound_holder.GetName] still halts every merchantman off [ShowLocationName('helsingor')] to collect the Sound Toll. With our castles and harbours commanding the opposite shore, we are no longer bound to pay on another realm's sufferance. We can press [swe_sound_holder.GetName] to grant Swedish shipping full exemption from the toll, opening the passage for our merchants and asserting our standing across the straits, though [swe_sound_holder.GetName] will resent the loss of revenue. Or we can raise our own customs house and patrol station at [ShowLocationNameWithNoTooltip('helsingborg')], collecting immediate silver and shore dues on the eastern bank to the profit of our burghers and our chest, even if setting a rival toll across the narrows deepens enmity with [swe_sound_holder.GetName] and invites future strife."
+ swe_scania.9.historical_info: "From 1429 the Danish crown levied the Sound Toll (Öresundstullen) on ships passing the narrows beneath Helsingør and later Kronborg Castle, a fiscal pillar that long burdened Swedish Baltic trade. At the Peace of Brömsebro in 1645 Sweden forced Denmark to grant full toll exemption for vessels from both Sweden proper and its Baltic and German provinces. After the Treaty of Roskilde in 1658 ceded Scania, Halland and Blekinge, Sweden held the eastern shore of the Sound outright and confirmed its freedom from the toll, while occasionally debating counter-customs at Helsingborg. Sweden kept the exemption until the Treaty of Frederiksborg in 1720, after the Great Northern War, when Denmark restored the Sound Toll on Swedish shipping; the toll itself was only abolished by international redemption in 1857."
+ swe_scania.9.a: "Demand exemption from the Sound Toll."
+ swe_scania.9.a.entry: "Swedish shipping was exempted from the Sound Toll."
+ swe_scania.9.b: "Levy our own shore-customs at Helsingborg."
+ swe_scania.9.b.entry: "The Crown established shore-customs at Helsingborg."

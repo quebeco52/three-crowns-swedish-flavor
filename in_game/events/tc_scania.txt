@@ -456,3 +456,133 @@ swe_scania.8 = {
 		}
 	}
 }
+
+# Breaking the Sound Toll (Öresundstullen). Levied off Helsingør since 1429 (and from 1337 in EU5), the Sound Toll
+# burdened Swedish trade until Brömsebro (1645) and Roskilde (1658) won full exemption once Sweden held Scania's shore
+# (Hill; Böhme; SBL). Fires on direct ownership of Helsingborg and Malmö while a foreign holder still levies Sound Tolls.
+swe_scania.9 = {
+	type = country_event
+	title = swe_scania.9.title
+	desc = swe_scania.9.desc
+	outcome = neutral
+	historical_info = swe_scania.9.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_scania_9
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:helsingborg
+		controls = location:helsingborg
+		owns = location:malmo
+		controls = location:malmo
+		location:helsingor.owner ?= {
+			NOT = { swe_is_swedish_realm_trigger = yes }
+			has_sound_tolls = yes
+			NOT = {
+				root = {
+					receiving_scripted_relation = {
+						target = prev
+						type = relation_type:sound_toll_exemption
+					}
+				}
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+		location:helsingor.owner ?= {
+			save_scope_as = swe_sound_holder
+			ruler_or_regent ?= {
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+					save_scope_as = swe_sound_holder_ruler
+				}
+			}
+		}
+	}
+
+	# Force exemption from the Sound Toll, as at Brömsebro (1645) and Roskilde (1658)
+	option = {
+		name = swe_scania.9.a
+		historical_option = yes
+		ai_chance = {
+			base = 70
+		}
+
+		if = {
+			limit = { exists = scope:swe_sound_holder }
+			if = {
+				limit = {
+					NOT = {
+						receiving_scripted_relation = {
+							target = scope:swe_sound_holder
+							type = relation_type:sound_toll_exemption
+						}
+					}
+				}
+				create_relation = {
+					first = scope:swe_sound_holder
+					second = root
+					type = relation_type:sound_toll_exemption
+				}
+			}
+			scope:swe_sound_holder = {
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
+		}
+		location:helsingborg.market ?= {
+			add_merchant_power = {
+				country = root
+				power = merchant_power_mild_bonus
+				months = 240
+				key = swe_sound_toll_exemption_mp
+			}
+		}
+		add_prestige = prestige_mild_bonus
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		}
+	}
+
+	# Levy Swedish shore-customs at Helsingborg on the eastern bank of the Sound
+	option = {
+		name = swe_scania.9.b
+		ai_chance = {
+			base = 30
+		}
+
+		change_gold_effect = { scale = 3 }
+		location:helsingborg = {
+			add_location_modifier = { modifier = swe_helsingborg_shore_customs years = 25 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = { exists = scope:swe_sound_holder }
+			scope:swe_sound_holder = {
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
+		}
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+	}
+}

@@ -23,5 +23,7 @@
  swe_vastgotalagen_desc: "The law of Västergötland, written down early in the 13th century: the oldest text in Swedish in the Latin alphabet, and the oldest of the provincial laws. It holds that the Swedes have the right to take a king, and to cast him out."
  swe_visby_ringmur: "Visby ringmur"
  swe_visby_ringmur_desc: "More than three kilometres of limestone wall and some fifty towers around [ShowLocationName('visby')], raised in the 1270s and 1280s. It faces the island as much as the sea: the town built it while quarrelling with the rest of Gotland, a quarrel that came to civil war in 1288."
+ swe_uppsala_domkyrka: "Uppsala domkyrka"
+ swe_uppsala_domkyrka_desc: "The Gothic brick cathedral at [ShowLocationName('uppsala')], begun in the 1270s after the archiepiscopal see moved from Gamla Uppsala and raised under the Parisian master mason Étienne de Bonneuil. It stands as the seat of Sweden's archbishops and the coronation church of the realm."
  swe_abo_domkyrka: "Åbo domkyrka"
  swe_abo_domkyrka_desc: "The cathedral of the Virgin Mary and Saint Henrik at [ShowLocationName('abo')], consecrated by Bishop Magnus on 17 June 1300 as the seat of the bishops of Finland."

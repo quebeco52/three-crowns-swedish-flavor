@@ -175,6 +175,20 @@ swe_spoils.1 = {
 			add_location_modifier = { modifier = swe_war_booty_library months = -1 }
 		}
 		if = {
+			limit = {
+				scope:swe_spoils_library ?= location:prague
+				NOT = { exists = work_of_art:swe_codex_argenteus }
+			}
+			location:uppsala = {
+				create_art = {
+					quality = 85
+					type = work_of_art_type:scripture
+					key = swe_codex_argenteus
+					date = 520.1.1
+				}
+			}
+		}
+		if = {
 			limit = { has_policy = swe_goticism }
 			custom_tooltip = swe_spoils.1.a_goticism_tt
 			add_prestige = prestige_mild_bonus
@@ -363,6 +377,178 @@ swe_spoils.2 = {
 				every_pop = {
 					add_pop_satisfaction = pop_satisfaction_weak_bonus
 				}
+			}
+		}
+	}
+}
+
+# The Polish Deluge (Potop, 1655-60). Karl X Gustav's armies overran Warsaw and Kraków in 1655; Swedish
+# troops shipped works of art, archives, libraries and cannon down the Vistula, while Greater Polish
+# and Lithuanian magnates briefly submitted at Ujście and Kiejdany (Frost; Englund).
+# Fired during wartime occupation by tc_on_location_spoils; gold scales on province_tax_base (vanilla
+# conquest_mission_events.4) and portable art transfers exclude architectural/intangible types (vanilla
+# flavor_ETH.txt:2857).
+swe_spoils.3 = {
+	type = country_event
+	title = swe_spoils.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					has_policy = swe_goticism # Bare key, as in script-facts.md
+				}
+				desc = swe_spoils.3.desc_catholic_goticism
+			}
+			triggered_desc = {
+				trigger = { religion = religion:catholic }
+				desc = swe_spoils.3.desc_catholic
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_goticism }
+				desc = swe_spoils.3.desc_goticism
+			}
+			triggered_desc = {
+				desc = swe_spoils.3.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_spoils.3.historical_info
+
+	fire_only_once = yes
+
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		exists = capital
+		exists = scope:target
+		NOT = { owns = scope:target }
+		scope:target.controller ?= root
+		OR = {
+			scope:target = location:krakow
+			scope:target = location:warsaw
+		}
+		scope:target.owner ?= {
+			is_at_war_with = root
+			OR = {
+				has_or_had_tag = POL
+				has_or_had_tag = PLC
+				culture ?= { has_culture_group = culture_group:polish_group }
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+		scope:target ?= {
+			save_scope_as = swe_potop_city
+			province = { save_scope_as = swe_potop_province }
+			owner ?= { save_scope_as = swe_potop_owner }
+		}
+	}
+
+	# Ship the royal spoils down the Vistula
+	option = {
+		name = swe_spoils.3.a
+		historical_option = yes
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.5
+				religion = religion:catholic
+			}
+		}
+
+		scope:swe_potop_city ?= {
+			if = {
+				limit = {
+					root = { exists = capital }
+					any_work_of_art_in_location = {
+						is_art_destroyed = no
+						work_of_art_is_imperial_regalia = no
+						NOR = {
+							work_of_art_type = work_of_art_type:oral_traditions
+							work_of_art_type = work_of_art_type:mansion
+							work_of_art_type = work_of_art_type:monument
+							work_of_art_type = work_of_art_type:palace
+							work_of_art_type = work_of_art_type:temple_tower
+						}
+					}
+				}
+				custom_tooltip = {
+					text = swe_spoils.3.a_art_tt
+					ordered_work_of_art_in_location = {
+						limit = {
+							is_art_destroyed = no
+							work_of_art_is_imperial_regalia = no
+							NOR = {
+								work_of_art_type = work_of_art_type:oral_traditions
+								work_of_art_type = work_of_art_type:mansion
+								work_of_art_type = work_of_art_type:monument
+								work_of_art_type = work_of_art_type:palace
+								work_of_art_type = work_of_art_type:temple_tower
+							}
+						}
+						order_by = art_quality
+						max = 2
+						check_range_bounds = no
+						move_art_and_owner = { location = root.capital country = root }
+					}
+				}
+			}
+			change_prosperity = prosperity_severe_penalty
+		}
+		if = {
+			limit = { exists = scope:swe_potop_province }
+			add_gold = {
+				value = scope:swe_potop_province.province_tax_base
+				multiply = 4
+			}
+		}
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		scope:swe_potop_owner ?= {
+			add_opinion = { target = root modifier = opinion_insulted }
+		}
+	}
+
+	# Demand magnate fealty (Ujście & Kiejdany)
+	option = {
+		name = swe_spoils.3.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 1.5
+				religion = religion:catholic
+			}
+		}
+
+		change_gold_effect = { scale = 1 }
+		add_prestige = prestige_mild_bonus
+		add_political_influence = political_influence_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		if = {
+			limit = { religion = religion:catholic }
+			custom_tooltip = swe_spoils.3.b_catholic_tt
+			add_prestige = prestige_weak_bonus
+			scope:swe_potop_owner ?= {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		if = {
+			limit = { has_policy = swe_goticism }
+			custom_tooltip = swe_spoils.3.b_goticism_tt
+			add_prestige = prestige_weak_bonus
+			culture = {
+				add_cultural_tradition = cultural_tradition_weak_bonus
 			}
 		}
 	}

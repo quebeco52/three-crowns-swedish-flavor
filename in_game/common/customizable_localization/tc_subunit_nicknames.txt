@@ -1,0 +1,162 @@
+﻿#########################################
+#   Swedish Regimental Nicknames     ####
+#########################################
+# Appends Swedish standing-regiment nicknames to vanilla's subunit_nickname
+# (customizable_localization/subunit_nicknames.txt), which uses random_valid = yes
+# with no fallback = yes, so INJECT: adds cleanly with zero REPLACE: patch drift.
+
+INJECT:subunit_nickname = {
+	text = {
+		localization_key = subunit_nickname_swe_livgardet
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_infantry
+				sub_unit_category = sub_unit_category:army_light_infantry
+			}
+			subunit_home ?= {
+				owner ?= { capital ?= prev }
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_livdrabanterna
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_cavalry
+				sub_unit_category = sub_unit_category:army_light_cavalry
+			}
+			subunit_home ?= {
+				owner ?= { capital ?= prev }
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_dalregementet
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_infantry
+				sub_unit_category = sub_unit_category:army_light_infantry
+			}
+			subunit_home ?= {
+				province_definition = province_definition:dalarna_province
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_upplands
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_infantry
+				sub_unit_category = sub_unit_category:army_light_infantry
+			}
+			subunit_home ?= {
+				province_definition = province_definition:uppland_province
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_smalands_ryttare
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_cavalry
+				sub_unit_category = sub_unit_category:army_light_cavalry
+			}
+			subunit_home ?= {
+				OR = {
+					province_definition = province_definition:ostra_smaland_province
+					province_definition = province_definition:tioharad_province
+				}
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_smalands
+		trigger = {
+			definition_is_for_levy = no
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_infantry
+				sub_unit_category = sub_unit_category:army_light_infantry
+			}
+			subunit_home ?= {
+				OR = {
+					province_definition = province_definition:ostra_smaland_province
+					province_definition = province_definition:tioharad_province
+				}
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_finska
+		trigger = {
+			definition_is_for_levy = no
+			NOT = { sub_unit_type = unit_type:a_hakkapelitta }
+			OR = {
+				sub_unit_category = sub_unit_category:army_heavy_infantry
+				sub_unit_category = sub_unit_category:army_light_infantry
+				sub_unit_category = sub_unit_category:army_heavy_cavalry
+				sub_unit_category = sub_unit_category:army_light_cavalry
+			}
+			subunit_home ?= {
+				area = area:finland_area
+			}
+			owner ?= {
+				has_or_had_tag = SWE
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_gula_brigaden
+		trigger = {
+			definition_is_for_levy = no
+			sub_unit_category = sub_unit_category:army_heavy_infantry
+			NOT = { sub_unit_type = unit_type:a_caroleans }
+			owner ?= {
+				has_or_had_tag = SWE
+				current_age_or_later = { age = age_4_reformation }
+			}
+		}
+	}
+
+	text = {
+		localization_key = subunit_nickname_swe_bla_brigaden
+		trigger = {
+			definition_is_for_levy = no
+			sub_unit_category = sub_unit_category:army_heavy_infantry
+			NOT = { sub_unit_type = unit_type:a_caroleans }
+			owner ?= {
+				has_or_had_tag = SWE
+				current_age_or_later = { age = age_4_reformation }
+			}
+		}
+	}
+}
