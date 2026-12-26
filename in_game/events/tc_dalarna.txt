@@ -34,13 +34,9 @@ swe_dalarna.1 = {
 		owns = location:stora_tuna
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_klockupproret.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

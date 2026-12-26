@@ -844,7 +844,7 @@ swe_baltic.4 = {
 		swe_russia_shut_out_trigger = yes
 	}
 
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fur.dds"
+	image = "gfx/interface/illustrations/events/tc_russian_staple.dds"
 
 	immediate = {
 		set_variable = swe_russian_staple_chosen

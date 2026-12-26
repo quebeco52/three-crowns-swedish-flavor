@@ -620,14 +620,7 @@ swe_arvforeningen_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_arvforeningen.dds"
 
 	option = {
 		name = swe_arvforeningen_decision.a
@@ -1692,7 +1685,7 @@ swe_russian_staple_decision = {
 
 	ai_will_do = { value = 100 }
 
-	image = "gfx/interface/illustrations/trade_market/trade.dds"
+	image = "gfx/interface/illustrations/events/tc_russian_staple.dds"
 
 	option = {
 		name = swe_russian_staple_decision.a

@@ -439,13 +439,9 @@ swe_spoils.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_potop_vistula.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		scope:target ?= {
 			save_scope_as = swe_potop_city

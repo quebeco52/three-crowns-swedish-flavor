@@ -1562,7 +1562,7 @@ swe_gotaland.22 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/global_trade.dds"
+	image = "gfx/interface/illustrations/events/tc_gothenburg_soic.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
@@ -1644,7 +1644,7 @@ swe_gotaland.23 = {
 		owns = location:utlandet
 	}
 
-	image = "gfx/interface/illustrations/units/navy_heavy_ship_5.dds"
+	image = "gfx/interface/illustrations/events/tc_gothenburg_soic.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

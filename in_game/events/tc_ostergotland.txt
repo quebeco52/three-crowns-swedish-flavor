@@ -149,6 +149,7 @@ swe_ostergotland.2 = {
 					estate = estate_type:clergy_estate
 					birth_location = location:vadstena
 					religious_order = scope:swe_bridgettine_order
+					script = swe_vadstena_abbess
 					save_scope_as = swe_vadstena_abbess
 				}
 				scope:swe_bridgettine_order = { set_head_character = scope:swe_vadstena_abbess }
