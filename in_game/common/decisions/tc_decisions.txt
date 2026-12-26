@@ -31,14 +31,7 @@ swe_bottniska_handelstvanget_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
 
 	option = {
 		name = swe_bottniska_handelstvanget_decision.a
@@ -110,14 +103,7 @@ swe_fri_seglation_decision = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/units/navy_light_ship_4.dds"
 
 	option = {
 		name = swe_fri_seglation_decision.a
@@ -232,14 +218,7 @@ swe_tar_company_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_tar.dds"
 
 	option = {
 		name = swe_tar_company_decision.a
@@ -438,14 +417,7 @@ swe_landslag_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/institutions/legalism.dds"
 
 	option = {
 		name = swe_landslag_decision.a
@@ -586,14 +558,7 @@ swe_rikes_lag_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/institutions/legalism.dds"
 
 	option = {
 		name = swe_rikes_lag_decision.a
@@ -828,14 +793,7 @@ swe_riddarhusordningen_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_riddarhuset.dds"
 
 	option = {
 		name = swe_riddarhusordningen_decision.a
@@ -987,14 +945,7 @@ swe_stockholm_palace_decision = {
 
 	ai_will_do = { value = 50 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_stockholm_palace.dds"
 
 	option = {
 		name = swe_stockholm_palace_decision.a
@@ -1096,14 +1047,7 @@ swe_regeringsform_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/government/throne_rooms/throne_room_republic.dds"
 
 	option = {
 		name = swe_regeringsform_decision.a
@@ -1239,14 +1183,7 @@ swe_karlskrona_decision = {
 
 	ai_will_do = { value = 75 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_karlskrona_varv.dds"
 
 	option = {
 		name = swe_karlskrona_decision.a
@@ -1419,14 +1356,7 @@ swe_sveaborg_decision = {
 
 	ai_will_do = { value = 75 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_sveaborg.dds"
 
 	option = {
 		name = swe_sveaborg_decision.a
@@ -1656,14 +1586,7 @@ swe_russian_staple_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
 
 	option = {
 		name = swe_russian_staple_decision.a
@@ -1723,14 +1646,7 @@ swe_dvina_mouth_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/trade_market/trade.dds"
 
 	option = {
 		name = swe_dvina_mouth_decision.a
@@ -1979,14 +1895,7 @@ swe_avelsgard_decision = {
 
 	ai_will_do = { value = 60 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_livestock.dds"
 
 	option = {
 		name = swe_avelsgard_decision.a
@@ -2058,14 +1967,7 @@ swe_uppsala_charter_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-	}
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
 
 	option = {
 		name = swe_uppsala_charter_decision.a
@@ -2159,14 +2061,7 @@ swe_gripsholm_decision = {
 
 	ai_will_do = { value = 75 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_gripsholm_castle.dds"
 
 	option = {
 		name = swe_gripsholm_decision.a
@@ -2274,14 +2169,7 @@ swe_dominium_maris_baltici_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_dominium_maris_baltici.dds"
 
 	option = {
 		name = swe_dominium_maris_baltici_decision.a
@@ -2336,14 +2224,7 @@ swe_crown_of_norway_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_crown_of_norway.dds"
 
 	option = {
 		name = swe_crown_of_norway_decision.a
@@ -2400,14 +2281,7 @@ swe_three_crowns_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_three_crowns.dds"
 
 	option = {
 		name = swe_three_crowns_decision.a
@@ -2448,14 +2322,7 @@ swe_novgorod_moscow_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_novgorod_moscow.dds"
 
 	option = {
 		name = swe_novgorod_moscow_decision.a

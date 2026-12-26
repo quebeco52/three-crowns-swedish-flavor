@@ -64,15 +64,11 @@ swe_denmark.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_three_crowns.dds"
 
 	immediate = {
 		set_variable = swe_three_crowns_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		# The trigger leaves any Danish crown inside our realm, so this is our subject or a subject's
 		random_country = {
 			limit = {

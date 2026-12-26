@@ -1156,15 +1156,11 @@ swe_baltic.7 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_dominium_maris_baltici.dds"
 
 	immediate = {
 		set_variable = swe_dominium_maris_baltici_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_government_estate_effect = yes
 	}
 
 	# The sea closed to foreign warships, as under Roskilde's third article in 1658

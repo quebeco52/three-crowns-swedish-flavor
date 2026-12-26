@@ -109,13 +109,9 @@ swe_spoils.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/institutions/renaissance.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		scope:target ?= {
 			save_scope_as = swe_spoils_library

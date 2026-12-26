@@ -143,13 +143,9 @@ swe_church.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_uppsala_synod.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		# The same order as the descriptions. The synod alone shows no one.
 		if = {
 			limit = {
@@ -338,13 +334,9 @@ swe_church.3 = {
 		NOT = { dynamic_historical_event_fired = swe_church.1 }
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		# Keeps swe_church.1 from rolling on the same tick before the player answers the Red Book
 		set_variable = { name = swe_red_book_recent value = yes years = 2 }
@@ -417,13 +409,9 @@ swe_church.4 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -534,13 +522,9 @@ swe_church.5 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -606,13 +590,9 @@ swe_church.6 = {
 		religion.group = religion_group:christian
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

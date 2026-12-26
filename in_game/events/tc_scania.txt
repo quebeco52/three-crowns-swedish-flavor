@@ -185,20 +185,7 @@ swe_scania.6 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
-
-	immediate = {
-		if = {
-			limit = { location:malmo = { swe_is_urban_trigger = yes } }
-			event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-		}
-		else = {
-			event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
-		}
-	}
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
 
 	option = {
 		name = swe_scania.6.a

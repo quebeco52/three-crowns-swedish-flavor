@@ -29,14 +29,10 @@ swe_finland.1 = {
 		owns = location:abo
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_mora_stenar.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
 	}
 
 	option = {

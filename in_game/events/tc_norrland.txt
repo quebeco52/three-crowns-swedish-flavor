@@ -32,14 +32,7 @@ swe_norrland.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
 
 	option = {
 		name = swe_norrland.1.a
@@ -441,14 +434,10 @@ swe_norrland.8 = {
 		location:selanger = { swe_is_urban_trigger = yes }
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_lumber.dds"
 
 	immediate = {
 		set_global_variable = swe_norrland_8_fired
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 	}
 
 	option = {
@@ -584,13 +573,9 @@ swe_norrland.9 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/situation/little_ice_age.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

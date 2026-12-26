@@ -125,13 +125,9 @@ swe_finland_west.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/situation/golden_age_of_piracy.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 		location:korsholm = {
 			change_prosperity = prosperity_mild_penalty
 		}
@@ -406,14 +402,7 @@ swe_finland_west.5 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/units/navy_light_ship_4.dds"
 
 	option = {
 		name = swe_finland_west.5.a
@@ -949,13 +938,9 @@ swe_finland_west.11 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_sveaborg.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

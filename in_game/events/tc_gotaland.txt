@@ -36,14 +36,7 @@ swe_gotaland.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_livestock.dds"
 
 	option = {
 		name = swe_gotaland.1.a
@@ -109,13 +102,9 @@ swe_gotaland.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_livestock.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -740,15 +729,11 @@ swe_gotaland.9 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
 
 	immediate = {
 		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 		set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		location:kalmar = {
 			change_prosperity = prosperity_mild_penalty
@@ -1408,13 +1393,9 @@ swe_gotaland.21 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/institutions/legalism.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -1509,13 +1490,9 @@ swe_gotaland.22 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/institutions/global_trade.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -1595,13 +1572,9 @@ swe_gotaland.23 = {
 		owns = location:utlandet
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/units/navy_heavy_ship_5.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

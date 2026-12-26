@@ -173,15 +173,11 @@ swe_norway.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_crown_of_norway.dds"
 
 	immediate = {
 		set_variable = swe_crown_of_norway_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
 	}
 
 	# Crowned in Nidaros under Norway's own law, as in 1449 and 1814-18
