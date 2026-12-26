@@ -900,3 +900,107 @@ swe_finland_west.9 = {
 		}
 	}
 }
+
+# Sveaborg (Suomenlinna), begun by Augustin Ehrensvärd in 1748 on the skerries off Helsingfors as both Finland's
+# anchor bastion and the dry-dock base of the archipelago fleet (SBL, Augustin Ehrensvärd; Gardberg). Fired
+# exclusively by tc_on_building_built_fasttrack when building_type:swe_sveaborg finishes in location:helsinge.
+swe_finland_west.11 = {
+	type = country_event
+	title = swe_finland_west.11.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+					has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+				}
+				desc = swe_finland_west.11.desc_both
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+				desc = swe_finland_west.11.desc_krigskollegium
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+				desc = swe_finland_west.11.desc_amiralitetskollegium
+			}
+			triggered_desc = {
+				desc = swe_finland_west.11.desc
+			}
+		}
+	}
+	outcome = positive
+	historical_info = swe_finland_west.11.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1637.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_on_building_built_fasttrack when swe_sveaborg finishes
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		owns = location:helsinge
+		location:helsinge = {
+			has_building_with_at_least_one_level = swe_sveaborg
+		}
+	}
+
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	# Fortress of Finland: Krigskollegium bastion and garrison doctrine
+	option = {
+		name = swe_finland_west.11.a
+		historical_option = yes
+		ai_chance = {
+			base = 50
+		}
+
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+			custom_tooltip = swe_finland_west.11.a_krigskollegium_tt
+			change_gold_effect = { scale = -2 }
+		}
+		else = {
+			change_gold_effect = { scale = -3 }
+		}
+		location:helsinge = {
+			add_location_modifier = { modifier = swe_sveaborg_bastion years = 25 }
+		}
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	# Archipelago fleet base: Amiralitetskollegium dockyards and skerry squadrons
+	option = {
+		name = swe_finland_west.11.b
+		ai_chance = {
+			base = 50
+		}
+
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_finland_west.11.b_amiralitetskollegium_tt
+			change_gold_effect = { scale = -2 }
+		}
+		else = {
+			change_gold_effect = { scale = -3 }
+		}
+		location:helsinge = {
+			add_location_modifier = { modifier = swe_sveaborg_galley_base years = 25 }
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+	}
+}

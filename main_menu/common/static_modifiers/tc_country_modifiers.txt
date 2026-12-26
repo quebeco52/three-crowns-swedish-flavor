@@ -133,3 +133,21 @@ swe_toleransediktet = {
 	tolerance_heretic = 0.75
 	global_migration_attraction = 0.10
 }
+
+# Added for 20 years by swe_stockholm.8.a when Söderkompaniet dispatches Forest-Finn and Crown settlers overseas.
+swe_soderkompaniet_settlers = {
+	game_data = {
+		category = country
+	}
+	colonial_range_modifier = 0.10
+	colonial_migration_size_modifier = 0.15
+}
+
+# Added for 20 years by swe_stockholm.8.b when Söderkompaniet charters an overseas trading factory.
+swe_soderkompaniet_factory = {
+	game_data = {
+		category = country
+	}
+	merchant_maintenance_efficiency = 0.10
+	global_merchant_power = 0.05
+}

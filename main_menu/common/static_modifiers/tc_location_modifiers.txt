@@ -633,6 +633,49 @@ swe_bark_bread_years = {
 	local_monthly_food_modifier = monthly_food_productivity_weak_penalty
 }
 
+# Added for 25 years to helsinge by swe_finland_west.11.a (Sveaborg bastion doctrine).
+# Crown power (#260) leads so the icon stays green.
+swe_sveaborg_bastion = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.10
+	local_garrison_size = 0.25
+	local_defensive = 0.20
+}
+
+# Added for 25 years to helsinge by swe_finland_west.11.b (Sveaborg archipelago fleet doctrine).
+# Sailors modifier (#570) leads so the icon stays green.
+swe_sveaborg_galley_base = {
+	game_data = {
+		category = location
+	}
+	local_sailors_modifier = 0.25
+	local_maritime_presence = 0.10
+	local_ship_build_speed = 0.20
+}
+
+# Added for 25 years to utlandet by swe_gotaland.22.a (Gothenburg SOIC entrepôt).
+# Prosperity (#665) leads ahead of local_max_control (#673) so the icon stays green.
+swe_soic_entrepot = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.0005
+	local_max_control = -0.05
+	local_merchant_power = 0.15
+	local_merchant_capacity = 0.5
+}
+
+# Added for 20 years to owned locations in the overseas province by swe_stockholm.8.a (Söderkompaniet settlers).
+swe_soderkompaniet_colony = {
+	game_data = {
+		category = location
+	}
+	local_migration_attraction = 0.25
+	local_population_growth = 0.002
+}
+
 # Added for 20 years by swe_finland_east.7 to Sweden's locations in Vyborg, Savolax and Kexholm (korela) provinces
 # when the see is founded. Conversion without unrest: a bishop and priests came, not force.
 swe_viborg_see = {

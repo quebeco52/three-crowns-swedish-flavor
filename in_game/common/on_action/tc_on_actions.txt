@@ -405,8 +405,9 @@ tc_on_ending_war_fanikor_delayed = {
 }
 
 # Building completions: fast-track Rademacher's Eskilstuna works (swe_svealand.3, 1652-1700) on Swedish
-# tools_workshop / iron_foundry completion, and Kalmar's move to Kvarnholmen (swe_gotaland.9, from 1600)
-# on bastion / star_fort completion in Kalmar, respecting 6m spacing / 12m regional CDs.
+# tools_workshop / iron_foundry completion, Kalmar's move to Kvarnholmen (swe_gotaland.9, from 1600) on
+# bastion / star_fort completion in Kalmar (respecting 6m spacing / 12m regional CDs), and Sveaborg's
+# doctrine event (swe_finland_west.11) when swe_sveaborg finishes in helsinge.
 # root = building.
 tc_on_building_built_fasttrack = {
 	trigger = {
@@ -420,6 +421,10 @@ tc_on_building_built_fasttrack = {
 					building_type = building_type:bastion
 					building_type = building_type:star_fort
 				}
+			}
+			AND = {
+				root.location ?= { this = location:helsinge }
+				building_type = building_type:swe_sveaborg
 			}
 		}
 	}
@@ -472,6 +477,22 @@ tc_on_building_built_fasttrack = {
 				}
 			}
 		}
+		else_if = {
+			limit = {
+				root.location ?= { this = location:helsinge }
+				building_type = building_type:swe_sveaborg
+				root.owner ?= {
+					owns = location:helsinge
+					NOT = { dynamic_historical_event_fired = swe_finland_west.11 }
+				}
+			}
+			root.owner ?= {
+				trigger_event_silently = {
+					id = swe_finland_west.11
+					days = { 10 30 }
+				}
+			}
+		}
 	}
 }
 
@@ -500,8 +521,9 @@ tc_on_siege_lost_kalmar = {
 	}
 }
 
-# Eastern & Lappmark charter completions: fast-track Olofsborg (swe_finland_east.1, from 1470) on Savolax/Karelia
-# charters and Nasafjäll (swe_lappmark.6, from 1630) on Lappmark charters, respecting 6m spacing / 12m regional CDs.
+# Eastern, Lappmark & overseas charter completions: fast-track Olofsborg (swe_finland_east.1, from 1470) on
+# Savolax/Karelia charters, Nasafjäll (swe_lappmark.6, from 1630) on Lappmark charters, and Söderkompaniet
+# (swe_stockholm.8, Age 4+) on non-European charters, respecting 6m spacing / 12m regional CDs.
 # root = country, scope:target = province, scope:actor = country.
 tc_on_colonial_charter_finished_fasttrack = {
 	trigger = {
@@ -513,6 +535,7 @@ tc_on_colonial_charter_finished_fasttrack = {
 				province_definition = province_definition:savolax_province
 				area = area:karelia_area
 				swe_lappmarks_trigger = yes
+				any_location_in_province = { NOT = { continent = continent:europe } }
 			}
 		}
 	}
@@ -560,6 +583,20 @@ tc_on_colonial_charter_finished_fasttrack = {
 			trigger_event_silently = {
 				id = swe_lappmark.6
 				days = { 10 30 }
+			}
+		}
+		else_if = {
+			limit = {
+				current_age_or_later = { age = age_4_reformation }
+				scope:target = {
+					any_location_in_province = { NOT = { continent = continent:europe } }
+				}
+				NOT = { dynamic_historical_event_fired = swe_stockholm.8 }
+			}
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			trigger_event_silently = {
+				id = swe_stockholm.8
+				days = { 15 45 }
 			}
 		}
 	}

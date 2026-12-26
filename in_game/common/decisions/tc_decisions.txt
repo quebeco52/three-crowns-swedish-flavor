@@ -53,6 +53,147 @@ swe_bottniska_handelstvanget_decision = {
 	}
 }
 
+# Fri seglation: Anders Chydenius's campaign at the 1765 Riksdag abolished Bottniska handelstvånget
+# and granted Bothnian coastal towns direct foreign sailing rights. Unlocks and grants the Burgher
+# privilege swe_fri_seglation (mutually exclusive two-way with swe_bottniska_handelstvanget), with
+# synergy when swe_open_baltic_trade or swe_age_of_freedom is active.
+swe_fri_seglation_decision = {
+	decision_category = economy_decisions
+	historical_info = swe_fri_seglation_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = {
+			age = age_5_absolutism
+		}
+		NOT = { has_variable = swe_fri_seglation_unlocked }
+		any_owned_location = {
+			swe_bothnian_coast_trigger = yes
+		}
+	}
+
+	allow = {
+		at_war = no
+		modifier:has_a_parliamentary_system = yes
+		custom_tooltip = {
+			text = swe_bottniska_handelstvanget_decision.town_tt
+			any_owned_location = {
+				swe_bothnian_coast_trigger = yes
+				swe_is_urban_trigger = yes
+			}
+		}
+		OR = {
+			has_reform = government_reform:swe_age_of_freedom
+			has_country_modifier = swe_open_baltic_trade
+			societal_value:mercantilism_vs_free_trade >= 0
+			current_age = age_6_revolutions
+		}
+	}
+
+	ai_will_do = {
+		value = 35
+		add = {
+			if = {
+				limit = {
+					OR = {
+						has_reform = government_reform:swe_age_of_freedom
+						has_country_modifier = swe_open_baltic_trade
+						societal_value:mercantilism_vs_free_trade >= 10
+					}
+				}
+				add = 50
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = swe_fri_seglation_decision.a
+		ai_chance = { value = 65 }
+		effect = {
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_tjarkompaniet }
+				revoke_estate_privilege = estate_privilege:swe_tjarkompaniet
+			}
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+				revoke_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			}
+			set_variable = swe_fri_seglation_unlocked
+			grant_estate_privilege = estate_privilege:swe_fri_seglation
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+			if = {
+				limit = { owns = location:stockholm }
+				if = {
+					limit = { location:stockholm = { swe_is_urban_trigger = yes } }
+					custom_tooltip = {
+						text = swe_fri_seglation_decision.a_urban_tt
+						swe_town_pop_satisfaction_in = { location = location:stockholm value = pop_satisfaction_mild_penalty }
+					}
+				}
+				else = {
+					custom_tooltip = {
+						text = swe_fri_seglation_decision.a_rural_tt
+						swe_town_pop_satisfaction_in = { location = location:stockholm value = pop_satisfaction_mild_penalty }
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_country_modifier = swe_open_baltic_trade
+						has_reform = government_reform:swe_age_of_freedom
+					}
+				}
+				custom_tooltip = swe_fri_seglation_decision.synergy_tt
+				add_stability = stability_weak_bonus
+				change_gold_effect = { scale = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = swe_fri_seglation_decision.b
+		ai_chance = { value = 35 }
+		effect = {
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_tjarkompaniet }
+				revoke_estate_privilege = estate_privilege:swe_tjarkompaniet
+			}
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+				revoke_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			}
+			set_variable = swe_fri_seglation_unlocked
+			grant_estate_privilege = estate_privilege:swe_fri_seglation
+			change_gold_effect = { scale = -2 }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_tiny_move_to_right }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			if = {
+				limit = {
+					OR = {
+						has_country_modifier = swe_open_baltic_trade
+						has_reform = government_reform:swe_age_of_freedom
+					}
+				}
+				custom_tooltip = swe_fri_seglation_decision.synergy_tt
+				add_stability = stability_weak_bonus
+				change_gold_effect = { scale = 1 }
+			}
+		}
+	}
+}
+
 # Tjärkompaniet: in 1648 the Tar Company got the sole right to buy and export the tar of Österbotten.
 # Unlocks and grants the burgher privilege swe_tjarkompaniet. Needs a tar kiln in Österbotten.
 swe_tar_company_decision = {
@@ -1241,6 +1382,144 @@ swe_karlskrona_decision = {
 				custom_tooltip = {
 					text = swe_karlskrona_decision.b_rural_tt
 					swe_town_pop_satisfaction_in = { location = location:ronneby value = pop_satisfaction_weak_bonus }
+				}
+			}
+		}
+	}
+}
+
+# Sveaborg (Viapori): begun in 1748 on the islands off Helsingfors under Augustin Ehrensvärd as a
+# sea-fortress and archipelago galley-yard defending Finland. Frontloaded to Age 5 (age_5_absolutism)
+# alongside swe_karlskrona_decision; constructs swe_sveaborg in location:helsinge (which fires
+# swe_finland_west.11 on completion).
+swe_sveaborg_decision = {
+	decision_category = infrastructure_decisions
+	historical_info = swe_sveaborg_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_5_absolutism }
+		owns = location:helsinge
+		total_building_levels_including_construction:swe_sveaborg < 1
+		location:helsinge = {
+			NOT = { has_building = building_type:swe_sveaborg }
+		}
+	}
+
+	allow = {
+		controls = location:helsinge
+		location:helsinge = { swe_is_urban_trigger = yes }
+		at_war = no
+	}
+
+	ai_will_do = { value = 75 }
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = swe_sveaborg_decision.a
+		ai_chance = { value = 65 }
+		effect = {
+			if = {
+				limit = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+					has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+				}
+				custom_tooltip = swe_sveaborg_decision.both_colleges_tt
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.60
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+				custom_tooltip = swe_sveaborg_decision.krigskollegium_tt
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.75
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+				custom_tooltip = swe_sveaborg_decision.amiralitetskollegium_tt
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.80
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else = {
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+					}
+				}
+			}
+			location:helsinge = {
+				change_development = development_mild_bonus
+				change_prosperity = prosperity_weak_bonus
+			}
+			add_prestige = prestige_weak_bonus
+		}
+	}
+
+	option = {
+		name = swe_sveaborg_decision.b
+		ai_chance = { value = 35 }
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+						has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+					}
+				}
+				custom_tooltip = swe_sveaborg_decision.b_college_tt
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.50
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else = {
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.65
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			location:helsinge = {
+				change_prosperity = prosperity_weak_penalty
+			}
+			add_army_tradition = army_tradition_weak_bonus
+			custom_tooltip = {
+				text = swe_sveaborg_decision.b_peasants_tt
+				every_owned_location = {
+					limit = { province_definition = province_definition:nyland_province }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
