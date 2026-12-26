@@ -787,10 +787,40 @@ swe_council.10 = {
 
 # Riksföreståndarskapet: constitutional settlement when Sweden becomes a republic (Sture-lineage Four-Estates
 # Protectorate vs Aristocratic Senate of the Riksråd). Fired by tc_on_republic_transition (on_government_type_change).
+# Sets persistent swe_sture_protectorate (Option A) or swe_riksrad_senate (Option B) for downstream reactivity.
 swe_council.11 = {
 	type = country_event
 	title = swe_council.11.title
-	desc = swe_council.11.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_reform = government_reform:swe_age_of_freedom }
+				desc = swe_council.11.desc_freedom
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_policy = swe_riksradets_stadga
+						has_unlocked_policy_trigger = { type = swe_riksradets_stadga }
+					}
+				}
+				desc = swe_council.11.desc_conciliar
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_advance = swedish_absolutism
+						has_policy = swe_sekreterare
+						NOT = { has_unlocked_estate_privilege_trigger = { type = swe_konungabalken } }
+					}
+				}
+				desc = swe_council.11.desc_absolutist
+			}
+			triggered_desc = {
+				desc = swe_council.11.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_council.11.historical_info
 
@@ -827,6 +857,9 @@ swe_council.11 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		hidden_effect = {
+			set_variable = swe_sture_protectorate
+		}
 	}
 
 	option = {
@@ -841,6 +874,9 @@ swe_council.11 = {
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		hidden_effect = {
+			set_variable = swe_riksrad_senate
+		}
 	}
 }
 
@@ -866,6 +902,21 @@ swe_council.12 = {
 					}
 				}
 				desc = swe_council.12.desc_union
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+				}
+				desc = swe_council.12.desc_stadga_non_vasa
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_riksradets_stadga }
+				desc = swe_council.12.desc_stadga
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_vasa_refused }
+				desc = swe_council.12.desc_non_vasa
 			}
 			triggered_desc = {
 				desc = swe_council.12.desc
@@ -914,8 +965,21 @@ swe_council.12 = {
 		}
 
 		change_gold_effect = { scale = -2 }
-		add_stability = stability_weak_bonus
-		add_legitimacy = legitimacy_mild_penalty
+		if = {
+			limit = { has_variable = swe_vasa_refused }
+			add_stability = stability_mild_bonus
+		}
+		else = {
+			add_stability = stability_weak_bonus
+		}
+		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_legitimacy = legitimacy_weak_penalty
+			add_political_influence = political_influence_weak_bonus
+		}
+		else = {
+			add_legitimacy = legitimacy_mild_penalty
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
 	}
@@ -942,7 +1006,13 @@ swe_council.12 = {
 
 		change_gold_effect = { scale = 2 }
 		add_legitimacy = legitimacy_mild_bonus
-		add_stability = stability_weak_penalty
+		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_stability = stability_mild_penalty
+		}
+		else = {
+			add_stability = stability_weak_penalty
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 	}
@@ -955,6 +1025,20 @@ swe_council.13 = {
 	title = swe_council.13.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_sture_protectorate
+				}
+				desc = swe_council.13.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_riksrad_senate
+				}
+				desc = swe_council.13.desc_senate
+			}
 			triggered_desc = {
 				trigger = { government_type = government_type:republic }
 				desc = swe_council.13.desc_republic
@@ -1003,10 +1087,28 @@ swe_council.13 = {
 		add_war_exhaustion = war_exhaustion_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_sture_protectorate
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			add_republican_tradition = republican_tradition_weak_bonus
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
 		if = {
 			limit = { government_type = government_type:monarchy }
 			add_legitimacy = legitimacy_mild_penalty
+		}
+		else_if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_riksrad_senate
+			}
+			add_political_influence = political_influence_weak_penalty
+			add_prestige = prestige_weak_bonus
 		}
 		else_if = {
 			limit = { government_type = government_type:republic }
@@ -1031,8 +1133,29 @@ swe_council.13 = {
 		add_army_tradition = army_tradition_mild_bonus
 		add_political_influence = political_influence_mild_bonus
 		add_stability = stability_mild_penalty
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_sture_protectorate
+			}
+			add_manpower = { value = root.monthly_manpower multiply = 4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		}
+		else_if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_riksrad_senate
+			}
+			change_gold_effect = { scale = 2 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 		if = {
 			limit = { current_age_or_later = { age = age_5_absolutism } }
@@ -1048,6 +1171,62 @@ swe_council.14 = {
 	title = swe_council.14.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_uppsala_colleges
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				desc = swe_council.14.desc_uppsala
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_collegium_colleges
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+				desc = swe_council.14.desc_collegium
+			}
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_catholic_colleges
+			}
+			triggered_desc = {
+				trigger = { religion = religion:catholic }
+				desc = swe_council.14.desc_catholic
+			}
+			triggered_desc = {
+				trigger = {
+					is_protestant = yes
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_protestant_colleges
+			}
+			triggered_desc = {
+				trigger = { is_protestant = yes }
+				desc = swe_council.14.desc_protestant
+			}
 			triggered_desc = {
 				trigger = {
 					OR = {
@@ -1094,9 +1273,28 @@ swe_council.14 = {
 		}
 
 		change_gold_effect = { scale = 6 }
-		add_prestige = prestige_mild_penalty
-		add_political_influence = political_influence_mild_penalty
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+			add_prestige = prestige_weak_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		}
+		else_if = {
+			limit = { religion = religion:catholic }
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
 	}
 
 	option = {
@@ -1117,6 +1315,10 @@ swe_council.14 = {
 		}
 		else = {
 			change_gold_effect = { scale = 4 }
+		}
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		custom_tooltip = {

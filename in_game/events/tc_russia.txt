@@ -515,6 +515,17 @@ swe_russia.3 = {
 		location:arkhangelsk = {
 			add_location_modifier = { modifier = swe_dvina_closed years = 20 }
 			change_prosperity = prosperity_weak_penalty
+			if = {
+				limit = { exists = scope:swe_russian_hinterland }
+				market ?= {
+					add_merchant_power = {
+						country = scope:swe_russian_hinterland
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_dvina_closed_mp
+					}
+				}
+			}
 		}
 		if = {
 			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
@@ -542,6 +553,14 @@ swe_russia.3 = {
 			}
 			location:narva = {
 				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
 			}
 		}
 		else_if = {
@@ -554,6 +573,14 @@ swe_russia.3 = {
 			}
 			location:neva = {
 				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
 			}
 		}
 		else_if = {
@@ -566,6 +593,47 @@ swe_russia.3 = {
 			}
 			location:tallinn = {
 				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:narva }
+			location:narva.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:neva }
+			location:neva.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:tallinn }
+			location:tallinn.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
 			}
 		}
 	}
@@ -839,6 +907,30 @@ swe_russia.4 = {
 		}
 		scope:swe_russian_partner ?= {
 			add_opinion = { target = root modifier = swe_trading_yards_opened }
+		}
+		if = {
+			limit = { exists = scope:swe_russian_yard_city }
+			scope:swe_russian_yard_city.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_swedish_yards_russia_mp
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:swe_russian_partner }
+			capital ?= {
+				market ?= {
+					add_merchant_power = {
+						country = scope:swe_russian_partner
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_ryssgarden_yard_mp
+					}
+				}
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 		if = {

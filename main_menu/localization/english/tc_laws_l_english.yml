@@ -12,10 +12,10 @@
  swe_landslag_decision.b: "Enact the code with the provincial tings' exemptions."
 
  swe_riksmote: "Riksmötet"
- swe_riksmote_desc: "All four estates of the realm, the nobles, the clergy, the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], are summoned together when taxes, regencies or the defence of the kingdom are at stake. Replacing the closed days of the lords with general assemblies of the realm binds townsmen and freeholders to the Crown's decisions and gives the commons weight in the affairs of the kingdom."
+ swe_riksmote_desc: "All four estates of the realm, the [ShowEstateTypeName('nobles_estate')], the [ShowEstateTypeName('clergy_estate')], the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], are summoned together when taxes, regencies or the defence of the kingdom are at stake. Replacing the closed days of the lords with general assemblies of the realm binds townsmen and freeholders to the Crown's decisions and gives the commons weight in the affairs of the kingdom."
 
  swe_riksmote_decision.title: "The Assembly of the Four Estates"
- swe_riksmote_decision.desc: "The great affairs of the realm have long been settled in closed days of the lords and prelates, yet a single law of the realm binds town and countryside alike, and neither tax nor levy holds for long without the assent of those who pay it. Calling the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and the freeholding [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] into general assemblies alongside the nobles and clergy under [ShowPolicyName('swe_riksmote')] will test the Crown's authority and anger the great lords, yet it wins the commons' backing and binds all four estates to the realm's peace."
+ swe_riksmote_decision.desc: "The great affairs of the realm have long been settled in closed days of the lords and prelates, yet a single law of the realm binds town and countryside alike, and neither tax nor levy holds for long without the assent of those who pay it. Calling the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] and the freeholding [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] into general assemblies alongside the [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('clergy_estate')] under [ShowPolicyName('swe_riksmote')] will test the Crown's authority and anger the great lords, yet it wins the commons' backing and binds all four estates to the realm's peace."
  swe_riksmote_decision.desc.entry: "Summon the four estates of the realm to a general assembly."
  swe_riksmote_decision.historical_info: "During the crises of the fifteenth century, Sweden's older herredagar of lords and prelates widened into general assemblies of the realm, or riksmöten. At Arboga in January 1435, summoned during Engelbrekt's rising, representatives of the townsmen and probably the freeholding peasants met alongside the nobility and clergy; by the late fifteenth century, under Sten Sture the Elder, the four estates sat regularly together when taxes, regencies or defence of the realm were at stake. What began as an expedient in times of trouble hardened into custom, and in 1617 the Riksdag Ordinance fixed the four-estate Riksdag in constitutional law."
  swe_riksmote_decision.a: "Summon all four estates."
@@ -47,7 +47,7 @@
  swe_riksradets_stadga_decision.non_vasa_tt: "Having turned aside the Vasa dynastic bid, the Council rallies behind our elective house, raising [prestige|e], [legitimacy|e] and noble loyalty."
 
  swe_riddarhuset: "Riddarhusordningen"
- swe_riddarhuset_desc: "The nobility meet in their own house in [ShowLocationName('stockholm')] in three classes. The counts and barons sit in the first, the knights whose forefathers sat on the Council of the Realm in the second, and the rest in the third. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
+ swe_riddarhuset_desc: "The [ShowEstateTypeName('nobles_estate')] meet in their own house in the capital in three classes. The counts and barons sit in the first, the knights whose forefathers sat on the Council of the Realm in the second, and the rest in the third. Each noble family has one seat, held by its head, and every family is entered in the House's register. In return the Crown expects the nobility to serve it as officers and officials."
 
  swe_riddarhusordningen_decision.title: "The House of Nobility"
  swe_riddarhusordningen_decision.desc: "The [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] no longer elect the monarch, and many of the old families resent it. An ordinance for the nobility could give them something in return: a house of their own in [ROOT.GetCountry.GetCapital.GetName], a fixed order of rank, and a register of every noble family. Raising the House of Nobility on Stadsholmen if we hold [ShowLocationName('stockholm')], or seating the assembly in our capital, would give their estate a lasting hall, and in exchange bind the nobility more closely to the service of the Crown."
@@ -56,10 +56,10 @@
  swe_riddarhusordningen_decision.a: "Give the nobility its house."
 
  swe_riksdagsordningen: "Riksdagsordningen"
- swe_riksdagsordningen_desc: "The nobles, the clergy, the burghers and the [ShowEstateTypeName('peasants_estate')] meet in the Riksdag as four estates. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
+ swe_riksdagsordningen_desc: "The [ShowEstateTypeName('nobles_estate')], the [ShowEstateTypeName('clergy_estate')], the [ShowEstateTypeName('burghers_estate')] and the [ShowEstateTypeName('peasants_estate')] meet in the Riksdag as four estates. Each estate debates and votes in its own chamber, and the Crown cannot raise new taxes without their consent. The freeholding peasants sit among the estates of the realm in their own right, as few peasants elsewhere do."
 
  swe_tryckfrihet: "Tryckfrihetsförordningen"
- swe_tryckfrihet_desc: "Anyone may print what they like except on matters of theology, and the records of the courts, the colleges and the Riksdag are open by law to any subject who asks to read or print them. Public scrutiny curbs official self-enrichment and speeds the work of lawmaking, though foreign envoys in [ShowLocationName('stockholm')] read our public papers as eagerly as our own citizens."
+ swe_tryckfrihet_desc: "Anyone may print what they like except on matters of theology, and the records of the courts, the colleges and the assembly are open by law to any subject who asks to read or print them. Public scrutiny curbs official self-enrichment and speeds the work of lawmaking, though foreign envoys at the capital read our public papers as eagerly as our own citizens."
 
  swe_goticism: "Göticism"
  swe_goticism_desc: "The Goths who humbled Rome went out from our country, and the kings of the Goths were the forefathers of ours. Our scholars search the runestones, the burial mounds and the old laws for the proof, and we make sure the rest of Europe hears of it. Few foreigners believe it, but none of them can prove otherwise."
@@ -87,11 +87,19 @@
  swe_regeringsform_decision.council_regency_tt: "Governed by a $swe_council_regency$."
  swe_regeringsform_decision.a: "Set the colleges to work."
  swe_regeringsform_decision.a_regency_tt: "Under the $swe_council_regency$, the council carries the Instrument of Government at a lighter [political_influence|e] cost."
+ swe_regeringsform_decision.a_conciliar_tt: "Under our conciliar charter or senatorial council, the great officers carry the Instrument of Government at a lighter [political_influence|e] cost."
  swe_regeringsform_decision.a_tt: "The [ShowBureaucracyTypeName('swe_krigskollegium_bureaucracy')] and the [ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] can be set up as a [bureaucracy|e], and from the Age of Absolutism the [ShowBureaucracyTypeName('swe_kommerskollegium_bureaucracy')]."
+ swe_regeringsform_decision.stadga_a_tt: "Under [ShowPolicyName('swe_riksradets_stadga')], the sworn Council of the Realm takes up the colleges' seats smoothly, steadying the realm."
+ swe_regeringsform_decision.senate_a_tt: "Under our senatorial council, the great lords step straight into the colleges' benches, strengthening [republican_tradition|e] and noble loyalty."
+ swe_regeringsform_decision.sture_a_tt: "Handing the colleges to the high lords under the Protectorate pleases the nobility but disappoints the freeholding commons."
+ swe_regeringsform_decision.non_vasa_a_tt: "Having turned aside the Vasa dynastic bid, our elective house anchors itself in the permanent colleges, raising [legitimacy|e] and [prestige|e]."
  swe_regeringsform_decision.riddarhuset_a_tt: "Under [ShowPolicyName('swe_riddarhuset')], the registered nobility step straight into the colleges' benches, steadying the realm."
  swe_regeringsform_decision.sekreterare_a_tt: "Under [ShowPolicyName('swe_sekreterare')], seating the great lords at the head of the colleges sidelines the Crown's burgher secretaries."
  swe_regeringsform_decision.b: "Place the colleges under the Crown's sole writ."
+ swe_regeringsform_decision.sture_b_tt: "Under the Protectorate, executive bailiffs and clerks staff the colleges directly, halving the silver outlay while strengthening [republican_tradition|e] and winning over the commons and burghers."
  swe_regeringsform_decision.sekreterare_b_tt: "Under [ShowPolicyName('swe_sekreterare')], the Crown's own secretaries already staff the chancery desks, halving the silver outlay and pleasing the burghers."
+ swe_regeringsform_decision.stadga_b_tt: "Under [ShowPolicyName('swe_riksradets_stadga')], placing the colleges under sole executive writ overrides the Council's sworn charter and sharpens noble resistance."
+ swe_regeringsform_decision.senate_b_tt: "Placing the colleges under sole executive writ bypasses our senatorial council and provokes the aristocracy."
  swe_regeringsform_decision.riddarhuset_b_tt: "Under [ShowPolicyName('swe_riddarhuset')], placing the colleges under the Crown's sole writ bypasses the registered nobility and sharpens their resentment."
  swe_regeringsform_colleges_tt: "We have taken the decision $swe_regeringsform_decision.title$."
  swe_regeringsformen: "Regeringsformen"
@@ -117,4 +125,4 @@
  swe_kyrkolagen: "Kyrkolagen"
  swe_kyrkolagen_desc: "Every parish keeps a register of its people, and each year the priest visits every household to test whether its members can read and know their catechism. Under the watchful eye of the [ShowEstateTypeName('clergy_estate')], reading spreads from manor and vicarage to every farmstead in the realm."
  swe_katolsk_skolordning: "Katolsk skolordning"
- swe_katolsk_skolordning_desc: "Our bishops and religious orders organise the cathedral chapters and convent academies into a single diocesan school system. Latin disputation, canon law and humanities flourish among the [ShowEstateTypeName('clergy_estate')], nobility and townsmen under Rome's scholarly discipline, leaving the countryside largely untaught."
+ swe_katolsk_skolordning_desc: "Our bishops and religious orders organise the cathedral chapters and convent academies into a single diocesan school system. Latin disputation, canon law and humanities flourish among the [ShowEstateTypeName('clergy_estate')], [ShowEstateTypeName('nobles_estate')] and [ShowEstateTypeName('burghers_estate')] under Rome's scholarly discipline, leaving the countryside largely untaught."

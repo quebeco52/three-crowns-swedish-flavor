@@ -15,6 +15,78 @@ swe_germany.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:gestenthorpe
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_protectorate_geeste
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:gestenthorpe
+				}
+				desc = swe_germany.1.desc_protectorate_geeste
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_germany.1.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:gestenthorpe
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_hansa_broken_geeste
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:gestenthorpe
+				}
+				desc = swe_germany.1.desc_hansa_broken_geeste
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_germany.1.desc_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
 					owns = location:gestenthorpe
 					exists = international_organization:hre
 					trigger_if = {
@@ -74,6 +146,15 @@ swe_germany.1 = {
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
 	}
 
 	# The homage of 1654
@@ -105,12 +186,48 @@ swe_germany.1 = {
 				}
 			}
 		}
-		c:HSA ?= {
+		if = {
+			limit = { exists = scope:swe_hansa }
 			if = {
 				limit = {
-					country_exists = this
-					NOT = { this = root }
+					has_country_modifier = swe_hansa_broken
+					location:bremen = {
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+					}
 				}
+				custom_tooltip = swe_germany.1.a_evict_tt
+				location:bremen = {
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			location:bremen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_mild_penalty
+					months = 240
+					key = swe_bremen_homage_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = swe_denies_hsa }
 			}
 		}
@@ -128,12 +245,25 @@ swe_germany.1 = {
 			change_prosperity = prosperity_weak_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-		c:HSA ?= {
-			if = {
-				limit = {
-					country_exists = this
-					NOT = { this = root }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_germany.1.b_protectorate_tt
+			location:bremen = {
+				change_prosperity = prosperity_weak_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:bremen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_bremen_liberties_hsa_mp
 				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
@@ -160,6 +290,17 @@ swe_germany.1 = {
 		}
 		location:bremen = {
 			change_prosperity = prosperity_weak_penalty
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:bremen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_penalty
+					months = 240
+					key = swe_carlsburg_hsa_mp
+				}
+			}
 		}
 		custom_tooltip = {
 			text = swe_germany.1.a_tt

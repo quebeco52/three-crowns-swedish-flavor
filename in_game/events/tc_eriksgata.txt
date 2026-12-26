@@ -111,6 +111,156 @@ swe_eriksgata.1 = {
 			}
 			triggered_desc = {
 				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_stadga_non_vasa_code
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_stadga_non_vasa
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_stadga_code
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_stadga
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = swe_vasa_refused
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_non_vasa_code
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = swe_vasa_refused
+					owns = location:abo
+					OR = {
+						has_variable = swe_finland_at_mora_right
+						any_owned_location = {
+							area = area:finland_area
+							has_location_modifier = swe_finland_at_mora
+						}
+					}
+				}
+				desc = swe_eriksgata.1.desc_finland_non_vasa
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
+				desc = swe_eriksgata.1.desc_stadga_non_vasa_code
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+				}
+				desc = swe_eriksgata.1.desc_stadga_non_vasa
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
+				desc = swe_eriksgata.1.desc_stadga_code
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_riksradets_stadga }
+				desc = swe_eriksgata.1.desc_stadga
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = swe_vasa_refused
+					OR = {
+						has_policy = swe_landslag
+						has_policy = court_of_appeals
+						has_policy = swe_rikes_lag
+					}
+				}
+				desc = swe_eriksgata.1.desc_non_vasa_code
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_vasa_refused }
+				desc = swe_eriksgata.1.desc_non_vasa
+			}
+			triggered_desc = {
+				trigger = {
 					has_policy = swe_rikes_lag
 					owns = location:abo
 					OR = {
@@ -255,6 +405,15 @@ swe_eriksgata.1 = {
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			add_political_influence = political_influence_weak_bonus
+		}
+		if = {
+			limit = { has_variable = swe_vasa_refused }
+			add_prestige = prestige_weak_bonus
+		}
+		if = {
 			limit = {
 				owns = location:abo
 				controls = location:abo
@@ -336,6 +495,10 @@ swe_eriksgata.1 = {
 				add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
 			}
 			if = {
+				limit = { has_policy = swe_riksradets_stadga }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
+			if = {
 				limit = {
 					owns = location:abo
 					OR = {
@@ -391,6 +554,10 @@ swe_eriksgata.1 = {
 		change_gold_effect = { scale = -1.5 }
 		add_legitimacy = legitimacy_weak_bonus
 		add_political_influence = political_influence_weak_bonus
+		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		}
 		if = {
 			limit = {
 				owns = location:abo

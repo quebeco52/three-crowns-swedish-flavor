@@ -245,6 +245,7 @@
  rimaq.swedish_dialect: "Lima" #Hermes; PoIT
  ciudad_de_los_reyes.swedish_dialect: "Lima" #as rimaq, which flavor_CAS renames to this key
  # Sweden and the north: vanilla's typos and non-Swedish forms, in today's spelling
+ christianstad.swedish_dialect: "Kristianstad" #Rosenberg; vanilla flavor_dan.43 renames solvesborg to this key
  ostergotland_province.swedish_dialect: "Östergötland" #vanilla has the label Östra Götaland
  vastergotland_province.swedish_dialect: "Västergötland" #vanilla has the label Västra Götaland
  bohus_province.swedish_dialect: "Bohuslän" #Dalin Bahuslän; Rosenberg; vanilla has the castle, Båhus
@@ -287,8 +288,10 @@
  brattahlid.swedish_dialect: "Brattelid" #NF nfbg/0422
  orkney.swedish_dialect: "Orkneyöarna" #NF nfce/0165; nfbt/0486
  shetland.swedish_dialect: "Shetlandsöarna" #NF nfce/0165
+ torshavn.swedish_dialect: "Torshamn" #NF; sv.wp
  # Finland, Russia, the Baltic lands, Lithuania and Ruthenia
  juuka.swedish_dialect: "Juga" #NF nfbm/0141; SOF
+ pechenga.swedish_dialect: "Petsamo" #SOF; sv.wp
  svyatoy_nos.swedish_dialect: "Svjatoj nos" #NF nfcg/0712
  st_petersburg.swedish_dialect: "S:t Petersburg" #PoIT; Gyldén
  moloskovitsa.swedish_dialect: "Moloskowits" #Akiander
@@ -298,7 +301,10 @@
  izori.swedish_dialect: "Ingris" #Akiander
  gdov.swedish_dialect: "Augdov" #NF nfbi/0432; Ahlén; PT Agdou
  pskov.swedish_dialect: "Pleskow" #Fryxell; 1809 treaty Plescow; NF nfcb/0270 Pleskov
+ izborsk.swedish_dialect: "Isborsk" #NF; sv.wp
+ staraya_ladoga.swedish_dialect: "Gamla Ladoga" #NF; sv.wp
  staraya_russa.swedish_dialect: "Staraja Russa" #Åbo Tidning 1810; NF nfcf/0543
+ kholm.swedish_dialect: "Cholm" #NF; Rein
  tikhvin.swedish_dialect: "Tichvin" #NF nfch/0662; Rein Tichwin
  valday.swedish_dialect: "Valdai" #Rein 1838; NF nfck/0207
  borovichi.swedish_dialect: "Borovitsji" #NF nfbc/0649
@@ -334,6 +340,7 @@
  trakai.swedish_dialect: "Troki" #PT; NF nfci/0435
  vilkmerge.swedish_dialect: "Vilkomir" #PT; NF nfcl/0276
  birzai.swedish_dialect: "Birsen" #PT 1701; NF nfbc/0271
+ panevezys.swedish_dialect: "Ponevezj" #NF; sv.wp
  pasvalys.swedish_dialect: "Poswol" #PT
  alytus.swedish_dialect: "Olita" #PT
  merkine.swedish_dialect: "Meretz" #PT
@@ -411,6 +418,7 @@
  czestochowa.swedish_dialect: "Czenstochowa" #PT; Karl XII bref ed.
  bydgoszcz.swedish_dialect: "Bromberg" #PT; Gezelius; NF nfbd/0136
  wschowa.swedish_dialect: "Fraustadt" #PT; NF nfbh/0675
+ rawicz.swedish_dialect: "Rawitsch" #PT; Karl XII bref
  miedzyrzecz.swedish_dialect: "Meseritz" #PT; NF nfbr/0121
  zlotow.swedish_dialect: "Flatow" #Carlbom 1905; NF nfbh/0302
  piotrkow_trybunalski.swedish_dialect: "Petricow" #PT
@@ -467,6 +475,10 @@
  krosno_odrzanskie.swedish_dialect: "Crossen" #Biogr. lexicon; Arkiv; NF nfbo/0050 Krossen
  sulechow.swedish_dialect: "Züllichau" #NF nfcm/0483
  zary.swedish_dialect: "Sorau" #PT; NF nfcf/0238
+ olomouc.swedish_dialect: "Olmütz" #OPT; NF
+ plzen.swedish_dialect: "Pilsen" #OPT; NF
+ cheb.swedish_dialect: "Eger" #OPT; NF
+ klodzko.swedish_dialect: "Glatz" #OPT; NF
  # The Caribbean
  bayaquitiri.swedish_dialect: "Santiago de Cuba" #NF nfcd/0407
  camaguey.swedish_dialect: "Puerto Principe" #NF nfbe/0507

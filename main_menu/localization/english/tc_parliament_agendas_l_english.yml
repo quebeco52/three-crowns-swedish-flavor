@@ -17,11 +17,11 @@
 
  swe_pa_uppsala_orthodoxy: "Uphold the Uppsala Decree"
  swe_pa_uppsala_orthodoxy_simple: "Uphold Orthodoxy"
- swe_pa_uppsala_orthodoxy_desc: "The [ShowEstateTypeName('clergy_estate')] ask the Riksdag to enforce uniform doctrine, parish catechism and strict clerical discipline across every diocese of the realm."
+ swe_pa_uppsala_orthodoxy_desc: "The [ShowEstateTypeName('clergy_estate')] ask the estates in assembly to enforce uniform doctrine, parish catechism and strict clerical discipline across every diocese of the realm."
 
  swe_pa_hats_subsidies: "Subsidise the Manufactories"
  swe_pa_hats_subsidies_simple: "Fund Manufactories"
- swe_pa_hats_subsidies_desc: "The Hat faction among the [ShowEstateTypeName('burghers_estate')] urges the Riksdag to open the treasury for domestic looms, ironworks and a bolder posture abroad."
+ swe_pa_hats_subsidies_desc: "The Hat faction among the [ShowEstateTypeName('burghers_estate')] urges the estates in assembly to open the treasury for domestic looms, ironworks and a bolder posture abroad."
 
  swe_pa_caps_retrenchment: "Retrench the War-Chest"
  swe_pa_caps_retrenchment_simple: "Cut Military Outlay"
@@ -29,4 +29,4 @@
 
  swe_pa_chancery_ledgers: "Print the Chancery Ledgers"
  swe_pa_chancery_ledgers_simple: "Open State Ledgers"
- swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the Riksdag print the exchange-office accounts and treasury books for public scrutiny."
+ swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the assembly print the exchange-office accounts and treasury books for public scrutiny."

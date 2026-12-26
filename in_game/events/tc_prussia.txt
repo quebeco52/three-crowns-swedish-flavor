@@ -8,7 +8,29 @@
 swe_prussia.1 = {
 	type = country_event
 	title = swe_prussia.1.title
-	desc = swe_prussia.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_prussia.1.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_prussia.1.desc_hansa_broken
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_prussia.1.desc_fri_seglation
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_prussia.1.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_prussia.1.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_prussia.1.historical_info
 
@@ -33,6 +55,19 @@ swe_prussia.1 = {
 	}
 
 	image = "gfx/interface/illustrations/events/tc_prussian_ports.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
+	}
 
 	# Squeeze the Vistula and Pregel tolls for the royal war-chest (Altmark 1629-35)
 	option = {
@@ -90,12 +125,77 @@ swe_prussia.1 = {
 				add_antagonism = { target = root modifier = swe_baltic_licences }
 			}
 		}
-		c:HSA ?= {
+		if = {
+			limit = { exists = scope:swe_hansa }
 			if = {
 				limit = {
-					country_exists = this
-					NOT = { swe_is_swedish_realm_trigger = yes }
+					has_country_modifier = swe_hansa_broken
+					any_owned_location = {
+						swe_prussian_port_trigger = yes
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+					}
 				}
+				custom_tooltip = swe_prussia.1.a_evict_tt
+				every_owned_location = {
+					limit = { swe_prussian_port_trigger = yes }
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			if = {
+				limit = { owns = location:gdansk }
+				location:gdansk.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_prussian_tolls_hsa_mp
+					}
+				}
+			}
+			else_if = {
+				limit = { owns = location:konigsberg }
+				location:konigsberg.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_prussian_tolls_hsa_mp
+					}
+				}
+			}
+			else = {
+				random_owned_location = {
+					limit = { swe_prussian_port_trigger = yes }
+					market ?= {
+						add_merchant_power = {
+							country = scope:swe_hansa
+							power = merchant_power_mild_penalty
+							months = 240
+							key = swe_prussian_tolls_hsa_mp
+						}
+					}
+				}
+			}
+			scope:swe_hansa = {
 				add_antagonism = { target = root modifier = swe_baltic_licences }
 			}
 		}
@@ -130,12 +230,66 @@ swe_prussia.1 = {
 				}
 			}
 		}
-		c:HSA ?= {
-			if = {
-				limit = {
-					country_exists = this
-					NOT = { swe_is_swedish_realm_trigger = yes }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = {
+				text = swe_prussia.1.b_protectorate_tt
+				every_owned_location = {
+					limit = { swe_prussian_port_trigger = yes }
+					change_prosperity = prosperity_weak_bonus
 				}
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = {
+				text = swe_prussia.1.b_fri_seglation_tt
+				every_owned_location = {
+					limit = { swe_prussian_port_trigger = yes }
+					change_prosperity = prosperity_weak_bonus
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			if = {
+				limit = { owns = location:gdansk }
+				location:gdansk.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_prussian_staples_hsa_mp
+					}
+				}
+			}
+			else_if = {
+				limit = { owns = location:konigsberg }
+				location:konigsberg.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_prussian_staples_hsa_mp
+					}
+				}
+			}
+			else = {
+				random_owned_location = {
+					limit = { swe_prussian_port_trigger = yes }
+					market ?= {
+						add_merchant_power = {
+							country = scope:swe_hansa
+							power = merchant_power_weak_bonus
+							months = 240
+							key = swe_prussian_staples_hsa_mp
+						}
+					}
+				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}

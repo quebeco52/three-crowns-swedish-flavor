@@ -43,6 +43,8 @@
  STATIC_MODIFIER_DESC_swe_white_sea_cargo: "The furs, hemp and potash that once sailed from the White Sea now come to this harbour instead."
  STATIC_MODIFIER_NAME_swe_white_sea_convoys: "The White Sea Convoys"
  STATIC_MODIFIER_DESC_swe_white_sea_convoys: "Western ships sail into the mouth of the Dvina without new royal tolls, keeping the port busy while most of the profit stays in the merchants' hands."
+ swe_dvina_closed_mp: "Dvina Bar Closed"
+ swe_white_sea_diverted_mp: "White Sea Trade Diverted"
 
  swe_russia.3.title: "The Dvina Mouth"
  swe_russia.3.entry: "$swe_russia.3.title$"
@@ -75,6 +77,8 @@
 
  swe_trading_yards_opened: "Opened Mutual Trading Yards"
  swe_trading_yards_closed: "Barred Our Merchants from the Capital"
+ swe_swedish_yards_russia_mp: "Swedish Trading Yards in Russia"
+ swe_ryssgarden_yard_mp: "Ryssgården Trading Yard"
 
  swe_russia.4.title: "Ryssgården"
  swe_russia.4.entry: "$swe_russia.4.title$"

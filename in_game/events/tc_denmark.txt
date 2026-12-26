@@ -16,6 +16,17 @@ swe_denmark.2 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					government_type = government_type:republic
+					exists = scope:swe_danish_crown
+				}
+				desc = swe_denmark.2.desc_republic_subject
+			}
+			triggered_desc = {
+				trigger = { government_type = government_type:republic }
+				desc = swe_denmark.2.desc_republic
+			}
+			triggered_desc = {
+				trigger = {
 					exists = scope:swe_danish_crown
 				}
 				desc = swe_denmark.2.desc_subject
@@ -208,6 +219,23 @@ swe_denmark.2 = {
 			if = {
 				limit = { is_subject_of = root }
 				add_liberty_desire = liberty_desire_mild_minus
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:swe_danish_crown
+				scope:swe_danish_crown = { has_sound_tolls = yes }
+				NOT = {
+					receiving_scripted_relation = {
+						target = scope:swe_danish_crown
+						type = relation_type:sound_toll_exemption
+					}
+				}
+			}
+			create_relation = {
+				first = scope:swe_danish_crown
+				second = root
+				type = relation_type:sound_toll_exemption
 			}
 		}
 		if = {

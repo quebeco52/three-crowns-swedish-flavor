@@ -123,7 +123,7 @@ swe_lappmark.4 = {
 		}
 	}
 
-	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_livestock.dds"
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_wild_game.dds"
 
 	option = {
 		name = swe_lappmark.4.a
@@ -650,6 +650,10 @@ swe_lappmark.7 = {
 				desc = swe_lappmark.7.desc_bottniska
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_lappmark.7.desc_fri_seglation
+			}
+			triggered_desc = {
 				desc = swe_lappmark.7.desc
 			}
 		}
@@ -686,6 +690,11 @@ swe_lappmark.7 = {
 			change_gold_effect = { scale = 4 }
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			change_gold_effect = { scale = 3 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
 		else = {
 			change_gold_effect = { scale = 3 }
 		}
@@ -706,12 +715,26 @@ swe_lappmark.7 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			change_gold_effect = { scale = -1 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		add_prestige = prestige_weak_penalty
 		location:tornea = {
 			add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
 			if = {
-				limit = { root = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget } }
+				limit = {
+					root = {
+						OR = {
+							has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+							has_estate_privilege = estate_privilege:swe_fri_seglation
+						}
+					}
+				}
 				change_prosperity = prosperity_weak_bonus
 			}
 		}

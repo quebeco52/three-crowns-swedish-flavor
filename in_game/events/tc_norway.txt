@@ -21,6 +21,10 @@ swe_norway.2 = {
 				desc = swe_norway.2.desc_bothnian
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_norway.2.desc_fri_seglation
+			}
+			triggered_desc = {
 				desc = swe_norway.2.desc
 			}
 		}
@@ -96,7 +100,15 @@ swe_norway.2 = {
 			base = 40
 		}
 
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = swe_norway.2.b_fri_seglation_tt
+			change_gold_effect = { scale = -1 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		custom_tooltip = {
 			text = swe_norway.2.b_tt
 			every_owned_location = {
@@ -125,6 +137,20 @@ swe_norway.3 = {
 			triggered_desc = {
 				trigger = { government_type = government_type:monarchy }
 				desc = swe_norway.3.desc
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_sture_protectorate
+				}
+				desc = swe_norway.3.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_riksrad_senate
+				}
+				desc = swe_norway.3.desc_senate
 			}
 			triggered_desc = {
 				desc = swe_norway.3.desc_non_monarchy
@@ -197,6 +223,14 @@ swe_norway.3 = {
 		else_if = {
 			limit = { government_type = government_type:republic }
 			add_republican_tradition = republican_tradition_mild_bonus
+			if = {
+				limit = { has_variable = swe_sture_protectorate }
+				add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+			}
+			else_if = {
+				limit = { has_variable = swe_riksrad_senate }
+				add_political_influence = political_influence_weak_bonus
+			}
 		}
 		else = {
 			add_prestige = prestige_weak_bonus
@@ -223,6 +257,20 @@ swe_norway.3 = {
 
 		change_gold_effect = { scale = 3 }
 		add_prestige = prestige_mild_bonus
+		if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_sture_protectorate
+			}
+			add_political_influence = political_influence_weak_bonus
+		}
+		else_if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_riksrad_senate
+			}
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		}
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 		custom_tooltip = {
 			text = swe_norway.3.b_tt

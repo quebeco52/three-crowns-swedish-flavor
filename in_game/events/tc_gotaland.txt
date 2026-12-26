@@ -470,6 +470,21 @@ swe_gotaland.8 = {
 			triggered_desc = {
 				trigger = {
 					location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+				}
+				desc = swe_gotaland.8.desc_frihamn_collegium_kommerskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+				desc = swe_gotaland.8.desc_frihamn_collegium
+			}
+			triggered_desc = {
+				trigger = {
+					location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
 					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 				}
 				desc = swe_gotaland.8.desc_frihamn_kommerskollegium
@@ -492,6 +507,19 @@ swe_gotaland.8 = {
 					has_estate_privilege = estate_privilege:swe_uppsala_mote
 				}
 				desc = swe_gotaland.8.desc_uppsala
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+				}
+				desc = swe_gotaland.8.desc_collegium_kommerskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+				desc = swe_gotaland.8.desc_collegium
 			}
 			triggered_desc = {
 				trigger = {
@@ -586,7 +614,12 @@ swe_gotaland.8 = {
 			}
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 			if = {
-				limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				limit = {
+					OR = {
+						has_estate_privilege = estate_privilege:swe_uppsala_mote
+						has_estate_privilege = estate_privilege:swe_collegium_regium
+					}
+				}
 				add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 			}
 			else = {
@@ -612,7 +645,12 @@ swe_gotaland.8 = {
 				grant_town_rights = town_rights_type:swe_frihamn_rights
 			}
 			if = {
-				limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				limit = {
+					OR = {
+						has_estate_privilege = estate_privilege:swe_uppsala_mote
+						has_estate_privilege = estate_privilege:swe_collegium_regium
+					}
+				}
 				add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 			}
 		}
@@ -621,7 +659,12 @@ swe_gotaland.8 = {
 				add_location_modifier = { modifier = swe_marstrand_porto_franco years = 19 }
 			}
 			if = {
-				limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				limit = {
+					OR = {
+						has_estate_privilege = estate_privilege:swe_uppsala_mote
+						has_estate_privilege = estate_privilege:swe_collegium_regium
+					}
+				}
 				add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 			}
 		}
@@ -653,7 +696,12 @@ swe_gotaland.8 = {
 			change_gold_effect = { scale = 2 }
 		}
 		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			limit = {
+				OR = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+			}
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
@@ -1105,6 +1153,21 @@ swe_gotaland.16 = {
 			}
 			triggered_desc = {
 				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+				}
+				desc = swe_gotaland.16.desc_stadga_non_vasa
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_riksradets_stadga }
+				desc = swe_gotaland.16.desc_stadga
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_vasa_refused }
+				desc = swe_gotaland.16.desc_non_vasa
+			}
+			triggered_desc = {
+				trigger = {
 					exists = work_of_art:swe_riksregalierna
 					has_policy = swe_kronogods
 				}
@@ -1183,8 +1246,17 @@ swe_gotaland.16 = {
 			add_prestige = prestige_mild_bonus
 			add_legitimacy = legitimacy_weak_bonus
 		}
+		else_if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_prestige = prestige_mild_bonus
+			add_political_influence = political_influence_weak_bonus
+		}
 		else = {
 			add_prestige = prestige_weak_bonus
+		}
+		if = {
+			limit = { has_variable = swe_vasa_refused }
+			add_legitimacy = legitimacy_weak_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}

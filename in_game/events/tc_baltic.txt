@@ -287,6 +287,20 @@ swe_baltic.2 = {
 			triggered_desc = {
 				trigger = {
 					has_policy = swe_reduktion
+					has_country_modifier = swe_hanseatic_protectorate
+				}
+				desc = swe_baltic.2.desc_reduktion_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					has_country_modifier = swe_hansa_broken
+				}
+				desc = swe_baltic.2.desc_reduktion_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
 					OR = {
 						has_policy = swe_skattekop
 						societal_value:serfdom_vs_free_subjects >= 40
@@ -297,6 +311,28 @@ swe_baltic.2 = {
 			triggered_desc = {
 				trigger = { has_policy = swe_reduktion }
 				desc = swe_baltic.2.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:tartu
+				}
+				desc = swe_baltic.2.desc_tartu_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_baltic.2.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:tartu
+				}
+				desc = swe_baltic.2.desc_tartu_hansa_broken
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_baltic.2.desc_hansa_broken
 			}
 			triggered_desc = {
 				trigger = {
@@ -357,6 +393,15 @@ swe_baltic.2 = {
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
 	}
 
 	option = {
@@ -413,12 +458,25 @@ swe_baltic.2 = {
 				add_location_modifier = { modifier = swe_dorpat_academy years = 25 }
 			}
 		}
-		c:HSA ?= {
-			if = {
-				limit = {
-					country_exists = this
-					NOT = { this = root }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.2.a_protectorate_tt
+			location:riga = {
+				change_prosperity = prosperity_weak_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:riga.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_riga_charter_hsa_mp
 				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
@@ -535,12 +593,48 @@ swe_baltic.2 = {
 				}
 			}
 		}
-		c:HSA ?= {
+		if = {
+			limit = { exists = scope:swe_hansa }
 			if = {
 				limit = {
-					country_exists = this
-					NOT = { this = root }
+					has_country_modifier = swe_hansa_broken
+					location:riga = {
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+					}
 				}
+				custom_tooltip = swe_baltic.2.b_evict_tt
+				location:riga = {
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			location:riga.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_mild_penalty
+					months = 240
+					key = swe_riga_licent_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = swe_denies_hsa }
 			}
 		}
@@ -635,12 +729,22 @@ swe_baltic.2 = {
 			}
 			change_prosperity = prosperity_weak_bonus
 		}
-		c:HSA ?= {
-			if = {
-				limit = {
-					country_exists = this
-					NOT = { this = root }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.2.c_protectorate_tt
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { exists = scope:swe_hansa }
+			location:riga.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_riga_charter_hsa_mp
 				}
+			}
+			scope:swe_hansa = {
 				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
@@ -789,6 +893,23 @@ swe_baltic.4 = {
 			else = {
 				change_prosperity = prosperity_mild_bonus
 			}
+			market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_narva_staple_mp
+				}
+				if = {
+					limit = { exists = scope:swe_russian_hinterland }
+					add_merchant_power = {
+						country = scope:swe_russian_hinterland
+						power = merchant_power_weak_penalty
+						months = 240
+						key = swe_russian_staple_shutout_mp
+					}
+				}
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:neva = {
@@ -841,6 +962,23 @@ swe_baltic.4 = {
 			else = {
 				change_prosperity = prosperity_mild_bonus
 			}
+			market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_nyen_staple_mp
+				}
+				if = {
+					limit = { exists = scope:swe_russian_hinterland }
+					add_merchant_power = {
+						country = scope:swe_russian_hinterland
+						power = merchant_power_weak_penalty
+						months = 240
+						key = swe_russian_staple_shutout_mp
+					}
+				}
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:narva = {
@@ -881,6 +1019,23 @@ swe_baltic.4 = {
 			}
 			else = {
 				change_prosperity = prosperity_mild_bonus
+			}
+			market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_reval_staple_mp
+				}
+				if = {
+					limit = { exists = scope:swe_russian_hinterland }
+					add_merchant_power = {
+						country = scope:swe_russian_hinterland
+						power = merchant_power_weak_penalty
+						months = 240
+						key = swe_russian_staple_shutout_mp
+					}
+				}
 			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
@@ -1083,7 +1238,60 @@ swe_baltic.6 = {
 swe_baltic.7 = {
 	type = country_event
 	title = swe_baltic.7.title
-	desc = swe_baltic.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bregne = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_karlskrona_varv
+					}
+					location:helsinge = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_sveaborg
+					}
+				}
+				desc = swe_baltic.7.desc_fortresses
+			}
+			triggered_desc = {
+				trigger = {
+					location:helsinge = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_sveaborg
+					}
+				}
+				desc = swe_baltic.7.desc_sveaborg
+			}
+			triggered_desc = {
+				trigger = {
+					location:bregne = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_karlskrona_varv
+					}
+				}
+				desc = swe_baltic.7.desc_karlskrona
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_baltic.7.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_baltic.7.desc_fri_seglation
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+				desc = swe_baltic.7.desc_amiralitetskollegium
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_baltic.7.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_baltic.7.desc
+			}
+		}
+	}
 	outcome = positive
 	historical_info = swe_baltic.7.historical_info
 
@@ -1173,6 +1381,41 @@ swe_baltic.7 = {
 			custom_tooltip = swe_baltic.7.a_amiralitetskollegium_tt
 			add_navy_tradition = navy_tradition_mild_bonus
 		}
+		if = {
+			limit = {
+				location:bregne = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_karlskrona_varv
+				}
+				location:helsinge = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_sveaborg
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_fortresses_tt
+			add_prestige = prestige_mild_bonus
+			add_navy_tradition = navy_tradition_weak_bonus
+		}
+		else_if = {
+			limit = {
+				location:bregne = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_karlskrona_varv
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_karlskrona_tt
+			add_prestige = prestige_weak_bonus
+		}
+		else_if = {
+			limit = {
+				location:helsinge = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_sveaborg
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_sveaborg_tt
+			add_prestige = prestige_weak_bonus
+		}
 		add_country_modifier = {
 			modifier = swe_dominium_maris_baltici
 			years = modifier_duration_years_very_long
@@ -1202,7 +1445,14 @@ swe_baltic.7 = {
 
 		add_prestige = prestige_mild_bonus
 		# The first yield for the war-chest; swe_baltic_licent_auto scales with the five river mouths we hold
-		change_gold_effect = { scale = 4 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			custom_tooltip = swe_baltic.7.b_kommerskollegium_tt
+			change_gold_effect = { scale = 6 }
+		}
+		else = {
+			change_gold_effect = { scale = 4 }
+		}
 		custom_tooltip = {
 			text = swe_baltic.7.b_licent_auto_tt
 			set_variable = { name = swe_baltic_licents_adopted value = yes years = 50 }
@@ -1244,6 +1494,18 @@ swe_baltic.7 = {
 
 		add_prestige = prestige_mild_bonus
 		add_country_modifier = { modifier = swe_open_baltic_trade years = 20 }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.7.c_protectorate_tt
+			change_gold_effect = { scale = 2 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = swe_baltic.7.c_fri_seglation_tt
+			add_stability = stability_weak_bonus
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
 		if = {
 			limit = {
 				current_age_or_later = { age = age_4_reformation }

@@ -419,6 +419,10 @@ swe_norrland.8 = {
 				desc = swe_norrland.8.desc_bottniska
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_norrland.8.desc_fri_seglation
+			}
+			triggered_desc = {
 				desc = swe_norrland.8.desc
 			}
 		}
@@ -452,12 +456,20 @@ swe_norrland.8 = {
 			change_gold_effect = { scale = -1 }
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			change_gold_effect = { scale = -1 }
+		}
 		else = {
 			change_gold_effect = { scale = -2 }
 		}
 		location:selanger = {
 			rename_location = sundsvall
 			change_development = development_mild_bonus
+			if = {
+				limit = { root = { has_estate_privilege = estate_privilege:swe_fri_seglation } }
+				change_prosperity = prosperity_weak_bonus
+			}
 			add_location_modifier = { modifier = swe_sundsvall_charter years = 25 }
 		}
 		# The neighbouring parishes lose their trade. Medelpad has no province of its own; its two locations,
@@ -495,6 +507,10 @@ swe_norrland.8 = {
 		if = {
 			limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		custom_tooltip = {
 			text = swe_norrland.8.b_tt

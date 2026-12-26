@@ -125,7 +125,7 @@ swe_finland_west.2 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/situation/golden_age_of_piracy.dds"
+	image = "gfx/interface/illustrations/units/navy_galley.dds"
 
 	immediate = {
 		location:korsholm = {
@@ -402,7 +402,7 @@ swe_finland_west.5 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/units/navy_light_ship_4.dds"
+	image = "gfx/interface/illustrations/units/navy_transport_fishing_tag.dds"
 
 	option = {
 		name = swe_finland_west.5.a
@@ -778,6 +778,17 @@ swe_finland_west.9 = {
 				desc = swe_finland_west.9.desc_bothnian
 			}
 			triggered_desc = {
+				trigger = {
+					swe_is_vasa_dynasty_trigger = yes
+					has_estate_privilege = estate_privilege:swe_fri_seglation
+				}
+				desc = swe_finland_west.9.desc_vasa_fri_seglation
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_finland_west.9.desc_fri_seglation
+			}
+			triggered_desc = {
 				trigger = { swe_is_vasa_dynasty_trigger = yes }
 				desc = swe_finland_west.9.desc_vasa
 			}
@@ -828,6 +839,11 @@ swe_finland_west.9 = {
 			custom_tooltip = swe_finland_west.9.a_bothnian_tt
 			change_gold_effect = { scale = -1 }
 		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = swe_finland_west.9.a_fri_seglation_tt
+			change_gold_effect = { scale = -1 }
+		}
 		else = {
 			change_gold_effect = { scale = -2 }
 		}
@@ -841,7 +857,14 @@ swe_finland_west.9 = {
 		location:korsholm = {
 			change_development = development_mild_bonus
 			if = {
-				limit = { root = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget } }
+				limit = {
+					root = {
+						OR = {
+							has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+							has_estate_privilege = estate_privilege:swe_fri_seglation
+						}
+					}
+				}
 				change_prosperity = prosperity_weak_bonus
 			}
 			add_location_modifier = { modifier = swe_vasa_royal_customs years = 20 }
@@ -862,6 +885,24 @@ swe_finland_west.9 = {
 			}
 			custom_tooltip = {
 				text = swe_finland_west.9.b_bothnian_tt
+				every_owned_location = {
+					limit = { province_definition = province_definition:sodra_osterbotten_province }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			location:korsholm = {
+				change_prosperity = prosperity_mild_bonus
+				add_location_modifier = { modifier = swe_korsholm_open_quays years = 25 }
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			custom_tooltip = {
+				text = swe_finland_west.9.b_fri_seglation_tt
 				every_owned_location = {
 					limit = { province_definition = province_definition:sodra_osterbotten_province }
 					every_pop = {
