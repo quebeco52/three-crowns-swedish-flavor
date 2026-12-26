@@ -44,7 +44,7 @@ on_siege_lost = {
 }
 
 on_colonial_charter_finished = {
-	on_actions = { tc_on_colonial_charter_finished_fasttrack }
+	on_actions = { tc_on_colonial_charter_finished_fasttrack tc_on_colonial_charter_finished_soderkompaniet }
 }
 
 on_government_type_change = {
@@ -405,8 +405,7 @@ tc_on_ending_war_fanikor_delayed = {
 }
 
 # Building completions: fast-track Rademacher's Eskilstuna works (swe_svealand.3, 1652-1700) on Swedish
-# tools_workshop / iron_foundry completion, Kalmar's move to Kvarnholmen (swe_gotaland.9, from 1600) on
-# bastion / star_fort completion in Kalmar (respecting 6m spacing / 12m regional CDs), and Sveaborg's
+# tools_workshop / iron_foundry completion (respecting 6m spacing CD via delayed on_action), and Sveaborg's
 # doctrine event (swe_finland_west.11) when swe_sveaborg finishes in helsinge.
 # root = building.
 tc_on_building_built_fasttrack = {
@@ -415,13 +414,6 @@ tc_on_building_built_fasttrack = {
 		OR = {
 			building_type = building_type:tools_workshop
 			building_type = building_type:iron_foundry
-			AND = {
-				root.location ?= { this = location:kalmar }
-				OR = {
-					building_type = building_type:bastion
-					building_type = building_type:star_fort
-				}
-			}
 			AND = {
 				root.location ?= { this = location:helsinge }
 				building_type = building_type:swe_sveaborg
@@ -445,34 +437,8 @@ tc_on_building_built_fasttrack = {
 				}
 			}
 			root.owner ?= {
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				trigger_event_silently = {
-					id = swe_svealand.3
-					days = { 10 30 }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				root.location ?= { this = location:kalmar }
-				OR = {
-					building_type = building_type:bastion
-					building_type = building_type:star_fort
-				}
-				current_date >= 1600.1.1
-				root.owner ?= {
-					owns = location:kalmar
-					location:kalmar = { swe_is_urban_trigger = yes }
-					NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
-					NOT = { has_variable = swe_pulse_spacing_cd }
-				}
-			}
-			root.owner ?= {
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				trigger_event_silently = {
-					id = swe_gotaland.9
+					on_action = tc_on_svealand_3_delayed
 					days = { 10 30 }
 				}
 			}
@@ -496,12 +462,34 @@ tc_on_building_built_fasttrack = {
 	}
 }
 
-# Kalmar falls to siege (swe_gotaland.9): fast-tracks the move to Kvarnholmen from 1580 when Kalmar is taken.
+tc_on_svealand_3_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1652.1.1
+		current_date < 1700.1.1
+		owns = location:strangnas
+		NOT = { dynamic_historical_event_fired = swe_svealand.3 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_svealand.3 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_svealand.3 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+# Kalmar falls to siege (swe_gotaland.9): fast-tracks the move to Kvarnholmen (1580-1700) when Kalmar is taken.
+# Cooldowns are applied inside swe_gotaland.9's immediate once the delayed event actually fires.
 # root = country (defender), scope:target = location.
 tc_on_siege_lost_kalmar = {
 	trigger = {
 		has_or_had_tag = SWE
 		current_date >= 1580.1.1
+		current_date < 1700.1.1
 		exists = scope:target
 		scope:target = { this = location:kalmar }
 		owns = location:kalmar
@@ -512,8 +500,6 @@ tc_on_siege_lost_kalmar = {
 
 	effect = {
 		set_variable = { name = swe_kalmar_besieged value = yes months = 6 }
-		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-		set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 		trigger_event_silently = {
 			id = swe_gotaland.9
 			days = { 10 30 }
@@ -521,9 +507,9 @@ tc_on_siege_lost_kalmar = {
 	}
 }
 
-# Eastern, Lappmark & overseas charter completions: fast-track Olofsborg (swe_finland_east.1, from 1470) on
-# Savolax/Karelia charters, Nasafjäll (swe_lappmark.6, from 1630) on Lappmark charters, and Söderkompaniet
-# (swe_stockholm.8, Age 4+) on non-European charters, respecting 6m spacing / 12m regional CDs.
+# Eastern & Lappmark charter completions: fast-track Olofsborg (swe_finland_east.1, 1470-1650) on
+# Savolax/Karelia charters and Nasafjäll (swe_lappmark.6, 1635-1750) on Lappmark charters, setting 6m/12m
+# cooldowns only after the delayed event actually fires.
 # root = country, scope:target = province, scope:actor = country.
 tc_on_colonial_charter_finished_fasttrack = {
 	trigger = {
@@ -535,7 +521,6 @@ tc_on_colonial_charter_finished_fasttrack = {
 				province_definition = province_definition:savolax_province
 				area = area:karelia_area
 				swe_lappmarks_trigger = yes
-				any_location_in_province = { NOT = { continent = continent:europe } }
 			}
 		}
 	}
@@ -544,6 +529,7 @@ tc_on_colonial_charter_finished_fasttrack = {
 		if = {
 			limit = {
 				current_date >= 1470.1.1
+				current_date < 1650.1.1
 				scope:target = {
 					OR = {
 						province_definition = province_definition:savolax_province
@@ -560,16 +546,15 @@ tc_on_colonial_charter_finished_fasttrack = {
 				}
 				NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
 			}
-			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 			trigger_event_silently = {
-				id = swe_finland_east.1
+				on_action = tc_on_finland_east_1_delayed
 				days = { 10 30 }
 			}
 		}
 		else_if = {
 			limit = {
-				current_date >= 1630.1.1
+				current_date >= 1635.1.1
+				current_date < 1750.1.1
 				scope:target = { swe_lappmarks_trigger = yes }
 				owns = location:silbojock
 				OR = {
@@ -578,26 +563,98 @@ tc_on_colonial_charter_finished_fasttrack = {
 				}
 				NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
 			}
-			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 			trigger_event_silently = {
-				id = swe_lappmark.6
+				on_action = tc_on_lappmark_6_delayed
 				days = { 10 30 }
 			}
 		}
-		else_if = {
-			limit = {
-				current_age_or_later = { age = age_4_reformation }
+	}
+}
+
+tc_on_finland_east_1_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1470.1.1
+		current_date < 1650.1.1
+		owns = location:olofsborg
+		controls = location:olofsborg
+		NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_finland_east.1 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_finland_east.1 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+tc_on_lappmark_6_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1635.1.1
+		current_date < 1750.1.1
+		owns = location:silbojock
+		NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_lappmark.6 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_lappmark.6 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+# Söderkompaniet (swe_stockholm.8): dedicated child action exempt from swe_pulse_spacing_cd and outer
+# exists = scope:target (EU5 1.4 passes no scope:target on Colonial Nation charter resolutions).
+# Saves scope:target.province_definition when present so transfers to a Colonial Nation during the 15-45d
+# delay still resolve to the right province.
+# root = country, scope:target = province (optional), scope:actor = country.
+tc_on_colonial_charter_finished_soderkompaniet = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_global_variable = swe_stockholm_8_fired }
+		NOT = { has_variable = swe_stockholm_8_fired }
+		OR = {
+			AND = {
+				exists = scope:target
 				scope:target = {
 					any_location_in_province = { NOT = { continent = continent:europe } }
 				}
-				NOT = { dynamic_historical_event_fired = swe_stockholm.8 }
 			}
-			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-			trigger_event_silently = {
-				id = swe_stockholm.8
-				days = { 15 45 }
+			AND = {
+				NOT = { exists = scope:target }
+				OR = {
+					any_owned_location = { NOT = { continent = continent:europe } }
+					any_subject_or_below = {
+						any_owned_location = { NOT = { continent = continent:europe } }
+					}
+				}
 			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = {
+					any_location_in_province = { NOT = { continent = continent:europe } }
+				}
+			}
+			scope:target.province_definition = { save_scope_as = swe_charter_province_def }
+		}
+		trigger_event_silently = {
+			id = swe_stockholm.8
+			days = { 15 45 }
 		}
 	}
 }
@@ -631,6 +688,7 @@ tc_on_republic_transition = {
 }
 
 # Reckoning After Defeat (swe_council.13): fires 15-45 days after Sweden loses a war in Age 4+.
+# Cooldown is applied inside swe_council.13's immediate once the delayed event actually fires.
 # root = country, scope:winner = country, scope:loser = country, scope:war = war.
 tc_on_losing_war_reckoning = {
 	trigger = {
@@ -644,7 +702,6 @@ tc_on_losing_war_reckoning = {
 	}
 
 	effect = {
-		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 		trigger_event_silently = {
 			id = swe_council.13
 			days = { 15 45 }

@@ -15,18 +15,18 @@
  swe_pa_uppstad_charters_simple: "Enforce Town Charters"
  swe_pa_uppstad_charters_desc: "The [ShowEstateTypeName('burghers_estate')] call on our bailiffs to suppress rural trade and defend the market monopolies of our chartered staple and uppstad towns."
 
- swe_pa_uppsala_orthodoxy: "Uphold the Uppsala Confession"
+ swe_pa_uppsala_orthodoxy: "Uphold the Uppsala Decree"
  swe_pa_uppsala_orthodoxy_simple: "Uphold Orthodoxy"
  swe_pa_uppsala_orthodoxy_desc: "The [ShowEstateTypeName('clergy_estate')] ask the Riksdag to enforce uniform doctrine, parish catechism and strict clerical discipline across every diocese of the realm."
 
  swe_pa_hats_subsidies: "Subsidise the Manufactories"
  swe_pa_hats_subsidies_simple: "Fund Manufactories"
- swe_pa_hats_subsidies_desc: "The Hat faction among the [ShowEstateTypeName('burghers_estate')] and officers urges the Riksdag to open the treasury for domestic looms, ironworks and a bolder posture abroad."
+ swe_pa_hats_subsidies_desc: "The Hat faction among the [ShowEstateTypeName('burghers_estate')] urges the Riksdag to open the treasury for domestic looms, ironworks and a bolder posture abroad."
 
  swe_pa_caps_retrenchment: "Retrench the War-Chest"
  swe_pa_caps_retrenchment_simple: "Cut Military Outlay"
- swe_pa_caps_retrenchment_desc: "The Cap faction among the [ShowEstateTypeName('peasants_estate')] and parish clergy demands strict economy, quieter borders and freer coastal trade in place of costly subsidies and garrisons."
+ swe_pa_caps_retrenchment_desc: "The Cap faction among the [ShowEstateTypeName('peasants_estate')] demands strict economy, quieter borders and freer coastal trade in place of costly subsidies and garrisons."
 
  swe_pa_chancery_ledgers: "Print the Chancery Ledgers"
  swe_pa_chancery_ledgers_simple: "Open State Ledgers"
- swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] and commons demand that the Riksdag print the exchange-office accounts and treasury books for public scrutiny."
+ swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the Riksdag print the exchange-office accounts and treasury books for public scrutiny."

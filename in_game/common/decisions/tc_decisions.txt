@@ -12,6 +12,8 @@ swe_bottniska_handelstvanget_decision = {
 			age = age_4_reformation
 		}
 		NOT = { has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget } }
+		NOT = { has_unlocked_estate_privilege_trigger = { type = swe_fri_seglation } }
+		NOT = { has_estate_privilege = estate_privilege:swe_fri_seglation }
 	}
 
 	# In a custom_tooltip: bare, the rank check prints against Stockholm, as if Stockholm had to be a town
@@ -67,7 +69,7 @@ swe_fri_seglation_decision = {
 		current_age_or_later = {
 			age = age_5_absolutism
 		}
-		NOT = { has_variable = swe_fri_seglation_unlocked }
+		NOT = { has_unlocked_estate_privilege_trigger = { type = swe_fri_seglation } }
 		any_owned_location = {
 			swe_bothnian_coast_trigger = yes
 		}
@@ -92,17 +94,18 @@ swe_fri_seglation_decision = {
 	}
 
 	ai_will_do = {
-		value = 35
+		value = 0
 		add = {
 			if = {
 				limit = {
 					OR = {
 						has_reform = government_reform:swe_age_of_freedom
 						has_country_modifier = swe_open_baltic_trade
+						current_age = age_6_revolutions
 						societal_value:mercantilism_vs_free_trade >= 10
 					}
 				}
-				add = 50
+				add = 80
 			}
 		}
 	}
@@ -121,6 +124,10 @@ swe_fri_seglation_decision = {
 		ai_chance = { value = 65 }
 		effect = {
 			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_birkarl_rights }
+				revoke_estate_privilege = estate_privilege:swe_birkarl_rights
+			}
+			if = {
 				limit = { has_estate_privilege = estate_privilege:swe_tjarkompaniet }
 				revoke_estate_privilege = estate_privilege:swe_tjarkompaniet
 			}
@@ -128,26 +135,12 @@ swe_fri_seglation_decision = {
 				limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
 				revoke_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
 			}
-			set_variable = swe_fri_seglation_unlocked
+			unlock_estate_privilege_effect = { type = swe_fri_seglation }
 			grant_estate_privilege = estate_privilege:swe_fri_seglation
 			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
-			if = {
-				limit = { owns = location:stockholm }
-				if = {
-					limit = { location:stockholm = { swe_is_urban_trigger = yes } }
-					custom_tooltip = {
-						text = swe_fri_seglation_decision.a_urban_tt
-						swe_town_pop_satisfaction_in = { location = location:stockholm value = pop_satisfaction_mild_penalty }
-					}
-				}
-				else = {
-					custom_tooltip = {
-						text = swe_fri_seglation_decision.a_rural_tt
-						swe_town_pop_satisfaction_in = { location = location:stockholm value = pop_satisfaction_mild_penalty }
-					}
-				}
-			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_weak_penalty
 			if = {
 				limit = {
 					OR = {
@@ -167,6 +160,10 @@ swe_fri_seglation_decision = {
 		ai_chance = { value = 35 }
 		effect = {
 			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_birkarl_rights }
+				revoke_estate_privilege = estate_privilege:swe_birkarl_rights
+			}
+			if = {
 				limit = { has_estate_privilege = estate_privilege:swe_tjarkompaniet }
 				revoke_estate_privilege = estate_privilege:swe_tjarkompaniet
 			}
@@ -174,11 +171,19 @@ swe_fri_seglation_decision = {
 				limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
 				revoke_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
 			}
-			set_variable = swe_fri_seglation_unlocked
+			unlock_estate_privilege_effect = { type = swe_fri_seglation }
 			grant_estate_privilege = estate_privilege:swe_fri_seglation
 			change_gold_effect = { scale = -2 }
 			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_tiny_move_to_right }
-			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			add_prestige = prestige_weak_bonus
+			if = {
+				limit = { owns = location:stockholm }
+				location:stockholm = { change_prosperity = prosperity_weak_bonus }
+			}
+			else = {
+				capital ?= { change_prosperity = prosperity_weak_bonus }
+			}
 			if = {
 				limit = {
 					OR = {
@@ -208,6 +213,8 @@ swe_tar_company_decision = {
 		}
 		has_unlocked_estate_privilege_trigger = { type = swe_bottniska_handelstvanget }
 		NOT = { has_unlocked_estate_privilege_trigger = { type = swe_tjarkompaniet } }
+		NOT = { has_unlocked_estate_privilege_trigger = { type = swe_fri_seglation } }
+		NOT = { has_estate_privilege = estate_privilege:swe_fri_seglation }
 	}
 
 	allow = {
@@ -625,7 +632,7 @@ swe_arvforeningen_decision = {
 			age = age_4_reformation
 		}
 		has_estate_privilege = estate_privilege:swe_konungabalken
-		NOT = { has_variable = swe_riksradets_stadga_unlocked }
+		NOT = { has_unlocked_policy_trigger = { type = swe_riksradets_stadga } }
 	}
 
 	allow = {
@@ -698,7 +705,7 @@ swe_riksradets_stadga_decision = {
 			age = age_4_reformation
 		}
 		has_estate_privilege = estate_privilege:swe_konungabalken
-		NOT = { has_variable = swe_riksradets_stadga_unlocked }
+		NOT = { has_unlocked_policy_trigger = { type = swe_riksradets_stadga } }
 	}
 
 	allow = {
@@ -714,14 +721,13 @@ swe_riksradets_stadga_decision = {
 	}
 
 	ai_will_do = {
-		value = 20
+		value = 0
 		add = {
 			if = {
 				limit = {
-					dynamic_historical_event_fired = swe_vasa.2
-					NOT = { swe_is_vasa_dynasty_trigger = yes }
+					has_variable = swe_vasa_refused
 				}
-				add = 60
+				add = 80
 			}
 		}
 	}
@@ -744,7 +750,7 @@ swe_riksradets_stadga_decision = {
 				remove_policy = policy:swe_sekreterare
 				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 			}
-			set_variable = swe_riksradets_stadga_unlocked
+			unlock_policy_effect = { type = swe_riksradets_stadga }
 			add_policy = policy:swe_riksradets_stadga
 			add_political_influence = political_influence_mild_penalty
 			add_stability = stability_mild_bonus
@@ -752,8 +758,7 @@ swe_riksradets_stadga_decision = {
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 			if = {
 				limit = {
-					dynamic_historical_event_fired = swe_vasa.2
-					NOT = { swe_is_vasa_dynasty_trigger = yes }
+					has_variable = swe_vasa_refused
 				}
 				custom_tooltip = swe_riksradets_stadga_decision.non_vasa_tt
 				add_prestige = prestige_mild_bonus
@@ -772,7 +777,7 @@ swe_riksradets_stadga_decision = {
 				remove_policy = policy:swe_sekreterare
 				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 			}
-			set_variable = swe_riksradets_stadga_unlocked
+			unlock_policy_effect = { type = swe_riksradets_stadga }
 			add_policy = policy:swe_riksradets_stadga
 			add_political_influence = political_influence_mild_penalty
 			change_gold_effect = { scale = -2 }
@@ -782,8 +787,7 @@ swe_riksradets_stadga_decision = {
 			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 			if = {
 				limit = {
-					dynamic_historical_event_fired = swe_vasa.2
-					NOT = { swe_is_vasa_dynasty_trigger = yes }
+					has_variable = swe_vasa_refused
 				}
 				custom_tooltip = swe_riksradets_stadga_decision.non_vasa_tt
 				add_prestige = prestige_mild_bonus
@@ -1485,6 +1489,20 @@ swe_sveaborg_decision = {
 		effect = {
 			if = {
 				limit = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+					has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
+				}
+				custom_tooltip = swe_sveaborg_decision.b_both_colleges_tt
+				location:helsinge = {
+					construct_building = {
+						building_type = building_type:swe_sveaborg
+						cost_multiplier = 0.40
+						cost_multiplier_reason = "royal_sponsorship"
+					}
+				}
+			}
+			else_if = {
+				limit = {
 					OR = {
 						has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
 						has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy
@@ -1925,9 +1943,6 @@ swe_crown_wilderness_decision = {
 						add_pop_satisfaction = pop_satisfaction_weak_bonus
 					}
 				}
-			}
-			hidden_effect = {
-				set_variable = swe_crown_wilderness_enacted
 			}
 		}
 	}

@@ -222,5 +222,8 @@ swe_vasa.2 = {
 		add_prestige = prestige_mild_bonus
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		hidden_effect = {
+			set_variable = swe_vasa_refused
+		}
 	}
 }

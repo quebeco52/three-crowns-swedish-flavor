@@ -380,7 +380,7 @@ swe_church.3 = {
 # Collegium Regium and the Birgittine revival: Catholic Counter-Reformation counterpart to the Uppsala Synod.
 # Johan III opened the Collegium Regium in Stockholm's former Greyfriars cloister in 1576 under Laurentius
 # Nicolai Norvegus, while Vadstena Abbey remained Sweden's surviving Catholic cloister until 1595 (SBL; Garstein).
-# Option a sets swe_collegium_regium_unlocked and grants swe_collegium_regium (revoking clergy_enforced_unity if held).
+# Option a unlocks and grants swe_collegium_regium (revoking clergy_enforced_unity if held).
 swe_church.4 = {
 	type = country_event
 	title = swe_church.4.title
@@ -435,9 +435,7 @@ swe_church.4 = {
 		}
 
 		change_gold_effect = { scale = -2 }
-		hidden_effect = {
-			set_variable = swe_collegium_regium_unlocked
-		}
+		unlock_estate_privilege_effect = { type = swe_collegium_regium }
 		if = {
 			limit = { has_estate_privilege = estate_privilege:clergy_enforced_unity }
 			revoke_estate_privilege = estate_privilege:clergy_enforced_unity
@@ -579,8 +577,7 @@ swe_church.5 = {
 }
 
 # Toleransediktet (24 January 1781): step 2 of the tolerance arc, chained solely from swe_church.5.a (never pulsed).
-# Option a sets swe_toleransediktet_enacted (unlocking swe_aspect_nordic_concord for Lutheran/Calvinist realms) and
-# grants swe_toleransediktet for 25 years; option b grants narrower enclave privileges with milder clergy friction.
+# Option a grants swe_toleransediktet for 25 years; option b grants narrower enclave privileges with milder clergy friction.
 swe_church.6 = {
 	type = country_event
 	title = swe_church.6.title
@@ -626,23 +623,16 @@ swe_church.6 = {
 			base = 65
 		}
 
-		if = {
-			limit = {
-				OR = {
-					religion = religion:lutheran
-					religion = religion:calvinist
-				}
-			}
-			custom_tooltip = swe_church.6.a_aspect_tt
-		}
-		hidden_effect = {
-			set_variable = swe_toleransediktet_enacted
-		}
 		add_country_modifier = { modifier = swe_toleransediktet years = 25 }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			limit = {
+				OR = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+			}
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		}
 		else = {

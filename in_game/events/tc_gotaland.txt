@@ -672,8 +672,8 @@ swe_gotaland.8 = {
 
 # Kalmar moves to Kvarnholmen, Axel Oxenstierna's idea, decided by the council of the realm in 1640. The burghers held
 # back until the fire of 1647, and the move dragged on until 1657-60 (sv.wiki Kalmar domkyrka; Arkeologerna, Kalmar
-# Gamla stan). Fast-tracked by tc_on_actions.txt (on_siege_lost / on_building_built for bastion/star_fort) or fired by
-# tc_pulse_gotaland_9 (1645-1700). Drops controls = location:kalmar so on_siege_lost fast-tracks fire cleanly.
+# Gamla stan). Fast-tracked by tc_on_actions.txt (on_siege_lost) or fired by tc_pulse_gotaland_9 (1645-1700).
+# Drops controls = location:kalmar so on_siege_lost fast-tracks fire cleanly.
 swe_gotaland.9 = {
 	type = country_event
 	title = swe_gotaland.9.title
@@ -746,6 +746,8 @@ swe_gotaland.9 = {
 	}
 
 	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		location:kalmar = {
@@ -1550,11 +1552,12 @@ swe_gotaland.22 = {
 		}
 
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		capital ?= {
 			if = {
 				limit = { owner ?= root }
-				change_prosperity = prosperity_weak_bonus
+				change_prosperity = prosperity_mild_bonus
 			}
 		}
 	}
@@ -1616,10 +1619,10 @@ swe_gotaland.23 = {
 					location:utlandet = { has_town_rights = town_rights_type:swe_frihamn_rights }
 				}
 			}
-			change_gold_effect = { scale = 6 }
+			change_gold_effect = { scale = 5 }
 		}
 		else = {
-			change_gold_effect = { scale = 5 }
+			change_gold_effect = { scale = 4 }
 		}
 		location:utlandet = {
 			change_development = development_weak_bonus
@@ -1636,7 +1639,7 @@ swe_gotaland.23 = {
 			base = 35
 		}
 
-		change_gold_effect = { scale = 3 }
+		change_gold_effect = { scale = 2 }
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_prestige = prestige_weak_bonus

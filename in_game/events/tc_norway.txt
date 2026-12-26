@@ -321,6 +321,7 @@ swe_norway.5 = {
 			if = {
 				limit = {
 					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
 					NOT = { is_at_war_with = root }
 				}
 				add_opinion = { target = root modifier = opinion_pleased }
@@ -360,7 +361,10 @@ swe_norway.5 = {
 		}
 		c:HSA ?= {
 			if = {
-				limit = { country_exists = this }
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
 				add_opinion = { target = root modifier = swe_denies_hsa }
 			}
 		}

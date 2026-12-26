@@ -29,7 +29,7 @@ swe_collegium_regium = {
 	potential = {
 		has_or_had_tag = SWE
 		religion = religion:catholic
-		has_variable = swe_collegium_regium_unlocked
+		has_unlocked_estate_privilege_trigger = { type = swe_collegium_regium }
 	}
 
 	country_modifier = {

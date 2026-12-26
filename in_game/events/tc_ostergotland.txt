@@ -193,6 +193,13 @@ swe_ostergotland.3 = {
 				trigger = {
 					religion = religion:catholic
 					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = {
+						has_building_with_at_least_one_level = monastery
+						OR = {
+							is_holding_of_any_religious_order = yes
+							is_location_holy_site_for = religion:catholic
+						}
+					}
 					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
 				}
 				desc = swe_ostergotland.3.desc_catholic_krigskollegium
@@ -201,6 +208,13 @@ swe_ostergotland.3 = {
 				trigger = {
 					religion = religion:catholic
 					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = {
+						has_building_with_at_least_one_level = monastery
+						OR = {
+							is_holding_of_any_religious_order = yes
+							is_location_holy_site_for = religion:catholic
+						}
+					}
 				}
 				desc = swe_ostergotland.3.desc_catholic
 			}
@@ -262,14 +276,28 @@ swe_ostergotland.3 = {
 			trigger = {
 				religion = religion:catholic
 				NOT = { has_variable = swe_vadstena_kept_by_crown }
+				location:vadstena = {
+					has_building_with_at_least_one_level = monastery
+					OR = {
+						is_holding_of_any_religious_order = yes
+						is_location_holy_site_for = religion:catholic
+					}
+				}
 			}
 		}
 		name = {
 			text = swe_ostergotland.3.a
 			trigger = {
-				OR = {
-					NOT = { religion = religion:catholic }
-					has_variable = swe_vadstena_kept_by_crown
+				NAND = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = {
+						has_building_with_at_least_one_level = monastery
+						OR = {
+							is_holding_of_any_religious_order = yes
+							is_location_holy_site_for = religion:catholic
+						}
+					}
 				}
 			}
 		}
@@ -291,6 +319,13 @@ swe_ostergotland.3 = {
 			limit = {
 				religion = religion:catholic
 				NOT = { has_variable = swe_vadstena_kept_by_crown }
+				location:vadstena = {
+					has_building_with_at_least_one_level = monastery
+					OR = {
+						is_holding_of_any_religious_order = yes
+						is_location_holy_site_for = religion:catholic
+					}
+				}
 			}
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		}

@@ -115,7 +115,7 @@ INJECT:nobles_rights_laws = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_variable = swe_riksradets_stadga_unlocked
+			has_unlocked_policy_trigger = { type = swe_riksradets_stadga }
 		}
 		allow = {
 			government_type = government_type:monarchy
@@ -559,7 +559,8 @@ INJECT:education_masses_law = {
 	}
 
 	# Katolsk skolordning: Catholic Age 5 counterpart to Lutheran Kyrkolagen, expanding Sweden's cathedral
-	# chapters and convent academies into a realm-wide Latin and vernacular school network under the bishops.
+	# chapters and convent academies into an elite diocesan school network under the bishops. Trades
+	# Kyrkolagen's realm-wide commoner literacy for deeper upper-estate literacy and religious influence.
 	swe_katolsk_skolordning = {
 		unique = yes
 		potential = {
@@ -573,10 +574,11 @@ INJECT:education_masses_law = {
 		country_modifier = {
 			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_clergy_estate_power = 0.1
-			global_clergy_max_literacy = 10
-			global_nobles_max_literacy = 8
-			global_burghers_max_literacy = 8
-			research_speed_modifier = 0.05
+			peasants_estate_target_satisfaction = -0.025
+			global_clergy_max_literacy = 12
+			global_nobles_max_literacy = 10
+			global_burghers_max_literacy = 10
+			monthly_religious_influence = 0.1
 			monthly_towards_traditionalist = societal_value_monthly_move
 		}
 		estate_preferences = {

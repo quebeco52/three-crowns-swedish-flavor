@@ -999,6 +999,7 @@ swe_council.13 = {
 	}
 
 	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
@@ -1021,7 +1022,7 @@ swe_council.13 = {
 		}
 		else_if = {
 			limit = { government_type = government_type:republic }
-			add_republican_tradition = republican_tradition_weak_bonus
+			add_political_influence = political_influence_mild_penalty
 		}
 		else = {
 			add_prestige = prestige_mild_penalty

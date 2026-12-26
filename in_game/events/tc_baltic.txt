@@ -919,12 +919,18 @@ swe_baltic.6 = {
 			triggered_desc = {
 				trigger = {
 					has_variable = swe_novgorod_moscow_claimed
+					location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+					location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
 					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 				}
 				desc = swe_baltic.6.desc_moscow_kommerskollegium
 			}
 			triggered_desc = {
-				trigger = { has_variable = swe_novgorod_moscow_claimed }
+				trigger = {
+					has_variable = swe_novgorod_moscow_claimed
+					location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+					location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+				}
 				desc = swe_baltic.6.desc_moscow
 			}
 			triggered_desc = {
@@ -1015,7 +1021,13 @@ swe_baltic.6 = {
 				add_location_modifier = { modifier = swe_julfa_factory years = 20 }
 			}
 			if = {
-				limit = { root = { has_variable = swe_novgorod_moscow_claimed } }
+				limit = {
+					root = {
+						has_variable = swe_novgorod_moscow_claimed
+						location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+						location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+					}
+				}
 				change_prosperity = prosperity_weak_bonus
 			}
 			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
@@ -1033,7 +1045,11 @@ swe_baltic.6 = {
 			}
 		}
 		if = {
-			limit = { has_variable = swe_novgorod_moscow_claimed }
+			limit = {
+				has_variable = swe_novgorod_moscow_claimed
+				location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+				location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+			}
 			custom_tooltip = swe_baltic.6.a_moscow_tt
 			add_prestige = prestige_weak_bonus
 		}
@@ -1045,9 +1061,7 @@ swe_baltic.6 = {
 			base = 40
 		}
 
-		location:narva = {
-			change_prosperity = prosperity_weak_bonus
-		}
+		add_prestige = prestige_weak_penalty
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { location:narva = { swe_is_urban_trigger = yes } }
@@ -1199,7 +1213,7 @@ swe_baltic.7 = {
 		change_gold_effect = { scale = 4 }
 		custom_tooltip = {
 			text = swe_baltic.7.b_licent_auto_tt
-			set_variable = swe_baltic_licents_adopted
+			set_variable = { name = swe_baltic_licents_adopted value = yes years = 50 }
 		}
 		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
 		if = {

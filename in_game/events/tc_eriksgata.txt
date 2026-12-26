@@ -29,7 +29,7 @@ swe_eriksgata.1 = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
 					has_policy = swe_rikes_lag
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -44,7 +44,7 @@ swe_eriksgata.1 = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
 					has_policy = court_of_appeals
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -59,7 +59,7 @@ swe_eriksgata.1 = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
 					has_policy = swe_landslag
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -73,7 +73,7 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_variable = swe_eriksgata_skipped
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -112,7 +112,7 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_policy = swe_rikes_lag
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -126,7 +126,7 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_policy = court_of_appeals
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -140,7 +140,7 @@ swe_eriksgata.1 = {
 			triggered_desc = {
 				trigger = {
 					has_policy = swe_landslag
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {
@@ -153,7 +153,7 @@ swe_eriksgata.1 = {
 			}
 			triggered_desc = {
 				trigger = {
-					any_owned_location = { area = area:finland_area }
+					owns = location:abo
 					OR = {
 						has_variable = swe_finland_at_mora_right
 						any_owned_location = {

@@ -21,7 +21,7 @@ swe_pa_skattekop_relief = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:peasants_estate
-			value = estate_satisfaction_mild_bonus
+			value = estate_satisfaction_weak_bonus
 		}
 	}
 
@@ -44,7 +44,7 @@ swe_pa_skattekop_relief = {
 			}
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 2. Noble estate: protest the rule of non-noble chancery secretaries under Sekreterarregementet.
@@ -69,7 +69,7 @@ swe_pa_curb_secretaries = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:nobles_estate
-			value = estate_satisfaction_mild_bonus
+			value = estate_satisfaction_weak_bonus
 		}
 	}
 
@@ -86,7 +86,7 @@ swe_pa_curb_secretaries = {
 			desc = BASE_VALUE
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 3. Noble estate: seek confirmation of crown-farm donations and noble rents.
@@ -116,7 +116,7 @@ swe_pa_confirm_donations = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:nobles_estate
-			value = estate_satisfaction_mild_bonus
+			value = estate_satisfaction_weak_bonus
 		}
 	}
 
@@ -139,7 +139,7 @@ swe_pa_confirm_donations = {
 			}
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 4. Burgher estate: enforce staple and uppstad town-charter trade monopolies.
@@ -168,7 +168,7 @@ swe_pa_uppstad_charters = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:burghers_estate
-			value = estate_satisfaction_mild_bonus
+			value = estate_satisfaction_weak_bonus
 		}
 	}
 
@@ -191,7 +191,7 @@ swe_pa_uppstad_charters = {
 			}
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 5. Clergy estate: uphold Lutheran orthodoxy and parish examination under Uppsala möte or Kyrkolagen.
@@ -208,6 +208,7 @@ swe_pa_uppsala_orthodoxy = {
 	}
 
 	on_accept = {
+		add_political_influence = political_influence_weak_penalty
 		change_societal_value = {
 			type = spiritualist_vs_humanist
 			value = societal_value_tiny_move_to_left
@@ -218,7 +219,7 @@ swe_pa_uppsala_orthodoxy = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:clergy_estate
-			value = estate_satisfaction_mild_bonus
+			value = estate_satisfaction_weak_bonus
 		}
 	}
 
@@ -235,7 +236,7 @@ swe_pa_uppsala_orthodoxy = {
 			desc = BASE_VALUE
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 6. Burgher estate (Age of Freedom — Hat party): manufactory subsidies and activist foreign policy.
@@ -263,10 +264,6 @@ swe_pa_hats_subsidies = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:burghers_estate
-			value = estate_satisfaction_mild_bonus
-		}
-		add_estate_satisfaction = {
-			type = estate_type:nobles_estate
 			value = estate_satisfaction_weak_bonus
 		}
 	}
@@ -290,7 +287,7 @@ swe_pa_hats_subsidies = {
 			}
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 7. Peasant estate (Age of Freedom — Cap party): retrenchment, peace, and freer trade.
@@ -318,10 +315,6 @@ swe_pa_caps_retrenchment = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:peasants_estate
-			value = estate_satisfaction_mild_bonus
-		}
-		add_estate_satisfaction = {
-			type = estate_type:clergy_estate
 			value = estate_satisfaction_weak_bonus
 		}
 	}
@@ -339,7 +332,7 @@ swe_pa_caps_retrenchment = {
 			desc = BASE_VALUE
 		}
 	}
-	chance = 15
+	chance = 10
 }
 
 # 8. Burgher estate (Tryckfrihetsförordningen — offentlighetsprincipen): publish the chancery ledgers.
@@ -363,10 +356,6 @@ swe_pa_chancery_ledgers = {
 		}
 		add_estate_satisfaction = {
 			type = estate_type:burghers_estate
-			value = estate_satisfaction_mild_bonus
-		}
-		add_estate_satisfaction = {
-			type = estate_type:peasants_estate
 			value = estate_satisfaction_weak_bonus
 		}
 	}
@@ -384,5 +373,5 @@ swe_pa_chancery_ledgers = {
 			desc = BASE_VALUE
 		}
 	}
-	chance = 15
+	chance = 10
 }
