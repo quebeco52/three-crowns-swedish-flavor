@@ -124,6 +124,7 @@ swe_riddarholmskyrkan = {
 	possible_production_methods = {
 		temple_maintenance
 	}
+	graphical_tags = { medium_religious }
 	construction_demand = library_construction
 }
 
@@ -166,6 +167,7 @@ swe_riddarhuspalatset = {
 		early_capital_building_maintenance
 		early_capital_building_silver_maintenance
 	}
+	graphical_tags = { palace }
 	construction_demand = early_capital_building_construction
 }
 
@@ -277,5 +279,6 @@ swe_sveaborg = {
 			category = building_maintenance
 		}
 	}
+	graphical_tags = { small_military city_walls }
 	construction_demand = fort_construction
 }
