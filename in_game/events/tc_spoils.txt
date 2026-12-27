@@ -98,14 +98,17 @@ swe_spoils.1 = {
 		religion.group = religion_group:christian
 		owns = location:uppsala
 		exists = scope:target
-		NOT = { owns = scope:target }
-		scope:target.controller ?= root
-		scope:target = {
-			swe_spoils_library_trigger = yes
-			owner ?= { is_at_war_with = root }
-			exists = dominant_religion
-			dominant_religion.group = religion_group:christian
-			NOT = { dominant_religion ?= root.religion }
+		trigger_if = {
+			limit = { exists = scope:target }
+			NOT = { owns = scope:target }
+			scope:target.controller ?= root
+			scope:target = {
+				swe_spoils_library_trigger = yes
+				owner ?= { is_at_war_with = root }
+				exists = dominant_religion
+				dominant_religion.group = religion_group:christian
+				NOT = { dominant_religion ?= root.religion }
+			}
 		}
 	}
 
@@ -131,13 +134,26 @@ swe_spoils.1 = {
 		scope:swe_spoils_library ?= {
 			if = {
 				limit = {
-					any_work_of_art_in_location = { swe_written_work_trigger = yes }
+					any_work_of_art_in_location = {
+						is_art_destroyed = no
+						swe_written_work_trigger = yes
+					}
 				}
 				custom_tooltip = {
 					text = swe_spoils.1.a_books_tt
 					every_work_of_art_in_location = {
-						limit = { swe_written_work_trigger = yes }
-						move_art_and_owner = { location = location:uppsala country = root }
+						limit = {
+							is_art_destroyed = no
+							swe_written_work_trigger = yes
+						}
+						if = {
+							limit = { root = { owns = location:uppsala } }
+							move_art_and_owner = { location = location:uppsala country = root }
+						}
+						else_if = {
+							limit = { root = { exists = capital } }
+							move_art_and_owner = { location = root.capital country = root }
+						}
 					}
 				}
 			}
@@ -171,20 +187,43 @@ swe_spoils.1 = {
 				}
 			}
 		}
-		location:uppsala = {
-			add_location_modifier = { modifier = swe_war_booty_library months = -1 }
-		}
 		if = {
-			limit = {
-				scope:swe_spoils_library ?= location:prague
-				NOT = { exists = work_of_art:swe_codex_argenteus }
-			}
+			limit = { owns = location:uppsala }
 			location:uppsala = {
-				create_art = {
-					quality = 85
-					type = work_of_art_type:scripture
-					key = swe_codex_argenteus
-					date = 520.1.1
+				add_location_modifier = { modifier = swe_war_booty_library months = -1 }
+			}
+			if = {
+				limit = {
+					scope:swe_spoils_library ?= location:prague
+					NOT = { exists = work_of_art:swe_codex_argenteus }
+				}
+				location:uppsala = {
+					create_art = {
+						quality = 85
+						type = work_of_art_type:scripture
+						key = swe_codex_argenteus
+						date = 520.1.1
+					}
+				}
+			}
+		}
+		else = {
+			capital ?= {
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_war_booty_library months = -1 }
+					if = {
+						limit = {
+							scope:swe_spoils_library ?= location:prague
+							NOT = { exists = work_of_art:swe_codex_argenteus }
+						}
+						create_art = {
+							quality = 85
+							type = work_of_art_type:scripture
+							key = swe_codex_argenteus
+							date = 520.1.1
+						}
+					}
 				}
 			}
 		}
@@ -302,19 +341,22 @@ swe_spoils.2 = {
 		}
 		NOT = { exists = work_of_art:swe_de_vries_bronzes }
 		exists = scope:target
-		NOT = { owns = scope:target }
-		scope:target.controller ?= root
-		scope:target.owner ?= { is_at_war_with = root }
-		OR = {
-			AND = {
-				current_year >= 1623
-				scope:target = location:helsingor
-				location:helsingor = { dominant_culture ?= culture:danish }
-			}
-			AND = {
-				current_year >= 1628
-				scope:target = location:prague
-				location:prague = { dominant_culture ?= culture:czech }
+		trigger_if = {
+			limit = { exists = scope:target }
+			NOT = { owns = scope:target }
+			scope:target.controller ?= root
+			scope:target.owner ?= { is_at_war_with = root }
+			OR = {
+				AND = {
+					current_year >= 1623
+					scope:target = location:helsingor
+					location:helsingor = { dominant_culture ?= culture:danish }
+				}
+				AND = {
+					current_year >= 1628
+					scope:target = location:prague
+					location:prague = { dominant_culture ?= culture:czech }
+				}
 			}
 		}
 	}
@@ -423,18 +465,21 @@ swe_spoils.3 = {
 		current_age_or_later = { age = age_4_reformation }
 		exists = capital
 		exists = scope:target
-		NOT = { owns = scope:target }
-		scope:target.controller ?= root
-		OR = {
-			scope:target = location:krakow
-			scope:target = location:warsaw
-		}
-		scope:target.owner ?= {
-			is_at_war_with = root
+		trigger_if = {
+			limit = { exists = scope:target }
+			NOT = { owns = scope:target }
+			scope:target.controller ?= root
 			OR = {
-				has_or_had_tag = POL
-				has_or_had_tag = PLC
-				culture ?= { has_culture_group = culture_group:polish_group }
+				scope:target = location:krakow
+				scope:target = location:warsaw
+			}
+			scope:target.owner ?= {
+				is_at_war_with = root
+				OR = {
+					has_or_had_tag = POL
+					has_or_had_tag = PLC
+					culture ?= { has_culture_group = culture_group:polish_group }
+				}
 			}
 		}
 	}

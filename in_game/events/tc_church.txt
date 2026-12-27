@@ -572,6 +572,10 @@ swe_church.6 = {
 				desc = swe_church.6.desc_uppsala
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+				desc = swe_church.6.desc_collegium
+			}
+			triggered_desc = {
 				trigger = { religion = religion:catholic }
 				desc = swe_church.6.desc_catholic
 			}

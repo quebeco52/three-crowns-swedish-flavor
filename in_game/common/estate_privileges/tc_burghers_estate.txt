@@ -169,6 +169,13 @@ swe_tyska_radet = {
 		has_unlocked_estate_privilege_trigger = { type = swe_tyska_radet }
 	}
 
+	allow = {
+		OR = {
+			owns = location:stockholm
+			owns = location:kalmar
+		}
+	}
+
 	can_revoke = {
 		always = no
 	}

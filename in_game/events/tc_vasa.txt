@@ -132,9 +132,9 @@ swe_vasa.2 = {
 			base = 90
 		}
 
-		# The candidate can hold an older faith if the realm converted after he was made, and under vanilla's
-		# heir_same_religion his children then can't inherit. Converted before the crowning so the heir is valid, and
-		# directly, since change_religion_for_ruler_and_family needs country = ROOT.
+		# The candidate or his family can hold an older faith if the realm converted after they were made, and under
+		# vanilla's heir_same_religion old-faith children can't inherit. Converted before crowning so heirs are valid,
+		# and directly, since change_religion_for_ruler_and_family needs country = ROOT.
 		if = {
 			limit = {
 				government_type = government_type:monarchy
@@ -142,16 +142,32 @@ swe_vasa.2 = {
 				scope:swe_vasa_candidate ?= {
 					is_alive = yes
 					is_ruler = no
-					religion != root.religion
+					OR = {
+						religion != root.religion
+						any_descendant = {
+							is_alive = yes
+							owner ?= root
+							religion != root.religion
+						}
+						any_spouse = {
+							is_alive = yes
+							owner ?= root
+							religion != root.religion
+						}
+					}
 				}
 			}
 			hidden_effect = {
 				scope:swe_vasa_candidate = {
-					change_character_religion = root.religion
+					if = {
+						limit = { religion != root.religion }
+						change_character_religion = root.religion
+					}
 					every_descendant = {
 						limit = {
 							is_alive = yes
 							owner ?= root
+							religion != root.religion
 						}
 						change_character_religion = root.religion
 					}
@@ -159,6 +175,7 @@ swe_vasa.2 = {
 						limit = {
 							is_alive = yes
 							owner ?= root
+							religion != root.religion
 						}
 						change_character_religion = root.religion
 					}
@@ -166,37 +183,46 @@ swe_vasa.2 = {
 			}
 			custom_tooltip = swe_vasa.2.a.religion_tt
 		}
+		# Guard crowning and usurpation penalties against mid-popup candidate death or republic switch while preserving
+		# Historical Events panel preview (where immediate has not run and scope:swe_vasa_candidate does not yet exist).
 		if = {
 			limit = {
-				government_type = government_type:monarchy
-				exists = scope:swe_vasa_candidate
-				scope:swe_vasa_candidate ?= {
-					is_alive = yes
-					is_ruler = no
+				OR = {
+					NOT = { exists = scope:swe_vasa_candidate }
+					AND = {
+						government_type = government_type:monarchy
+						scope:swe_vasa_candidate ?= {
+							is_alive = yes
+							is_ruler = no
+						}
+					}
 				}
 			}
-			set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
-		}
-		# Unions start federal, so without seniority the effect breaks the union and gives every partner
-		# cb_claim_throne (unionevents.100), which its own tooltip leaves out
-		if = {
-			limit = {
-				union ?= {
-					NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
-				}
+			if = {
+				limit = { exists = scope:swe_vasa_candidate }
+				set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
 			}
-			custom_tooltip = swe_vasa.2.a.union_tt
-		}
-		add_stability = stability_severe_penalty
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		# Under Konungabalken the election is lawful, softening the dynastic shock; without it the new king is a usurper
-		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_konungabalken }
-			add_legitimacy = legitimacy_weak_penalty
-			custom_tooltip = swe_vasa.2.a.lawful_tt
-		}
-		else = {
-			add_legitimacy = legitimacy_severe_penalty
+			# Unions start federal, so without seniority the effect breaks the union and gives every partner
+			# cb_claim_throne (unionevents.100), which its own tooltip leaves out
+			if = {
+				limit = {
+					union ?= {
+						NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
+					}
+				}
+				custom_tooltip = swe_vasa.2.a.union_tt
+			}
+			add_stability = stability_severe_penalty
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			# Under Konungabalken the election is lawful, softening the dynastic shock; without it the new king is a usurper
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_konungabalken }
+				add_legitimacy = legitimacy_weak_penalty
+				custom_tooltip = swe_vasa.2.a.lawful_tt
+			}
+			else = {
+				add_legitimacy = legitimacy_severe_penalty
+			}
 		}
 	}
 

@@ -326,11 +326,14 @@ swe_germany.2 = {
 		has_or_had_tag = SWE
 		is_protestant = yes
 		exists = scope:target
-		scope:target = location:wurzburg
-		NOT = { owns = location:wurzburg }
-		scope:target.controller ?= root
-		scope:target.owner ?= { is_at_war_with = root }
-		scope:target = { dominant_religion ?= religion:catholic }
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = location:wurzburg
+			NOT = { owns = location:wurzburg }
+			scope:target.controller ?= root
+			scope:target.owner ?= { is_at_war_with = root }
+			scope:target = { dominant_religion ?= religion:catholic }
+		}
 	}
 
 	illustration_tags = {
@@ -420,6 +423,12 @@ swe_germany.3 = {
 						}
 					}
 					has_estate_privilege = estate_privilege:swe_tyska_radet
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
 				}
 				desc = swe_germany.3.desc_hsa_radet
 			}
@@ -443,8 +452,61 @@ swe_germany.3 = {
 							}
 						}
 					}
+					has_estate_privilege = estate_privilege:swe_tyska_radet
+				}
+				desc = swe_germany.3.desc_hsa_radet_no_hre
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { this = root }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+								}
+							}
+						}
+					}
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
 				}
 				desc = swe_germany.3.desc_hsa
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { this = root }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+								}
+							}
+						}
+					}
+				}
+				desc = swe_germany.3.desc_hsa_no_hre
 			}
 			triggered_desc = {
 				desc = swe_germany.3.desc
@@ -598,7 +660,9 @@ swe_germany.3 = {
 			change_prosperity = prosperity_mild_bonus
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = {
+				scope:swe_hansa ?= { country_exists = this }
+			}
 			location:lubeck.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa

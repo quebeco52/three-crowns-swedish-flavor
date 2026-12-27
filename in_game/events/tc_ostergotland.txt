@@ -190,12 +190,13 @@ swe_ostergotland.3 = {
 				trigger = {
 					religion = religion:catholic
 					NOT = { has_variable = swe_vadstena_kept_by_crown }
-					location:vadstena = {
-						has_building_with_at_least_one_level = monastery
-						OR = {
-							is_holding_of_any_religious_order = yes
-							is_location_holy_site_for = religion:catholic
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
 						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
 					}
 					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
 				}
@@ -205,12 +206,13 @@ swe_ostergotland.3 = {
 				trigger = {
 					religion = religion:catholic
 					NOT = { has_variable = swe_vadstena_kept_by_crown }
-					location:vadstena = {
-						has_building_with_at_least_one_level = monastery
-						OR = {
-							is_holding_of_any_religious_order = yes
-							is_location_holy_site_for = religion:catholic
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
 						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
 					}
 				}
 				desc = swe_ostergotland.3.desc_catholic
@@ -269,12 +271,13 @@ swe_ostergotland.3 = {
 			trigger = {
 				religion = religion:catholic
 				NOT = { has_variable = swe_vadstena_kept_by_crown }
-				location:vadstena = {
-					has_building_with_at_least_one_level = monastery
-					OR = {
-						is_holding_of_any_religious_order = yes
-						is_location_holy_site_for = religion:catholic
+				location:vadstena = { has_building_with_at_least_one_level = monastery }
+				OR = {
+					AND = {
+						dynamic_historical_event_fired = swe_ostergotland.2
+						location:vadstena = { is_holding_of_any_religious_order = yes }
 					}
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
 				}
 			}
 		}
@@ -284,12 +287,13 @@ swe_ostergotland.3 = {
 				NAND = {
 					religion = religion:catholic
 					NOT = { has_variable = swe_vadstena_kept_by_crown }
-					location:vadstena = {
-						has_building_with_at_least_one_level = monastery
-						OR = {
-							is_holding_of_any_religious_order = yes
-							is_location_holy_site_for = religion:catholic
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
 						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
 					}
 				}
 			}
@@ -312,12 +316,13 @@ swe_ostergotland.3 = {
 			limit = {
 				religion = religion:catholic
 				NOT = { has_variable = swe_vadstena_kept_by_crown }
-				location:vadstena = {
-					has_building_with_at_least_one_level = monastery
-					OR = {
-						is_holding_of_any_religious_order = yes
-						is_location_holy_site_for = religion:catholic
+				location:vadstena = { has_building_with_at_least_one_level = monastery }
+				OR = {
+					AND = {
+						dynamic_historical_event_fired = swe_ostergotland.2
+						location:vadstena = { is_holding_of_any_religious_order = yes }
 					}
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
 				}
 			}
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }

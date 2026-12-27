@@ -379,8 +379,8 @@ swe_kronans_jord_law = {
 		years = 2
 	}
 
-	# The Crown takes the land back, from age 5 (1655, 1680). Crown power is half of vanilla's
-	# absolute_rule_policy.
+	# The Crown takes the land back, from age 5 (1655, 1680), once Konungabalken is gone and outside
+	# the Age of Liberty. Crown power bonus is half of vanilla's absolute_rule_policy.
 	swe_reduktion = {
 		potential = {
 			has_or_had_tag = SWE
@@ -391,10 +391,6 @@ swe_kronans_jord_law = {
 		allow = {
 			NOT = { has_reform = government_reform:swe_age_of_freedom }
 			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
-			OR = {
-				has_advance = swedish_absolutism
-				"estate_power(estate_type:crown_estate)" >= 0.35
-			}
 		}
 		on_activate = {
 			location:jonkoping = {

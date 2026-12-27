@@ -1233,13 +1233,13 @@ swe_regeringsform_decision = {
 			add_bureaucracy = bureaucracy_type:swe_kammarkollegium_bureaucracy
 			custom_tooltip = swe_regeringsform_decision.a_tt
 			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
-			add_prestige = prestige_mild_bonus
 			if = {
 				limit = { government_type = government_type:monarchy }
+				add_prestige = prestige_mild_bonus
 				add_legitimacy = legitimacy_mild_bonus
 			}
 			else = {
-				add_prestige = prestige_weak_bonus
+				add_prestige = prestige_severe_bonus
 			}
 			if = {
 				limit = {
@@ -1711,10 +1711,7 @@ swe_dvina_mouth_decision = {
 		NOT = { has_variable = swe_dvina_mouth_settled }
 		OR = {
 			owns = location:arkhangelsk
-			AND = {
-				has_variable = swe_russian_staple_chosen
-				swe_russia_shut_out_trigger = yes
-			}
+			has_variable = swe_russian_staple_chosen
 		}
 	}
 
@@ -2061,7 +2058,13 @@ swe_uppsala_charter_decision = {
 		estate_satisfaction:clergy_estate >= 0.4
 		owns = location:uppsala
 		controls = location:uppsala
-		location:uppsala = { swe_is_urban_trigger = yes }
+		location:uppsala = {
+			swe_is_urban_trigger = yes
+			OR = {
+				NOT = { has_building = building_type:university }
+				has_building_with_at_least_one_level = university
+			}
+		}
 	}
 
 	ai_will_do = { value = 100 }

@@ -366,7 +366,12 @@ swe_russia.2 = {
 		}
 
 		if = {
-			limit = { exists = scope:swe_tsar }
+			limit = {
+				scope:swe_tsar ?= {
+					country_exists = this
+					NOT = { is_at_war_with = root }
+				}
+			}
 			add_truce_with = {
 				target = scope:swe_tsar
 				mutual = yes
@@ -375,9 +380,12 @@ swe_russia.2 = {
 		}
 		add_prestige = prestige_mild_penalty
 		scope:swe_tsar ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
+			if = {
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
 			}
 		}
 	}
@@ -391,13 +399,19 @@ swe_russia.2 = {
 
 		add_prestige = prestige_mild_bonus
 		scope:swe_tsar ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_insulted
-			}
-			add_casus_belli = {
-				target = root
-				type = casus_belli:cb_insulted_us
+			if = {
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_insulted
+				}
+				if = {
+					limit = { NOT = { is_at_war_with = root } }
+					add_casus_belli = {
+						target = root
+						type = casus_belli:cb_insulted_us
+					}
+				}
 			}
 		}
 	}
@@ -897,16 +911,29 @@ swe_russia.4 = {
 			custom_tooltip = swe_russia.4.a_dominium_tt
 			add_prestige = prestige_weak_bonus
 			if = {
-				limit = { exists = scope:swe_russian_partner }
+				limit = {
+					scope:swe_russian_partner ?= {
+						country_exists = this
+						NOT = { is_at_war_with = root }
+					}
+				}
 				add_favors = { target = scope:swe_russian_partner value = 15 }
 			}
 		}
 		else_if = {
-			limit = { exists = scope:swe_russian_partner }
+			limit = {
+				scope:swe_russian_partner ?= {
+					country_exists = this
+					NOT = { is_at_war_with = root }
+				}
+			}
 			add_favors = { target = scope:swe_russian_partner value = 10 }
 		}
 		scope:swe_russian_partner ?= {
-			add_opinion = { target = root modifier = swe_trading_yards_opened }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_trading_yards_opened }
+			}
 		}
 		if = {
 			limit = { exists = scope:swe_russian_yard_city }

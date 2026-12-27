@@ -67,8 +67,9 @@ swe_stockholm.1 = {
 	option = {
 		name = swe_stockholm.1.a
 		historical_option = yes
-		# Not if Stockholm is rural or already has Stockholms slott
+		# Not if Stockholm is rural, lost, or already has Stockholms slott
 		trigger = {
+			owns = location:stockholm
 			total_building_levels_including_construction:swe_stockholm_palace < 1
 			location:stockholm = {
 				swe_is_urban_trigger = yes
@@ -79,45 +80,48 @@ swe_stockholm.1 = {
 			base = 50
 		}
 
-		location:stockholm = {
-			destroy_all_buildings_of_type = building_type:swe_tre_kronor
-			if = {
-				limit = { has_building = building_type:grand_palace }
-				destroy_all_buildings_of_type = building_type:grand_palace
-			}
-			if = {
-				limit = {
-					any_buildings_in_location = {
-						building_type = { has_tag = unique_palace }
-						NOT = { building_type = building_type:swe_stockholm_palace }
-						NOT = { building_type = building_type:grand_palace }
-					}
-				}
-				every_buildings_in_location = {
-					limit = {
-						building_type = { has_tag = unique_palace }
-						NOT = { building_type = building_type:swe_stockholm_palace }
-						NOT = { building_type = building_type:grand_palace }
-					}
-					location = { destroy_building = prev }
-				}
-			}
-		}
 		if = {
-			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy }
-			custom_tooltip = swe_stockholm_palace_decision.kammarkollegium_tt
+			limit = { owns = location:stockholm }
 			location:stockholm = {
-				construct_building = {
-					building_type = building_type:swe_stockholm_palace
-					cost_multiplier = 0.75
-					cost_multiplier_reason = "palace_cheap_sponsorship"
+				destroy_all_buildings_of_type = building_type:swe_tre_kronor
+				if = {
+					limit = { has_building = building_type:grand_palace }
+					destroy_all_buildings_of_type = building_type:grand_palace
+				}
+				if = {
+					limit = {
+						any_buildings_in_location = {
+							building_type = { has_tag = unique_palace }
+							NOT = { building_type = building_type:swe_stockholm_palace }
+							NOT = { building_type = building_type:grand_palace }
+						}
+					}
+					every_buildings_in_location = {
+						limit = {
+							building_type = { has_tag = unique_palace }
+							NOT = { building_type = building_type:swe_stockholm_palace }
+							NOT = { building_type = building_type:grand_palace }
+						}
+						location = { destroy_building = prev }
+					}
 				}
 			}
-		}
-		else = {
-			location:stockholm = {
-				construct_building = {
-					building_type = building_type:swe_stockholm_palace
+			if = {
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy }
+				custom_tooltip = swe_stockholm_palace_decision.kammarkollegium_tt
+				location:stockholm = {
+					construct_building = {
+						building_type = building_type:swe_stockholm_palace
+						cost_multiplier = 0.75
+						cost_multiplier_reason = "palace_cheap_sponsorship"
+					}
+				}
+			}
+			else = {
+				location:stockholm = {
+					construct_building = {
+						building_type = building_type:swe_stockholm_palace
+					}
 				}
 			}
 		}
@@ -131,13 +135,17 @@ swe_stockholm.1 = {
 			base = 50
 		}
 
-		location:stockholm = {
-			destroy_all_buildings_of_type = building_type:swe_tre_kronor
+		if = {
+			limit = { owns = location:stockholm }
+			location:stockholm = {
+				destroy_all_buildings_of_type = building_type:swe_tre_kronor
+			}
 		}
 		add_research_progress = research_progress_mild_penalty
 		# The decision needs the same thing as option a
 		if = {
 			limit = {
+				owns = location:stockholm
 				total_building_levels_including_construction:swe_stockholm_palace < 1
 				location:stockholm = {
 					swe_is_urban_trigger = yes

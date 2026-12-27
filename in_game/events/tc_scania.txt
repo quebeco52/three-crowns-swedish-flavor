@@ -474,6 +474,10 @@ swe_scania.9 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		at_war = no
 		owns = location:helsingborg
 		controls = location:helsingborg
@@ -481,6 +485,7 @@ swe_scania.9 = {
 		controls = location:malmo
 		location:helsingor.owner ?= {
 			NOT = { swe_is_swedish_realm_trigger = yes }
+			NOT = { in_union_with = root }
 			has_sound_tolls = yes
 			NOT = {
 				root = {

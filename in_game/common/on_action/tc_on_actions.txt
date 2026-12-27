@@ -20,7 +20,7 @@ on_new_age = {
 }
 
 yearly_country_pulse = {
-	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init tc_yearly_regeringsform_guard }
+	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init }
 }
 
 on_siege_won = {
@@ -89,6 +89,7 @@ tc_yearly_kronans_jord_init = {
 
 # Safeguard: vanilla flavor_swe.13 removes a random current reform without filtering locked reforms.
 # Re-adds slot-neutral swe_regeringsformen if swe_regeringsform was enacted and the reform is missing.
+# Hooked via monthly_country_pulse in tc_event_pulses.txt (identifier kept for test compatibility).
 tc_yearly_regeringsform_guard = {
 	trigger = {
 		has_or_had_tag = SWE
@@ -98,6 +99,25 @@ tc_yearly_regeringsform_guard = {
 
 	effect = {
 		add_reform = government_reform:swe_regeringsformen
+	}
+}
+
+# Safeguard: if Jönköping was not owned when swe_reduktion activated, strip swe_visingsborg_county once
+# recovered while swe_reduktion remains enacted. Hooked via monthly_country_pulse in tc_event_pulses.txt.
+tc_monthly_reduktion_visingsborg_cleanup = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_policy = swe_reduktion
+		location:jonkoping = {
+			owner ?= root
+			has_location_modifier = swe_visingsborg_county
+		}
+	}
+
+	effect = {
+		location:jonkoping = {
+			remove_location_modifier = swe_visingsborg_county
+		}
 	}
 }
 
@@ -354,21 +374,52 @@ tc_on_location_spoils = {
 		exists = scope:target
 		NOT = { owns = scope:target }
 		scope:target.owner ?= { is_at_war_with = root }
+		scope:target = {
+			OR = {
+				swe_spoils_library_trigger = yes
+				this = location:helsingor
+				this = location:krakow
+				this = location:warsaw
+			}
+		}
 	}
 
 	effect = {
-		trigger_event_silently = { id = swe_spoils.1 }
-		trigger_event_silently = {
-			id = swe_spoils.2
-			days = { 5 10 }
+		if = {
+			limit = { scope:target = { swe_spoils_library_trigger = yes } }
+			trigger_event_silently = { id = swe_spoils.1 }
 		}
-		trigger_event_silently = {
-			id = swe_germany.2
-			days = { 5 10 }
+		if = {
+			limit = {
+				NOT = { exists = work_of_art:swe_de_vries_bronzes }
+				OR = {
+					scope:target = location:helsingor
+					scope:target = location:prague
+				}
+			}
+			trigger_event_silently = {
+				id = swe_spoils.2
+				days = { 5 10 }
+			}
 		}
-		trigger_event_silently = {
-			id = swe_spoils.3
-			days = { 5 10 }
+		if = {
+			limit = { scope:target = location:wurzburg }
+			trigger_event_silently = {
+				id = swe_germany.2
+				days = { 5 10 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					scope:target = location:krakow
+					scope:target = location:warsaw
+				}
+			}
+			trigger_event_silently = {
+				id = swe_spoils.3
+				days = { 5 10 }
+			}
 		}
 	}
 }
@@ -495,8 +546,7 @@ tc_on_siege_lost_kalmar = {
 		has_or_had_tag = SWE
 		current_date >= 1580.1.1
 		current_date < 1700.1.1
-		exists = scope:target
-		scope:target = { this = location:kalmar }
+		scope:target ?= location:kalmar
 		owns = location:kalmar
 		location:kalmar = { swe_is_urban_trigger = yes }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }

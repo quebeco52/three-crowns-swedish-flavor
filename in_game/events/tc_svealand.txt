@@ -308,6 +308,8 @@ swe_svealand.8 = {
 							has_town_rights = town_rights_type:swe_uppstad_rights
 							has_town_rights = town_rights_type:market_charter
 							has_town_rights = town_rights_type:royal_market_rights
+							has_town_rights = town_rights_type:swedish_city_rights
+							has_town_rights = town_rights_type:free_town_charter
 						}
 					}
 				}
@@ -350,6 +352,8 @@ swe_svealand.8 = {
 						has_town_rights = town_rights_type:swe_uppstad_rights
 						has_town_rights = town_rights_type:market_charter
 						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
 					}
 				}
 			}
@@ -365,6 +369,8 @@ swe_svealand.8 = {
 							has_town_rights = town_rights_type:swe_uppstad_rights
 							has_town_rights = town_rights_type:market_charter
 							has_town_rights = town_rights_type:royal_market_rights
+							has_town_rights = town_rights_type:swedish_city_rights
+							has_town_rights = town_rights_type:free_town_charter
 						}
 					}
 				}
@@ -386,6 +392,8 @@ swe_svealand.8 = {
 						has_town_rights = town_rights_type:swe_uppstad_rights
 						has_town_rights = town_rights_type:market_charter
 						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
 					}
 				}
 				grant_town_rights = town_rights_type:swe_uppstad_rights

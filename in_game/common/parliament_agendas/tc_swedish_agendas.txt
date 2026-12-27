@@ -437,7 +437,7 @@ swe_pa_tyska_radet = {
 			value = societal_value_tiny_move_to_right
 		}
 		if = {
-			limit = { current_age_or_later = { age = age_2_renaissance } }
+			limit = { current_age_or_later = { age = age_3_discovery } }
 			change_societal_value = {
 				type = outward_vs_inward
 				value = societal_value_tiny_move_to_left
@@ -593,7 +593,7 @@ swe_pa_fri_seglation = {
 			}
 		}
 		if = {
-			limit = { current_age_or_later = { age = age_2_renaissance } }
+			limit = { current_age_or_later = { age = age_3_discovery } }
 			change_societal_value = {
 				type = outward_vs_inward
 				value = societal_value_tiny_move_to_left

@@ -140,12 +140,15 @@ swe_finland_west.2 = {
 			base = 75
 		}
 
-		location:korsholm = {
-			add_location_modifier = { modifier = swe_pirate_bailiff years = 10 }
-			# His ships come with him, galleys as in vanilla's Victual Brothers event
-			create_sub_unit_of_category = sub_unit_category:navy_galley
-			create_sub_unit_of_category = sub_unit_category:navy_galley
-			create_sub_unit_of_category = sub_unit_category:navy_galley
+		if = {
+			limit = { owns = location:korsholm }
+			location:korsholm = {
+				add_location_modifier = { modifier = swe_pirate_bailiff years = 10 }
+				# His ships come with him, galleys as in vanilla's Victual Brothers event
+				create_sub_unit_of_category = sub_unit_category:navy_galley
+				create_sub_unit_of_category = sub_unit_category:navy_galley
+				create_sub_unit_of_category = sub_unit_category:navy_galley
+			}
 		}
 		add_prestige = prestige_mild_penalty
 	}
@@ -156,12 +159,15 @@ swe_finland_west.2 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { owns = location:korsholm }
+			change_gold_effect = { scale = -2 }
+			location:korsholm = {
+				add_location_modifier = { modifier = swe_korsholm_trade_cleared years = 15 }
+			}
+		}
 		add_prestige = prestige_weak_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-		location:korsholm = {
-			add_location_modifier = { modifier = swe_korsholm_trade_cleared years = 15 }
-		}
 	}
 }
 

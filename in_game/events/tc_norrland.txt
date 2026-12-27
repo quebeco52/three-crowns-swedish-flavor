@@ -647,7 +647,7 @@ swe_norrland.9 = {
 							swe_crown_wilderness_lands_trigger = yes
 						}
 					}
-					change_prosperity = prosperity_weak_penalty
+					change_prosperity = prosperity_very_weak_penalty
 					add_location_modifier = { modifier = swe_crown_grain_magazines years = 8 }
 				}
 			}
@@ -678,7 +678,7 @@ swe_norrland.9 = {
 						swe_crown_wilderness_lands_trigger = yes
 					}
 				}
-				change_prosperity = prosperity_weak_penalty
+				change_prosperity = prosperity_very_weak_penalty
 				add_location_modifier = { modifier = swe_bark_bread_years years = 6 }
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }

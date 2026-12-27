@@ -301,6 +301,7 @@ swe_norway.5 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
 						NOT = { is_at_war_with = root }
 					}
 					has_estate_privilege = estate_privilege:swe_tyska_radet
@@ -311,6 +312,7 @@ swe_norway.5 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
 						NOT = { is_at_war_with = root }
 					}
 				}
@@ -375,7 +377,9 @@ swe_norway.5 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = {
+				scope:swe_hansa ?= { country_exists = this }
+			}
 			if = {
 				limit = { NOT = { is_at_war_with = scope:swe_hansa } }
 				scope:swe_hansa = {
@@ -576,11 +580,19 @@ swe_norway.6 = {
 		add_stability = stability_weak_bonus
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		if = {
-			limit = { exists = scope:swe_border_crown }
+			limit = {
+				scope:swe_border_crown ?= {
+					country_exists = this
+					NOT = { is_at_war_with = root }
+				}
+			}
 			add_favors = { target = scope:swe_border_crown value = 10 }
 		}
 		scope:swe_border_crown ?= {
-			add_opinion = { target = root modifier = swe_stromstad_treaty }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_stromstad_treaty }
+			}
 		}
 		custom_tooltip = {
 			text = swe_norway.6.a_tt

@@ -95,7 +95,7 @@
  swe_russia.4.a.entry: "We opened Ryssgården in Stockholm and reciprocal Swedish yards in Russia."
  swe_russia.4.a_capital: "Open a Russian trading yard in [ROOT.GetCountry.GetCapital.GetNameWithNoTooltip]."
  swe_russia.4.a_capital.entry: "We opened a Russian trading yard in our capital and reciprocal Swedish yards in Russia."
- swe_russia.4.a_dominium_tt: "Treating from mastery over the Baltic raises our [prestige|e] and wins greater diplomatic leverage with [swe_russian_partner.GetName]."
+ swe_russia.4.a_dominium_tt: "Treating from mastery over the Baltic raises our [prestige|e] and wins greater diplomatic leverage with our Russian partner."
  swe_russia.4.b: "Keep Russian merchants to our eastern border ports."
  swe_russia.4.b.entry: "We barred Russian merchants from our capital to guard our eastern staples."
  swe_russia.4.b_dominium_tt: "Holding the Baltic river mouths lets our customs houses draw fuller dues from indirect Russian trade."

@@ -3,7 +3,11 @@
 
 # Location scope. Town, city or megalopolis (any rank above rural settlement).
 swe_is_urban_trigger = {
-	NOT = { location_rank = location_rank:rural_settlement }
+	OR = {
+		location_rank ?= location_rank:town
+		location_rank ?= location_rank:city
+		location_rank ?= location_rank:megalopolis
+	}
 }
 
 # The valleys and lappmarks of the Birkarl trade (swe_birkarl_rights, swe_bottniska_handelstvanget)
@@ -99,8 +103,9 @@ swe_spoils_library_trigger = {
 }
 
 # Work of art scope. Written works, the kind a library holds: vanilla's list in war_of_religions.18, plus scripture and
-# treatises (swe_spoils.1)
+# treatises (swe_spoils.1). Excludes destroyed works.
 swe_written_work_trigger = {
+	is_art_destroyed = no
 	OR = {
 		work_of_art_type = work_of_art_type:chronicle
 		work_of_art_type = work_of_art_type:novel
@@ -177,6 +182,23 @@ swe_is_vasa_dynasty_trigger = {
 			AND = {
 				has_regent = yes
 				heir ?= { dynasty ?= { dynasty_name = Vasa } }
+			}
+		}
+	}
+}
+
+# Country scope. True when at war with a Christian European power or any HRE member
+# (used by swe_council.14 and tc_pulse_council_14 during the War of Religions).
+swe_at_war_with_christian_european_or_hre_trigger = {
+	any_country_at_war_with = {
+		OR = {
+			AND = {
+				religion.group = religion_group:christian
+				capital ?= { continent = continent:europe }
+			}
+			AND = {
+				exists = international_organization:hre
+				is_member_of_international_organization = international_organization:hre
 			}
 		}
 	}

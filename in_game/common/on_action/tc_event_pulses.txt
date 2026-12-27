@@ -9,7 +9,7 @@
 # 6-month cross-bucket spacing floor (swe_pulse_spacing_cd); urgent, major, wartime and racing pulses are exempt.
 
 monthly_country_pulse = {
-	on_actions = { tc_monthly_country_pulse }
+	on_actions = { tc_monthly_country_pulse tc_yearly_regeringsform_guard tc_monthly_reduktion_visingsborg_cleanup }
 }
 
 tc_monthly_country_pulse = {
@@ -479,6 +479,7 @@ tc_pulse_council_14 = {
 		NOT = { dynamic_historical_event_fired = swe_council.14 }
 		is_situation_active = situation:war_of_religions
 		at_war = yes
+		swe_at_war_with_christian_european_or_hre_trigger = yes
 	}
 	effect = {
 		random = {
