@@ -428,7 +428,9 @@ swe_norway.5 = {
 			change_prosperity = prosperity_weak_penalty
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = {
+				scope:swe_hansa ?= { country_exists = this }
+			}
 			location:bergen = {
 				every_buildings_in_location = {
 					limit = {

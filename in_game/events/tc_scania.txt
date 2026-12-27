@@ -527,7 +527,9 @@ swe_scania.9 = {
 		}
 
 		if = {
-			limit = { exists = scope:swe_sound_holder }
+			limit = {
+				scope:swe_sound_holder ?= { country_exists = this }
+			}
 			if = {
 				limit = {
 					NOT = {
@@ -575,7 +577,9 @@ swe_scania.9 = {
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
-			limit = { exists = scope:swe_sound_holder }
+			limit = {
+				scope:swe_sound_holder ?= { country_exists = this }
+			}
 			scope:swe_sound_holder = {
 				add_opinion = { target = root modifier = opinion_displeased }
 			}

@@ -23,6 +23,7 @@
  swe_spoils.1.a.entry: "A captured library was sent to Uppsala."
  swe_spoils.1.a_goticism_tt: "Under [ShowPolicyName('swe_goticism')], our scholars prize the captured manuscripts as proof of northern antiquity, raising our [prestige|e] and [cultural_tradition|e]."
  swe_spoils.1.a_books_tt: "Every written [work_of_art|e] in [swe_spoils_library.GetName] moves to [ShowLocationName('uppsala')]."
+ swe_spoils.1.a_books_capital_tt: "Every written [work_of_art|e] in [swe_spoils_library.GetName] moves to [ROOT.GetCountry.GetCapital.GetName]."
  swe_spoils.1.a_clergy_tt: "The [swe_spoils_library.GetDominantReligion.GetAdjective] clergy [pops|e] there lose 5% [pop_satisfaction|e]."
  swe_spoils.1.a_catholic_tt: "The [swe_spoils_library.GetDominantReligion.GetAdjective] [pops|e] there lose 5% [pop_satisfaction|e]."
  swe_spoils.1.b: "Leave the books to the clergy."

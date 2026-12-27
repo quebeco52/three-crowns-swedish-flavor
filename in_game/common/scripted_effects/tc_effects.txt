@@ -5,7 +5,7 @@
 # not constructed. Location scope. Used by swe_gotaland.4, swe_gotaland.13 and swe_svealand.8.
 swe_grant_market = {
 	if = {
-		limit = { location_rank = location_rank:rural_settlement }
+		limit = { location_rank ?= location_rank:rural_settlement }
 		change_building_level_in_location = {
 			building = building_type:market_village
 			value = 1

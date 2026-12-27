@@ -223,17 +223,26 @@ swe_denmark.2 = {
 		}
 		if = {
 			limit = {
-				exists = scope:swe_danish_crown
-				scope:swe_danish_crown = { has_sound_tolls = yes }
-				NOT = {
-					receiving_scripted_relation = {
-						target = scope:swe_danish_crown
-						type = relation_type:sound_toll_exemption
+				location:helsingor.owner ?= {
+					country_exists = this
+					NOT = { this = root }
+					swe_is_swedish_realm_trigger = yes
+					has_sound_tolls = yes
+					NOT = {
+						root = {
+							receiving_scripted_relation = {
+								target = prev
+								type = relation_type:sound_toll_exemption
+							}
+						}
 					}
 				}
 			}
+			location:helsingor.owner = {
+				save_temporary_scope_as = swe_sound_holder
+			}
 			create_relation = {
-				first = scope:swe_danish_crown
+				first = scope:swe_sound_holder
 				second = root
 				type = relation_type:sound_toll_exemption
 			}

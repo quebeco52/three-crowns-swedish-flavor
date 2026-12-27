@@ -667,6 +667,12 @@ swe_stockholm.8 = {
 		current_age_or_later = { age = age_4_reformation }
 		NOT = { has_global_variable = swe_stockholm_8_fired }
 		NOT = { has_variable = swe_stockholm_8_fired }
+		OR = {
+			any_owned_location = { NOT = { continent = continent:europe } }
+			any_subject_or_below = {
+				any_owned_location = { NOT = { continent = continent:europe } }
+			}
+		}
 	}
 
 	image = "gfx/interface/illustrations/institutions/new_world.dds"
@@ -702,14 +708,28 @@ swe_stockholm.8 = {
 		}
 		else_if = {
 			limit = {
-				any_owned_location = { NOT = { continent = continent:europe } }
+				any_subject_or_below = {
+					is_subject_type = colonial_nation
+					any_owned_location = { NOT = { continent = continent:europe } }
+				}
 			}
-			random_owned_location = {
-				limit = { NOT = { continent = continent:europe } }
-				province_definition = { save_scope_as = swe_colony_province_def }
+			random_subject_or_below = {
+				limit = {
+					is_subject_type = colonial_nation
+					any_owned_location = { NOT = { continent = continent:europe } }
+				}
+				random_owned_location = {
+					limit = { NOT = { continent = continent:europe } }
+					province_definition = { save_scope_as = swe_colony_province_def }
+				}
 			}
 		}
-		else = {
+		else_if = {
+			limit = {
+				any_subject_or_below = {
+					any_owned_location = { NOT = { continent = continent:europe } }
+				}
+			}
 			random_subject_or_below = {
 				limit = {
 					any_owned_location = { NOT = { continent = continent:europe } }
@@ -718,6 +738,12 @@ swe_stockholm.8 = {
 					limit = { NOT = { continent = continent:europe } }
 					province_definition = { save_scope_as = swe_colony_province_def }
 				}
+			}
+		}
+		else = {
+			random_owned_location = {
+				limit = { NOT = { continent = continent:europe } }
+				province_definition = { save_scope_as = swe_colony_province_def }
 			}
 		}
 	}

@@ -406,7 +406,7 @@ swe_germany.3 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
-						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
 					}
 					OR = {
 						c:HSA.capital ?= location:lubeck
@@ -436,7 +436,7 @@ swe_germany.3 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
-						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
 					}
 					OR = {
 						c:HSA.capital ?= location:lubeck
@@ -460,7 +460,7 @@ swe_germany.3 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
-						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
 					}
 					OR = {
 						c:HSA.capital ?= location:lubeck
@@ -489,7 +489,7 @@ swe_germany.3 = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
-						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
 					}
 					OR = {
 						c:HSA.capital ?= location:lubeck
@@ -507,6 +507,17 @@ swe_germany.3 = {
 					}
 				}
 				desc = swe_germany.3.desc_hsa_no_hre
+			}
+			triggered_desc = {
+				trigger = {
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.3.desc_hre
 			}
 			triggered_desc = {
 				desc = swe_germany.3.desc
@@ -549,20 +560,81 @@ swe_germany.3 = {
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
-		c:HSA ?= {
-			if = {
-				limit = {
+		if = {
+			limit = {
+				c:HSA ?= {
 					country_exists = this
-					NOT = { this = root }
+					NOT = { swe_is_swedish_realm_trigger = yes }
 				}
-				save_scope_as = swe_hansa
+				OR = {
+					c:HSA.capital ?= location:lubeck
+					location:lubeck = {
+						any_buildings_in_location = {
+							owner ?= c:HSA
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+					}
+				}
 			}
+			c:HSA = { save_scope_as = swe_hansa }
 		}
 	}
 
 	# Evict the Hansa from Lübeck and bring the Trave trade under Swedish royal customs
 	option = {
-		name = swe_germany.3.a
+		name = {
+			text = swe_germany.3.a
+			trigger = {
+				c:HSA ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				OR = {
+					c:HSA.capital ?= location:lubeck
+					location:lubeck = {
+						any_buildings_in_location = {
+							owner ?= c:HSA
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+							}
+						}
+					}
+				}
+			}
+		}
+		name = {
+			text = swe_germany.3.a_no_hsa
+			trigger = {
+				NAND = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 55
@@ -583,7 +655,12 @@ swe_germany.3 = {
 			change_prosperity = prosperity_mild_penalty
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = {
+				scope:swe_hansa ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+			}
 			location:lubeck = {
 				every_buildings_in_location = {
 					limit = {
@@ -661,7 +738,10 @@ swe_germany.3 = {
 		}
 		if = {
 			limit = {
-				scope:swe_hansa ?= { country_exists = this }
+				scope:swe_hansa ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
 			}
 			location:lubeck.market ?= {
 				add_merchant_power = {

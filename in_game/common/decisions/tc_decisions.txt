@@ -72,10 +72,11 @@ swe_fri_seglation_decision = {
 		at_war = no
 		modifier:has_a_parliamentary_system = yes
 		custom_tooltip = {
-			text = swe_bottniska_handelstvanget_decision.town_tt
+			text = swe_fri_seglation_decision.port_tt
 			any_owned_location = {
 				swe_bothnian_coast_trigger = yes
 				swe_is_urban_trigger = yes
+				is_port = yes
 			}
 		}
 		OR = {
@@ -1276,7 +1277,6 @@ swe_karlskrona_decision = {
 	allow = {
 		controls = location:bregne
 		owns = location:ronneby
-		owns = location:stockholm
 		navy_size >= 20
 	}
 
@@ -2157,7 +2157,6 @@ swe_gripsholm_decision = {
 		has_ruler = yes
 		has_regent = no
 		at_war = no
-		owns = location:stockholm
 		controls = location:strangnas
 	}
 

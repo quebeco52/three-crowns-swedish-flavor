@@ -379,7 +379,7 @@ swe_gotaland.6 = {
 			any_owned_location = {
 				province_definition = province_definition:gotland_province
 				NOT = { this = location:visby }
-				location_rank = location_rank:rural_settlement
+				location_rank ?= location_rank:rural_settlement
 			}
 		}
 		OR = {
@@ -1609,7 +1609,10 @@ swe_gotaland.22 = {
 			base = 30
 		}
 
-		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		}
 		add_stability = stability_weak_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		capital ?= {
@@ -1682,7 +1685,10 @@ swe_gotaland.23 = {
 			change_development = development_weak_bonus
 			change_prosperity = prosperity_mild_bonus
 		}
-		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		}
 		add_inflation = inflation_weak_penalty
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 	}
@@ -1694,7 +1700,10 @@ swe_gotaland.23 = {
 		}
 
 		change_gold_effect = { scale = 2 }
-		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_prestige = prestige_weak_bonus
 	}

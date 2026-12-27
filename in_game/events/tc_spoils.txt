@@ -139,19 +139,28 @@ swe_spoils.1 = {
 						swe_written_work_trigger = yes
 					}
 				}
-				custom_tooltip = {
-					text = swe_spoils.1.a_books_tt
-					every_work_of_art_in_location = {
-						limit = {
-							is_art_destroyed = no
-							swe_written_work_trigger = yes
-						}
-						if = {
-							limit = { root = { owns = location:uppsala } }
+				if = {
+					limit = { root = { owns = location:uppsala } }
+					custom_tooltip = {
+						text = swe_spoils.1.a_books_tt
+						every_work_of_art_in_location = {
+							limit = {
+								is_art_destroyed = no
+								swe_written_work_trigger = yes
+							}
 							move_art_and_owner = { location = location:uppsala country = root }
 						}
-						else_if = {
-							limit = { root = { exists = capital } }
+					}
+				}
+				else_if = {
+					limit = { root = { exists = capital } }
+					custom_tooltip = {
+						text = swe_spoils.1.a_books_capital_tt
+						every_work_of_art_in_location = {
+							limit = {
+								is_art_destroyed = no
+								swe_written_work_trigger = yes
+							}
 							move_art_and_owner = { location = root.capital country = root }
 						}
 					}
@@ -438,12 +447,16 @@ swe_spoils.3 = {
 			triggered_desc = {
 				trigger = {
 					religion = religion:catholic
+					scope:swe_potop_owner ?= { religion = religion:catholic }
 					has_policy = swe_goticism # Bare key, as in script-facts.md
 				}
 				desc = swe_spoils.3.desc_catholic_goticism
 			}
 			triggered_desc = {
-				trigger = { religion = religion:catholic }
+				trigger = {
+					religion = religion:catholic
+					scope:swe_potop_owner ?= { religion = religion:catholic }
+				}
 				desc = swe_spoils.3.desc_catholic
 			}
 			triggered_desc = {
@@ -504,6 +517,7 @@ swe_spoils.3 = {
 			modifier = {
 				factor = 0.5
 				religion = religion:catholic
+				scope:swe_potop_owner ?= { religion = religion:catholic }
 			}
 		}
 
@@ -555,8 +569,13 @@ swe_spoils.3 = {
 		}
 		add_army_tradition = army_tradition_mild_bonus
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
-		scope:swe_potop_owner ?= {
-			add_opinion = { target = root modifier = opinion_insulted }
+		if = {
+			limit = {
+				scope:swe_potop_owner ?= { country_exists = this }
+			}
+			scope:swe_potop_owner = {
+				add_opinion = { target = root modifier = opinion_insulted }
+			}
 		}
 	}
 
@@ -568,6 +587,7 @@ swe_spoils.3 = {
 			modifier = {
 				factor = 1.5
 				religion = religion:catholic
+				scope:swe_potop_owner ?= { religion = religion:catholic }
 			}
 		}
 
@@ -577,11 +597,19 @@ swe_spoils.3 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		if = {
-			limit = { religion = religion:catholic }
+			limit = {
+				religion = religion:catholic
+				scope:swe_potop_owner ?= { religion = religion:catholic }
+			}
 			custom_tooltip = swe_spoils.3.b_catholic_tt
 			add_prestige = prestige_weak_bonus
-			scope:swe_potop_owner ?= {
-				add_opinion = { target = root modifier = opinion_pleased }
+			if = {
+				limit = {
+					scope:swe_potop_owner ?= { country_exists = this }
+				}
+				scope:swe_potop_owner = {
+					add_opinion = { target = root modifier = opinion_pleased }
+				}
 			}
 		}
 		if = {

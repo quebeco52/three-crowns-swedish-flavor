@@ -239,7 +239,10 @@ swe_vasa.2 = {
 			base = 10
 		}
 
-		add_legitimacy = legitimacy_severe_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_severe_bonus
+		}
 		add_stability = stability_mild_bonus
 		add_prestige = prestige_mild_bonus
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }

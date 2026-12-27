@@ -938,8 +938,9 @@ swe_finland_west.9 = {
 }
 
 # Sveaborg (Suomenlinna), begun by Augustin Ehrensvärd in 1748 on the skerries off Helsingfors as both Finland's
-# anchor bastion and the dry-dock base of the archipelago fleet (SBL, Augustin Ehrensvärd; Gardberg). Fired
-# exclusively by tc_on_building_built_fasttrack when building_type:swe_sveaborg finishes in location:helsinge.
+# anchor bastion and the dry-dock base of the archipelago fleet (SBL, Augustin Ehrensvärd; Gardberg). Fast-tracked
+# by tc_on_building_built_fasttrack when building_type:swe_sveaborg finishes in location:helsinge, with a fallback
+# pulse in tc_pulse_finland_west_11 in case Helsingfors changes hands during the 10-30 day delay.
 swe_finland_west.11 = {
 	type = country_event
 	title = swe_finland_west.11.title
@@ -974,7 +975,7 @@ swe_finland_west.11 = {
 		tag = SCA
 		from = 1637.1.1
 		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_on_building_built_fasttrack when swe_sveaborg finishes
+		monthly_chance = 0 # Fast-tracked by tc_on_building_built_fasttrack; fallback in tc_pulse_finland_west_11
 	}
 
 	trigger = {
