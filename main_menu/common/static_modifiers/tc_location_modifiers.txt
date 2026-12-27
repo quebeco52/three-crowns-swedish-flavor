@@ -273,7 +273,7 @@ swe_norrland_bailiff = {
 	}
 	local_crown_estate_power = 0.1
 	local_peasant_enfranchisment = -0.05
-	local_unrest = 0.1
+	local_unrest = 0.05
 }
 
 # Added to gefle for 25 years by swe_norrland.2. Gefle's monopoly of 1557 ran to 1766; every tenth barrel went to the Crown.
@@ -744,7 +744,7 @@ swe_oxen_ban = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.1
+	local_unrest = 0.05
 	local_market_access = -0.25
 }
 
@@ -1130,7 +1130,7 @@ swe_finland_excluded_from_mora = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.1
+	local_unrest = 0.05
 	local_separatism = 0.1
 }
 

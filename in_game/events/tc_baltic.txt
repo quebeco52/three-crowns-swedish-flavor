@@ -638,16 +638,19 @@ swe_baltic.2 = {
 					}
 				}
 			}
-			location:riga.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_mild_penalty
-					months = 240
-					key = swe_riga_licent_hsa_mp
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:riga.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_riga_licent_hsa_mp
+					}
 				}
-			}
-			scope:swe_hansa = {
-				add_opinion = { target = root modifier = swe_denies_hsa }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -848,6 +851,10 @@ swe_baltic.4 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		current_age_or_later = {
 			age = age_3_discovery
 		}
@@ -1328,6 +1335,10 @@ swe_baltic.7 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_baltic.7.neva_tt
 			location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -1554,6 +1565,12 @@ swe_baltic.8 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					scope:swe_polish_rival ?= { in_union_with = root }
+				}
+				desc = swe_baltic.8.desc_union
+			}
+			triggered_desc = {
+				trigger = {
 					government_type = government_type:monarchy
 					scope:swe_polish_rival ?= {
 						government_type = government_type:monarchy
@@ -1582,6 +1599,9 @@ swe_baltic.8 = {
 	trigger = {
 		has_or_had_tag = SWE
 		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_baltic.8.rival_tt
 			any_country = {
@@ -1594,6 +1614,7 @@ swe_baltic.8 = {
 					has_or_had_tag = PLC
 				}
 				OR = {
+					in_union_with = root
 					AND = {
 						government_type = government_type:monarchy
 						root = { government_type = government_type:monarchy }
@@ -1642,6 +1663,7 @@ swe_baltic.8 = {
 					has_or_had_tag = PLC
 				}
 				OR = {
+					in_union_with = root
 					AND = {
 						government_type = government_type:monarchy
 						root = { government_type = government_type:monarchy }
@@ -1689,7 +1711,18 @@ swe_baltic.8 = {
 
 	# Press the northern claim and put the realm on a Baltic war-footing
 	option = {
-		name = swe_baltic.8.a
+		name = {
+			text = swe_baltic.8.a_union
+			trigger = {
+				scope:swe_polish_rival ?= { in_union_with = root }
+			}
+		}
+		name = {
+			text = swe_baltic.8.a
+			trigger = {
+				NOT = { scope:swe_polish_rival ?= { in_union_with = root } }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 50
@@ -1704,8 +1737,16 @@ swe_baltic.8 = {
 			limit = {
 				scope:swe_polish_rival ?= { country_exists = this }
 			}
-			scope:swe_polish_rival = {
-				add_opinion = { target = root modifier = opinion_insulted }
+			if = {
+				limit = { scope:swe_polish_rival = { in_union_with = root } }
+				scope:swe_polish_rival = {
+					add_opinion = { target = root modifier = opinion_mildly_displeased }
+				}
+			}
+			else = {
+				scope:swe_polish_rival = {
+					add_opinion = { target = root modifier = opinion_insulted }
+				}
 			}
 		}
 	}
@@ -1728,7 +1769,18 @@ swe_baltic.8 = {
 
 	# Negotiate a Baltic truce and open the eastern ports (Altmark / Stuhmsdorf track)
 	option = {
-		name = swe_baltic.8.c
+		name = {
+			text = swe_baltic.8.c_union
+			trigger = {
+				scope:swe_polish_rival ?= { in_union_with = root }
+			}
+		}
+		name = {
+			text = swe_baltic.8.c
+			trigger = {
+				NOT = { scope:swe_polish_rival ?= { in_union_with = root } }
+			}
+		}
 		ai_chance = {
 			base = 20
 		}

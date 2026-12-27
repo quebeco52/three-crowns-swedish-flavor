@@ -53,6 +53,10 @@ swe_denmark.2 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		capital ?= {
 			controller ?= root
 			swe_is_urban_trigger = yes

@@ -10,6 +10,25 @@ swe_pomerania.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					has_policy = swe_reduktion # Bare key, as in script-facts.md
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+						any_owned_location = {
+							area = area:pomerania_area
+							is_owned_by_international_organization = international_organization:hre
+						}
+					}
+				}
+				desc = swe_pomerania.1.desc_reduktion_hre
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion } # Bare key, as in script-facts.md
+				desc = swe_pomerania.1.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
 					has_policy = swe_skattekop # Bare key, as in script-facts.md
 					exists = international_organization:hre
 					trigger_if = {
@@ -206,6 +225,9 @@ swe_pomerania.1 = {
 
 	option = {
 		name = swe_pomerania.1.b
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -261,6 +283,41 @@ swe_pomerania.1 = {
 			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_tiny_move_to_left }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	# Under Reduktionen: reclaim Pomeranian Crown domains under royal bailiffs without leaving the Empire
+	option = {
+		name = swe_pomerania.1.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = {
+				exists = international_organization:hre
+				NOT = { is_leader_of_international_organization = international_organization:hre }
+				any_owned_location = {
+					area = area:pomerania_area
+					is_owned_by_international_organization = international_organization:hre
+				}
+			}
+			international_organization:hre ?= {
+				if = {
+					limit = {
+						exists = leader_country
+						leader_country = { NOT = { this = root } }
+					}
+					leader_country = {
+						add_opinion = { target = root modifier = opinion_pleased }
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -452,16 +509,19 @@ swe_pomerania.2 = {
 					}
 				}
 			}
-			location:stralsund.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_weak_penalty
-					months = 240
-					key = swe_stralsund_garrison_hsa_mp
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:stralsund.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_weak_penalty
+						months = 240
+						key = swe_stralsund_garrison_hsa_mp
+					}
 				}
-			}
-			scope:swe_hansa = {
-				add_opinion = { target = root modifier = swe_denies_hsa }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
 			}
 		}
 		if = {

@@ -786,6 +786,13 @@ swe_riddarhusordningen_decision = {
 		has_advance = nobles_rights_laws_advance
 		modifier:has_a_parliamentary_system = yes
 		NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+		trigger_if = {
+			limit = {
+				owns = location:stockholm
+				controls = location:stockholm
+			}
+			gold >= 200
+		}
 	}
 
 	ai_will_do = { value = 100 }
@@ -866,6 +873,7 @@ swe_svenska_radman_decision = {
 			custom_tooltip = {
 				text = swe_germany.3.lubeck_tt
 				location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
+				location:lubeck = { controller ?= owner }
 			}
 		}
 	}
@@ -902,7 +910,7 @@ swe_svenska_radman_decision = {
 				limit = {
 					c:HSA ?= {
 						country_exists = this
-						NOT = { this = root }
+						NOT = { swe_is_swedish_realm_trigger = yes }
 					}
 				}
 				c:HSA = {
@@ -952,6 +960,7 @@ swe_stockholm_palace_decision = {
 		}
 		country_rank_level >= 2
 		political_influence >= 20
+		gold >= 350
 		controls = location:stockholm
 		location:stockholm = {
 			is_capital = yes
@@ -959,7 +968,20 @@ swe_stockholm_palace_decision = {
 		}
 	}
 
-	ai_will_do = { value = 50 }
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+					root.gold >= {
+						value = root.monthly_income_trade_and_tax
+						multiply = 6
+					}
+				}
+				add = 50
+			}
+		}
+	}
 
 	image = "gfx/interface/illustrations/events/tc_stockholm_palace.dds"
 
@@ -1280,9 +1302,23 @@ swe_karlskrona_decision = {
 		controls = location:bregne
 		owns = location:ronneby
 		navy_size >= 20
+		gold >= 300
 	}
 
-	ai_will_do = { value = 75 }
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+					root.gold >= {
+						value = root.monthly_income_trade_and_tax
+						multiply = 6
+					}
+				}
+				add = 75
+			}
+		}
+	}
 
 	image = "gfx/interface/illustrations/events/tc_karlskrona_varv.dds"
 
@@ -1453,9 +1489,23 @@ swe_sveaborg_decision = {
 		controls = location:helsinge
 		location:helsinge = { swe_is_urban_trigger = yes }
 		at_war = no
+		gold >= 300
 	}
 
-	ai_will_do = { value = 75 }
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+					root.gold >= {
+						value = root.monthly_income_trade_and_tax
+						multiply = 6
+					}
+				}
+				add = 75
+			}
+		}
+	}
 
 	image = "gfx/interface/illustrations/events/tc_sveaborg.dds"
 
@@ -1660,6 +1710,10 @@ swe_russian_staple_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		swe_russia_shut_out_trigger = yes
 		custom_tooltip = {
 			text = swe_russian_staple_decision.peace_tt
@@ -1711,6 +1765,10 @@ swe_dvina_mouth_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		owns = location:arkhangelsk
 		OR = {
 			owns = location:narva
@@ -2060,9 +2118,31 @@ swe_uppsala_charter_decision = {
 				has_building_with_at_least_one_level = university
 			}
 		}
+		OR = {
+			location:uppsala = { has_building_with_at_least_one_level = university }
+			AND = {
+				has_advance = university_advance
+				modifier:university_construction_blocked = no
+				location:uppsala = { is_core_of = root }
+				gold >= 300
+			}
+		}
 	}
 
-	ai_will_do = { value = 100 }
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+					root.gold >= {
+						value = root.monthly_income_trade_and_tax
+						multiply = 6
+					}
+				}
+				add = 100
+			}
+		}
+	}
 
 	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
 
@@ -2157,9 +2237,31 @@ swe_abo_akademi_decision = {
 				has_building_with_at_least_one_level = university
 			}
 		}
+		OR = {
+			location:abo = { has_building_with_at_least_one_level = university }
+			AND = {
+				has_advance = university_advance
+				modifier:university_construction_blocked = no
+				location:abo = { is_core_of = root }
+				gold >= 300
+			}
+		}
 	}
 
-	ai_will_do = { value = 85 }
+	ai_will_do = {
+		value = 0
+		add = {
+			if = {
+				limit = {
+					root.gold >= {
+						value = root.monthly_income_trade_and_tax
+						multiply = 6
+					}
+				}
+				add = 85
+			}
+		}
+	}
 
 	image = "gfx/interface/illustrations/events/tc_abo_akademi.dds"
 
@@ -2350,6 +2452,10 @@ swe_dominium_maris_baltici_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_baltic.7.neva_tt
 			location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -2432,6 +2538,10 @@ swe_crown_of_norway_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_norway.3.oslo_tt
 			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -2490,6 +2600,10 @@ swe_three_crowns_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		capital ?= {
 			controller ?= root
 			swe_is_urban_trigger = yes
@@ -2543,6 +2657,10 @@ swe_novgorod_moscow_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -2586,6 +2704,10 @@ swe_head_of_the_hansa_decision = {
 	}
 
 	allow = {
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		at_war = no
 		custom_tooltip = {
 			text = swe_germany.3.lubeck_tt

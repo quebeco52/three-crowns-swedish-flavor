@@ -174,6 +174,19 @@ tc_pulse_baltic_8 = {
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.8 }
 		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		any_country = {
+			country_exists = this
+			is_subject = no
+			NOT = { this = root }
+			NOT = { swe_is_swedish_realm_trigger = yes }
+			OR = {
+				has_or_had_tag = POL
+				has_or_had_tag = PLC
+			}
+		}
 	}
 	effect = {
 		random = {
@@ -496,6 +509,7 @@ tc_pulse_council_12 = {
 	}
 }
 
+# Wartime War of Religions pulse: exempt from 12m swe_regional_pulse_cd (keeps 6m swe_pulse_spacing_cd)
 tc_pulse_council_14 = {
 	trigger = {
 		current_date >= 1590.1.1
@@ -990,20 +1004,24 @@ tc_pulse_gotaland_8 = {
 
 tc_pulse_gotaland_9 = {
 	trigger = {
-		current_date >= 1645.9.1
+		current_date >= 1580.1.1
 		current_date < 1700.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
 	}
 	effect = {
-		random = {
-			chance = 2
-			trigger_event_silently = { id = swe_gotaland.9 }
-			if = {
-				limit = { dynamic_historical_event_fired = swe_gotaland.9 }
-				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
-				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		# Siege fast-track (tc_on_siege_lost_kalmar) opens 1580.1.1; random non-siege draw stays at 1645.9.1
+		if = {
+			limit = { current_date >= 1645.9.1 }
+			random = {
+				chance = 2
+				trigger_event_silently = { id = swe_gotaland.9 }
+				if = {
+					limit = { dynamic_historical_event_fired = swe_gotaland.9 }
+					set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+					set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+				}
 			}
 		}
 	}

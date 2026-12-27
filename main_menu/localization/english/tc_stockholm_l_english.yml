@@ -3,7 +3,7 @@
  swe_tre_kronor_maintenance: "$swe_tre_kronor$"
  swe_tre_kronor_desc: "The royal castle of Stockholm guards the outlet of Lake Mälaren. It grew from a stone tower built in the 13th century and takes its name from the three crowns on the spire of its great tower. It is a fortress, the royal residence and the seat of government all at once, and the Crown keeps its archives and its library inside its walls."
  swe_stockholm_palace: "Stockholms slott"
- swe_stockholm_palace_desc: "Nicodemus Tessin the Younger's palace stands on the site of Tre Kronor, a great square block in the Roman manner around an open courtyard. It houses the royal family, the court and the offices of state, and shows Europe that the Swedish Crown can build as grandly as any."
+ swe_stockholm_palace_desc: "Nicodemus Tessin the Younger's palace stands on the site of Tre Kronor, a great square block in the Roman manner around an open courtyard. It houses the sovereign, the council and the offices of state, and shows Europe that Sweden can build as grandly as any."
  swe_riddarholmskyrkan: "Riddarholmskyrkan"
  swe_riddarholmskyrkan_desc: "The old church of the Greyfriars on Riddarholmen in Stockholm has become the burial church of Sweden's monarchs. Their tombs and grave chapels fill the church around the high altar."
  swe_riddarhuspalatset: "Riddarhuset"
@@ -130,7 +130,7 @@
 
  swe_stockholm.10.title: "Svenska Akademien"
  swe_stockholm.10.entry: "$swe_stockholm.10.title$"
- swe_stockholm.10.desc: "Poets, jurists and men of letters in [ShowLocationName('stockholm')] point out that our Swedish tongue still lacks a standard dictionary, a common orthography and a chartered academy to rival Paris. Founding an academy of eighteen chairs under the motto Snille och Smak (Talent and Taste) will cost the treasury in pensions and printing, and conservative churchmen distrust a secular bench of wits sitting in judgement on style and learning. Yet it will raise Swedish letters across Europe and lift literacy at home. Leaving the language to our universities and bookshops spares the chest and avoids royal patronage over letters, pleasing free-minded burghers."
+ swe_stockholm.10.desc: "Poets, jurists and men of letters in [ShowLocationName('stockholm')] point out that our Swedish tongue still lacks a standard dictionary, a common orthography and a chartered academy to rival Paris. Founding an academy of eighteen chairs under the motto Snille och Smak (Talent and Taste) will cost the treasury in pensions and printing, and conservative churchmen distrust a secular bench of wits sitting in judgement on style and learning. Yet it will raise Swedish letters across Europe and lift literacy at home. Leaving the language to our universities and bookshops spares the chest and avoids state patronage over letters, pleasing free-minded burghers."
  swe_stockholm.10.desc_tryckfrihet: "$swe_stockholm.10.desc$ With [ShowPolicyName('swe_tryckfrihet')] already filling the capital with pamphlets and journals, a chartered academy will give that lively print culture a lasting monument and widen our cultural reach."
  swe_stockholm.10.desc_goticism: "$swe_stockholm.10.desc$ Where [ShowPolicyName('swe_goticism')] once looked back to ancient runestones and Gothic kings, the new academy turns Swedish letters toward clarity, modern eloquence and Enlightenment learning."
  swe_stockholm.10.desc_tryckfrihet_goticism: "$swe_stockholm.10.desc$ With [ShowPolicyName('swe_tryckfrihet')] already filling the capital with print, the proposed academy turns our letters from the antiquarian pride of [ShowPolicyName('swe_goticism')] toward modern clarity and Enlightenment eloquence, widening our cultural reach."
@@ -139,4 +139,4 @@
  swe_stockholm.10.a.entry: "Svenska Akademien was chartered in Stockholm under the motto Snille och Smak."
  swe_stockholm.10.a_tryckfrihet_tt: "Paired with [ShowPolicyName('swe_tryckfrihet')], the Academy's publications carry swiftly across print shops, boosting our [cultural_influence|e]."
  swe_stockholm.10.b: "Leave the language to the presses and universities."
- swe_stockholm.10.b.entry: "Letters and language were left to the presses and universities without a royal academy."
+ swe_stockholm.10.b.entry: "Letters and language were left to the presses and universities without a chartered academy."

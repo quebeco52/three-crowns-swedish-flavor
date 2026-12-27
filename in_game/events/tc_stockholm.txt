@@ -11,6 +11,7 @@ swe_stockholm.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					gold >= 350
 					total_building_levels_including_construction:swe_stockholm_palace < 1
 					location:stockholm = {
 						swe_is_urban_trigger = yes
@@ -67,9 +68,10 @@ swe_stockholm.1 = {
 	option = {
 		name = swe_stockholm.1.a
 		historical_option = yes
-		# Not if Stockholm is rural, lost, or already has Stockholms slott
+		# Not if Stockholm is rural, lost, already has Stockholms slott, or treasury cannot fund rebuilding
 		trigger = {
 			owns = location:stockholm
+			gold >= 350
 			total_building_levels_including_construction:swe_stockholm_palace < 1
 			location:stockholm = {
 				swe_is_urban_trigger = yes
@@ -846,7 +848,10 @@ swe_stockholm.9 = {
 			triggered_desc = {
 				trigger = {
 					government_type = government_type:republic
-					exists = work_of_art:swe_de_vries_bronzes
+					work_of_art:swe_de_vries_bronzes ?= {
+						is_art_destroyed = no
+						owner ?= root
+					}
 				}
 				desc = swe_stockholm.9.desc_republic_bronzes
 			}
@@ -855,7 +860,12 @@ swe_stockholm.9 = {
 				desc = swe_stockholm.9.desc_republic
 			}
 			triggered_desc = {
-				trigger = { exists = work_of_art:swe_de_vries_bronzes }
+				trigger = {
+					work_of_art:swe_de_vries_bronzes ?= {
+						is_art_destroyed = no
+						owner ?= root
+					}
+				}
 				desc = swe_stockholm.9.desc_bronzes
 			}
 			triggered_desc = {
@@ -907,7 +917,12 @@ swe_stockholm.9 = {
 			change_gold_effect = { scale = -5 }
 		}
 		if = {
-			limit = { exists = work_of_art:swe_de_vries_bronzes }
+			limit = {
+				work_of_art:swe_de_vries_bronzes ?= {
+					is_art_destroyed = no
+					owner ?= root
+				}
+			}
 			custom_tooltip = swe_stockholm.9.bronzes_tt
 			location:stockholm = {
 				create_art = {

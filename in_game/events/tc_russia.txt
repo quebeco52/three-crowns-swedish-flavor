@@ -49,6 +49,10 @@ swe_russia.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -219,10 +223,13 @@ swe_russia.1 = {
 		}
 		custom_tooltip = {
 			text = swe_russia.1.b_tt
-			location:moscow = {
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+			if = {
+				limit = { location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes } }
+				location:moscow = {
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
 				}
 			}
 		}
@@ -472,6 +479,10 @@ swe_russia.3 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		current_age_or_later = {
 			age = age_3_discovery
 		}

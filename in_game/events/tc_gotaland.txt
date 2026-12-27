@@ -122,7 +122,7 @@ swe_gotaland.3 = {
 				add_location_modifier = { modifier = swe_oxen_ban years = 10 }
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 		}
@@ -709,7 +709,7 @@ swe_gotaland.8 = {
 
 # Kalmar moves to Kvarnholmen, Axel Oxenstierna's idea, decided by the council of the realm in 1640. The burghers held
 # back until the fire of 1647, and the move dragged on until 1657-60 (sv.wiki Kalmar domkyrka; Arkeologerna, Kalmar
-# Gamla stan). Fast-tracked by tc_on_actions.txt (on_siege_lost) or fired by tc_pulse_gotaland_9 (1645-1700).
+# Gamla stan). Fast-tracked by tc_on_actions.txt (on_siege_lost, from 1580) or fired by tc_pulse_gotaland_9 (1580-1700; random pulse from 1645).
 # Drops controls = location:kalmar so on_siege_lost fast-tracks fire cleanly.
 swe_gotaland.9 = {
 	type = country_event
@@ -764,7 +764,7 @@ swe_gotaland.9 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1645.9.1
+		from = 1580.1.1
 		to = 1700.1.1
 		monthly_chance = 0 # Fired by tc_pulse_gotaland_9 and tc_on_actions fast-tracks
 	}
@@ -1177,20 +1177,31 @@ swe_gotaland.16 = {
 			}
 			triggered_desc = {
 				trigger = {
-					exists = work_of_art:swe_riksregalierna
+					work_of_art:swe_riksregalierna ?= {
+						is_art_destroyed = no
+						owner ?= root
+					}
 					has_policy = swe_kronogods
 				}
 				desc = swe_gotaland.16.desc_regalia_kronogods
 			}
 			triggered_desc = {
 				trigger = {
-					exists = work_of_art:swe_riksregalierna
+					work_of_art:swe_riksregalierna ?= {
+						is_art_destroyed = no
+						owner ?= root
+					}
 					has_policy = swe_donationer
 				}
 				desc = swe_gotaland.16.desc_regalia_donationer
 			}
 			triggered_desc = {
-				trigger = { exists = work_of_art:swe_riksregalierna }
+				trigger = {
+					work_of_art:swe_riksregalierna ?= {
+						is_art_destroyed = no
+						owner ?= root
+					}
+				}
 				desc = swe_gotaland.16.desc_regalia
 			}
 			triggered_desc = {

@@ -174,6 +174,10 @@ swe_norway.3 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_norway.3.oslo_tt
 			location:oslo.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -446,16 +450,19 @@ swe_norway.5 = {
 					}
 				}
 			}
-			location:bergen.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_mild_penalty
-					months = 240
-					key = swe_bryggen_kontor_evicted_mp
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:bergen.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_bryggen_kontor_evicted_mp
+					}
 				}
-			}
-			scope:swe_hansa = {
-				add_opinion = { target = root modifier = swe_denies_hsa }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }

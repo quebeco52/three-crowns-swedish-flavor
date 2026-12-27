@@ -161,31 +161,10 @@ swe_prussia.1 = {
 				}
 			}
 			if = {
-				limit = { owns = location:gdansk }
-				location:gdansk.market ?= {
-					add_merchant_power = {
-						country = scope:swe_hansa
-						power = merchant_power_mild_penalty
-						months = 240
-						key = swe_prussian_tolls_hsa_mp
-					}
-				}
-			}
-			else_if = {
-				limit = { owns = location:konigsberg }
-				location:konigsberg.market ?= {
-					add_merchant_power = {
-						country = scope:swe_hansa
-						power = merchant_power_mild_penalty
-						months = 240
-						key = swe_prussian_tolls_hsa_mp
-					}
-				}
-			}
-			else = {
-				random_owned_location = {
-					limit = { swe_prussian_port_trigger = yes }
-					market ?= {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				if = {
+					limit = { owns = location:gdansk }
+					location:gdansk.market ?= {
 						add_merchant_power = {
 							country = scope:swe_hansa
 							power = merchant_power_mild_penalty
@@ -194,9 +173,33 @@ swe_prussia.1 = {
 						}
 					}
 				}
-			}
-			scope:swe_hansa = {
-				add_antagonism = { target = root modifier = swe_baltic_licences }
+				else_if = {
+					limit = { owns = location:konigsberg }
+					location:konigsberg.market ?= {
+						add_merchant_power = {
+							country = scope:swe_hansa
+							power = merchant_power_mild_penalty
+							months = 240
+							key = swe_prussian_tolls_hsa_mp
+						}
+					}
+				}
+				else = {
+					random_owned_location = {
+						limit = { swe_prussian_port_trigger = yes }
+						market ?= {
+							add_merchant_power = {
+								country = scope:swe_hansa
+								power = merchant_power_mild_penalty
+								months = 240
+								key = swe_prussian_tolls_hsa_mp
+							}
+						}
+					}
+				}
+				scope:swe_hansa = {
+					add_antagonism = { target = root modifier = swe_baltic_licences }
+				}
 			}
 		}
 	}

@@ -219,16 +219,19 @@ swe_germany.1 = {
 					}
 				}
 			}
-			location:bremen.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_mild_penalty
-					months = 240
-					key = swe_bremen_homage_hsa_mp
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:bremen.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_bremen_homage_hsa_mp
+					}
 				}
-			}
-			scope:swe_hansa = {
-				add_opinion = { target = root modifier = swe_denies_hsa }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
 			}
 		}
 	}
@@ -418,6 +421,7 @@ swe_germany.3 = {
 									building_type = building_type:hanseatic_town_hall
 									building_type = building_type:hanseatic_kontor
 									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
 								}
 							}
 						}
@@ -448,6 +452,7 @@ swe_germany.3 = {
 									building_type = building_type:hanseatic_town_hall
 									building_type = building_type:hanseatic_kontor
 									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
 								}
 							}
 						}
@@ -472,6 +477,7 @@ swe_germany.3 = {
 									building_type = building_type:hanseatic_town_hall
 									building_type = building_type:hanseatic_kontor
 									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
 								}
 							}
 						}
@@ -501,6 +507,7 @@ swe_germany.3 = {
 									building_type = building_type:hanseatic_town_hall
 									building_type = building_type:hanseatic_kontor
 									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
 								}
 							}
 						}
@@ -540,6 +547,10 @@ swe_germany.3 = {
 	}
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		at_war = no
 		location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
 		location:lubeck = {
@@ -569,6 +580,7 @@ swe_germany.3 = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 					}
@@ -597,6 +609,7 @@ swe_germany.3 = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 					}
@@ -621,6 +634,7 @@ swe_germany.3 = {
 									building_type = building_type:hanseatic_town_hall
 									building_type = building_type:hanseatic_kontor
 									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
 								}
 							}
 						}
@@ -662,6 +676,7 @@ swe_germany.3 = {
 							building_type = building_type:hanseatic_town_hall
 							building_type = building_type:hanseatic_kontor
 							building_type = building_type:merchant_guild_chapel
+							building_type = building_type:hanseatic_shipwright_guild
 						}
 					}
 					save_temporary_scope_as = target_building
@@ -670,16 +685,19 @@ swe_germany.3 = {
 					}
 				}
 			}
-			location:lubeck.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_severe_penalty
-					months = 240
-					key = swe_lubeck_hansa_evicted_mp
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:lubeck.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_severe_penalty
+						months = 240
+						key = swe_lubeck_hansa_evicted_mp
+					}
 				}
-			}
-			scope:swe_hansa = {
-				add_opinion = { target = root modifier = swe_denies_hsa }
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
 			}
 		}
 		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier

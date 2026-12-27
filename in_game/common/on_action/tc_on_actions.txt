@@ -20,7 +20,7 @@ on_new_age = {
 }
 
 yearly_country_pulse = {
-	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init }
+	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init tc_yearly_reduktion_fief_cleanup }
 }
 
 on_siege_won = {
@@ -61,6 +61,7 @@ tc_yearly_country_pulse = {
 	trigger = {
 		has_or_had_tag = SWE
 		exists = character:swe_gustav_vasa
+		character:swe_gustav_vasa = { is_alive = yes }
 	}
 
 	effect = {
@@ -117,6 +118,52 @@ tc_monthly_reduktion_visingsborg_cleanup = {
 	effect = {
 		location:jonkoping = {
 			remove_location_modifier = swe_visingsborg_county
+		}
+	}
+}
+
+# Safeguard: if locations with timed noble-fief modifiers are acquired or annexed after swe_reduktion
+# activated, sweep them yearly while swe_reduktion remains enacted.
+tc_yearly_reduktion_fief_cleanup = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_policy = swe_reduktion
+		any_owned_location = {
+			OR = {
+				has_location_modifier = swe_osterbotten_fiefs
+				has_location_modifier = swe_ingrian_fiefs
+				has_location_modifier = swe_baltic_privileges
+				has_location_modifier = swe_pomeranian_estates
+			}
+		}
+	}
+
+	effect = {
+		every_owned_location = {
+			limit = {
+				OR = {
+					has_location_modifier = swe_osterbotten_fiefs
+					has_location_modifier = swe_ingrian_fiefs
+					has_location_modifier = swe_baltic_privileges
+					has_location_modifier = swe_pomeranian_estates
+				}
+			}
+			if = {
+				limit = { has_location_modifier = swe_osterbotten_fiefs }
+				remove_location_modifier = swe_osterbotten_fiefs
+			}
+			if = {
+				limit = { has_location_modifier = swe_ingrian_fiefs }
+				remove_location_modifier = swe_ingrian_fiefs
+			}
+			if = {
+				limit = { has_location_modifier = swe_baltic_privileges }
+				remove_location_modifier = swe_baltic_privileges
+			}
+			if = {
+				limit = { has_location_modifier = swe_pomeranian_estates }
+				remove_location_modifier = swe_pomeranian_estates
+			}
 		}
 	}
 }
