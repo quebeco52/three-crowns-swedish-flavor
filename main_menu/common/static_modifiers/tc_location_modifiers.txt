@@ -1576,3 +1576,26 @@ swe_helsingborg_shore_customs = {
 	local_maritime_presence = 0.1
 	local_merchant_capacity = 0.25
 }
+
+# Added permanently to abo by swe_abo_akademi_decision.a when the Royal Academy of Turku (Åbo Akademi, 1640)
+# is chartered. Anchored between swe_uppsala_charter and swe_dorpat_academy.
+swe_abo_akademi = {
+	game_data = {
+		category = location
+	}
+	local_cultural_tradition = 0.05
+	local_monthly_literacy = 0.08
+	local_max_literacy = 5
+	local_institution_growth_modifier = 0.15
+}
+
+# Added to abo for 25 years by swe_abo_akademi_decision.b when the Crown expands the Åbo Cathedral School and
+# Finnish parish seminaries rather than founding a full university.
+swe_abo_cathedral_seminary = {
+	game_data = {
+		category = location
+	}
+	local_clergy_max_literacy = 2.5
+	local_pop_promotion_speed_modifier = 0.10
+	local_monthly_literacy = 0.04
+}

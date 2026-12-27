@@ -162,3 +162,17 @@
  swe_finland_west.11.b: "Fit out the skerries as an archipelago fleet base."
  swe_finland_west.11.b.entry: "Sveaborg's inner basins were fitted out as an archipelago fleet base."
  swe_finland_west.11.b_amiralitetskollegium_tt: "[ShowBureaucracyTypeName('swe_amiralitetskollegium_bureaucracy')] supplies master shipwrights for the dry docks, reducing our outlay."
+
+ STATIC_MODIFIER_NAME_swe_abo_akademi: "Åbo Akademi"
+ STATIC_MODIFIER_DESC_swe_abo_akademi: "The Royal Academy beside the cathedral on the Aura trains judges, pastors and clerks for the eastern half of the realm, anchoring scholarship and literacy across Finland."
+ STATIC_MODIFIER_NAME_swe_abo_cathedral_seminary: "The Åbo Cathedral Seminary"
+ STATIC_MODIFIER_DESC_swe_abo_cathedral_seminary: "Expanded benches and stipends at Åbo's cathedral school train parish clergy and scribes for the Finnish dioceses."
+
+ swe_abo_akademi_decision.title: "Åbo Akademi"
+ swe_abo_akademi_decision.desc: "Students from Finland must cross the Baltic to [ShowLocationName('uppsala')] or abroad whenever the eastern half of the realm needs judges, pastors or chancery clerks. Our governor and bishop at [ShowLocationName('abo')] propose raising its cathedral gymnasium into a chartered royal academy beside the Aura, endowed with printing presses and lecture halls. Chartering the university will spend silver and political capital, yet it will root learning permanently in Finland. Or we may spend less to enlarge the existing cathedral school and its parish seminaries instead."
+ swe_abo_akademi_decision.desc.entry: "Charter Åbo Akademi as Finland's royal university or expand its cathedral school."
+ swe_abo_akademi_decision.historical_info: "Founded on 26 March 1640 under Queen Kristina's regency at the urging of Governor-General Per Brahe the Younger and Bishop Isak Rothovius, the Royal Academy of Turku (Kungliga Akademien i Åbo) grew directly out of Åbo's medieval cathedral school and 1630 gymnasium. It was the third university in the Swedish realm after Uppsala and Dorpat, installed Finland's first printing press in 1642, and trained generations of Finnish clergy, jurists and administrators until the Great Fire of 1827 led to its removal to Helsingfors."
+ swe_abo_akademi_decision.a: "Charter the Royal Academy at [ShowLocationNameWithNoTooltip('abo')]."
+ swe_abo_akademi_decision.b: "Expand the cathedral school and parish seminaries."
+ swe_abo_akademi_decision.confessional_tt: "Our established church settlement rallies diocesan endowments behind [ShowLocationName('abo')], reducing the cost of founding or endowing the academy."
+ swe_abo_akademi_decision.b_tt: "The clergy and peasant [pops|e] of [ShowProvinceDefinitionName('finland_province')] gain 5% [pop_satisfaction|e]."

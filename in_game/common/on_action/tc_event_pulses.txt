@@ -18,6 +18,7 @@ tc_monthly_country_pulse = {
 		tc_pulse_baltic_1
 		tc_pulse_baltic_2
 		tc_pulse_baltic_6
+		tc_pulse_baltic_8
 		# church_3 before church_1 so its immediate sets swe_red_book_recent before church_1 can roll
 		tc_pulse_church_3
 		tc_pulse_church_1
@@ -50,7 +51,6 @@ tc_monthly_country_pulse = {
 		tc_pulse_finland_west_9
 		tc_pulse_finland_west_11
 		tc_pulse_germany_1
-		tc_pulse_germany_3
 		tc_pulse_gotaland_1
 		tc_pulse_gotaland_3
 		tc_pulse_gotaland_4
@@ -95,6 +95,8 @@ tc_monthly_country_pulse = {
 		tc_pulse_scania_8
 		tc_pulse_scania_9
 		tc_pulse_stockholm_7
+		tc_pulse_stockholm_9
+		tc_pulse_stockholm_10
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
 		tc_pulse_svealand_8
@@ -158,6 +160,28 @@ tc_pulse_baltic_6 = {
 			if = {
 				limit = { dynamic_historical_event_fired = swe_baltic.6 }
 				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_baltic_8 = {
+	trigger = {
+		current_date >= 1560.1.1
+		current_date < 1660.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_baltic.8 }
+		is_subject = no
+	}
+	effect = {
+		random = {
+			chance = 4
+			trigger_event_silently = { id = swe_baltic.8 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_baltic.8 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
@@ -849,27 +873,6 @@ tc_pulse_germany_1 = {
 				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
-		}
-	}
-}
-
-# Milestone: exempt from routine conquest cooldowns
-tc_pulse_germany_3 = {
-	trigger = {
-		current_date >= 1337.1.1
-		current_date < 1837.1.1
-		NOT = { dynamic_historical_event_fired = swe_germany.3 }
-		at_war = no
-		owns = location:lubeck
-		controls = location:lubeck
-		location:lubeck = {
-			swe_is_urban_trigger = yes
-		}
-	}
-	effect = {
-		random = {
-			chance = 10
-			trigger_event_silently = { id = swe_germany.3 }
 		}
 	}
 }
@@ -1768,6 +1771,59 @@ tc_pulse_stockholm_7 = {
 			trigger_event_silently = { id = swe_stockholm.7 }
 			if = {
 				limit = { dynamic_historical_event_fired = swe_stockholm.7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_stockholm_9 = {
+	trigger = {
+		current_date >= 1662.1.1
+		current_date < 1760.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_stockholm.9 }
+		at_war = no
+		country_rank_level >= 2
+		owns = location:stockholm
+		controls = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
+		NOT = { exists = work_of_art:swe_drottningholm }
+	}
+	effect = {
+		random = {
+			chance = 3
+			trigger_event_silently = { id = swe_stockholm.9 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_stockholm.9 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_stockholm_10 = {
+	trigger = {
+		current_date >= 1765.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_stockholm.10 }
+		current_age = age_6_revolutions
+		has_embraced_institution = institution:enlightenment
+		owns = location:stockholm
+		controls = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 4
+			trigger_event_silently = { id = swe_stockholm.10 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_stockholm.10 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}

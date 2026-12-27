@@ -863,7 +863,10 @@ swe_svenska_radman_decision = {
 				}
 			}
 			has_country_modifier = swe_hansa_broken
-			owns = location:lubeck
+			custom_tooltip = {
+				text = swe_germany.3.lubeck_tt
+				location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
+			}
 		}
 	}
 
@@ -938,7 +941,6 @@ swe_stockholm_palace_decision = {
 	}
 
 	allow = {
-		government_type = government_type:monarchy
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}
@@ -1061,7 +1063,7 @@ swe_regeringsform_decision = {
 
 	ai_will_do = { value = 100 }
 
-	image = "gfx/interface/illustrations/government/throne_rooms/throne_room_republic.dds"
+	image = "gfx/interface/illustrations/events/tc_regeringsformen.dds"
 
 	option = {
 		name = swe_regeringsform_decision.a
@@ -1609,14 +1611,7 @@ swe_serafimerorden_decision = {
 
 	ai_will_do = { value = 75 }
 
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_serafimerorden.dds"
 
 	option = {
 		name = swe_serafimerorden_decision.a
@@ -2132,6 +2127,143 @@ swe_uppsala_charter_decision = {
 	}
 }
 
+# Åbo Akademi (Kungliga Akademien i Åbo, 1640): Governor-General Per Brahe the Younger and Bishop Isak
+# Rothovius elevated Åbo's cathedral gymnasium into Finland's royal university under Queen Kristina's regency
+# (Klinge; SBL). Open to any Christian Sweden in Age 5+; constructs a university in Åbo if absent or endows
+# chairs and grants permanent swe_abo_akademi, with a cheaper diocesan-seminary alternative.
+swe_abo_akademi_decision = {
+	decision_category = country_specific_decisions
+	historical_info = swe_abo_akademi_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		current_age_or_later = { age = age_5_absolutism }
+		owns = location:abo
+		NOT = {
+			location:abo = { has_location_modifier = swe_abo_akademi }
+		}
+	}
+
+	allow = {
+		at_war = no
+		owns = location:abo
+		controls = location:abo
+		location:abo = {
+			swe_is_urban_trigger = yes
+			OR = {
+				NOT = { has_building = building_type:university }
+				has_building_with_at_least_one_level = university
+			}
+		}
+	}
+
+	ai_will_do = { value = 85 }
+
+	image = "gfx/interface/illustrations/events/tc_abo_akademi.dds"
+
+	option = {
+		name = swe_abo_akademi_decision.a
+		ai_chance = { value = 75 }
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_estate_privilege = estate_privilege:swe_uppsala_mote
+						has_estate_privilege = estate_privilege:swe_collegium_regium
+					}
+				}
+				custom_tooltip = swe_abo_akademi_decision.confessional_tt
+			}
+			if = {
+				limit = {
+					modifier:university_construction_blocked = no
+					NOT = {
+						location:abo = { has_building = building_type:university }
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_estate_privilege = estate_privilege:swe_uppsala_mote
+							has_estate_privilege = estate_privilege:swe_collegium_regium
+						}
+					}
+					location:abo = {
+						construct_building = {
+							building_type = building_type:university
+							cost_multiplier = 0.35
+							cost_multiplier_reason = "academic_cheap_sponsorship"
+						}
+					}
+				}
+				else = {
+					location:abo = {
+						construct_building = {
+							building_type = building_type:university
+							cost_multiplier = 0.50
+							cost_multiplier_reason = "academic_cheap_sponsorship"
+						}
+					}
+				}
+			}
+			else = {
+				location:abo = {
+					change_development = development_mild_bonus
+					change_prosperity = prosperity_mild_bonus
+				}
+				if = {
+					limit = {
+						OR = {
+							has_estate_privilege = estate_privilege:swe_uppsala_mote
+							has_estate_privilege = estate_privilege:swe_collegium_regium
+						}
+					}
+					change_gold_effect = { scale = -2 }
+				}
+				else = {
+					change_gold_effect = { scale = -3 }
+				}
+			}
+			add_political_influence = political_influence_weak_penalty
+			add_research_progress = research_progress_weak_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			location:abo = {
+				add_location_modifier = { modifier = swe_abo_akademi months = -1 }
+			}
+		}
+	}
+
+	option = {
+		name = swe_abo_akademi_decision.b
+		ai_chance = { value = 25 }
+		effect = {
+			change_gold_effect = { scale = -1.5 }
+			add_stability = stability_weak_bonus
+			location:abo = {
+				add_location_modifier = { modifier = swe_abo_cathedral_seminary years = 25 }
+			}
+			custom_tooltip = {
+				text = swe_abo_akademi_decision.b_tt
+				every_owned_location = {
+					limit = { province_definition = province_definition:finland_province }
+					every_pop = {
+						limit = {
+							OR = {
+								pop_type = pop_type:clergy
+								pop_type = pop_type:peasants
+							}
+						}
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+		}
+	}
+}
+
 # Gripsholm: begun by Gustav Vasa in 1537 largely with brick from the Carthusian charterhouse at Mariefred
 # (Kungliga slotten; Sörmlands museum, Pax Mariae 2006). strangnas stands in; needs a Protestant realm, since
 # a Catholic one would still have monks at Mariefred.
@@ -2431,6 +2563,50 @@ swe_novgorod_moscow_decision = {
 		effect = {
 			set_variable = swe_novgorod_moscow_claimed
 			trigger_event_non_silently = { id = swe_russia.1 }
+		}
+	}
+}
+
+# The Head of the Hansa: exposes the milestone prerequisites and fires swe_germany.3 once our realm holds
+# Lübeck (directly or via subjects), allowing us to evict the Hansa or charter its entrepôt under our Crown.
+swe_head_of_the_hansa_decision = {
+	decision_category = expansion_decisions
+	historical_info = swe_head_of_the_hansa_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = SWE
+		NOT = { has_variable = swe_head_of_the_hansa_claimed }
+		OR = {
+			location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:stettin.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:stralsund.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes }
+		}
+	}
+
+	allow = {
+		at_war = no
+		custom_tooltip = {
+			text = swe_germany.3.lubeck_tt
+			location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
+			location:lubeck = { controller ?= owner }
+		}
+		location:lubeck = {
+			swe_is_urban_trigger = yes
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	image = "gfx/interface/illustrations/events/tc_lubeck_hansa.dds"
+
+	option = {
+		name = swe_head_of_the_hansa_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = swe_head_of_the_hansa_claimed
+			trigger_event_non_silently = { id = swe_germany.3 }
 		}
 	}
 }

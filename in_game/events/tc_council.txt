@@ -849,7 +849,7 @@ swe_council.11 = {
 		government_type = government_type:republic
 	}
 
-	image = "gfx/interface/illustrations/government/throne_rooms/throne_room_republic.dds"
+	image = "gfx/interface/illustrations/events/tc_riksforestandarskapet.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

@@ -48,13 +48,10 @@ swe_finland_east.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_olofsborg.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
 		province_definition:korela_province = {
 			random_location_in_province_definition = {
 				limit = {

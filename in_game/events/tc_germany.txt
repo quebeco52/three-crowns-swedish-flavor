@@ -392,11 +392,11 @@ swe_germany.2 = {
 	}
 }
 
-# The Head of the Hansa, a milestone on taking Lübeck. For two centuries Sweden struggled against Lübeck's Hanseatic
-# grip on Baltic trade — from Stockholm's German councillors and Gustav Vasa's 1523 debt through the Count's Feud
-# (1534-36), which broke Lübeck's monopoly in northern waters (Roberts; Svalenius; Dollinger). Fires on direct
-# ownership of Lübeck (1337-1837), evicting HSA's buildings from Lübeck or chartering the entrepôt under the Crown,
-# with a fallback for Lübeck's old Hanseatic council if HSA is already gone.
+# The Head of the Hansa, a milestone on taking Lübeck: fired by swe_head_of_the_hansa_decision once our realm
+# holds Lübeck (directly or via subjects). For two centuries Sweden struggled against Lübeck's Hanseatic grip on
+# Baltic trade — from Stockholm's German councillors and Gustav Vasa's 1523 debt through the Count's Feud
+# (1534-36), which broke Lübeck's monopoly in northern waters (Roberts; Svalenius; Dollinger). Evicts HSA's
+# buildings from Lübeck or charters the entrepôt under the Crown, with a fallback for Lübeck's council if HSA is gone.
 swe_germany.3 = {
 	type = country_event
 	title = swe_germany.3.title
@@ -538,20 +538,12 @@ swe_germany.3 = {
 			}
 		}
 	}
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 0 # Fired by tc_pulse_germany_3
-	}
-
 	trigger = {
 		has_or_had_tag = SWE
 		at_war = no
-		owns = location:lubeck
-		controls = location:lubeck
+		location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
 		location:lubeck = {
+			controller ?= owner
 			swe_is_urban_trigger = yes
 		}
 	}
@@ -559,6 +551,7 @@ swe_germany.3 = {
 	image = "gfx/interface/illustrations/events/tc_lubeck_hansa.dds"
 
 	immediate = {
+		set_variable = swe_head_of_the_hansa_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
 		if = {
 			limit = {
@@ -699,7 +692,15 @@ swe_germany.3 = {
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {
 			text = swe_germany.3.a_tt
-			swe_pop_satisfaction_in = { location = location:lubeck type = burghers value = pop_satisfaction_mild_penalty }
+			location:lubeck = {
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
 		}
 		international_organization:hre ?= {
 			if = {
@@ -769,7 +770,15 @@ swe_germany.3 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
 		custom_tooltip = {
 			text = swe_germany.3.b_tt
-			swe_pop_satisfaction_in = { location = location:lubeck type = burghers value = pop_satisfaction_mild_bonus }
+			location:lubeck = {
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
 		}
 	}
 }

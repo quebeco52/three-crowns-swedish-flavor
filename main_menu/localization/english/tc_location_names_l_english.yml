@@ -82,85 +82,85 @@
  # Baltic and Pomeranian towns. The Swedish administration there used the German names, as vanilla does for
  # Reval, Dorpat and Pernau.
  # Estonia and Ösel
- kaina.swedish_dialect: "Keinis"
- karksi.swedish_dialect: "Karkus"
- kuressaare.swedish_dialect: "Arensburg"
- lihula.swedish_dialect: "Leal"
- padise.swedish_dialect: "Padis"
- paide.swedish_dialect: "Wittensten"
- poltsamaa.swedish_dialect: "Oberpahlen"
- rakvere.swedish_dialect: "Wesenberg"
- toolse.swedish_dialect: "Tolsburg"
- valjala.swedish_dialect: "Wolde"
- valka.swedish_dialect: "Walk"
+ kaina.swedish_dialect: "Keinis" #adapted: Baltic German parish name (Swedish Estonia, ra.ee)
+ karksi.swedish_dialect: "Karkus" #Swedish Livonia; NF
+ kuressaare.swedish_dialect: "Arensburg" #Brömsebro 1645; NF
+ lihula.swedish_dialect: "Leal" #Swedish Estonia; NF
+ padise.swedish_dialect: "Padis" #Swedish Estonia; NF
+ paide.swedish_dialect: "Wittensten" #Ahlén; NF
+ poltsamaa.swedish_dialect: "Oberpahlen" #Ahlén; NF
+ rakvere.swedish_dialect: "Wesenberg" #Ahlén; NF
+ toolse.swedish_dialect: "Tolsburg" #Ahlén; Swedish Estonia
+ valjala.swedish_dialect: "Wolde" #adapted: Baltic German parish name (Swedish Ösel, ra.ee)
+ valka.swedish_dialect: "Walk" #Swedish Livonia; NF
  # German, since Swedish Nyslott is also the name of Savonlinna (olofsborg)
- vasknarva.swedish_dialect: "Neuschloss"
- vastseliina.swedish_dialect: "Neuhausen"
- viljandi.swedish_dialect: "Fellin"
- vonnu.swedish_dialect: "Wendau"
+ vasknarva.swedish_dialect: "Neuschloss" #adapted: German fortress name (Swedish Estonia, ra.ee)
+ vastseliina.swedish_dialect: "Neuhausen" #Ahlén; Swedish Livonia
+ viljandi.swedish_dialect: "Fellin" #Ahlén; NF
+ vonnu.swedish_dialect: "Wendau" #adapted: Baltic German parish name (Swedish Livonia, ra.ee)
  # Livonia
  aluksne.swedish_dialect: "Marienborg" #Stockholm Post-Tijdender 1701-02; malbork keeps Marienburg
- cesis.swedish_dialect: "Wenden"
- gulbene.swedish_dialect: "Schwanenburg"
- koknese.swedish_dialect: "Kokenhusen"
- limbazi.swedish_dialect: "Lemsal"
- rauna.swedish_dialect: "Ronneburg"
- salaspils.swedish_dialect: "Kirkholm"
- sigulda.swedish_dialect: "Segewold"
- straupe.swedish_dialect: "Roop"
- valmiera.swedish_dialect: "Wolmar"
+ cesis.swedish_dialect: "Wenden" #Ahlén; NF
+ gulbene.swedish_dialect: "Schwanenburg" #Swedish Livonia; NF
+ koknese.swedish_dialect: "Kokenhusen" #Ahlén; NF
+ limbazi.swedish_dialect: "Lemsal" #Swedish Livonia; NF
+ rauna.swedish_dialect: "Ronneburg" #Ahlén; NF
+ salaspils.swedish_dialect: "Kirkholm" #Swedish military history (1605); NF
+ sigulda.swedish_dialect: "Segewold" #Swedish Livonia; NF
+ straupe.swedish_dialect: "Roop" #adapted: Baltic German name (Swedish Livonia)
+ valmiera.swedish_dialect: "Wolmar" #Ahlén; NF
  # Courland, Semigallia and Selonia
- aizkraukle.swedish_dialect: "Ascheraden"
- bauska.swedish_dialect: "Bauske"
- daugavpils.swedish_dialect: "Dünaburg"
- dobele.swedish_dialect: "Doblen"
- dundaga.swedish_dialect: "Dondangen"
- durbe.swedish_dialect: "Durben"
- grobina.swedish_dialect: "Grobin"
- jelgava.swedish_dialect: "Mitau"
- kandava.swedish_dialect: "Kandau"
- kuldiga.swedish_dialect: "Goldingen"
- piltene.swedish_dialect: "Pilten"
- saldus.swedish_dialect: "Frauenburg"
- selpils.swedish_dialect: "Selburg"
- tukums.swedish_dialect: "Tuckum"
- ventspils.swedish_dialect: "Windau"
+ aizkraukle.swedish_dialect: "Ascheraden" #Swedish Livonia; NF
+ bauska.swedish_dialect: "Bauske" #PT; NF
+ daugavpils.swedish_dialect: "Dünaburg" #Carlbom; NF
+ dobele.swedish_dialect: "Doblen" #PT; NF
+ dundaga.swedish_dialect: "Dondangen" #adapted: Baltic German name (Courland)
+ durbe.swedish_dialect: "Durben" #adapted: Baltic German name (Courland); NF
+ grobina.swedish_dialect: "Grobin" #PT; NF
+ jelgava.swedish_dialect: "Mitau" #Carlbom; PT; NF
+ kandava.swedish_dialect: "Kandau" #adapted: Baltic German name (Courland)
+ kuldiga.swedish_dialect: "Goldingen" #PT; NF
+ piltene.swedish_dialect: "Pilten" #NF
+ saldus.swedish_dialect: "Frauenburg" #adapted: Baltic German name (Courland); NF
+ selpils.swedish_dialect: "Selburg" #PT; NF
+ tukums.swedish_dialect: "Tuckum" #PT; NF
+ ventspils.swedish_dialect: "Windau" #PT; NF
  # Pomerania
- bialogard.swedish_dialect: "Belgard"
- bobolice.swedish_dialect: "Bublitz"
- bytow.swedish_dialect: "Bütow"
- choszczno.swedish_dialect: "Arnswalde"
- drawsko.swedish_dialect: "Dramburg"
- goleniow.swedish_dialect: "Gollnow"
- gryfia_gora.swedish_dialect: "Greifenberg"
- gryfow.swedish_dialect: "Greifenhagen"
- kamien.swedish_dialect: "Cammin"
- kolobrzeg.swedish_dialect: "Kolberg"
- koszalin.swedish_dialect: "Köslin"
- lebork.swedish_dialect: "Lauenburg"
- miastko.swedish_dialect: "Rummelsburg"
- nowogard.swedish_dialect: "Naugard"
- nowoszczecin.swedish_dialect: "Neustettin"
- pyrzyce.swedish_dialect: "Pyritz"
- resko.swedish_dialect: "Regenwalde"
- slawno.swedish_dialect: "Schlawe"
- slupsk.swedish_dialect: "Stolp"
- swidwin.swedish_dialect: "Schivelbein"
- swinousjcie.swedish_dialect: "Swinemünde"
- szadzko.swedish_dialect: "Saatzig"
+ bialogard.swedish_dialect: "Belgard" #Arkiv; NF
+ bobolice.swedish_dialect: "Bublitz" #adapted: German Pomeranian name; NF
+ bytow.swedish_dialect: "Bütow" #Carlbom; NF
+ choszczno.swedish_dialect: "Arnswalde" #Arkiv; NF
+ drawsko.swedish_dialect: "Dramburg" #Arkiv; NF
+ goleniow.swedish_dialect: "Gollnow" #Westphalia 1648; NF
+ gryfia_gora.swedish_dialect: "Greifenberg" #Arkiv; NF
+ gryfow.swedish_dialect: "Greifenhagen" #Arkiv; NF
+ kamien.swedish_dialect: "Cammin" #Westphalia 1648; NF
+ kolobrzeg.swedish_dialect: "Kolberg" #Arkiv; NF
+ koszalin.swedish_dialect: "Köslin" #Arkiv; NF
+ lebork.swedish_dialect: "Lauenburg" #Carlbom; NF
+ miastko.swedish_dialect: "Rummelsburg" #adapted: German Pomeranian name; NF
+ nowogard.swedish_dialect: "Naugard" #Arkiv; NF
+ nowoszczecin.swedish_dialect: "Neustettin" #Arkiv; NF
+ pyrzyce.swedish_dialect: "Pyritz" #Arkiv; NF
+ resko.swedish_dialect: "Regenwalde" #adapted: German Pomeranian name; NF
+ slawno.swedish_dialect: "Schlawe" #Arkiv; NF
+ slupsk.swedish_dialect: "Stolp" #Arkiv; NF
+ swidwin.swedish_dialect: "Schivelbein" #Arkiv; NF
+ swinousjcie.swedish_dialect: "Swinemünde" #Swedish Pomerania; NF
+ szadzko.swedish_dialect: "Saatzig" #adapted: German Pomeranian name; NF
  # Ingria (the Swedish counties of Koporje and Jama)
- koporye.swedish_dialect: "Koporje"
- yama.swedish_dialect: "Jama"
+ koporye.swedish_dialect: "Koporje" #Stolbovo 1617; Akiander; NF
+ yama.swedish_dialect: "Jama" #Stolbovo 1617; Akiander; NF
  # The Swedish names of Finnish and Karelian parishes
- elimaki.swedish_dialect: "Elimä"
- ilomantsi.swedish_dialect: "Ilomants"
- joroinen.swedish_dialect: "Jorois"
- kymi_fi.swedish_dialect: "Kymmene"
- lohja.swedish_dialect: "Lojo"
- mikkeli.swedish_dialect: "S:t Michel"
- ristiina.swedish_dialect: "Kristina"
- salmi.swedish_dialect: "Salmis"
- sauvo.swedish_dialect: "Sagu"
+ elimaki.swedish_dialect: "Elimä" #SOF; Statskalender
+ ilomantsi.swedish_dialect: "Ilomants" #SOF; Statskalender
+ joroinen.swedish_dialect: "Jorois" #SOF; Statskalender
+ kymi_fi.swedish_dialect: "Kymmene" #SOF; Statskalender; NF
+ lohja.swedish_dialect: "Lojo" #SOF; Statskalender; NF
+ mikkeli.swedish_dialect: "S:t Michel" #SOF; Statskalender; NF
+ ristiina.swedish_dialect: "Kristina" #SOF; Statskalender; NF
+ salmi.swedish_dialect: "Salmis" #SOF; Statskalender; NF
+ sauvo.swedish_dialect: "Sagu" #SOF; Statskalender; NF
 
  # Prussia, which Sweden fought over and partly held in 1626-35
  gniew.swedish_dialect: "Mewe" #NF nfbr/0188

@@ -206,6 +206,7 @@ swe_stockholm.2 = {
 						has_variable = swe_three_crowns_claimed
 						has_variable = swe_crown_of_norway_claimed
 						has_variable = swe_novgorod_moscow_claimed
+						has_variable = swe_head_of_the_hansa_claimed
 					}
 				}
 				desc = swe_stockholm.2.desc_empire_stockholm_only
@@ -238,6 +239,7 @@ swe_stockholm.2 = {
 						has_variable = swe_three_crowns_claimed
 						has_variable = swe_crown_of_norway_claimed
 						has_variable = swe_novgorod_moscow_claimed
+						has_variable = swe_head_of_the_hansa_claimed
 					}
 				}
 				desc = swe_stockholm.2.desc_empire
@@ -354,6 +356,7 @@ swe_stockholm.2 = {
 					has_variable = swe_three_crowns_claimed
 					has_variable = swe_crown_of_norway_claimed
 					has_variable = swe_novgorod_moscow_claimed
+					has_variable = swe_head_of_the_hansa_claimed
 				}
 			}
 			custom_tooltip = swe_stockholm.2.a_milestone_tt
@@ -495,6 +498,7 @@ swe_stockholm.7 = {
 						has_variable = swe_three_crowns_claimed
 						has_variable = swe_crown_of_norway_claimed
 						has_variable = swe_novgorod_moscow_claimed
+						has_variable = swe_head_of_the_hansa_claimed
 					}
 				}
 				desc = swe_stockholm.7.desc_goticism_empire
@@ -510,6 +514,7 @@ swe_stockholm.7 = {
 						has_variable = swe_three_crowns_claimed
 						has_variable = swe_crown_of_norway_claimed
 						has_variable = swe_novgorod_moscow_claimed
+						has_variable = swe_head_of_the_hansa_claimed
 					}
 				}
 				desc = swe_stockholm.7.desc_empire
@@ -586,6 +591,7 @@ swe_stockholm.7 = {
 					has_variable = swe_three_crowns_claimed
 					has_variable = swe_crown_of_norway_claimed
 					has_variable = swe_novgorod_moscow_claimed
+					has_variable = swe_head_of_the_hansa_claimed
 				}
 			}
 			custom_tooltip = swe_stockholm.7.a_milestone_tt
@@ -608,6 +614,7 @@ swe_stockholm.7 = {
 					has_variable = swe_three_crowns_claimed
 					has_variable = swe_crown_of_norway_claimed
 					has_variable = swe_novgorod_moscow_claimed
+					has_variable = swe_head_of_the_hansa_claimed
 				}
 			}
 			location:stockholm = {
@@ -823,6 +830,214 @@ swe_stockholm.8 = {
 		if = {
 			limit = { current_age_or_later = { age = age_4_reformation } }
 			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		}
+	}
+}
+
+# Drottningholm (1662-1700): after the old stone house on Lovön burned in December 1661, Hedvig Eleonora
+# commissioned Nicodemus Tessin the Elder (and later the Younger) to raise a Baroque summer palace and French
+# parterre garden, where Sweden set up Adriaen de Vries's Prague and Frederiksborg bronzes (Kungliga slotten;
+# Alm). Creates work_of_art:swe_drottningholm rather than a 5th Stockholm building. Fired by tc_pulse_stockholm_9.
+swe_stockholm.9 = {
+	type = country_event
+	title = swe_stockholm.9.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					exists = work_of_art:swe_de_vries_bronzes
+				}
+				desc = swe_stockholm.9.desc_republic_bronzes
+			}
+			triggered_desc = {
+				trigger = { government_type = government_type:republic }
+				desc = swe_stockholm.9.desc_republic
+			}
+			triggered_desc = {
+				trigger = { exists = work_of_art:swe_de_vries_bronzes }
+				desc = swe_stockholm.9.desc_bronzes
+			}
+			triggered_desc = {
+				desc = swe_stockholm.9.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_stockholm.9.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1662.1.1
+		to = 1760.1.1
+		monthly_chance = 0 # Fired by tc_pulse_stockholm_9
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		country_rank_level >= 2
+		owns = location:stockholm
+		controls = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
+		NOT = { exists = work_of_art:swe_drottningholm }
+	}
+
+	image = "gfx/interface/illustrations/events/tc_drottningholm.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_stockholm.9.a
+		historical_option = yes
+		ai_chance = {
+			base = 70
+		}
+
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy }
+			custom_tooltip = swe_stockholm.9.kammarkollegium_tt
+			change_gold_effect = { scale = -4 }
+		}
+		else = {
+			change_gold_effect = { scale = -5 }
+		}
+		if = {
+			limit = { exists = work_of_art:swe_de_vries_bronzes }
+			custom_tooltip = swe_stockholm.9.bronzes_tt
+			location:stockholm = {
+				create_art = {
+					quality = 80
+					type = work_of_art_type:palace
+					key = swe_drottningholm
+				}
+			}
+			add_prestige = prestige_severe_bonus
+		}
+		else = {
+			location:stockholm = {
+				create_art = {
+					quality = 75
+					type = work_of_art_type:palace
+					key = swe_drottningholm
+				}
+			}
+			add_prestige = prestige_mild_bonus
+		}
+		culture = {
+			add_cultural_influence = cultural_influence_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = swe_stockholm.9.b
+		ai_chance = {
+			base = 30
+		}
+
+		add_prestige = prestige_weak_penalty
+		location:stockholm = {
+			change_prosperity = prosperity_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+# Svenska Akademien (20 March 1786): founded in Stockholm under the motto "Snille och Smak" (Talent and Taste)
+# to cultivate the purity, strength and nobility of the Swedish language and compile a national dictionary
+# (Svenska Akademien; SBL). Age 6 cultural capstone interacting with swe_tryckfrihet and swe_goticism.
+swe_stockholm.10 = {
+	type = country_event
+	title = swe_stockholm.10.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_tryckfrihet
+					has_policy = swe_goticism
+				}
+				desc = swe_stockholm.10.desc_tryckfrihet_goticism
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_tryckfrihet }
+				desc = swe_stockholm.10.desc_tryckfrihet
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_goticism }
+				desc = swe_stockholm.10.desc_goticism
+			}
+			triggered_desc = {
+				desc = swe_stockholm.10.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_stockholm.10.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1765.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_stockholm_10
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		current_age = age_6_revolutions
+		has_embraced_institution = institution:enlightenment
+		owns = location:stockholm
+		controls = location:stockholm
+		location:stockholm = { swe_is_urban_trigger = yes }
+	}
+
+	image = "gfx/interface/illustrations/events/tc_svenska_akademien.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_stockholm.10.a
+		historical_option = yes
+		ai_chance = {
+			base = 70
+		}
+
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = swe_svenska_akademien years = 30 }
+		add_research_progress = research_progress_mild_bonus
+		if = {
+			limit = { has_policy = swe_tryckfrihet }
+			custom_tooltip = swe_stockholm.10.a_tryckfrihet_tt
+			culture = {
+				add_cultural_influence = cultural_influence_weak_bonus
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_right }
+	}
+
+	option = {
+		name = swe_stockholm.10.b
+		ai_chance = {
+			base = 30
+		}
+
+		add_political_influence = political_influence_weak_bonus
+		add_prestige = prestige_weak_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = { type = absolutism_vs_liberalism value = societal_value_minor_move_to_right }
 		}
 	}
 }

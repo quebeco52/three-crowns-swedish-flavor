@@ -75,3 +75,10 @@
  swe_germany.3.b: "Charter the Hanseatic entrepôt under our Crown."
  swe_germany.3.b.entry: "Lübeck's Hanseatic entrepôt was chartered to trade under the Swedish Crown."
  swe_germany.3.b_tt: "The burgher [pops|e] of [ShowLocationName('lubeck')] gain 10% [pop_satisfaction|e]."
+ swe_germany.3.lubeck_tt: "[ShowLocationName('lubeck')] is held and controlled by us or one of our subjects."
+
+ swe_head_of_the_hansa_decision.title: "$swe_germany.3.title$"
+ swe_head_of_the_hansa_decision.desc: "Settle the fate of [ShowLocationName('lubeck')] and the Hanseatic trade along the Trave: either evict the League's houses under royal customs or charter its entrepôt beneath our seal."
+ swe_head_of_the_hansa_decision.desc.entry: "Settle the fate of Lübeck and the Hanseatic trade once our realm holds the Trave."
+ swe_head_of_the_hansa_decision.historical_info: "$swe_germany.3.historical_info$"
+ swe_head_of_the_hansa_decision.a: "Settle the Hansa at [ShowLocationNameWithNoTooltip('lubeck')]."

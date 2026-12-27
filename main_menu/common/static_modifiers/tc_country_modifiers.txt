@@ -174,3 +174,26 @@ swe_hanseatic_protectorate = {
 	diplomatic_reputation = 1
 	selling_efficiency = tiny_selling_efficiency_bonus
 }
+
+# Added for 15 years by swe_baltic.8.a when Sweden puts the realm on a Baltic war-footing against the
+# Polish-Lithuanian claim. land_morale_modifier (#592) sorts ahead of monthly_war_exhaustion (#634) so the icon stays green.
+swe_baltic_war_footing = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.05
+	army_maintenance_efficiency = 0.05
+	monthly_war_exhaustion = 0.02
+}
+
+# Added for 30 years by swe_stockholm.10.a when the Crown charters Svenska Akademien (1786) to cultivate the
+# Swedish tongue and Enlightenment letters. Anchored on swe_goticism and vanilla cultural patronage modifiers.
+swe_svenska_akademien = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.10
+	cultural_influence_modifier = 0.15
+	monthly_prestige = 0.10
+	global_max_literacy = 3
+}
