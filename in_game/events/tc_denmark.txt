@@ -212,9 +212,9 @@ swe_denmark.2 = {
 		add_prestige = prestige_weak_bonus
 		add_stability = stability_mild_bonus
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
-		if = {
-			limit = { owns = location:kobenhavn }
-			location:kobenhavn = {
+		location:kobenhavn = {
+			if = {
+				limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
 				change_prosperity = prosperity_mild_bonus
 			}
 		}

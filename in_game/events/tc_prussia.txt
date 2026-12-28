@@ -91,7 +91,13 @@ swe_prussia.1 = {
 				limit = {
 					swe_prussian_port_trigger = yes
 				}
-				add_location_modifier = { modifier = swe_prussian_tolls years = 15 }
+				if = {
+					limit = {
+						NOT = { has_location_modifier = swe_riga_licent }
+						NOT = { has_location_modifier = swe_riga_licent_rural }
+					}
+					add_location_modifier = { modifier = swe_prussian_tolls years = 15 }
+				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
 					every_pop = {
@@ -136,8 +142,10 @@ swe_prussia.1 = {
 							owner ?= scope:swe_hansa
 							building_level > 0
 							OR = {
+								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 					}
@@ -149,8 +157,10 @@ swe_prussia.1 = {
 						limit = {
 							owner ?= scope:swe_hansa
 							OR = {
+								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 						save_temporary_scope_as = target_building
@@ -217,7 +227,13 @@ swe_prussia.1 = {
 				limit = {
 					swe_prussian_port_trigger = yes
 				}
-				add_location_modifier = { modifier = swe_prussian_staples years = 25 }
+				if = {
+					limit = {
+						NOT = { has_location_modifier = swe_riga_licent }
+						NOT = { has_location_modifier = swe_riga_licent_rural }
+					}
+					add_location_modifier = { modifier = swe_prussian_staples years = 25 }
+				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
 					every_pop = {

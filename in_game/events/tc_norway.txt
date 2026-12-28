@@ -652,7 +652,10 @@ swe_norway.6 = {
 		change_gold_effect = { scale = 2 }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
 		scope:swe_border_crown ?= {
-			add_opinion = { target = root modifier = swe_stromstad_refused }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_stromstad_refused }
+			}
 		}
 		custom_tooltip = {
 			text = swe_norway.6.b_tt

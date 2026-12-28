@@ -989,6 +989,7 @@ swe_finland_west.11 = {
 	image = "gfx/interface/illustrations/events/tc_sveaborg.dds"
 
 	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

@@ -597,7 +597,6 @@ tc_on_siege_lost_kalmar = {
 		owns = location:kalmar
 		location:kalmar = { swe_is_urban_trigger = yes }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
-		NOT = { has_variable = swe_pulse_spacing_cd }
 	}
 
 	effect = {
@@ -867,6 +866,32 @@ tc_on_game_start = {
 			if = {
 				limit = { raw_material = goods:lumber }
 				change_raw_material = goods:millet
+			}
+		}
+		# Lake Mälaren's non-coastal shore locations: Stockholm and Södertälje already carry vanilla's
+		# coastal modifier, while Enköping, Strängnäs, Västerås and Arboga sit on the lake without it.
+		location:enkoping ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:strangnas ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:vasteras ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:arboga ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
 			}
 		}
 		# Färnebo härad was Filipstads bergslag, with the iron mines of Persberg, Nordmark and Långban.

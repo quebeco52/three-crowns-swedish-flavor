@@ -181,12 +181,13 @@ swe_russia.1 = {
 			limit = { religion = religion:orthodox }
 			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		}
-		if = {
-			limit = { any_owned_location = { region = region:russian_region } }
-			custom_tooltip = {
-				text = swe_russia.1.a_tt
-				every_owned_location = {
-					limit = { region = region:russian_region }
+		custom_tooltip = {
+			text = swe_russia.1.a_tt
+			region:russian_region = {
+				every_location_in_region = {
+					limit = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+					}
 					every_pop = {
 						limit = { religion = religion:orthodox }
 						add_pop_satisfaction = pop_satisfaction_weak_penalty
@@ -282,13 +283,14 @@ swe_russia.1 = {
 			}
 		}
 		if = {
-			limit = { any_owned_location = { region = region:russian_region } }
-			if = {
-				limit = { religion = religion:orthodox }
-				custom_tooltip = {
-					text = swe_russia.1.c_orthodox_tt
-					every_owned_location = {
-						limit = { region = region:russian_region }
+			limit = { religion = religion:orthodox }
+			custom_tooltip = {
+				text = swe_russia.1.c_orthodox_tt
+				region:russian_region = {
+					every_location_in_region = {
+						limit = {
+							owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
 						every_pop = {
 							limit = { religion = religion:orthodox }
 							add_pop_satisfaction = pop_satisfaction_mild_bonus
@@ -296,11 +298,15 @@ swe_russia.1 = {
 					}
 				}
 			}
-			else = {
-				custom_tooltip = {
-					text = swe_russia.1.c_tt
-					every_owned_location = {
-						limit = { region = region:russian_region }
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_russia.1.c_tt
+				region:russian_region = {
+					every_location_in_region = {
+						limit = {
+							owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
 						every_pop = {
 							limit = { religion = religion:orthodox }
 							add_pop_satisfaction = pop_satisfaction_weak_bonus
@@ -1017,7 +1023,10 @@ swe_russia.4 = {
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		scope:swe_russian_partner ?= {
-			add_opinion = { target = root modifier = swe_trading_yards_closed }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_trading_yards_closed }
+			}
 		}
 		if = {
 			limit = {

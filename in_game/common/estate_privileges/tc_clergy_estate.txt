@@ -10,6 +10,10 @@ swe_uppsala_mote = {
 		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
 	}
 
+	allow = {
+		NOT = { has_estate_privilege = estate_privilege:clergy_enforced_unity }
+	}
+
 	country_modifier = {
 		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_clergy_estate_power = 0.2
@@ -30,6 +34,10 @@ swe_collegium_regium = {
 		has_or_had_tag = SWE
 		religion = religion:catholic
 		has_unlocked_estate_privilege_trigger = { type = swe_collegium_regium }
+	}
+
+	allow = {
+		NOT = { has_estate_privilege = estate_privilege:clergy_enforced_unity }
 	}
 
 	country_modifier = {

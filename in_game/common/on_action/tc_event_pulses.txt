@@ -182,9 +182,40 @@ tc_pulse_baltic_8 = {
 			is_subject = no
 			NOT = { this = root }
 			NOT = { swe_is_swedish_realm_trigger = yes }
+			NOT = { is_at_war_with = root }
 			OR = {
 				has_or_had_tag = POL
 				has_or_had_tag = PLC
+			}
+			OR = {
+				in_union_with = root
+				AND = {
+					government_type = government_type:monarchy
+					root = { government_type = government_type:monarchy }
+					same_dynasty_as = { target = root }
+				}
+				AND = {
+					NOT = { is_allied_with = { target = root } }
+					OR = {
+						is_rival_of = root
+						AND = {
+							any_owned_location = {
+								OR = {
+									area = area:baltic_area
+									area = area:prussia_area
+								}
+							}
+							root = {
+								any_owned_location = {
+									OR = {
+										area = area:baltic_area
+										area = area:prussia_area
+									}
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -373,12 +404,19 @@ tc_pulse_council_7 = {
 	trigger = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
+		NOT = { has_variable = swe_regional_pulse_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_council.7 }
 	}
 	effect = {
 		random = {
 			chance = 6
 			trigger_event_silently = { id = swe_council.7 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_council.7 }
+				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
 		}
 	}
 }

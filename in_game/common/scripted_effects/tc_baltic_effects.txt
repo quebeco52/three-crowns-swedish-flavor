@@ -57,14 +57,12 @@ swe_list_baltic_powers = {
 	}
 }
 
-# Applies the Licent (urban or rural) to one Baltic river-mouth location if held by our realm and not already tolled,
-# replacing any active town/harbour privileges (swe_baltic.7.b). Location scope.
+# Applies (or refreshes to 50 years) the Licent (urban or rural) on one Baltic river-mouth location held by our realm,
+# replacing any active Baltic/Prussian town privileges, staples or port tolls (swe_baltic.7.b). Location scope.
 swe_apply_baltic_licent = {
 	if = {
 		limit = {
 			owner ?= { swe_is_swedish_realm_trigger = yes }
-			NOT = { has_location_modifier = swe_riga_licent }
-			NOT = { has_location_modifier = swe_riga_licent_rural }
 		}
 		if = {
 			limit = { has_location_modifier = swe_baltic_town_privileges }
@@ -73,6 +71,22 @@ swe_apply_baltic_licent = {
 		if = {
 			limit = { has_location_modifier = swe_baltic_town_privileges_rural }
 			remove_location_modifier = swe_baltic_town_privileges_rural
+		}
+		if = {
+			limit = { has_location_modifier = swe_prussian_staples }
+			remove_location_modifier = swe_prussian_staples
+		}
+		if = {
+			limit = { has_location_modifier = swe_prussian_tolls }
+			remove_location_modifier = swe_prussian_tolls
+		}
+		if = {
+			limit = { has_location_modifier = swe_riga_licent }
+			remove_location_modifier = swe_riga_licent
+		}
+		if = {
+			limit = { has_location_modifier = swe_riga_licent_rural }
+			remove_location_modifier = swe_riga_licent_rural
 		}
 		if = {
 			limit = { swe_is_urban_trigger = yes }

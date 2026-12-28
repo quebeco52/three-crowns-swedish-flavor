@@ -85,6 +85,12 @@ swe_pa_curb_secretaries = {
 			value = 10
 			desc = BASE_VALUE
 		}
+		subtract = {
+			if = {
+				limit = { political_influence < 20 }
+				value = 10
+			}
+		}
 	}
 	chance = 10
 }
@@ -235,6 +241,12 @@ swe_pa_uppsala_orthodoxy = {
 			value = 10
 			desc = BASE_VALUE
 		}
+		subtract = {
+			if = {
+				limit = { political_influence < 20 }
+				value = 10
+			}
+		}
 	}
 	chance = 10
 }
@@ -331,6 +343,12 @@ swe_pa_caps_retrenchment = {
 			value = 10
 			desc = BASE_VALUE
 		}
+		subtract = {
+			if = {
+				limit = { at_war = yes }
+				value = 10
+			}
+		}
 	}
 	chance = 10
 }
@@ -371,6 +389,12 @@ swe_pa_chancery_ledgers = {
 		add = {
 			value = 10
 			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { political_influence < 20 }
+				value = 10
+			}
 		}
 	}
 	chance = 10
@@ -512,6 +536,12 @@ swe_pa_council_charter = {
 		add = {
 			value = 10
 			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { legitimacy < 50 }
+				value = 10
+			}
 		}
 	}
 	chance = 10

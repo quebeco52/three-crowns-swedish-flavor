@@ -196,8 +196,10 @@ swe_germany.1 = {
 							owner ?= scope:swe_hansa
 							building_level > 0
 							OR = {
+								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 					}
@@ -208,8 +210,10 @@ swe_germany.1 = {
 						limit = {
 							owner ?= scope:swe_hansa
 							OR = {
+								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
 								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
 							}
 						}
 						save_temporary_scope_as = target_building

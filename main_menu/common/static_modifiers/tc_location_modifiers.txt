@@ -1,5 +1,17 @@
-﻿# The salmon fisheries and Bergslagen iron are added at game start by tc_on_game_start; the rest by the event or
-# decision named above each one.
+﻿# The salmon fisheries, Bergslagen iron and Mälaren shore are added at game start by tc_on_game_start; the rest by
+# the event or decision named above each one.
+
+# Lake Mälaren's non-coastal shore locations (enkoping, strangnas, vasteras, arboga). Anchored on vanilla's coastal
+# modifier with half its development bonus; stockholm and sodertalje already carry coastal.
+swe_malaren_shore = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.25
+	local_monthly_food_modifier = monthly_food_productivity_mild_bonus
+	local_supply_limit_modifier = 0.05
+	local_monthly_development_modifier = 0.05
+}
 
 # The salmon rivers of the Bothnian Bay: the Torne (tornea) and the Ii (kuivaniemi). Sized like vanilla's one-tile
 # base bonuses (sikar_copper_mines_base).

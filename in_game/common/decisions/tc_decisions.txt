@@ -1097,7 +1097,13 @@ swe_regeringsform_decision = {
 					regency_type ?= regency_type:swe_council_regency
 				}
 				custom_tooltip = swe_regeringsform_decision.a_regency_tt
-				add_political_influence = political_influence_severe_penalty
+				if = {
+					limit = { political_influence >= 10 }
+					add_political_influence = political_influence_severe_penalty
+				}
+				else = {
+					add_stability = stability_weak_penalty
+				}
 			}
 			else_if = {
 				limit = {
@@ -1747,7 +1753,7 @@ swe_russian_staple_decision = {
 }
 
 # The Dvina mouth: once Russia is shut out of the Baltic and Sweden holds Archangel, decide whether to
-# close the White Sea outlet, levy a royal licent, or leave the convoys untolled. Fires swe_russia.3 via
+# close the White Sea outlet or leave the convoys untolled. Fires swe_russia.3 via
 # decision so the prerequisite is visible alongside the Russian staple.
 swe_dvina_mouth_decision = {
 	decision_category = economy_decisions

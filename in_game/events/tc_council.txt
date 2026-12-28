@@ -391,6 +391,20 @@ swe_council.7 = {
 	option = {
 		name = swe_council.7.a
 		historical_option = yes
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:swe_nor_prince }
+				c:NOR ?= {
+					country_exists = this
+					in_union_with = root
+				}
+				scope:swe_nor_prince = {
+					is_alive = yes
+					is_heir = no
+					is_ruler = no
+				}
+			}
+		}
 		ai_chance = {
 			base = 75
 		}
@@ -416,10 +430,13 @@ swe_council.7 = {
 					}
 				}
 			}
-			create_relation = {
-				first = root
-				second = c:NOR
-				type = relation_type:alliance
+			if = {
+				limit = { NOT = { is_allied_with = { target = c:NOR } } }
+				create_relation = {
+					first = root
+					second = c:NOR
+					type = relation_type:alliance
+				}
 			}
 			add_favors = { target = c:NOR value = 25 }
 			c:NOR = {
@@ -427,9 +444,9 @@ swe_council.7 = {
 				add_stability = stability_mild_bonus
 			}
 			# The king stays at home, governing one realm with a loyal dynastic ally on the western border
-			add_stability = stability_severe_bonus
-			add_prestige = prestige_severe_bonus
-			add_political_influence = political_influence_severe_bonus
+			add_stability = stability_mild_bonus
+			add_prestige = prestige_mild_bonus
+			add_political_influence = political_influence_mild_bonus
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 			change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 			custom_tooltip = swe_council.7.a_tt
@@ -852,6 +869,7 @@ swe_council.11 = {
 	image = "gfx/interface/illustrations/events/tc_riksforestandarskapet.dds"
 
 	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

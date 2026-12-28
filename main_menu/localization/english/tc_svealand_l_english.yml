@@ -1,4 +1,6 @@
 ﻿l_english:
+ STATIC_MODIFIER_NAME_swe_malaren_shore: "Mälaren Shore"
+ STATIC_MODIFIER_DESC_swe_malaren_shore: "Boats ply Lake Mälaren from spring thaw to winter freeze, carrying grain, timber and Bergslagen iron between its shores and the sea at Stockholm."
  STATIC_MODIFIER_NAME_swe_sodertalje_cut: "The Södertälje Cut"
  STATIC_MODIFIER_DESC_swe_sodertalje_cut: "A channel dug through the neck of land lets boats pass between the lake and the sea, for as long as anyone keeps it up."
  STATIC_MODIFIER_NAME_swe_rademacher_forges: "The Fine Smiths"
