@@ -112,7 +112,7 @@ swe_spoils.1 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+	image = "gfx/interface/illustrations/events/tc_war_booty_library.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

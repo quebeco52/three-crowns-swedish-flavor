@@ -65,14 +65,10 @@ swe_baltic.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_reval_toompea.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 	}
 
 	option = {

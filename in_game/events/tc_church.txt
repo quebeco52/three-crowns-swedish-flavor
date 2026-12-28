@@ -334,7 +334,7 @@ swe_church.3 = {
 		NOT = { dynamic_historical_event_fired = swe_church.1 }
 	}
 
-	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
+	image = "gfx/interface/illustrations/events/tc_church_liturgy.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
@@ -409,7 +409,7 @@ swe_church.4 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
+	image = "gfx/interface/illustrations/events/tc_church_liturgy.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

@@ -37,14 +37,7 @@ swe_lappmark.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_northern_wilderness.dds"
 
 	option = {
 		name = swe_lappmark.1.a

@@ -152,14 +152,7 @@ swe_finland_east.2 = {
 		NOT = { dynamic_historical_event_fired = swe_finland_east.3 }
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_vyborg_castle.dds"
 
 	option = {
 		name = swe_finland_east.2.a
@@ -307,14 +300,7 @@ swe_finland_east.3 = {
 		controls = location:vyborg
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_vyborg_castle.dds"
 
 	option = {
 		name = swe_finland_east.3.a

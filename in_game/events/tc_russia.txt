@@ -805,7 +805,7 @@ swe_russia.4 = {
 	}
 	outcome = neutral
 	historical_info = swe_russia.4.historical_info
-	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+	image = "gfx/interface/illustrations/events/tc_ryssgarden.dds"
 
 	fire_only_once = yes
 	dynamic_historical_event = {

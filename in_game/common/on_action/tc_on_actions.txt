@@ -1085,5 +1085,18 @@ tc_on_game_start = {
 				}
 			}
 		}
+		# Lund cathedral, consecrated by Archbishop Eskil on 1 September 1145 as the Romanesque seat of the
+		# archbishops of Lund and primate church of Scandinavia (en.wiki Lund Cathedral).
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_lunds_domkyrka } }
+			location:lund ?= {
+				create_art = {
+					type = work_of_art_type:monument
+					quality = 65
+					key = swe_lunds_domkyrka
+					date = 1145.9.1
+				}
+			}
+		}
 	}
 }

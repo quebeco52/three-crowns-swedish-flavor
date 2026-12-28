@@ -75,6 +75,8 @@
  swe_konungens_kronika_desc: "A chronicle of the reign written at the Crown's command, from the monarch's birth to the birth of an heir, in which every rebel is in the wrong."
  swe_svenska_kronika: "Svenska krönika"
  swe_svenska_kronika_desc: "A history of the realm in Swedish by a churchman who spared no ruler, the reigning one included, copied out by hand more than a hundred times."
+ swe_vadersolstavlan: "Vädersolstavlan"
+ swe_vadersolstavlan_desc: "The painted oak panel hung in Storkyrkan in [ShowLocationName('stockholm')], recording the rings of false suns seen over the town on 20 April 1535 and long taken as a warning against royal tyranny."
 
  swe_stockholm.7.title: "The Realm's Chronicle"
  swe_stockholm.7.entry: "$swe_stockholm.7.title$"

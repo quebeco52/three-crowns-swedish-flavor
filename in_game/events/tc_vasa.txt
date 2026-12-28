@@ -23,13 +23,9 @@ swe_vasa.1 = {
 		NOT = { exists = character:swe_gustav_vasa }
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_rydboholm.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		swe_select_or_create_gustav_vasa = yes
 	}
 

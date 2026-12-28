@@ -550,10 +550,20 @@ swe_stockholm.7 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+	image = "gfx/interface/illustrations/events/tc_vadersolstavlan.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_vadersolstavlan } }
+			location:stockholm = {
+				create_art = {
+					quality = 65
+					type = work_of_art_type:painting
+					key = swe_vadersolstavlan
+				}
+			}
+		}
 	}
 
 	option = {
@@ -684,7 +694,7 @@ swe_stockholm.8 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/new_world.dds"
+	image = "gfx/interface/illustrations/events/tc_kalmar_nyckel.dds"
 
 	immediate = {
 		set_global_variable = swe_stockholm_8_fired

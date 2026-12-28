@@ -232,14 +232,7 @@ swe_norrland.3 = {
 		owns = location:ragunda
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_doda_fallet.dds"
 
 	option = {
 		name = swe_norrland.3.a

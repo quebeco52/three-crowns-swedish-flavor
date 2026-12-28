@@ -312,14 +312,7 @@ swe_ingria.2 = {
 		controls = location:neva
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_neva_fortress.dds"
 
 	# Hold the Nöteborg river lock and charter Nyen's wharves
 	option = {

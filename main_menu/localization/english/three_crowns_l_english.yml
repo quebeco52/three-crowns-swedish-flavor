@@ -27,3 +27,5 @@
  swe_uppsala_domkyrka_desc: "The Gothic brick cathedral at [ShowLocationName('uppsala')], begun in the 1270s after the archiepiscopal see moved from Gamla Uppsala and raised under the Parisian master mason Étienne de Bonneuil. It stands as the seat of Sweden's archbishops and the coronation church of the realm."
  swe_abo_domkyrka: "Åbo domkyrka"
  swe_abo_domkyrka_desc: "The cathedral of the Virgin Mary and Saint Henrik at [ShowLocationName('abo')], consecrated by Bishop Magnus on 17 June 1300 as the seat of the bishops of Finland."
+ swe_lunds_domkyrka: "Lunds domkyrka"
+ swe_lunds_domkyrka_desc: "The Romanesque sandstone cathedral at [ShowLocationName('lund')], consecrated by Archbishop Eskil on 1 September 1145 as the archiepiscopal seat of the Scandinavian Church."

@@ -268,14 +268,7 @@ swe_lappmarksplakatet_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_northern_wilderness.dds"
 
 	option = {
 		name = swe_lappmarksplakatet_decision.a
@@ -421,7 +414,7 @@ swe_landslag_decision = {
 
 	ai_will_do = { value = 100 }
 
-	image = "gfx/interface/illustrations/institutions/legalism.dds"
+	image = "gfx/interface/illustrations/events/tc_landslag.dds"
 
 	option = {
 		name = swe_landslag_decision.a
@@ -492,14 +485,7 @@ swe_riksmote_decision = {
 
 	ai_will_do = { value = 100 }
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_riksmote.dds"
 
 	option = {
 		name = swe_riksmote_decision.a
@@ -562,7 +548,7 @@ swe_rikes_lag_decision = {
 
 	ai_will_do = { value = 100 }
 
-	image = "gfx/interface/illustrations/institutions/legalism.dds"
+	image = "gfx/interface/illustrations/events/tc_landslag.dds"
 
 	option = {
 		name = swe_rikes_lag_decision.a
@@ -694,14 +680,7 @@ swe_riksradets_stadga_decision = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_riksradet.dds"
 
 	option = {
 		name = swe_riksradets_stadga_decision.a
@@ -890,14 +869,7 @@ swe_svenska_radman_decision = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_radstugan.dds"
 
 	option = {
 		name = swe_svenska_radman_decision.a
@@ -1880,14 +1852,7 @@ swe_crown_wilderness_decision = {
 
 	ai_will_do = { value = 75 }
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	illustration_scope = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
-	}
+	image = "gfx/interface/illustrations/events/tc_northern_wilderness.dds"
 
 	option = {
 		name = swe_crown_wilderness_decision.a

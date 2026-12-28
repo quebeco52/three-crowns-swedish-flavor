@@ -40,13 +40,9 @@ swe_council.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_radstugan.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -150,13 +146,9 @@ swe_council.2 = {
 		at_war = no
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_riksradet.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -529,13 +521,9 @@ swe_council.8 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_riksradet.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -976,14 +964,10 @@ swe_council.12 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_riksmote.dds"
 
 	immediate = {
 		set_variable = { name = swe_council_remonstrance_cd value = yes years = 25 }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -1094,14 +1078,10 @@ swe_council.13 = {
 		current_age_or_later = { age = age_4_reformation }
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_riksmote.dds"
 
 	immediate = {
 		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 

@@ -155,6 +155,16 @@ swe_ostergotland.2 = {
 				scope:swe_bridgettine_order = { set_head_character = scope:swe_vadstena_abbess }
 			}
 		}
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_vadstena_klosterkyrka } }
+			location:vadstena = {
+				create_art = {
+					type = work_of_art_type:monument
+					quality = 60
+					key = swe_vadstena_klosterkyrka
+				}
+			}
+		}
 		add_prestige = prestige_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}

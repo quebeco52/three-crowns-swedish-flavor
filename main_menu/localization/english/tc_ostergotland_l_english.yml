@@ -14,6 +14,8 @@
  swe_ostergotland.2.a_tt: "Birgitta's order is founded as a [religious_order|e] of contemplatives with [ShowLocationName('vadstena')] as its first [holding|e], at 50 [zeal|e], under its first abbess."
  swe_ostergotland.2.b: "The manor stays with the Crown."
  swe_ostergotland.2.b.entry: "The Crown kept its manor at Vadstena."
+ swe_vadstena_klosterkyrka: "Vadstena klosterkyrka"
+ swe_vadstena_klosterkyrka_desc: "The blue-grey limestone hall church of Saint Birgitta's abbey at [ShowLocationName('vadstena')], raised beside Lake Vättern to her own plain rule and long known as Blåkyrkan."
 
  STATIC_MODIFIER_NAME_swe_krigsmanshus: "The Soldiers' House at Vadstena"
  STATIC_MODIFIER_DESC_swe_krigsmanshus: "Crippled officers and soldiers live out their days with their families in the house at Vadstena, and the regiments know the Crown has not forgotten them."
