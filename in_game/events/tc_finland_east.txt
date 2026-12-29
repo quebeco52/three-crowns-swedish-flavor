@@ -87,7 +87,10 @@ swe_finland_east.1 = {
 		}
 		add_prestige = prestige_mild_bonus
 		scope:swe_olofsborg_rival ?= {
-			add_opinion = { target = root modifier = opinion_displeased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
 		}
 	}
 
@@ -101,7 +104,10 @@ swe_finland_east.1 = {
 			add_location_modifier = { modifier = swe_olofsborg_quiet_border years = 10 }
 		}
 		scope:swe_olofsborg_rival ?= {
-			add_opinion = { target = root modifier = opinion_pleased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
 		}
 	}
 }
@@ -366,7 +372,10 @@ swe_finland_east.3 = {
 			limit = { has_variable = swe_viborg_widow_terms }
 			custom_tooltip = swe_finland_east.3.b_terms_tt
 			location:vyborg = {
-				change_prosperity = prosperity_weak_bonus
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
 			}
 			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		}

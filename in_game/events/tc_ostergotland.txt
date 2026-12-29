@@ -113,7 +113,10 @@ swe_ostergotland.2 = {
 
 		if = {
 			limit = {
-				location:vadstena = { is_holding_of_any_religious_order = yes }
+				location:vadstena = {
+					owner ?= root
+					is_holding_of_any_religious_order = yes
+				}
 			}
 			custom_tooltip = {
 				text = swe_ostergotland.2.a_order_tt

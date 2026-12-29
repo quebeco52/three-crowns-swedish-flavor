@@ -425,28 +425,36 @@ swe_norway.5 = {
 		add_prestige = prestige_mild_bonus
 		location:bergen = {
 			if = {
-				limit = { has_location_modifier = swe_bryggen_monopoly }
-				remove_location_modifier = swe_bryggen_monopoly
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_bryggen_monopoly }
+					remove_location_modifier = swe_bryggen_monopoly
+				}
+				add_location_modifier = { modifier = swe_bergen_burghers years = 30 }
+				change_prosperity = prosperity_weak_penalty
 			}
-			add_location_modifier = { modifier = swe_bergen_burghers years = 30 }
-			change_prosperity = prosperity_weak_penalty
 		}
 		if = {
 			limit = {
 				scope:swe_hansa ?= { country_exists = this }
 			}
 			location:bergen = {
-				every_buildings_in_location = {
-					limit = {
-						owner ?= scope:swe_hansa
-						OR = {
-							building_type = building_type:hanseatic_kontor
-							building_type = building_type:merchant_guild_chapel
+				if = {
+					limit = { owner ?= root }
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
 						}
-					}
-					save_temporary_scope_as = target_building
-					prev = {
-						destroy_building_forcefully = scope:target_building
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
 					}
 				}
 			}

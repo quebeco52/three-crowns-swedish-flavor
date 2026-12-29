@@ -179,14 +179,14 @@ tc_pulse_baltic_8 = {
 		}
 		any_country = {
 			country_exists = this
-			is_subject = no
-			NOT = { this = root }
-			NOT = { swe_is_swedish_realm_trigger = yes }
-			NOT = { is_at_war_with = root }
 			OR = {
 				has_or_had_tag = POL
 				has_or_had_tag = PLC
 			}
+			is_subject = no
+			NOT = { this = root }
+			NOT = { swe_is_swedish_realm_trigger = yes }
+			NOT = { is_at_war_with = root }
 			OR = {
 				in_union_with = root
 				AND = {
@@ -1114,6 +1114,7 @@ tc_pulse_gotaland_16 = {
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_gotaland.16 }
+		NOT = { has_policy = swe_reduktion }
 		OR = {
 			has_policy = swe_donationer
 			"estate_power(estate_type:nobles_estate)" >= 0.30

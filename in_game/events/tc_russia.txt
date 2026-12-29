@@ -168,13 +168,16 @@ swe_russia.1 = {
 			}
 		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_insulted
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_plus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_insulted
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_plus
+				}
 			}
 		}
 		if = {
@@ -213,13 +216,16 @@ swe_russia.1 = {
 			}
 		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_displeased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_weak_plus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_displeased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_weak_plus
+				}
 			}
 		}
 		custom_tooltip = {
@@ -263,23 +269,29 @@ swe_russia.1 = {
 			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
 		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_minus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_minus
+				}
 			}
 		}
 		scope:swe_novgorod_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_minus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_minus
+				}
 			}
 		}
 		if = {
@@ -547,7 +559,7 @@ swe_russia.3 = {
 			add_location_modifier = { modifier = swe_dvina_closed years = 20 }
 			change_prosperity = prosperity_weak_penalty
 			if = {
-				limit = { exists = scope:swe_russian_hinterland }
+				limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
 				market ?= {
 					add_merchant_power = {
 						country = scope:swe_russian_hinterland
@@ -964,7 +976,7 @@ swe_russia.4 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_russian_partner }
+			limit = { scope:swe_russian_partner ?= { country_exists = this } }
 			capital ?= {
 				market ?= {
 					add_merchant_power = {

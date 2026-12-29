@@ -132,7 +132,7 @@ swe_prussia.1 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			if = {
 				limit = {
 					has_country_modifier = swe_hansa_broken
@@ -272,7 +272,7 @@ swe_prussia.1 = {
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			if = {
 				limit = { owns = location:gdansk }
 				location:gdansk.market ?= {

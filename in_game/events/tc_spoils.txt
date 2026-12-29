@@ -245,7 +245,10 @@ swe_spoils.1 = {
 			}
 		}
 		scope:swe_spoils_owner ?= {
-			add_opinion = { target = root modifier = opinion_displeased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
 		}
 	}
 
@@ -284,7 +287,10 @@ swe_spoils.1 = {
 		add_political_influence = political_influence_mild_bonus
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		scope:swe_spoils_owner ?= {
-			add_opinion = { target = root modifier = opinion_pleased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
 		}
 		scope:swe_spoils_library ?= {
 			if = {
@@ -406,7 +412,10 @@ swe_spoils.2 = {
 			}
 		}
 		scope:swe_spoils_owner ?= {
-			add_opinion = { target = root modifier = opinion_displeased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
 		}
 	}
 
@@ -420,7 +429,10 @@ swe_spoils.2 = {
 		add_political_influence = political_influence_mild_bonus
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
 		scope:swe_spoils_owner ?= {
-			add_opinion = { target = root modifier = opinion_pleased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
 		}
 		scope:swe_spoils_bronzes ?= {
 			custom_tooltip = {

@@ -236,8 +236,8 @@ tc_on_new_ruler_finland = {
 tc_on_location_founded_town = {
 	trigger = {
 		scope:old_rank ?= location_rank:rural_settlement
-		swe_is_urban_trigger = yes
 		owner ?= { has_or_had_tag = SWE }
+		swe_is_urban_trigger = yes
 		trigger_if = {
 			limit = { exists = scope:actor }
 			scope:actor = { has_or_had_tag = SWE }
@@ -369,9 +369,13 @@ tc_on_ruler_death_delayed = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		current_age_or_later = { age = age_5_absolutism }
 		previous_ruler ?= { is_alive = no }
 		owns = location:stockholm
 		controls = location:stockholm
+		location:stockholm = {
+			has_building_with_at_least_one_level = swe_tre_kronor
+		}
 	}
 
 	random_events = {

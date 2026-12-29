@@ -5,11 +5,10 @@
  swe_rikes_lag_desc: "One unified code of the realm replaces both the medieval land law and the separate town law, setting out marriage, inheritance, land, trade, crime and procedure in Swedish for town and countryside alike."
 
  swe_landslag_decision.title: "The Law of the Land"
- swe_landslag_decision.desc: "Every province of the realm keeps its own law. A man of Uppland and a man of Västergötland may be judged differently for the same crime, and the lawmen of each province guard their old customs closely. Gathering the provincial laws into one uniform code would let the Crown's judges apply it everywhere, though the lords and lawmen would resent losing their old ways. We could instead enact the code with the provincial tings' exemptions left standing, easing the change for both [ROOT.GetCountry.GetGovernment.GetEstateName('nobles_estate')] and [ROOT.GetCountry.GetGovernment.GetEstateName('peasants_estate')] and steadying the realm at the cost of silver and a looser hold from the centre."
- swe_landslag_decision.desc.entry: "Replace the provincial laws with one code for the whole realm."
+ swe_landslag_decision.desc: "From [ShowLocationName('uppsala')] to [ShowLocationName('linkoping')] and [ShowLocationName('skara')], the realm's lawmen and royal clerks have brought the provincial customs together into one national lawbook. Formalising [ShowPolicyName('swe_landslag')] in our legal code binds every ting and shire under a single standard of royal justice."
+ swe_landslag_decision.desc.entry: "Enact the national law code across the whole realm."
  swe_landslag_decision.historical_info: "Around 1350 King Magnus Eriksson issued a law code for the whole kingdom, built mainly on the provincial laws of Uppland and Östergötland. Magnus Erikssons landslag set out the election of the king, the rights of the peasants and the duties of the Crown in a single code, though some provinces went on using their old laws for decades. A revised version, Kristoffers landslag, followed in 1442 and stayed in force until the new law code of 1734 took effect in 1736."
- swe_landslag_decision.a: "Gather the laws into one code."
- swe_landslag_decision.b: "Enact the code with the provincial tings' exemptions."
+ swe_landslag_decision.a: "Enact Landslagen into law."
 
  swe_riksmote: "Riksmötet"
  swe_riksmote_desc: "All four estates of the realm, the [ShowEstateTypeName('nobles_estate')], the [ShowEstateTypeName('clergy_estate')], the [ShowEstateTypeName('burghers_estate')] and the freeholding [ShowEstateTypeName('peasants_estate')], are summoned together when taxes, regencies or the defence of the kingdom are at stake. Replacing the closed days of the lords with general assemblies of the realm binds townsmen and freeholders to the Crown's decisions and gives the commons weight in the affairs of the kingdom."

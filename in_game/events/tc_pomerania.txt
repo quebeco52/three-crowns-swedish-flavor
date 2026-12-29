@@ -404,7 +404,7 @@ swe_pomerania.2 = {
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			location:stralsund.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa
@@ -467,17 +467,24 @@ swe_pomerania.2 = {
 			add_navy_tradition = navy_tradition_weak_bonus
 		}
 		location:stralsund = {
-			add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			}
 		}
 		location:wolgast = {
-			add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			}
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			if = {
 				limit = {
 					has_country_modifier = swe_hansa_broken
 					location:stralsund = {
+						owner ?= root
 						any_buildings_in_location = {
 							owner ?= scope:swe_hansa
 							building_level > 0

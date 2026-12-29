@@ -465,7 +465,7 @@ swe_baltic.2 = {
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			location:riga.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa
@@ -595,7 +595,7 @@ swe_baltic.2 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			if = {
 				limit = {
 					has_country_modifier = swe_hansa_broken
@@ -742,7 +742,7 @@ swe_baltic.2 = {
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			location:riga.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa
@@ -895,29 +895,32 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:narva = {
-			add_location_modifier = { modifier = swe_russian_staple_narva years = modifier_duration_years_very_long }
 			if = {
-				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
-				custom_tooltip = swe_baltic.4.kommerskollegium_tt
-				change_prosperity = prosperity_severe_bonus
-			}
-			else = {
-				change_prosperity = prosperity_mild_bonus
-			}
-			market ?= {
-				add_merchant_power = {
-					country = root
-					power = merchant_power_mild_bonus
-					months = 240
-					key = swe_narva_staple_mp
-				}
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_narva years = modifier_duration_years_very_long }
 				if = {
-					limit = { exists = scope:swe_russian_hinterland }
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
 					add_merchant_power = {
-						country = scope:swe_russian_hinterland
-						power = merchant_power_weak_penalty
+						country = root
+						power = merchant_power_mild_bonus
 						months = 240
-						key = swe_russian_staple_shutout_mp
+						key = swe_narva_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
 					}
 				}
 			}
@@ -937,7 +940,10 @@ swe_baltic.4 = {
 		}
 		# If Sweden also holds Ivangorod across the river, unite both banks under Narva's staple customs (1645-46)
 		if = {
-			limit = { owns = location:ivangorod }
+			limit = {
+				owns = location:narva
+				owns = location:ivangorod
+			}
 			custom_tooltip = swe_baltic.4.a_ivangorod_tt
 			location:narva = { change_development = development_weak_bonus }
 			location:ivangorod = {
@@ -964,29 +970,32 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:neva = {
-			add_location_modifier = { modifier = swe_russian_staple_nyen years = modifier_duration_years_very_long }
 			if = {
-				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
-				custom_tooltip = swe_baltic.4.kommerskollegium_tt
-				change_prosperity = prosperity_severe_bonus
-			}
-			else = {
-				change_prosperity = prosperity_mild_bonus
-			}
-			market ?= {
-				add_merchant_power = {
-					country = root
-					power = merchant_power_mild_bonus
-					months = 240
-					key = swe_nyen_staple_mp
-				}
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_nyen years = modifier_duration_years_very_long }
 				if = {
-					limit = { exists = scope:swe_russian_hinterland }
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
 					add_merchant_power = {
-						country = scope:swe_russian_hinterland
-						power = merchant_power_weak_penalty
+						country = root
+						power = merchant_power_mild_bonus
 						months = 240
-						key = swe_russian_staple_shutout_mp
+						key = swe_nyen_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
 					}
 				}
 			}
@@ -1022,29 +1031,32 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:tallinn = {
-			add_location_modifier = { modifier = swe_russian_staple_reval years = modifier_duration_years_very_long }
 			if = {
-				limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
-				custom_tooltip = swe_baltic.4.kommerskollegium_tt
-				change_prosperity = prosperity_severe_bonus
-			}
-			else = {
-				change_prosperity = prosperity_mild_bonus
-			}
-			market ?= {
-				add_merchant_power = {
-					country = root
-					power = merchant_power_mild_bonus
-					months = 240
-					key = swe_reval_staple_mp
-				}
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_reval years = modifier_duration_years_very_long }
 				if = {
-					limit = { exists = scope:swe_russian_hinterland }
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
 					add_merchant_power = {
-						country = scope:swe_russian_hinterland
-						power = merchant_power_weak_penalty
+						country = root
+						power = merchant_power_mild_bonus
 						months = 240
-						key = swe_russian_staple_shutout_mp
+						key = swe_reval_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
 					}
 				}
 			}
@@ -1595,14 +1607,14 @@ swe_baltic.8 = {
 			text = swe_baltic.8.rival_tt
 			any_country = {
 				country_exists = this
-				is_subject = no
-				NOT = { this = root }
-				NOT = { swe_is_swedish_realm_trigger = yes }
-				NOT = { is_at_war_with = root }
 				OR = {
 					has_or_had_tag = POL
 					has_or_had_tag = PLC
 				}
+				is_subject = no
+				NOT = { this = root }
+				NOT = { swe_is_swedish_realm_trigger = yes }
+				NOT = { is_at_war_with = root }
 				OR = {
 					in_union_with = root
 					AND = {
@@ -1644,14 +1656,14 @@ swe_baltic.8 = {
 		random_country = {
 			limit = {
 				country_exists = this
-				is_subject = no
-				NOT = { this = root }
-				NOT = { swe_is_swedish_realm_trigger = yes }
-				NOT = { is_at_war_with = root }
 				OR = {
 					has_or_had_tag = POL
 					has_or_had_tag = PLC
 				}
+				is_subject = no
+				NOT = { this = root }
+				NOT = { swe_is_swedish_realm_trigger = yes }
+				NOT = { is_at_war_with = root }
 				OR = {
 					in_union_with = root
 					AND = {

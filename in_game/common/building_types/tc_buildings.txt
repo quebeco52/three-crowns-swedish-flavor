@@ -223,6 +223,54 @@ swe_karlskrona_varv = {
 	construction_demand = port_building_construction
 }
 
+# Three Crowns: let vanilla Burgher local_newspaper stay active under Sweden's 1766 Freedom of the Press Act
+# (swe_tryckfrihet) as well as vanilla free_press; otherwise adopting swe_tryckfrihet demolishes all newspapers.
+# Anchored to vanilla game/in_game/common/building_types/estate_buildings.txt (EU5 1.4).
+REPLACE:local_newspaper = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+
+	category = estate_category
+	employment_size = estate_burgher_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	estate = burghers_estate
+	build_time = estate_build_time
+
+	possible_production_methods = {
+		estate_building_input
+	}
+
+	country_potential = {
+		OR = {
+			has_policy = free_press
+			has_policy = swe_tryckfrihet
+		}
+	}
+
+	remove_if = {
+		owner = {
+			NOR = {
+				has_policy = free_press
+				has_policy = swe_tryckfrihet
+			}
+		}
+	}
+
+	construction_demand = estate_construct_building
+
+	modifier = {
+		local_burghers_estate_power = 0.5
+		local_max_literacy = 10
+	}
+}
+
 # Sveaborg (Viapori): Augustin Ehrensvärd's island sea-fortress and archipelago galley-yard off Helsingfors
 # (location:helsinge), begun in 1748 to defend Finland and base the archipelago fleet. Constructed by
 # swe_sveaborg_decision (Age 5+). Distinct from swe_karlskrona_varv: pairs a sea-fortress (fort_level +

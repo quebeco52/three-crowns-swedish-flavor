@@ -357,7 +357,7 @@ swe_reindeer_tax = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.05
+	local_unrest = 0.03
 	local_monthly_prosperity = -0.001
 }
 
@@ -391,7 +391,7 @@ swe_silver_road = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.1
+	local_unrest = 0.05
 	local_migration_attraction = -0.2
 }
 

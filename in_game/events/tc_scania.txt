@@ -72,9 +72,12 @@ swe_scania.1 = {
 		}
 		# Lund, where the academy trained Swedish priests for the Scanian parishes (no separate Lund University event)
 		location:lund = {
-			change_development = development_mild_bonus
-			change_prosperity = prosperity_mild_bonus
-			add_location_modifier = { modifier = swe_lund_integration years = 25 }
+			if = {
+				limit = { owner ?= root }
+				change_development = development_mild_bonus
+				change_prosperity = prosperity_mild_bonus
+				add_location_modifier = { modifier = swe_lund_integration years = 25 }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		hidden_effect = {
@@ -405,8 +408,11 @@ swe_scania.8 = {
 		}
 
 		scope:swe_scania ?= {
-			add_opinion = { target = root modifier = opinion_granted_country_privileges }
-			add_country_modifier = { modifier = swe_scanian_privileges years = 20 }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_granted_country_privileges }
+				add_country_modifier = { modifier = swe_scanian_privileges years = 20 }
+			}
 		}
 	}
 
@@ -419,16 +425,19 @@ swe_scania.8 = {
 
 		# Guarded because the Historical Events panel previews options without running immediate
 		if = {
-			limit = { exists = scope:swe_scania }
+			limit = { scope:swe_scania ?= { country_exists = this } }
 			add_gold = {
 				value = scope:swe_scania.monthly_income_trade_and_tax
 				multiply = 3
 			}
 		}
 		scope:swe_scania ?= {
-			add_country_modifier = { modifier = swe_scanian_pledge years = 10 }
-			add_liberty_desire = liberty_desire_weak_plus
-			add_opinion = { target = root modifier = opinion_displeased }
+			if = {
+				limit = { country_exists = this }
+				add_country_modifier = { modifier = swe_scanian_pledge years = 10 }
+				add_liberty_desire = liberty_desire_weak_plus
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
 		}
 		c:MKL ?= {
 			if = {
@@ -446,9 +455,12 @@ swe_scania.8 = {
 		}
 
 		scope:swe_scania ?= {
-			add_country_modifier = { modifier = swe_scanian_governor years = 10 }
-			add_liberty_desire = liberty_desire_mild_plus
-			add_opinion = { target = root modifier = swe_scanian_governor_resented }
+			if = {
+				limit = { country_exists = this }
+				add_country_modifier = { modifier = swe_scanian_governor years = 10 }
+				add_liberty_desire = liberty_desire_mild_plus
+				add_opinion = { target = root modifier = swe_scanian_governor_resented }
+			}
 		}
 	}
 }
@@ -528,7 +540,10 @@ swe_scania.9 = {
 
 		if = {
 			limit = {
-				scope:swe_sound_holder ?= { country_exists = this }
+				scope:swe_sound_holder ?= {
+					country_exists = this
+					has_sound_tolls = yes
+				}
 			}
 			if = {
 				limit = {
@@ -578,7 +593,10 @@ swe_scania.9 = {
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = {
-				scope:swe_sound_holder ?= { country_exists = this }
+				scope:swe_sound_holder ?= {
+					country_exists = this
+					has_sound_tolls = yes
+				}
 			}
 			scope:swe_sound_holder = {
 				add_opinion = { target = root modifier = opinion_displeased }

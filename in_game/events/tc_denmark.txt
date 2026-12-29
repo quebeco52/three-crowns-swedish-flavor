@@ -118,10 +118,13 @@ swe_denmark.2 = {
 
 		add_prestige = prestige_extreme_bonus
 		scope:swe_danish_crown ?= {
-			add_opinion = { target = root modifier = mocked_nation }
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_plus
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = mocked_nation }
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_plus
+				}
 			}
 		}
 		if = {
@@ -181,10 +184,13 @@ swe_denmark.2 = {
 			}
 		}
 		scope:swe_danish_crown ?= {
-			add_opinion = { target = root modifier = mocked_nation }
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_plus
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = mocked_nation }
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_plus
+				}
 			}
 		}
 		if = {
@@ -219,10 +225,13 @@ swe_denmark.2 = {
 			}
 		}
 		scope:swe_danish_crown ?= {
-			add_opinion = { target = root modifier = opinion_pleased }
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_minus
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_pleased }
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_minus
+				}
 			}
 		}
 		if = {

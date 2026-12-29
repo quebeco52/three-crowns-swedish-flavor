@@ -183,11 +183,12 @@ swe_germany.1 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			if = {
 				limit = {
 					has_country_modifier = swe_hansa_broken
 					location:bremen = {
+						owner ?= root
 						any_buildings_in_location = {
 							owner ?= scope:swe_hansa
 							building_level > 0
@@ -257,7 +258,7 @@ swe_germany.1 = {
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			location:bremen.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa
@@ -295,7 +296,7 @@ swe_germany.1 = {
 			change_prosperity = prosperity_weak_penalty
 		}
 		if = {
-			limit = { exists = scope:swe_hansa }
+			limit = { scope:swe_hansa ?= { country_exists = this } }
 			location:bremen.market ?= {
 				add_merchant_power = {
 					country = scope:swe_hansa
@@ -370,7 +371,10 @@ swe_germany.2 = {
 			change_prosperity = prosperity_severe_penalty
 		}
 		scope:swe_wurzburg_owner ?= {
-			add_opinion = { target = root modifier = claimed_our_land }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = claimed_our_land }
+			}
 		}
 	}
 
@@ -390,7 +394,10 @@ swe_germany.2 = {
 			change_prosperity = prosperity_weak_penalty
 		}
 		scope:swe_wurzburg_owner ?= {
-			add_opinion = { target = root modifier = opinion_displeased }
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
 		}
 	}
 }
@@ -655,11 +662,14 @@ swe_germany.3 = {
 			mode = add_and_extend
 		}
 		location:lubeck = {
-			add_location_modifier = {
-				modifier = swe_lubeck_royal_customs
-				years = modifier_duration_years_very_long
+			if = {
+				limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+				add_location_modifier = {
+					modifier = swe_lubeck_royal_customs
+					years = modifier_duration_years_very_long
+				}
+				change_prosperity = prosperity_mild_penalty
 			}
-			change_prosperity = prosperity_mild_penalty
 		}
 		if = {
 			limit = {
@@ -669,19 +679,22 @@ swe_germany.3 = {
 				}
 			}
 			location:lubeck = {
-				every_buildings_in_location = {
-					limit = {
-						owner ?= scope:swe_hansa
-						OR = {
-							building_type = building_type:hanseatic_town_hall
-							building_type = building_type:hanseatic_kontor
-							building_type = building_type:merchant_guild_chapel
-							building_type = building_type:hanseatic_shipwright_guild
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
 						}
-					}
-					save_temporary_scope_as = target_building
-					prev = {
-						destroy_building_forcefully = scope:target_building
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
 					}
 				}
 			}
@@ -749,11 +762,14 @@ swe_germany.3 = {
 			mode = add_and_extend
 		}
 		location:lubeck = {
-			add_location_modifier = {
-				modifier = swe_lubeck_chartered_entrepot
-				years = modifier_duration_years_very_long
+			if = {
+				limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+				add_location_modifier = {
+					modifier = swe_lubeck_chartered_entrepot
+					years = modifier_duration_years_very_long
+				}
+				change_prosperity = prosperity_mild_bonus
 			}
-			change_prosperity = prosperity_mild_bonus
 		}
 		if = {
 			limit = {

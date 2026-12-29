@@ -299,7 +299,7 @@ swe_lappmarksplakatet_decision = {
 						}
 						every_pop = {
 							limit = { culture = culture:sapmi }
-							add_pop_satisfaction = pop_satisfaction_mild_penalty
+							add_pop_satisfaction = pop_satisfaction_weak_penalty
 						}
 					}
 				}
@@ -315,7 +315,7 @@ swe_lappmarksplakatet_decision = {
 									pop_type = pop_type:tribesmen
 								}
 							}
-							add_pop_satisfaction = pop_satisfaction_mild_penalty
+							add_pop_satisfaction = pop_satisfaction_weak_penalty
 						}
 					}
 				}
@@ -418,25 +418,10 @@ swe_landslag_decision = {
 
 	option = {
 		name = swe_landslag_decision.a
-		ai_chance = { value = 75 }
+		ai_chance = { value = 100 }
 		effect = {
 			unlock_policy_effect = { type = swe_landslag }
 			add_policy = policy:swe_landslag
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
-		}
-	}
-
-	option = {
-		name = swe_landslag_decision.b
-		ai_chance = { value = 25 }
-		effect = {
-			unlock_policy_effect = { type = swe_landslag }
-			add_policy = policy:swe_landslag
-			change_gold_effect = { scale = -2 }
-			add_stability = stability_weak_bonus
-			change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
-			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
 }
@@ -750,14 +735,15 @@ swe_riddarhusordningen_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		current_age_or_later = {
 			age = age_4_reformation
 		}
 		NOT = { has_unlocked_policy_trigger = { type = swe_riddarhuset } }
+		NOT = { has_unlocked_policy_trigger = { type = swe_riksradets_stadga } }
 	}
 
 	allow = {
-		government_type = government_type:monarchy
 		capital ?= {
 			controller ?= root
 			swe_is_urban_trigger = yes
@@ -1420,7 +1406,7 @@ swe_karlskrona_decision = {
 					}
 				}
 			}
-			change_gold_effect = { scale = -2 }
+			change_gold_effect = { scale = -1 }
 			location:bregne = {
 				change_prosperity = prosperity_weak_bonus
 			}
@@ -1621,6 +1607,10 @@ swe_serafimerorden_decision = {
 	allow = {
 		has_ruler = yes
 		has_regent = no
+		ruler ?= {
+			is_adult = yes
+			religion.group = religion_group:christian
+		}
 		country_rank_level >= 2
 		prestige >= 25
 		owns = location:stockholm
@@ -2347,6 +2337,7 @@ swe_gripsholm_decision = {
 
 	potential = {
 		has_or_had_tag = SWE
+		government_type = government_type:monarchy
 		is_protestant = yes
 		current_age_or_later = { age = age_4_reformation }
 		owns = location:strangnas
@@ -2358,7 +2349,6 @@ swe_gripsholm_decision = {
 		NOT = {
 			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
 		}
-		government_type = government_type:monarchy
 		has_ruler = yes
 		has_regent = no
 		at_war = no
