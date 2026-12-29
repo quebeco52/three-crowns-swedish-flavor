@@ -175,6 +175,16 @@ swe_scania.6 = {
 			NOT = { swe_is_swedish_realm_trigger = yes }
 			NOT = { in_union_with = root }
 			NOT = { is_allied_with = { target = root } }
+			trigger_if = {
+				limit = {
+					is_subject = yes
+					exists = top_overlord
+				}
+				top_overlord = {
+					NOT = { in_union_with = root }
+					NOT = { is_allied_with = { target = root } }
+				}
+			}
 			navy_size >= 1
 			OR = {
 				is_at_war_with = root
@@ -498,6 +508,15 @@ swe_scania.9 = {
 		location:helsingor.owner ?= {
 			NOT = { swe_is_swedish_realm_trigger = yes }
 			NOT = { in_union_with = root }
+			trigger_if = {
+				limit = {
+					is_subject = yes
+					exists = top_overlord
+				}
+				top_overlord = {
+					NOT = { in_union_with = root }
+				}
+			}
 			has_sound_tolls = yes
 			NOT = {
 				root = {

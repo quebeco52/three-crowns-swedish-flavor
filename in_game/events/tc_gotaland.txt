@@ -31,6 +31,16 @@ swe_gotaland.1 = {
 					NOT = { swe_is_swedish_realm_trigger = yes }
 					NOT = { in_union_with = root }
 					NOT = { is_allied_with = { target = root } }
+					trigger_if = {
+						limit = {
+							is_subject = yes
+							exists = top_overlord
+						}
+						top_overlord = {
+							NOT = { in_union_with = root }
+							NOT = { is_allied_with = { target = root } }
+						}
+					}
 				}
 			}
 		}
@@ -903,6 +913,15 @@ swe_gotaland.11 = {
 			owner ?= {
 				NOT = { swe_is_swedish_realm_trigger = yes }
 				NOT = { in_union_with = root }
+				trigger_if = {
+					limit = {
+						is_subject = yes
+						exists = top_overlord
+					}
+					top_overlord = {
+						NOT = { in_union_with = root }
+					}
+				}
 			}
 		}
 	}
