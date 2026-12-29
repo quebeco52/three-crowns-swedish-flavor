@@ -2,43 +2,27 @@
 
 INJECT:mining_law = {
 
-	# Bergskollegium (swe_bergskollegium_decision): the Board of Mines ran the realm's mines and ironworks
-	# for the Crown, so it gives crown power in mining locations rather than output. Mine expansion cost
-	# from vanilla's zimbabwe_mining_law.
+	# Bergskollegium: the Board of Mines (Bergsamt 1637, Bergskollegium 1649) ran the realm's iron and
+	# copper mines for the Crown. Scaled like vanilla's zimbabwe_mining_law and royal_fifth_law.
 	swe_bergskollegium = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_bergskollegium }
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			owns = location:falun
+			trigger_if = {
+				limit = { NOT = { has_policy = swe_bergskollegium } }
+				produced_in_country:iron > 0
+			}
+			has_advance = mulltimmer_masugn
 		}
 		country_modifier = {
 			expand_rgo_mining_cost_modifier = -0.2
+			global_iron_output_modifier = 0.1
+			global_copper_output_modifier = 0.1
 			burghers_estate_target_satisfaction = -0.025
-		}
-		# Every mined good (method = mining in vanilla's 00_raw_materials.txt)
-		location_modifier = {
-			potential_trigger = {
-				custom_tooltip = {
-					text = swe_bergskollegium_mines_tt
-					OR = {
-						raw_material = goods:iron
-						raw_material = goods:copper
-						raw_material = goods:silver
-						raw_material = goods:goods_gold
-						raw_material = goods:lead
-						raw_material = goods:tin
-						raw_material = goods:coal
-						raw_material = goods:alum
-						raw_material = goods:saltpeter
-						raw_material = goods:mercury
-						raw_material = goods:gems
-						raw_material = goods:stone
-						raw_material = goods:marble
-					}
-				}
-			}
-			local_crown_estate_power = 0.1
-			local_rgo_build_time = -0.1
 		}
 		estate_preferences = {
 			crown_estate
@@ -51,7 +35,7 @@ INJECT:legal_code_law = {
 
 	# Landslagen (swe_landslag_decision): Magnus Eriksson's national law code of about 1350, which replaced
 	# the provincial laws. Its King's Chapter is the swe_konungabalken privilege, held from 1337. Balanced
-	# against vanilla's dan_regional_law.
+	# against vanilla's dan_regional_law and civil_law_policy; later upgraded by swe_rikes_lag.
 	swe_landslag = {
 		unique = yes
 		potential = {
@@ -62,20 +46,32 @@ INJECT:legal_code_law = {
 			monthly_towards_centralization = societal_value_minor_monthly_move
 			monthly_towards_free_subjects = societal_value_minor_monthly_move
 			global_estate_target_satisfaction = small_permanent_target_satisfaction
-		}
-		# Sveriges rikes lag (swe_rikes_lag_decision): the code of 1734 for town and countryside alike.
-		# Legislative efficiency from vanilla's civil_law_policy.
-		country_modifier = {
-			potential_trigger = {
-				custom_tooltip = {
-					text = swe_rikes_lag_country_bonus
-					has_variable = swe_rikes_lag
-				}
-			}
-			legislative_efficiency = 0.1
+			legislative_efficiency = 0.05
 		}
 		estate_preferences = {
 			crown_estate
+			peasants_estate
+		}
+		years = 2
+	}
+
+	# Sveriges rikes lag (swe_rikes_lag_decision): the law code of 1734 replaced both the medieval land
+	# law and town law with one unified code for town and countryside alike.
+	swe_rikes_lag = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			has_unlocked_policy_trigger = { type = swe_rikes_lag }
+		}
+		country_modifier = {
+			monthly_towards_centralization = societal_value_minor_monthly_move
+			monthly_towards_free_subjects = societal_value_minor_monthly_move
+			global_estate_target_satisfaction = small_permanent_target_satisfaction
+			legislative_efficiency = 0.15
+		}
+		estate_preferences = {
+			crown_estate
+			burghers_estate
 			peasants_estate
 		}
 		years = 2
@@ -104,6 +100,37 @@ INJECT:nobles_rights_laws = {
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_nobles_estate_power = 0.1
 			country_cabinet_efficiency = 0.15
+			monthly_army_tradition = 0.05
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 2
+	}
+
+	# Riksrådets stadga (swe_riksradets_stadga_decision): conciliar constitutional charter for an elective
+	# monarchy under Konungabalken, binding Crown policy to the Council of the Realm rather than hereditary
+	# succession. Balanced against vanilla's strengthen_nobles_rights_policy and our swe_riddarhuset.
+	swe_riksradets_stadga = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			has_unlocked_policy_trigger = { type = swe_riksradets_stadga }
+		}
+		allow = {
+			government_type = government_type:monarchy
+			modifier:has_a_parliamentary_system = yes
+			has_estate_privilege = estate_privilege:swe_konungabalken
+			NOT = { has_policy = swe_sekreterare } # Bare key, as in vanilla laws
+		}
+		country_modifier = {
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_nobles_estate_power = 0.1
+			global_crown_estate_power = -0.1
+			country_cabinet_efficiency = 0.1
+			diplomatic_reputation = 1
+			legislative_efficiency = 0.1
+			monthly_towards_decentralization = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
 			nobles_estate
@@ -115,9 +142,8 @@ INJECT:nobles_rights_laws = {
 INJECT:distribution_of_power_law = {
 
 	# Riksdagsordningen: the Riksdag ordinance of 1617 fixed the four estates of the realm, with the peasants
-	# as the fourth. Gated by vanilla's kung_och_riksdag and the peasants' seat in parliament
-	# (peasants_represented_in_parliament), not by a decision. Balanced against vanilla's
-	# dop_law_english_parliament.
+	# as the fourth. Gated by vanilla's kung_och_riksdag and peasants_represented_in_parliament, not by a
+	# decision. Balanced against vanilla's dop_law_english_parliament.
 	swe_riksdagsordningen = {
 		unique = yes
 		potential = {
@@ -133,23 +159,41 @@ INJECT:distribution_of_power_law = {
 			has_estate_privilege = estate_privilege:peasants_represented_in_parliament
 		}
 		country_modifier = {
-			global_crown_estate_power = -0.2
+			global_crown_estate_power = -0.25
+			stability_cost_efficiency = 0.20
+			parliament_base_support = 0.10
+			change_policy_cost_modifier = -0.15
 			global_estate_max_tax = 0.05
-			peasants_estate_agenda_impact = 0.2
-			burghers_estate_agenda_impact = 0.1
+			peasants_estate_agenda_impact = 0.20
 			monthly_political_influence_gain_modifier = -0.1
 		}
-		# The Age of Liberty (vanilla swe_age_of_freedom): the Secret Committee of the nobles, clergy
-		# and burghers ran foreign affairs, finance and defence, and kept the peasants out.
+		estate_preferences = {
+			peasants_estate
+			burghers_estate
+		}
+		years = 2
+	}
+
+	# Riksmötet (Arboga 1435 and the fifteenth-century general assemblies of the four estates): unlocked
+	# and enacted by swe_riksmote_decision, bridging swe_landslag into Age 4's swe_riksdagsordningen
+	# while keeping vanilla's estate_parliament and peasants_represented_in_parliament.
+	swe_riksmote = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			has_unlocked_policy_trigger = { type = swe_riksmote }
+		}
+		allow = {
+			modifier:has_a_parliamentary_system = yes
+			NOT = { parliament_type = parliament_type:autocratic_parliament }
+		}
 		country_modifier = {
-			potential_trigger = {
-				custom_tooltip = {
-					text = swe_riksdagsordningen_liberty_bonus
-					has_reform = government_reform:swe_age_of_freedom
-				}
-			}
-			nobles_estate_agenda_impact = 0.25
-			peasants_estate_agenda_impact = -0.2
+			global_crown_estate_power = -0.1
+			stability_cost_efficiency = 0.15
+			peasants_estate_agenda_impact = 0.15
+			burghers_estate_agenda_impact = 0.1
+			monthly_political_influence_gain_modifier = -0.05
+			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
 			peasants_estate
@@ -161,26 +205,31 @@ INJECT:distribution_of_power_law = {
 
 INJECT:press_law = {
 
-	# Tryckfrihetsförordningen (swe_tryckfrihet_decision): the Freedom of the Press Act of 1766 ended censorship
-	# of all but theology and opened official records to the public. Vanilla's free_press, with legislative
-	# efficiency for the public records in place of its move towards individualism.
+	# Tryckfrihetsförordningen: the Freedom of the Press Act of 1766 ended censorship of all but theology
+	# and wrote the principle of public access (offentlighetsprincipen) into constitutional law. Distinct
+	# from vanilla's free_press: slightly lower max literacy (theology stayed censored), but open official
+	# records sharpen lawmaking and curb estate enrichment at the cost of exposing state papers to foreign
+	# eyes (counter_espionage).
 	swe_tryckfrihet = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_tryckfrihet }
 		}
 		allow = {
+			current_age_or_later = { age = age_6_revolutions }
 			modifier:has_a_parliamentary_system = yes
 			NOT = { parliament_type = parliament_type:autocratic_parliament }
+			has_embraced_institution = institution:enlightenment
 		}
 		country_modifier = {
 			global_crown_estate_power = -0.1
-			global_max_literacy = 10
-			monthly_towards_liberalism = societal_value_monthly_move
-			monthly_towards_free_subjects = societal_value_monthly_move
-			legislative_efficiency = 0.05
+			global_max_literacy = 8
+			legislative_efficiency = 0.1
+			estate_enrichment = -0.1
+			counter_espionage = -0.15
 			monthly_political_influence_gain_modifier = -0.1
+			monthly_towards_liberalism = societal_value_monthly_move
+			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
 			burghers_estate
@@ -191,18 +240,28 @@ INJECT:press_law = {
 
 INJECT:cultural_traditions_law = {
 
-	# Göticism (swe_council.4): the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own
-	# by Johannes Magnus's history (1554) and given an office of state in 1630, when Gustav II Adolf made Johannes
-	# Bureus riksantikvarie. Shaped like vanilla's plc_sarmatism, Poland's origin myth in the same law.
+	# Göticism: the belief that the Goths of antiquity came from Sweden, made the Vasa kings' own by
+	# Johannes Magnus's history (1554) and given an office of state in 1630, when Gustav II Adolf made
+	# Johannes Bureus riksantikvarie. Shaped like vanilla's plc_sarmatism in the same law.
 	swe_goticism = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
-			has_unlocked_policy_trigger = { type = swe_goticism }
+		}
+		allow = {
+			current_age_or_later = { age = age_4_reformation }
+			government_type = government_type:monarchy
+			owns = location:uppsala
+			has_embraced_institution = institution:printing_press
+			trigger_if = {
+				limit = { NOT = { has_policy = swe_goticism } }
+				prestige >= 25
+			}
 		}
 		country_modifier = {
-			monthly_prestige = 0.1
-			cultural_influence_modifier = 0.1
+			monthly_prestige = 0.15
+			cultural_influence_modifier = 0.2
+			monthly_legitimacy = 0.05
 			monthly_towards_traditionalist = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
@@ -230,6 +289,7 @@ INJECT:cabinet_laws = {
 		}
 		allow = {
 			NOT = { has_policy = swe_riddarhuset } # Bare key, as in vanilla laws
+			NOT = { has_policy = swe_riksradets_stadga }
 			NOT = { has_reform = government_reform:swe_age_of_freedom }
 		}
 		country_modifier = {
@@ -278,14 +338,13 @@ INJECT:recruitment_law = {
 # back in the Quarter Reduction of 1655 and the Great Reduction from 1680, and from 1701 sold crown farms to
 # their tenants as freehold (Högman, "The Reduction"; prop. 1930:246; Carlsson in Scandia). A law of its own,
 # as swe_riddarhuset holds nobles_rights_laws. Vanilla's reduction events (flavor_swe.17, .18, .20) still fire
-# beside it. It starts with no policy; vanilla gives its country laws one in setup or by event.
+# beside it. tc_yearly_kronans_jord_init (tc_on_actions.txt) auto-adopts swe_kronogods when Age 4 opens.
 swe_kronans_jord_law = {
 	unique = yes
 	law_category = estates
 
 	potential = {
 		has_or_had_tag = SWE
-		government_type = government_type:monarchy
 		current_age_or_later = {
 			age = age_4_reformation
 		}
@@ -294,7 +353,7 @@ swe_kronans_jord_law = {
 	# Baseline Age 4 policy: keep crown farms on the Crown's own books under royal bailiffs.
 	swe_kronogods = {
 		country_modifier = {
-			global_crown_estate_power = 0.05
+			tax_income_efficiency = 0.01
 			nobles_estate_target_satisfaction = -0.025
 		}
 		estate_preferences = {
@@ -309,9 +368,9 @@ swe_kronans_jord_law = {
 		country_modifier = {
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_nobles_estate_power = 0.1
-			global_crown_estate_power = -0.05
-			nobles_estate_levy_size = 0.1
-			army_maintenance_efficiency = 0.05
+			global_crown_estate_power = -0.1
+			nobles_estate_levy_size = 0.15
+			army_maintenance_efficiency = 0.10
 			monthly_towards_aristocracy = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
@@ -320,10 +379,11 @@ swe_kronans_jord_law = {
 		years = 2
 	}
 
-	# The Crown takes the land back, from age 5 (1655, 1680). Crown power is half of vanilla's
-	# absolute_rule_policy.
+	# The Crown takes the land back, from age 5 (1655, 1680), once Konungabalken is gone and outside
+	# the Age of Liberty. Crown power bonus is half of vanilla's absolute_rule_policy.
 	swe_reduktion = {
 		potential = {
+			has_or_had_tag = SWE
 			current_age_or_later = {
 				age = age_5_absolutism
 			}
@@ -331,10 +391,6 @@ swe_kronans_jord_law = {
 		allow = {
 			NOT = { has_reform = government_reform:swe_age_of_freedom }
 			NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
-			OR = {
-				has_advance = swedish_absolutism
-				"estate_power(estate_type:crown_estate)" >= 0.35
-			}
 		}
 		on_activate = {
 			location:jonkoping = {
@@ -346,10 +402,65 @@ swe_kronans_jord_law = {
 					remove_location_modifier = swe_visingsborg_county
 				}
 			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_osterbotten_fiefs
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_osterbotten_fiefs
+					}
+					remove_location_modifier = swe_osterbotten_fiefs
+				}
+			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_ingrian_fiefs
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_ingrian_fiefs
+					}
+					remove_location_modifier = swe_ingrian_fiefs
+				}
+			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_baltic_privileges
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_baltic_privileges
+					}
+					remove_location_modifier = swe_baltic_privileges
+				}
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
+			if = {
+				limit = {
+					any_owned_location = {
+						has_location_modifier = swe_pomeranian_estates
+					}
+				}
+				every_owned_location = {
+					limit = {
+						has_location_modifier = swe_pomeranian_estates
+					}
+					remove_location_modifier = swe_pomeranian_estates
+				}
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+			}
 		}
 		country_modifier = {
 			nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
 			global_nobles_estate_power = -0.15
+			nobles_estate_levy_size = -0.1
 			global_crown_estate_power = 0.1
 			monthly_towards_centralization = societal_value_minor_monthly_move
 		}
@@ -360,9 +471,10 @@ swe_kronans_jord_law = {
 	}
 
 	# Crown tenants buy their farms as freehold, from the letter of 1701 (age 5). The peasants' mirror of
-	# swe_donationer.
+	# swe_donationer; global_monthly_prosperity is half of vanilla Novgorod's pyatina_policy (0.001).
 	swe_skattekop = {
 		potential = {
+			has_or_had_tag = SWE
 			current_age_or_later = {
 				age = age_5_absolutism
 			}
@@ -370,8 +482,9 @@ swe_kronans_jord_law = {
 		country_modifier = {
 			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
 			global_peasants_estate_power = 0.1
-			global_crown_estate_power = -0.05
+			global_crown_estate_power = -0.1
 			peasants_estate_max_tax = 0.05
+			global_monthly_prosperity = 0.0005
 			monthly_towards_free_subjects = societal_value_minor_monthly_move
 		}
 		estate_preferences = {
@@ -385,27 +498,87 @@ INJECT:maritime_law = {
 
 	# Ekregalet: by Gustav Vasa's ordinances of 1542 and 1558 the oaks on peasant and church land were the
 	# Crown's, kept for its ships, while noble land was exempt. It eased in 1830 and ended for peasants in 1875
-	# (Linköping kommun, Åldersbestämning av ekar; SLU Epsilon). Open from 1337. Vanilla's navy_audits and
-	# forestry_ordinance in one, shaped like the country policies kilwan_merchant_navy and nav_maritime_code.
+	# (Linköping kommun, Åldersbestämning av ekar; SLU Epsilon). Open from the Age of Reformation. Vanilla's
+	# navy_audits and forestry_ordinance in one, shaped like the country policies kilwan_merchant_navy and nav_maritime_code.
 	swe_ekregalet = {
 		unique = yes
 		potential = {
 			has_or_had_tag = SWE
+			current_age_or_later = {
+				age = age_4_reformation
+			}
 		}
 		allow = {
-			government_type = government_type:monarchy
 			num_of_ports > 0
 		}
 		country_modifier = {
 			navy_maintenance_efficiency = 0.1
 			global_naval_supplies_output_modifier = 0.1
-			navy_heavy_ship_build_cost_modifier = -0.1
 			peasants_estate_target_satisfaction = -0.025
 			clergy_estate_target_satisfaction = -0.025
 			monthly_towards_naval = societal_value_monthly_move
 		}
 		estate_preferences = {
 			crown_estate
+		}
+		years = 2
+	}
+}
+
+INJECT:education_masses_law = {
+
+	# Kyrkolagen: the Church Law of 1686 required every Swede to learn to read, checked by parish priests
+	# at yearly household examinations (husförhör). Raises commoner literacy above basic_religious_education
+	# while staying below secular_education, at the cost of clerical clout and peasant grumbling.
+	# Anchor: basic_religious_education and scottish_presbyterian_education.
+	swe_kyrkolagen = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			religion = religion:lutheran
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			has_advance = swedish_absolutism
+		}
+		country_modifier = {
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_clergy_estate_power = 0.1
+			peasants_estate_target_satisfaction = -0.025
+			global_max_literacy = 8
+			monthly_towards_spiritualist = societal_value_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
+		}
+		years = 2
+	}
+
+	# Katolsk skolordning: Catholic Age 5 counterpart to Lutheran Kyrkolagen, expanding Sweden's cathedral
+	# chapters and convent academies into an elite diocesan school network under the bishops. Trades
+	# Kyrkolagen's realm-wide commoner literacy for deeper upper-estate literacy and religious influence.
+	swe_katolsk_skolordning = {
+		unique = yes
+		potential = {
+			has_or_had_tag = SWE
+			religion = religion:catholic
+		}
+		allow = {
+			current_age_or_later = { age = age_5_absolutism }
+			has_advance = swedish_absolutism
+		}
+		country_modifier = {
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_clergy_estate_power = 0.1
+			peasants_estate_target_satisfaction = -0.025
+			global_clergy_max_literacy = 12
+			global_nobles_max_literacy = 10
+			global_burghers_max_literacy = 10
+			monthly_religious_influence = 0.1
+			monthly_towards_traditionalist = societal_value_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
 		}
 		years = 2
 	}

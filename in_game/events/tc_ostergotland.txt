@@ -2,86 +2,6 @@
 
 # Östergötland, which Sweden holds from 1337.
 
-# The shrining of Katarina Ulfsdotter, Birgitta's daughter, at Vadstena on 1 August 1489 (katolskakyrkan.se; sv.wiki
-# Katarina av Vadstena; UiO Birgitta database). No source puts the regent at the ceremony, so the Crown's part in
-# option a is an inference. No has_ruler check, since 1489 fell in Sten Sture's regency.
-swe_ostergotland.1 = {
-	type = country_event
-	title = swe_ostergotland.1.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					location:vadstena = { is_location_holy_site_for = religion:catholic }
-				}
-				desc = swe_ostergotland.1.desc_holy_site
-			}
-			triggered_desc = {
-				desc = swe_ostergotland.1.desc
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_ostergotland.1.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1487.1.1
-		to = 1520.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ostergotland_1
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		religion = religion:catholic
-		owns = location:vadstena
-		location:vadstena = {
-			has_building_with_at_least_one_level = monastery
-			dominant_religion ?= religion:catholic
-		}
-		NOT = { has_variable = swe_vadstena_kept_by_crown } # Set by swe_ostergotland.2.b, where Birgitta's house never came
-	}
-
-	illustration_tags = {
-		10 = happy
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_ostergotland.1.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		change_gold_effect = { scale = -2 }
-		location:vadstena = {
-			add_location_modifier = { modifier = swe_katarina_shrine years = 20 }
-		}
-		if = {
-			limit = { government_type = government_type:monarchy }
-			add_legitimacy = legitimacy_weak_bonus
-		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-	}
-
-	option = {
-		name = swe_ostergotland.1.b
-		ai_chance = {
-			base = 25
-		}
-
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
-	}
-}
-
 # The Birgittine order founded at Vadstena, about 1370. Magnus Eriksson and Blanka promised their manor there to
 # Birgitta's monastery in 1346, and Urban V's bull of 5 August 1370 approved the rule (Berglund; SKBL; SDHK 9751). The
 # Crown's act was letting the gift stand, which option a does. The order loses Vadstena when Sweden leaves the Catholic
@@ -96,6 +16,21 @@ swe_ostergotland.2 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					location:vadstena = {
+						is_location_holy_site_for = religion:catholic
+						is_holding_of_any_religious_order = yes
+					}
+				}
+				desc = swe_ostergotland.2.desc_holy_site_order
+			}
+			triggered_desc = {
+				trigger = {
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
+				}
+				desc = swe_ostergotland.2.desc_holy_site
+			}
+			triggered_desc = {
+				trigger = {
 					location:vadstena = { is_holding_of_any_religious_order = yes }
 				}
 				desc = swe_ostergotland.2.desc_order
@@ -106,6 +41,19 @@ swe_ostergotland.2 = {
 		}
 	}
 	outcome = neutral
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = PAP
+			capital ?= {
+				OR = {
+					region = region:scandinavian_region
+					region = region:baltic_region
+					region = region:north_german_region
+				}
+			}
+		}
+	}
 	historical_info = swe_ostergotland.2.historical_info
 
 	fire_only_once = yes
@@ -114,7 +62,7 @@ swe_ostergotland.2 = {
 		tag = SCA
 		from = 1368.8.1
 		to = 1430.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ostergotland_2
+		monthly_chance = 0 # Fired by tc_pulse_ostergotland_2
 	}
 
 	trigger = {
@@ -131,13 +79,9 @@ swe_ostergotland.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_vadstena_abbey.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
 		save_scope_as = actor # the monastic type's founding check reads owner ?= scope:actor
 		ruler_or_regent ?= { save_scope_as = target_character }
 		# A second portrait while vanilla's Birgitta (flavor_swe.46) lives
@@ -150,7 +94,18 @@ swe_ostergotland.2 = {
 	}
 
 	option = {
-		name = swe_ostergotland.2.a
+		name = {
+			text = swe_ostergotland.2.a_holy_site
+			trigger = {
+				location:vadstena = { is_location_holy_site_for = religion:catholic }
+			}
+		}
+		name = {
+			text = swe_ostergotland.2.a
+			trigger = {
+				location:vadstena = { NOT = { is_location_holy_site_for = religion:catholic } }
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 80
@@ -158,7 +113,10 @@ swe_ostergotland.2 = {
 
 		if = {
 			limit = {
-				location:vadstena = { is_holding_of_any_religious_order = yes }
+				location:vadstena = {
+					owner ?= root
+					is_holding_of_any_religious_order = yes
+				}
 			}
 			custom_tooltip = {
 				text = swe_ostergotland.2.a_order_tt
@@ -194,9 +152,20 @@ swe_ostergotland.2 = {
 					estate = estate_type:clergy_estate
 					birth_location = location:vadstena
 					religious_order = scope:swe_bridgettine_order
+					script = swe_vadstena_abbess
 					save_scope_as = swe_vadstena_abbess
 				}
 				scope:swe_bridgettine_order = { set_head_character = scope:swe_vadstena_abbess }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_vadstena_klosterkyrka } }
+			location:vadstena = {
+				create_art = {
+					type = work_of_art_type:monument
+					quality = 60
+					key = swe_vadstena_klosterkyrka
+				}
 			}
 		}
 		add_prestige = prestige_weak_bonus
@@ -205,13 +174,17 @@ swe_ostergotland.2 = {
 
 	option = {
 		name = swe_ostergotland.2.b
+		# Vanilla flavor_swe.48.a already founded Vadstena Abbey as a Catholic holy site
+		trigger = {
+			location:vadstena = { NOT = { is_location_holy_site_for = religion:catholic } }
+		}
 		ai_chance = {
 			base = 20
 		}
 
 		add_political_influence = political_influence_extreme_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		set_variable = swe_vadstena_kept_by_crown # Blocks swe_ostergotland.1, Katarina's shrine at Birgitta's house
+		set_variable = swe_vadstena_kept_by_crown # Used by swe_ostergotland.3 to open Krigsmanshuset in the Crown manor
 	}
 }
 
@@ -219,12 +192,55 @@ swe_ostergotland.2 = {
 # the regency proclaimed the founding on 3 August 1637 (older works give Kristina's grant of 1646), and the first men
 # moved into the nuns' ranges in the winter of 1640-41 (Petersson, Sårade soldater 2016; Riksdag army pension report
 # 1913; sv.wiki Vadstena kloster). Option b follows the 1913 report: most crippled men stayed in their parishes on grain from the
-# fund. Values from vanilla's parliaments.38.b. If .2.b kept the manor with the Crown, the desc speaks of the manor.
+# fund. Values from vanilla's parliaments.38.b. If .2.b kept the manor with the Crown, the desc speaks of the manor;
+# if Sweden stayed Catholic and Birgitta's abbey still stands, the sisters offer an endowed veterans' hospice beside it.
 swe_ostergotland.3 = {
 	type = country_event
 	title = swe_ostergotland.3.title
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
+						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
+					}
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+				}
+				desc = swe_ostergotland.3.desc_catholic_krigskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
+						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
+					}
+				}
+				desc = swe_ostergotland.3.desc_catholic
+			}
+			triggered_desc = {
+				trigger = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy
+					has_variable = swe_vadstena_kept_by_crown
+				}
+				desc = swe_ostergotland.3.desc_manor_krigskollegium
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+				desc = swe_ostergotland.3.desc_krigskollegium
+			}
 			triggered_desc = {
 				trigger = { has_variable = swe_vadstena_kept_by_crown }
 				desc = swe_ostergotland.3.desc_manor
@@ -243,16 +259,12 @@ swe_ostergotland.3 = {
 		tag = SCA
 		from = 1622.1.1
 		to = 1720.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_ostergotland_3
+		monthly_chance = 0 # Fired by tc_pulse_ostergotland_3
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		religion.group = religion_group:christian
-		OR = {
-			NOT = { religion = religion:catholic }
-			has_variable = swe_vadstena_kept_by_crown
-		}
 		owns = location:vadstena
 		OR = {
 			at_war = yes
@@ -260,26 +272,75 @@ swe_ostergotland.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_vadstena_abbey.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
 	option = {
-		name = swe_ostergotland.3.a
+		name = {
+			text = swe_ostergotland.3.a_catholic
+			trigger = {
+				religion = religion:catholic
+				NOT = { has_variable = swe_vadstena_kept_by_crown }
+				location:vadstena = { has_building_with_at_least_one_level = monastery }
+				OR = {
+					AND = {
+						dynamic_historical_event_fired = swe_ostergotland.2
+						location:vadstena = { is_holding_of_any_religious_order = yes }
+					}
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
+				}
+			}
+		}
+		name = {
+			text = swe_ostergotland.3.a
+			trigger = {
+				NAND = {
+					religion = religion:catholic
+					NOT = { has_variable = swe_vadstena_kept_by_crown }
+					location:vadstena = { has_building_with_at_least_one_level = monastery }
+					OR = {
+						AND = {
+							dynamic_historical_event_fired = swe_ostergotland.2
+							location:vadstena = { is_holding_of_any_religious_order = yes }
+						}
+						location:vadstena = { is_location_holy_site_for = religion:catholic }
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -2 }
-		add_army_tradition = army_tradition_weak_bonus
-		add_country_modifier = { modifier = swe_krigsmanshus years = 50 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+			change_gold_effect = { scale = -1 }
+			add_army_tradition = army_tradition_mild_bonus
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+			add_army_tradition = army_tradition_weak_bonus
+		}
+		if = {
+			limit = {
+				religion = religion:catholic
+				NOT = { has_variable = swe_vadstena_kept_by_crown }
+				location:vadstena = { has_building_with_at_least_one_level = monastery }
+				OR = {
+					AND = {
+						dynamic_historical_event_fired = swe_ostergotland.2
+						location:vadstena = { is_holding_of_any_religious_order = yes }
+					}
+					location:vadstena = { is_location_holy_site_for = religion:catholic }
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		}
+		add_country_modifier = { modifier = swe_krigsmanshus years = 25 }
 	}
 
 	option = {
@@ -289,6 +350,7 @@ swe_ostergotland.3 = {
 		}
 
 		change_gold_effect = { scale = -1 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
 }

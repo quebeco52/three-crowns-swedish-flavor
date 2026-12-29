@@ -3,7 +3,7 @@
 # Events for Dalarna. Sweden owns all of it from 1337 except Idre.
 
 # Klockupproret, the bell revolt of 1531-33, over the bell tax voted at Örebro and Uppsala in 1531 (sv.wiki
-# Klockupproret; en.wiki Dalecarlian rebellions). Fires when Sweden has a loan (num_loans > 0); vanilla's
+# Klockupproret; en.wiki Dalecarlian rebellions). Fires when Sweden faces debt, war or a tight treasury; vanilla's
 # flavor_swe.4 covers the Reformation side.
 swe_dalarna.1 = {
 	type = country_event
@@ -18,24 +18,25 @@ swe_dalarna.1 = {
 		tag = SCA
 		from = 1529.1.1
 		to = 1600.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_dalarna_1
+		monthly_chance = 0 # Fired by tc_pulse_dalarna_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		num_loans > 0
+		religion.group = religion_group:christian
+		OR = {
+			num_loans > 0
+			at_war = yes
+			gold < 100
+		}
 		owns = location:falun
 		owns = location:leksand
 		owns = location:stora_tuna
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_klockupproret.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -50,7 +51,7 @@ swe_dalarna.1 = {
 			text = swe_dalarna.1.a_tt
 			every_owned_location = {
 				limit = { province_definition = province_definition:dalarna_province }
-				add_location_modifier = { modifier = swe_klockskatt years = 10 }
+				change_prosperity = prosperity_weak_penalty
 				# The anger stays in Dalarna
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -60,6 +61,9 @@ swe_dalarna.1 = {
 		}
 		change_gold_effect = { scale = 4 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		hidden_effect = {
+			set_variable = swe_klockupproret_crushed
+		}
 	}
 
 	option = {
@@ -69,6 +73,13 @@ swe_dalarna.1 = {
 		}
 
 		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+		}
 		custom_tooltip = {
 			text = swe_dalarna.1.b_tt
 			every_owned_location = {
@@ -78,6 +89,9 @@ swe_dalarna.1 = {
 					add_pop_satisfaction = pop_satisfaction_weak_bonus
 				}
 			}
+		}
+		hidden_effect = {
+			set_variable = swe_klockupproret_compromised
 		}
 	}
 }
@@ -97,16 +111,21 @@ swe_dalarna.2 = {
 		tag = SWE
 		tag = SCA
 		from = 1345.1.1
-		to = 1400.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_dalarna_2
+		to = 1450.1.1
+		monthly_chance = 0 # Fired by tc_pulse_dalarna_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:falun
+		location:falun = { rgo_level >= 2 }
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_copper.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
 
 	option = {
 		name = swe_dalarna.2.a
@@ -116,7 +135,7 @@ swe_dalarna.2 = {
 		}
 
 		location:falun = {
-			add_location_modifier = { modifier = swe_kopparberg_charter years = 50 }
+			add_location_modifier = { modifier = swe_kopparberg_charter years = 25 }
 		}
 	}
 

@@ -1,0 +1,6 @@
+﻿l_english:
+ swe_uppstad_rights: "Uppstad"
+ swe_uppstad_rights_desc: "This inland [location|e] is chartered as a domestic market town barred from direct overseas [trade|e]. Its merchants must clear foreign cargoes through a [ShowTownRightsName('staple_port')], keeping the town focused on local fairs, craft workshops and the supply of its hinterland."
+
+ swe_frihamn_rights: "Frihamn"
+ swe_frihamn_rights_desc: "This harbour sets aside ordinary [ShowTownRightsName('swedish_city_rights')] and opens its quays to ships of every nation free of guilds and Crown tolls. Foreign merchants, new ideas and loose money gather at its wharves, enriching the [ShowEstateTypeName('burghers_estate')] while weakening royal oversight and provoking the [ShowEstateTypeName('clergy_estate')]."

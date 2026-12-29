@@ -10,7 +10,7 @@ swe_council.1 = {
 	type = country_event
 	title = swe_council.1.title
 	desc = swe_council.1.desc
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_council.1.historical_info
 
 	fire_only_once = yes
@@ -19,7 +19,7 @@ swe_council.1 = {
 		tag = SCA
 		from = 1387.1.1
 		to = 1420.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_1
+		monthly_chance = 0 # Fired by tc_pulse_council_1
 	}
 
 	trigger = {
@@ -40,13 +40,9 @@ swe_council.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = angry
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_radstugan.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -59,15 +55,18 @@ swe_council.1 = {
 
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		custom_tooltip = {
-			text = swe_council.1.a_tt
-			location:stockholm = {
-				every_pop = {
-					limit = {
-						pop_type = pop_type:burghers
-						culture = culture:swedish
+		if = {
+			limit = { owns = location:stockholm }
+			custom_tooltip = {
+				text = swe_council.1.a_tt
+				location:stockholm = {
+					every_pop = {
+						limit = {
+							pop_type = pop_type:burghers
+							culture = culture:swedish
+						}
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
 					}
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
 				}
 			}
 		}
@@ -81,17 +80,20 @@ swe_council.1 = {
 
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		custom_tooltip = {
-			text = swe_council.1.b_tt
-			location:stockholm = {
-				every_pop = {
-					limit = {
-						pop_type = pop_type:burghers
-						culture = { has_culture_group = culture_group:german_group }
-					}
-					add_pop_size = {
-						value = pop_size
-						multiply = -0.25
+		if = {
+			limit = { owns = location:stockholm }
+			custom_tooltip = {
+				text = swe_council.1.b_tt
+				location:stockholm = {
+					every_pop = {
+						limit = {
+							pop_type = pop_type:burghers
+							culture = { has_culture_group = culture_group:german_group }
+						}
+						add_pop_size = {
+							value = pop_size
+							multiply = -0.25
+						}
 					}
 				}
 			}
@@ -99,12 +101,30 @@ swe_council.1 = {
 	}
 }
 
-# Karl Knutsson's räfst, November 1453 to March 1454 (SBL). The modifier goes on the judges' eight stops. The clergy
-# penalty rests on the protest of the archbishop and three bishops in January 1454.
+# Karl Knutsson's räfst, November 1453 to March 1454 (SBL). The clergy penalty rests on the protest of the archbishop
+# and three bishops in January 1454.
 swe_council.2 = {
 	type = country_event
 	title = swe_council.2.title
-	desc = swe_council.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = swe_mortgages_seized }
+				desc = swe_council.2.desc_mortgages_seized
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_mortgages_redeemed }
+				desc = swe_council.2.desc_mortgages_redeemed
+			}
+			triggered_desc = {
+				trigger = { dynamic_historical_event_fired = swe_council.8 }
+				desc = swe_council.2.desc_mortgages_settled
+			}
+			triggered_desc = {
+				desc = swe_council.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_council.2.historical_info
 
@@ -114,7 +134,7 @@ swe_council.2 = {
 		tag = SCA
 		from = 1450.1.1
 		to = 1485.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_2
+		monthly_chance = 0 # Fired by tc_pulse_council_2
 	}
 
 	trigger = {
@@ -126,13 +146,9 @@ swe_council.2 = {
 		at_war = no
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_riksradet.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
@@ -143,25 +159,34 @@ swe_council.2 = {
 			base = 75
 		}
 
-		custom_tooltip = {
-			text = swe_council.2.a_tt
-			every_owned_location = {
-				limit = {
-					OR = {
-						this = location:vaxjo
-						this = location:jonkoping
-						this = location:skara
-						this = location:orebro
-						this = location:vasteras
-						this = location:uppsala
-						this = location:strangnas
-						this = location:linkoping
-					}
-				}
-				add_location_modifier = { modifier = swe_rafst years = 20 }
-			}
+		if = {
+			limit = { has_variable = swe_mortgages_seized }
+			change_gold_effect = { scale = 3 }
+			add_political_influence = political_influence_weak_bonus
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_bonus
+		}
+		else = {
+			add_prestige = prestige_mild_bonus
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { has_variable = swe_mortgages_seized }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		}
+		else_if = {
+			limit = { has_variable = swe_mortgages_redeemed }
+			add_stability = stability_weak_bonus
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 	}
 
 	option = {
@@ -171,37 +196,443 @@ swe_council.2 = {
 		}
 
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
-# Gustav Vasa's crown farms (avelsgårdar), a programme of autumn 1555 (Nyström, Scandia 1936). It was carried out
-# mostly in Finland, where about 50 new estates took about 270 farms (Haggrén 2016). The farms go to the forts we own
-# when it fires.
-swe_council.3 = {
+# swe_council.3 moved to swe_avelsgard_decision (tc_decisions.txt); swe_council.4 folded into swe_goticism (tc_laws.txt).
+
+# Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
+# the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired
+# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fired by tc_on_ending_war_fanikor 15-45 days
+# after a war ends (1542-1637), until vanilla's allotment system; swe_arvforeningen_decision covers the Riksdag itself.
+swe_council.6 = {
 	type = country_event
-	title = swe_council.3.title
-	desc = swe_council.3.desc
+	title = swe_council.6.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = swe_klockupproret_crushed }
+				desc = swe_council.6.desc_klockupproret_crushed
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_klockupproret_compromised }
+				desc = swe_council.6.desc_klockupproret_compromised
+			}
+			triggered_desc = {
+				desc = swe_council.6.desc
+			}
+		}
+	}
 	outcome = neutral
-	historical_info = swe_council.3.historical_info
+	historical_info = swe_council.6.historical_info
 
 	fire_only_once = yes
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1553.11.1
-		to = 1575.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_3
+		from = 1542.1.1
+		to = 1637.1.1
+		monthly_chance = 1 # Mostly fired by tc_on_ending_war_fanikor after a war ends
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		custom_tooltip = {
-			text = swe_council.3.castle_tt
-			any_owned_location = { swe_crown_castle_trigger = yes }
+		has_advance = recruitment_law_advance # Not has_law, which is false while no recruitment policy is enacted
+		at_war = no
+		months_since_war <= 24
+		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
+	}
+
+	image = "gfx/interface/illustrations/institutions/pike_and_shot.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.6.a
+		historical_option = yes
+		ai_chance = {
+			base = 75
 		}
+
+		unlock_policy_effect = { type = swe_landskapsfanikor }
+		add_policy = policy:swe_landskapsfanikor
+		if = {
+			limit = { has_variable = swe_klockupproret_crushed }
+			add_army_tradition = army_tradition_weak_bonus
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		}
+		else_if = {
+			limit = { has_variable = swe_klockupproret_compromised }
+			custom_tooltip = swe_council.6.a_compromised_tt
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		}
+	}
+
+	option = {
+		name = swe_council.6.b
+		ai_chance = {
+			base = 25
+		}
+
+		unlock_policy_effect = { type = swe_landskapsfanikor }
+		if = {
+			limit = { has_variable = swe_klockupproret_crushed }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+		add_country_modifier = { modifier = swe_hired_companies years = 10 }
+	}
+}
+
+# The Norwegian lords ask for a king of their own, as at Varberg in 1343, when Magnus Eriksson's younger son Haakon
+# was given Norway. Fires on the state of the union, not the date. Norway gets its new ruler through set_new_ruler,
+# not set_new_ruler_with_union_if_senior, so the union splits without unionevents.100 and nobody gains
+# cb_claim_throne.
+swe_council.7 = {
+	type = country_event
+	title = swe_council.7.title
+	desc = swe_council.7.desc
+	outcome = neutral
+	historical_info = swe_council.7.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_7
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		has_ruler = yes
+		at_war = no
+		# Not while another member's throne rules Sweden
+		NOT = {
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+		}
+		c:NOR ?= {
+			in_union_with = root
+			# Norway's nobles usually sit at about 0.5, so this holds unless they are kept well content
+			OR = {
+				estate_satisfaction = { estate_type = estate_type:nobles_estate value < 0.6 }
+				opinion = { target = root value < 0 }
+			}
+		}
+		# Any age, since Haakon was about three. ?= because triggers are evaluated in full and a regency would
+		# log an error
+		ruler ?= {
+			any_child = {
+				is_alive = yes
+				is_female = no
+				is_heir = no
+				is_ruler = no
+				OR = {
+					owner ?= root
+					owner ?= c:NOR
+				}
+				NOT = { has_estate = estate_type:clergy_estate }
+				modifier:blocked_from_being_ruler = no
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler ?= { save_scope_as = target_character }
+		c:NOR ?= { save_scope_as = swe_norway }
+		# The eldest son who is nobody's heir, as in the trigger
+		ruler ?= {
+			ordered_child = {
+				limit = {
+					is_alive = yes
+					is_female = no
+					is_heir = no
+					is_ruler = no
+					OR = {
+						owner ?= root
+						owner ?= c:NOR
+					}
+					NOT = { has_estate = estate_type:clergy_estate }
+					modifier:blocked_from_being_ruler = no
+				}
+				order_by = age_in_days
+				max = 1
+				check_range_bounds = no
+				save_scope_as = swe_nor_prince
+			}
+		}
+	}
+
+	option = {
+		name = swe_council.7.a
+		historical_option = yes
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:swe_nor_prince }
+				c:NOR ?= {
+					country_exists = this
+					in_union_with = root
+				}
+				scope:swe_nor_prince = {
+					is_alive = yes
+					is_heir = no
+					is_ruler = no
+				}
+			}
+		}
+		ai_chance = {
+			base = 75
+		}
+
+		if = {
+			limit = {
+				c:NOR ?= {
+					country_exists = this
+					in_union_with = root
+				}
+				scope:swe_nor_prince ?= {
+					is_alive = yes
+					is_heir = no
+					is_ruler = no
+				}
+			}
+			c:NOR = {
+				set_new_ruler = scope:swe_nor_prince
+				hidden_effect = {
+					every_subject = {
+						limit = { subject_type = { has_overlords_ruler = yes } }
+						set_new_foreign_ruler_no_update = scope:swe_nor_prince
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { is_allied_with = { target = c:NOR } } }
+				create_relation = {
+					first = root
+					second = c:NOR
+					type = relation_type:alliance
+				}
+			}
+			add_favors = { target = c:NOR value = 25 }
+			c:NOR = {
+				add_opinion = { target = root modifier = swe_nor_own_king_granted }
+				add_stability = stability_mild_bonus
+			}
+			# The king stays at home, governing one realm with a loyal dynastic ally on the western border
+			add_stability = stability_mild_bonus
+			add_prestige = prestige_mild_bonus
+			add_political_influence = political_influence_mild_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+			custom_tooltip = swe_council.7.a_tt
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:swe_nor_prince } }
+			custom_tooltip = swe_council.7.a_tt
+		}
+	}
+
+	option = {
+		name = swe_council.7.b
+		ai_chance = {
+			base = 25
+		}
+
+		add_stability = stability_mild_penalty
+		add_legitimacy = legitimacy_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		c:NOR ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_nor_own_king_refused }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+				add_stability = stability_severe_penalty
+			}
+		}
+	}
+}
+
+# Bo Jonssons pantlän (1386): High Steward Bo Jonsson (Grip) held roughly two-thirds of Sweden's castles and
+# counties in pledge and left them in trust to ten noble executors (SBL). Purely domestic Crown-vs-Council
+# crisis; calling in the pawned castles sets swe_mortgages_seized for swe_council.2.
+swe_council.8 = {
+	type = country_event
+	title = swe_council.8.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_variable = swe_crown_of_norway_claimed
+						has_variable = swe_three_crowns_claimed
+					}
+				}
+				desc = swe_council.8.desc_nordic
+			}
+			triggered_desc = {
+				desc = swe_council.8.desc
+			}
+		}
+	}
+	outcome = negative
+	historical_info = swe_council.8.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1384.1.1
+		to = 1418.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_8
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		has_estate_privilege = estate_privilege:swe_konungabalken
+		owns = location:stockholm
+		OR = {
+			owns = location:kalmar
+			owns = location:abo
+		}
+		OR = {
+			num_loans >= 1
+			at_war = yes
+			"estate_power(estate_type:nobles_estate)" >= 0.30
+			"estate_power(estate_type:clergy_estate)" >= 0.25
+		}
+	}
+
+	image = "gfx/interface/illustrations/events/tc_riksradet.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.8.a
+		historical_option = yes
+		ai_chance = {
+			base = 50
+		}
+
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		add_legitimacy = legitimacy_weak_bonus
+		if = {
+			limit = {
+				OR = {
+					has_variable = swe_crown_of_norway_claimed
+					has_variable = swe_three_crowns_claimed
+				}
+			}
+			change_gold_effect = { scale = 3 }
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		hidden_effect = {
+			set_variable = swe_mortgages_seized
+		}
+	}
+
+	option = {
+		name = swe_council.8.b
+		ai_chance = {
+			base = 30
+		}
+
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
+		hidden_effect = {
+			set_variable = swe_mortgages_redeemed
+		}
+	}
+
+	option = {
+		name = swe_council.8.c
+		ai_chance = {
+			base = 20
+		}
+
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_legitimacy = legitimacy_mild_penalty
+		add_country_modifier = { modifier = swe_council_fiefs years = 15 mode = add_and_extend }
+	}
+}
+
+# Royal lodging and relay (Gästning och skjuts), 1400-1465. Medieval ordinances from Alsnö (1279), Skänninge (1335)
+# and Tälje (1345) through Kristoffer's Landslag (1442) forbade lords from taking free board and horses off peasant
+# farms, ordering licensed taverns (gästgiverier) along the royal roads instead. Applies swe_gastgiverier on owned
+# royal-road/Eriksgata stops.
+swe_council.9 = {
+	type = country_event
+	title = swe_council.9.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_reform = government_reform:alsno_stadga }
+				desc = swe_council.9.desc_alsno
+			}
+			triggered_desc = {
+				desc = swe_council.9.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.9.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1398.1.1
+		to = 1465.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_9
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		owns = location:stockholm
+		owns = location:uppsala
+		at_war = no
+		stability >= 0
 		custom_tooltip = {
-			text = swe_council.3.norrland_tt
-			any_owned_location = { area = area:norrland_area }
+			text = swe_council.9.road_tt
+			any_owned_location = {
+				has_road_to_capital = yes
+				OR = {
+					this = location:uppsala
+					this = location:vasteras
+					this = location:orebro
+					this = location:strangnas
+					this = location:linkoping
+					this = location:jonkoping
+					this = location:skara
+					this = location:vaxjo
+					this = location:nykoping
+				}
+			}
 		}
 	}
 
@@ -216,146 +647,730 @@ swe_council.3 = {
 	}
 
 	option = {
-		name = swe_council.3.a
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		custom_tooltip = {
-			text = swe_council.3.a_tt
-			every_owned_location = {
-				limit = { swe_crown_castle_trigger = yes }
-				add_location_modifier = { modifier = swe_avelsgard years = 15 }
-				# The anger stays at the castles
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
-				}
-			}
-		}
-	}
-
-	# In 1556 Hälsingland, Medelpad and Ångermanland offered more rent to be spared, and paid a butter tax instead
-	option = {
-		name = swe_council.3.b
-		ai_chance = {
-			base = 40
-		}
-
-		change_gold_effect = { scale = 1 }
-	}
-}
-
-# Göticism. Gustav II Adolf created the office of riksantikvarie in 1630 for Johannes Bureus, his old tutor and a
-# rune scholar (raa.se). Unlocks swe_goticism as flavor_plc.4 unlocks Sarmatism. Uppsala holds the mounds the
-# Gothicists pointed to, and the printing press stands for the learning behind it. Ends before vanilla's flavor_swe.30,
-# Rudbeck's Atland eller Manheim.
-swe_council.4 = {
-	type = country_event
-	title = swe_council.4.title
-	desc = swe_council.4.desc
-	outcome = neutral
-	historical_info = swe_council.4.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1628.5.1
-		to = 1698.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_council_4
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		government_type = government_type:monarchy
-		owns = location:uppsala
-		has_embraced_institution = institution:printing_press
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_council.4.a
-		historical_option = yes
-		ai_chance = {
-			base = 50
-		}
-
-		change_gold_effect = { scale = -2 }
-		unlock_policy_effect = { type = swe_goticism }
-		add_policy = policy:swe_goticism
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-	}
-
-	option = {
-		name = swe_council.4.b
-		ai_chance = {
-			base = 50
-		}
-
-		unlock_policy_effect = { type = swe_goticism }
-	}
-}
-
-# Landskapens fänikor. At the Riksdag of Västerås in 1544 Gustav Vasa was allowed to keep the peasant bands raised in
-# the Dacke war as standing provincial fänikor of about 500 (Söderberg 1944; Högman). Before this the Crown hired
-# companies paid by a tax in lieu of service (Neuding Skoog 2018). Fired by tc_on_ending_war_fanikor 15-45 days
-# after a war ends (1542-1637), until vanilla's allotment system; swe_arvforeningen_decision covers the Riksdag itself.
-swe_council.6 = {
-	type = country_event
-	title = swe_council.6.title
-	desc = swe_council.6.desc
-	outcome = neutral
-	historical_info = swe_council.6.historical_info
-
-	fire_only_once = yes
-
-	trigger = {
-		has_or_had_tag = SWE
-		has_advance = recruitment_law_advance # Not has_law, which is false while no recruitment policy is enacted
-		at_war = no
-	}
-
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_council.6.a
+		name = swe_council.9.a
 		historical_option = yes
 		ai_chance = {
 			base = 75
 		}
 
-		unlock_policy_effect = { type = swe_landskapsfanikor }
-		add_policy = policy:swe_landskapsfanikor
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { has_reform = government_reform:alsno_stadga }
+			change_gold_effect = { scale = -2.5 }
+			if = {
+				limit = { government_type = government_type:monarchy }
+				add_legitimacy = legitimacy_weak_bonus
+			}
+			else = {
+				add_prestige = prestige_weak_bonus
+			}
+		}
+		else = {
+			change_gold_effect = { scale = -4 }
+		}
+		custom_tooltip = {
+			text = swe_council.9.a_tt
+			every_owned_location = {
+				limit = {
+					OR = {
+						is_capital = yes
+						AND = {
+							has_road_to_capital = yes
+							OR = {
+								this = location:stockholm
+								this = location:uppsala
+								this = location:vasteras
+								this = location:orebro
+								this = location:strangnas
+								this = location:linkoping
+								this = location:jonkoping
+								this = location:skara
+								this = location:vaxjo
+								this = location:nykoping
+								this = location:kalmar
+								this = location:falun
+								this = location:gefle
+								this = location:lodose
+							}
+						}
+					}
+				}
+				add_location_modifier = { modifier = swe_gastgiverier years = 20 }
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
 	}
 
 	option = {
-		name = swe_council.6.b
+		name = swe_council.9.b
 		ai_chance = {
 			base = 25
 		}
 
-		unlock_policy_effect = { type = swe_landskapsfanikor }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
-		add_country_modifier = { modifier = swe_hired_companies years = 10 }
+		add_country_modifier = { modifier = swe_royal_billeting years = 15 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = { has_reform = government_reform:alsno_stadga }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		}
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
+	}
+}
+
+# The Arms Muster (Vapensyn), 1410-1520. Under the Alsnö statute and Landslagen, tax-exempt frälse owed yearly
+# inspection of horse and armour; poorer squires (knapar) often shirked while keeping tax immunity (SBL; NE).
+# Distinct from swe_council.2 (1453 räfst on alienated titles); regency-safe across 1470-1520.
+swe_council.10 = {
+	type = country_event
+	title = swe_council.10.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_reform = government_reform:alsno_stadga }
+				desc = swe_council.10.desc_alsno
+			}
+			triggered_desc = {
+				desc = swe_council.10.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.10.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1408.1.1
+		to = 1520.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_10
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		has_estate_privilege = estate_privilege:swe_konungabalken
+		OR = {
+			at_war = yes
+			months_since_war <= 24
+			"estate_power(estate_type:nobles_estate)" >= 0.35
+		}
+	}
+
+	image = "gfx/interface/illustrations/institutions/professional_armies.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.10.a
+		historical_option = yes
+		ai_chance = {
+			base = 65
+		}
+
+		add_country_modifier = { modifier = swe_vapensyn_enforced years = 15 }
+		if = {
+			limit = { has_reform = government_reform:alsno_stadga }
+			add_army_tradition = army_tradition_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+	}
+
+	option = {
+		name = swe_council.10.b
+		ai_chance = {
+			base = 35
+		}
+
+		if = {
+			limit = { has_reform = government_reform:alsno_stadga }
+			change_gold_effect = { scale = 3 }
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+	}
+}
+
+# Riksföreståndarskapet: constitutional settlement when Sweden becomes a republic (Sture-lineage Four-Estates
+# Protectorate vs Aristocratic Senate of the Riksråd). Fired by tc_on_republic_transition (on_government_type_change).
+# Sets persistent swe_sture_protectorate (Option A) or swe_riksrad_senate (Option B) for downstream reactivity.
+swe_council.11 = {
+	type = country_event
+	title = swe_council.11.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_reform = government_reform:swe_age_of_freedom }
+				desc = swe_council.11.desc_freedom
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_policy = swe_riksradets_stadga
+						has_unlocked_policy_trigger = { type = swe_riksradets_stadga }
+					}
+				}
+				desc = swe_council.11.desc_conciliar
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_advance = swedish_absolutism
+						has_policy = swe_sekreterare
+						NOT = { has_unlocked_estate_privilege_trigger = { type = swe_konungabalken } }
+					}
+				}
+				desc = swe_council.11.desc_absolutist
+			}
+			triggered_desc = {
+				desc = swe_council.11.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.11.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_on_republic_transition (on_government_type_change)
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:republic
+	}
+
+	image = "gfx/interface/illustrations/events/tc_riksforestandarskapet.dds"
+
+	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.11.a
+		historical_option = yes
+		ai_chance = {
+			base = 60
+		}
+
+		add_republican_tradition = republican_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		hidden_effect = {
+			set_variable = swe_sture_protectorate
+		}
+	}
+
+	option = {
+		name = swe_council.11.b
+		ai_chance = {
+			base = 40
+		}
+
+		add_stability = stability_mild_bonus
+		add_political_influence = political_influence_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		hidden_effect = {
+			set_variable = swe_riksrad_senate
+		}
+	}
+}
+
+# The Council's Remonstrance (repeatable, 1437-1750). Fires on purely domestic Swedish constitutional state:
+# a council regency (swe_council_regency), junior partner status in any union, or keeping elective Konungabalken
+# into Age 4+. 25-year cooldown (swe_council_remonstrance_cd); fired by tc_pulse_council_12.
+swe_council.12 = {
+	type = country_event
+	title = swe_council.12.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_regent = yes
+					regency_type ?= regency_type:swe_council_regency
+				}
+				desc = swe_council.12.desc_regency
+			}
+			triggered_desc = {
+				trigger = {
+					union ?= {
+						country_has_special_status = { type = special_status:junior_partner country = root }
+					}
+				}
+				desc = swe_council.12.desc_union
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_riksradets_stadga
+					has_variable = swe_vasa_refused
+				}
+				desc = swe_council.12.desc_stadga_non_vasa
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_riksradets_stadga }
+				desc = swe_council.12.desc_stadga
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_vasa_refused }
+				desc = swe_council.12.desc_non_vasa
+			}
+			triggered_desc = {
+				desc = swe_council.12.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.12.historical_info
+
+	trigger = {
+		has_or_had_tag = SWE
+		government_type = government_type:monarchy
+		current_date >= 1437.1.1
+		current_date < 1750.1.1
+		NOT = { has_variable = swe_council_remonstrance_cd }
+		OR = {
+			AND = {
+				has_regent = yes
+				regency_type ?= regency_type:swe_council_regency
+			}
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+			AND = {
+				current_age_or_later = { age = age_4_reformation }
+				has_estate_privilege = estate_privilege:swe_konungabalken
+			}
+		}
+	}
+
+	image = "gfx/interface/illustrations/events/tc_riksmote.dds"
+
+	immediate = {
+		set_variable = { name = swe_council_remonstrance_cd value = yes years = 25 }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.12.a
+		ai_chance = {
+			base = 40
+		}
+
+		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_variable = swe_vasa_refused }
+			add_stability = stability_mild_bonus
+		}
+		else = {
+			add_stability = stability_weak_bonus
+		}
+		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_legitimacy = legitimacy_weak_penalty
+			add_political_influence = political_influence_weak_bonus
+		}
+		else = {
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+	}
+
+	option = {
+		name = swe_council.12.b
+		historical_option = yes
+		ai_chance = {
+			base = 35
+		}
+
+		add_political_influence = political_influence_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
+	}
+
+	option = {
+		name = swe_council.12.c
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_legitimacy = legitimacy_mild_bonus
+		if = {
+			limit = { has_policy = swe_riksradets_stadga }
+			add_stability = stability_mild_penalty
+		}
+		else = {
+			add_stability = stability_weak_penalty
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+	}
+}
+
+# Reckoning After Defeat: constitutional Crown-vs-Estates crisis after losing a war in Age 4+. Distinct from
+# vanilla's Hats/Caps party events (flavor_swe.34-37). Fired by tc_on_losing_war_reckoning (on_losing_war).
+swe_council.13 = {
+	type = country_event
+	title = swe_council.13.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_sture_protectorate
+				}
+				desc = swe_council.13.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:republic
+					has_variable = swe_riksrad_senate
+				}
+				desc = swe_council.13.desc_senate
+			}
+			triggered_desc = {
+				trigger = { government_type = government_type:republic }
+				desc = swe_council.13.desc_republic
+			}
+			triggered_desc = {
+				desc = swe_council.13.desc
+			}
+		}
+	}
+	outcome = negative
+	historical_info = swe_council.13.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1537.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_on_losing_war_reckoning (on_losing_war)
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+	}
+
+	image = "gfx/interface/illustrations/events/tc_riksmote.dds"
+
+	immediate = {
+		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.13.a
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		add_stability = stability_mild_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_sture_protectorate
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			add_republican_tradition = republican_tradition_weak_bonus
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		else_if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_riksrad_senate
+			}
+			add_political_influence = political_influence_weak_penalty
+			add_prestige = prestige_weak_bonus
+		}
+		else_if = {
+			limit = { government_type = government_type:republic }
+			add_political_influence = political_influence_mild_penalty
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		}
+	}
+
+	option = {
+		name = swe_council.13.b
+		ai_chance = {
+			base = 45
+		}
+
+		add_army_tradition = army_tradition_mild_bonus
+		add_political_influence = political_influence_mild_bonus
+		add_stability = stability_mild_penalty
+		if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_sture_protectorate
+			}
+			if = {
+				limit = { monthly_manpower > 0 }
+				add_manpower = { value = root.monthly_manpower multiply = 4 }
+			}
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		}
+		else_if = {
+			limit = {
+				government_type = government_type:republic
+				has_variable = swe_riksrad_senate
+			}
+			change_gold_effect = { scale = 2 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		if = {
+			limit = { current_age_or_later = { age = age_5_absolutism } }
+			change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		}
+	}
+}
+
+# The German War-Chest: home-front war-financing dilemma during situation:war_of_religions (subsidy treaties such as
+# Bärwalde 1631, copper/iron export tolls, or noble frälseköp/donationer war-pledges). Fired by tc_pulse_council_14.
+swe_council.14 = {
+	type = country_event
+	title = swe_council.14.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_uppsala_colleges
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+				desc = swe_council.14.desc_uppsala
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_collegium_colleges
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+				desc = swe_council.14.desc_collegium
+			}
+			triggered_desc = {
+				trigger = {
+					religion = religion:catholic
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_catholic_colleges
+			}
+			triggered_desc = {
+				trigger = { religion = religion:catholic }
+				desc = swe_council.14.desc_catholic
+			}
+			triggered_desc = {
+				trigger = {
+					is_protestant = yes
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_protestant_colleges
+			}
+			triggered_desc = {
+				trigger = { is_protestant = yes }
+				desc = swe_council.14.desc_protestant
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+						has_policy = swe_bergskollegium
+					}
+				}
+				desc = swe_council.14.desc_colleges
+			}
+			triggered_desc = {
+				desc = swe_council.14.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_council.14.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1590.1.1
+		to = 1720.1.1
+		monthly_chance = 0 # Fired by tc_pulse_council_14
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		is_situation_active = situation:war_of_religions
+		at_war = yes
+		swe_at_war_with_christian_european_or_hre_trigger = yes
+	}
+
+	image = "gfx/interface/illustrations/situation/war_of_religions.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	option = {
+		name = swe_council.14.a
+		historical_option = yes
+		ai_chance = {
+			base = 45
+		}
+
+		change_gold_effect = { scale = 6 }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+			add_prestige = prestige_weak_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		}
+		else_if = {
+			limit = { religion = religion:catholic }
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		}
+		else = {
+			add_prestige = prestige_mild_penalty
+			add_political_influence = political_influence_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
+	}
+
+	option = {
+		name = swe_council.14.b
+		ai_chance = {
+			base = 35
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_kammarkollegium_bureaucracy
+					has_policy = swe_bergskollegium
+				}
+			}
+			change_gold_effect = { scale = 6 }
+			add_war_exhaustion = war_exhaustion_weak_bonus
+		}
+		else = {
+			change_gold_effect = { scale = 4 }
+		}
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = {
+			text = swe_council.14.b_tt
+			every_owned_location = {
+				limit = {
+					OR = {
+						raw_material = goods:copper
+						raw_material = goods:iron
+					}
+				}
+				every_pop = {
+					limit = {
+						OR = {
+							pop_type = pop_type:laborers
+							pop_type = pop_type:peasants
+						}
+					}
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
+		}
+	}
+
+	option = {
+		name = swe_council.14.c
+		ai_chance = {
+			base = 20
+		}
+
+		change_gold_effect = { scale = 4 }
+		if = {
+			limit = { monthly_manpower > 0 }
+			add_manpower = { value = root.monthly_manpower multiply = 6 }
+		}
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_right }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
 	}
 }

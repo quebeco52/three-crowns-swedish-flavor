@@ -18,6 +18,16 @@ swe_hired_companies = {
 	mercenary_maintenance_efficiency = 0.1
 }
 
+# Added for 15 years by swe_council.8.c, when the Crown confirms the late High Steward's council executors in his
+# mortgaged royal castles. Estate power shift scaled from swe_donationer (tc_laws.txt).
+swe_council_fiefs = {
+	game_data = {
+		category = country
+	}
+	global_nobles_estate_power = 0.05
+	global_crown_estate_power = -0.05
+}
+
 # On SKE for 20 years after swe_scania.8.a, when the Crown confirms the Scanian privileges. Vanilla's pair for a
 # celestial governor (20_middle_kingdom.txt).
 swe_scanian_privileges = {
@@ -46,7 +56,7 @@ swe_scanian_governor = {
 	payment_to_overlord_modifier = 0.1
 }
 
-# Added for 50 years by swe_ostergotland.3.a, when the Crown opens the house for crippled soldiers at Vadstena (it
+# Added for 25 years by swe_ostergotland.3.a, when the Crown opens the house for crippled soldiers at Vadstena (it
 # ran from 1640-41 to 1783). Army tradition decay from vanilla's parl_standing_regiments_mod.
 swe_krigsmanshus = {
 	game_data = {
@@ -63,4 +73,129 @@ swe_open_baltic_trade = {
 	}
 	diplomatic_reputation = 1
 	global_merchant_power = 0.05
+}
+
+# Added by swe_baltic.7.a for 50 years when Sweden claims dominion over the Baltic and closes it to foreign warships.
+# Scaled from vanilla's dan_dominium_maris_baltici, adding maritime presence for Baltic naval hegemony.
+swe_dominium_maris_baltici = {
+	game_data = {
+		category = country
+	}
+	naval_morale_modifier = 0.1
+	global_maritime_presence_modifier = 0.1
+	selling_efficiency = tiny_selling_efficiency_bonus
+}
+
+# Added for 15 years by swe_council.10.a, when the Crown audits the noble arms muster (vapensyn) and strips shirking
+# frälse of their tax exemption. Crown power and levy size scaled from swe_donationer and vanilla's noble_levies.
+swe_vapensyn_enforced = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.05
+	nobles_estate_levy_size = 0.10
+	nobles_estate_target_satisfaction = -0.025
+}
+
+# Added for 15 years by swe_church.3.a, when the Crown imposes Johan III's Red Book liturgy (Liturgia Suecanae
+# Ecclesiae); removed early if swe_church.1.a adopts the Augsburg Confession. Clerical literacy (half vanilla
+# country.txt:2883; sorts ahead of clergy_estate_target_satisfaction so the icon stays green) reflects the patristic
+# Latin scholarship of the liturgy; diplomatic reputation from vanilla's diplomatic_approach.
+swe_red_book_liturgy = {
+	game_data = {
+		category = country
+	}
+	global_clergy_max_literacy = 2.5
+	diplomatic_reputation = 1
+	tolerance_heretic = 0.25
+	clergy_estate_target_satisfaction = -0.05
+}
+
+# Added for 15 years by swe_council.9.b when the Crown keeps the old free-post and billeting duty (skjutsfärd and
+# gästning) on the peasantry instead of funding royal relay inns. Movement speed half of vanilla country.txt:3119.
+swe_royal_billeting = {
+	game_data = {
+		category = country
+	}
+	army_movement_speed = 0.05
+	levy_maintenance_modifier = -0.05
+}
+
+# Added for 25 years by swe_church.6.a (Toleransediktet). Burgher satisfaction (#311) sorts ahead of
+# global_pop_conversion_speed_modifier (#653) so the icon stays green.
+swe_toleransediktet = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = 0.05
+	global_pop_conversion_speed_modifier = -0.15
+	global_institution_growth_modifier = 0.10
+	tolerance_heretic = 0.75
+	global_migration_attraction = 0.10
+}
+
+# Added for 20 years by swe_stockholm.8.a when Söderkompaniet dispatches Forest-Finn and Crown settlers overseas.
+swe_soderkompaniet_settlers = {
+	game_data = {
+		category = country
+	}
+	colonial_range_modifier = 0.10
+	colonial_migration_size_modifier = 0.15
+}
+
+# Added for 20 years by swe_stockholm.8.b when Söderkompaniet charters an overseas trading factory.
+# Differentiated from swe_hansa_broken around overseas reach and merchant capacity (global_merchant_capacity_modifier
+# #770 sorts ahead of trade_range_modifier #1493 so the icon stays green).
+swe_soderkompaniet_factory = {
+	game_data = {
+		category = country
+	}
+	global_merchant_capacity_modifier = 0.05
+	trade_range_modifier = 0.15
+}
+
+# Added for 50 years by swe_germany.3.a when Sweden evicts the Hansa from Lübeck and breaks the League's hold on
+# northern trade. Scaled from swe_open_baltic_trade; merchant_maintenance_efficiency (#534) sorts ahead of
+# global_merchant_power (#852) so the icon stays green.
+swe_hansa_broken = {
+	game_data = {
+		category = country
+	}
+	merchant_maintenance_efficiency = 0.10
+	global_merchant_power = 0.05
+}
+
+# Added for 50 years by swe_germany.3.b when Sweden charters Lübeck's Hanseatic entrepôt under the Swedish Crown.
+# Diplomatic reputation from vanilla's diplomatic_approach; selling efficiency from swe_dominium_maris_baltici;
+# burghers_estate_target_satisfaction (#311) keeps the icon green.
+swe_hanseatic_protectorate = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = 0.025
+	diplomatic_reputation = 1
+	selling_efficiency = tiny_selling_efficiency_bonus
+}
+
+# Added for 15 years by swe_baltic.8.a when Sweden puts the realm on a Baltic war-footing against the
+# Polish-Lithuanian claim. land_morale_modifier (#592) sorts ahead of monthly_war_exhaustion (#634) so the icon stays green.
+swe_baltic_war_footing = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.05
+	army_maintenance_efficiency = 0.05
+	monthly_war_exhaustion = 0.02
+}
+
+# Added for 30 years by swe_stockholm.10.a when the Crown charters Svenska Akademien (1786) to cultivate the
+# Swedish tongue and Enlightenment letters. Anchored on swe_goticism and vanilla cultural patronage modifiers.
+swe_svenska_akademien = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.10
+	cultural_influence_modifier = 0.15
+	monthly_prestige = 0.10
+	global_max_literacy = 3
 }

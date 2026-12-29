@@ -1,0 +1,3 @@
+﻿l_english:
+ swe_collegium_regium: "Collegium Regium"
+ swe_collegium_regium_desc: "Chartered in [ShowLocationName('stockholm')] alongside the revived Birgittine schools at [ShowLocationName('vadstena')], the royal Catholic college trains Swedish priests in Counter-Reformation theology and Latin letters. The [ShowEstateTypeName('clergy_estate')] guard orthodoxy from pulpit and lecture hall alike."

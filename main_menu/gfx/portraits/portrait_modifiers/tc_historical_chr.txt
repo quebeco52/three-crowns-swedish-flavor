@@ -1,5 +1,5 @@
-﻿# Hair and beards for the mod's historical characters. Same setup as vanilla's
-# historical_characters_accessories (01_historical_chr.txt), but in its own group so the
+﻿# Portrait overrides for Swedish historical characters. Same setup as vanilla's
+# historical_characters_accessories (01_historical_chr.txt), in our own group so the
 # vanilla file is not overridden. Vanilla's beard_suppression_absolute (priority 100)
 # still removes beards under 18.
 tc_historical_characters_accessories = {
@@ -7,7 +7,8 @@ tc_historical_characters_accessories = {
 	selection_behavior = max
 	priority = 99
 
-	# His portraits show a long full beard and short hair. Same beard as vanilla's Magellan.
+	# Gustav Vasa: long full beard and short hair (uses Da Vinci's long_beards / beard_long_a
+	# from 01_historical_chr.txt, with mode = add so priority 99 beats vanilla beard pools at 50).
 	swe_gustav_vasa = {
 		dna_modifiers = {
 			# Light brown with a hint of red: the red edge of the Brown range (x 0.3-0.6,
@@ -24,13 +25,11 @@ tc_historical_characters_accessories = {
 				template = german_hair
 				accessory = male_hair_short_straight_pomp
 			}
-			# Not working yet: the beard comes out as a short full beard, here and with Edward III's
-			# setup (mode = add, template = all_beards). Hair colour and hairstyle do apply.
 			accessory = {
-				mode = replace
+				mode = add
 				gene = beards
-				template = european_beards
-				accessory = beard_german_long_02
+				template = long_beards
+				accessory = beard_long_a
 			}
 		}
 		weight = {
@@ -40,6 +39,280 @@ tc_historical_characters_accessories = {
 				exists = this
 				exists = character:swe_gustav_vasa
 				this = character:swe_gustav_vasa
+			}
+		}
+	}
+
+	# Elder Gustav Vasa (non-ruling or in field armour): reliable silver-grey hair/beard from 55+
+	# via early_aging_colors (01_genes_morph.txt) so random late_aging_colors DNA does not keep it brown.
+	swe_gustav_vasa_elder = {
+		dna_modifiers = {
+			color = {
+				gene = hair_color
+				mode = replace
+				x = 0.58
+				y = 0.27
+			}
+			accessory = {
+				mode = replace
+				gene = hair_styles
+				template = german_hair
+				accessory = male_hair_short_straight_pomp
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = long_beards
+				accessory = beard_long_a
+			}
+			morph = {
+				mode = replace
+				gene = gene_aging_colors
+				template = early_aging_colors
+				value = 0.95
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 550
+				exists = this
+				exists = character:swe_gustav_vasa
+				this = character:swe_gustav_vasa
+				age_in_years >= 55
+			}
+		}
+	}
+
+	# King Gustav Vasa (Gripsholm portraits): black beret, ermine mantle, and royal livery collar
+	# (livery collar auto-fits ermine_cloak via neckware.txt). Yields to vanilla armour in war.
+	swe_gustav_vasa_king = {
+		dna_modifiers = {
+			color = {
+				gene = hair_color
+				mode = replace
+				x = 0.58
+				y = 0.27
+			}
+			accessory = {
+				mode = replace
+				gene = hair_styles
+				template = german_hair
+				accessory = male_hair_short_straight_pomp
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = long_beards
+				accessory = beard_long_a
+			}
+			accessory = {
+				mode = add
+				gene = headwear
+				template = all_hats
+				accessory = male_headwear_german_berret_black
+			}
+			accessory = {
+				mode = add
+				gene = capes
+				template = european_royalty
+				accessory = male_capes_german_royal_ermine
+			}
+			accessory = {
+				mode = add
+				gene = neckware_outer
+				template = european_royalty
+				accessory = male_neckwear_german_out_royal_livery_collar
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 600
+				exists = this
+				exists = character:swe_gustav_vasa
+				this = character:swe_gustav_vasa
+				portrait_wear_armor_trigger = no
+				OR = {
+					is_ruler = yes
+					AND = {
+						is_alive = no
+						any_ruling_countries = { country_rank_level >= 1 }
+					}
+				}
+			}
+		}
+	}
+
+	# Elder King Gustav Vasa (55+): Gripsholm court regalia with silver-grey hair and beard.
+	swe_gustav_vasa_king_elder = {
+		dna_modifiers = {
+			color = {
+				gene = hair_color
+				mode = replace
+				x = 0.58
+				y = 0.27
+			}
+			accessory = {
+				mode = replace
+				gene = hair_styles
+				template = german_hair
+				accessory = male_hair_short_straight_pomp
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = long_beards
+				accessory = beard_long_a
+			}
+			accessory = {
+				mode = add
+				gene = headwear
+				template = all_hats
+				accessory = male_headwear_german_berret_black
+			}
+			accessory = {
+				mode = add
+				gene = capes
+				template = european_royalty
+				accessory = male_capes_german_royal_ermine
+			}
+			accessory = {
+				mode = add
+				gene = neckware_outer
+				template = european_royalty
+				accessory = male_neckwear_german_out_royal_livery_collar
+			}
+			morph = {
+				mode = replace
+				gene = gene_aging_colors
+				template = early_aging_colors
+				value = 0.95
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 700
+				exists = this
+				exists = character:swe_gustav_vasa
+				this = character:swe_gustav_vasa
+				portrait_wear_armor_trigger = no
+				age_in_years >= 55
+				OR = {
+					is_ruler = yes
+					AND = {
+						is_alive = no
+						any_ruling_countries = { country_rank_level >= 1 }
+					}
+				}
+			}
+		}
+	}
+
+	# Saint Birgitta (vanilla flavor_swe.46 spawns her as nobles_estate with no portrait entry):
+	# dress her in monastic habit and strip secular cape/neckwear/makeup (cf. maria_queen_of_castile).
+	swe_heliga_birgitta = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = capes
+				template = no_cape
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			accessory = {
+				type = female
+				mode = add
+				gene = headwear
+				template = all_hats
+				accessory = female_headwear_german_nun_veil
+			}
+			accessory = {
+				type = female
+				mode = add
+				gene = clothes
+				template = all_clothes
+				accessory = female_clothes_german_nun_robe
+			}
+			accessory = {
+				mode = add
+				gene = neckware_neck
+				template = no_neckware_neck
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			accessory = {
+				mode = add
+				gene = neckware_outer
+				template = no_neckware_outer
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			morph = {
+				mode = add
+				gene = makeup
+				template = no_makeup
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				exists = this
+				exists = character:swe_heliga_birgitta
+				this = character:swe_heliga_birgitta
+			}
+		}
+	}
+
+	# First Abbess of Vadstena (swe_ostergotland.2.a): Birgittine nun habit and veil.
+	swe_vadstena_abbess = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = capes
+				template = no_cape
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			accessory = {
+				type = female
+				mode = add
+				gene = headwear
+				template = all_hats
+				accessory = female_headwear_german_nun_veil
+			}
+			accessory = {
+				type = female
+				mode = add
+				gene = clothes
+				template = all_clothes
+				accessory = female_clothes_german_nun_robe
+			}
+			accessory = {
+				mode = add
+				gene = neckware_neck
+				template = no_neckware_neck
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			accessory = {
+				mode = add
+				gene = neckware_outer
+				template = no_neckware_outer
+				range = { 0 1 } # For the randomness to work correctly
+			}
+			morph = {
+				mode = add
+				gene = makeup
+				template = no_makeup
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				exists = this
+				exists = character:swe_vadstena_abbess
+				this = character:swe_vadstena_abbess
 			}
 		}
 	}

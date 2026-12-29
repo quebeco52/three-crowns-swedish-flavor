@@ -3,7 +3,11 @@
 
 # Location scope. Town, city or megalopolis (any rank above rural settlement).
 swe_is_urban_trigger = {
-	NOT = { location_rank = location_rank:rural_settlement }
+	OR = {
+		location_rank ?= location_rank:town
+		location_rank ?= location_rank:city
+		location_rank ?= location_rank:megalopolis
+	}
 }
 
 # The valleys and lappmarks of the Birkarl trade (swe_birkarl_rights, swe_bottniska_handelstvanget)
@@ -85,11 +89,11 @@ swe_council_regent_trigger = {
 	owner ?= { has_primary_or_accepted_culture = prev.culture }
 }
 
-# Catholic seats whose libraries Swedish armies sent home: Riga (1621), Frauenburg (1626; Braunsberg has no location),
-# Würzburg and Mainz (1631), Olomouc (1642-50) and Prague (1648) (swe_spoils.1)
+# Seats whose libraries Swedish armies sent home: Frauenburg (1626; Braunsberg has no location),
+# Würzburg and Mainz (1631), Olomouc (1642-50) and Prague (1648) (swe_spoils.1). Riga is omitted so an early
+# Livonian war does not consume the event before the Prussian and German campaigns.
 swe_spoils_library_trigger = {
 	OR = {
-		this = location:riga
 		this = location:frombork
 		this = location:wurzburg
 		this = location:mainz
@@ -99,8 +103,9 @@ swe_spoils_library_trigger = {
 }
 
 # Work of art scope. Written works, the kind a library holds: vanilla's list in war_of_religions.18, plus scripture and
-# treatises (swe_spoils.1)
+# treatises (swe_spoils.1). Excludes destroyed works.
 swe_written_work_trigger = {
+	is_art_destroyed = no
 	OR = {
 		work_of_art_type = work_of_art_type:chronicle
 		work_of_art_type = work_of_art_type:novel
@@ -124,7 +129,7 @@ swe_old_realm_trigger = {
 }
 
 # A castle of the old realm: a fort in Sweden proper or Finland, where Gustav Vasa set up the Crown's own farms
-# (swe_council.3). Kastelholm on Åland lies in svealand_area; Jämtland, Skåneland and Kexholm are left out.
+# (swe_avelsgard_decision). Kastelholm on Åland lies in svealand_area; Jämtland, Skåneland and Kexholm are left out.
 swe_crown_castle_trigger = {
 	has_fort = yes
 	OR = {
@@ -147,25 +152,6 @@ swe_crown_wilderness_lands_trigger = {
 	}
 }
 
-# The sees of Würzburg and Bamberg as the map has them in 1337 (WBG and BAM), without Bamberg's Carinthian lands: the
-# Duchy of Franconia that Oxenstierna granted Bernhard of Saxe-Weimar in June 1633 (swe_germany.2)
-swe_franconia_trigger = {
-	OR = {
-		this = location:wurzburg
-		this = location:hassfurt
-		this = location:karlstadt
-		this = location:mellrichstadt
-		this = location:konigshofen
-		this = location:schweinfurt
-		this = location:bruckenau
-		this = location:bamberg
-		this = location:kronach
-		this = location:forchheim
-		this = location:lichtenfels
-		this = location:pegnitz
-	}
-}
-
 # Norway, outside Jämtland, which has its own events (swe_jamtland.1 and .2), and Bohuslän, Swedish since 1658.
 # Used by swe_norway.3.
 swe_norway_trigger = {
@@ -175,4 +161,45 @@ swe_norway_trigger = {
 	}
 	NOT = { province_definition = province_definition:jamtland_province }
 	NOT = { province_definition = province_definition:bohus_province }
+}
+
+# Country scope. True when the current ruler (or heir under a regency) belongs to the House of Vasa,
+# preferring global_var:swe_vasa_house and falling back to dynasty_name = Vasa. Used by swe_finland_west.9.
+swe_is_vasa_dynasty_trigger = {
+	trigger_if = {
+		limit = { exists = global_var:swe_vasa_house }
+		OR = {
+			ruler ?= { dynasty ?= global_var:swe_vasa_house }
+			AND = {
+				has_regent = yes
+				heir ?= { dynasty ?= global_var:swe_vasa_house }
+			}
+		}
+	}
+	trigger_else = {
+		OR = {
+			ruler ?= { dynasty ?= { dynasty_name = Vasa } }
+			AND = {
+				has_regent = yes
+				heir ?= { dynasty ?= { dynasty_name = Vasa } }
+			}
+		}
+	}
+}
+
+# Country scope. True when at war with a Christian European power or any HRE member
+# (used by swe_council.14 and tc_pulse_council_14 during the War of Religions).
+swe_at_war_with_christian_european_or_hre_trigger = {
+	any_country_at_war_with = {
+		OR = {
+			AND = {
+				religion.group = religion_group:christian
+				capital ?= { continent = continent:europe }
+			}
+			AND = {
+				exists = international_organization:hre
+				is_member_of_international_organization = international_organization:hre
+			}
+		}
+	}
 }

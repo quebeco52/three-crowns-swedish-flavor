@@ -6,7 +6,84 @@
 swe_pomerania.1 = {
 	type = country_event
 	title = swe_pomerania.1.title
-	desc = swe_pomerania.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion # Bare key, as in script-facts.md
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+						any_owned_location = {
+							area = area:pomerania_area
+							is_owned_by_international_organization = international_organization:hre
+						}
+					}
+				}
+				desc = swe_pomerania.1.desc_reduktion_hre
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion } # Bare key, as in script-facts.md
+				desc = swe_pomerania.1.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_skattekop # Bare key, as in script-facts.md
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+						any_owned_location = {
+							area = area:pomerania_area
+							is_owned_by_international_organization = international_organization:hre
+						}
+					}
+				}
+				desc = swe_pomerania.1.desc_skattekop_hre
+			}
+			triggered_desc = {
+				trigger = {
+					societal_value:serfdom_vs_free_subjects >= 40
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+						any_owned_location = {
+							area = area:pomerania_area
+							is_owned_by_international_organization = international_organization:hre
+						}
+					}
+				}
+				desc = swe_pomerania.1.desc_free_hre
+			}
+			triggered_desc = {
+				trigger = {
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+						any_owned_location = {
+							area = area:pomerania_area
+							is_owned_by_international_organization = international_organization:hre
+						}
+					}
+				}
+				desc = swe_pomerania.1.desc_hre
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_skattekop } # Bare key, as in script-facts.md
+				desc = swe_pomerania.1.desc_skattekop
+			}
+			triggered_desc = {
+				trigger = { societal_value:serfdom_vs_free_subjects >= 40 }
+				desc = swe_pomerania.1.desc_free
+			}
+			triggered_desc = {
+				desc = swe_pomerania.1.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_pomerania.1.historical_info
 
@@ -16,7 +93,7 @@ swe_pomerania.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_pomerania_1
 	}
 
 	trigger = {
@@ -32,12 +109,13 @@ swe_pomerania.1 = {
 	}
 
 	illustration_tags = {
-		10 = regular
+		10 = angry
 		10 = exterior
 	}
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
 	option = {
@@ -47,15 +125,59 @@ swe_pomerania.1 = {
 			base = 75
 		}
 
-		custom_tooltip = {
-			text = swe_pomerania.1.a_tt
-			area:pomerania_area = {
-				every_location_in_area = {
+		if = {
+			limit = { has_policy = swe_skattekop }
+			custom_tooltip = {
+				text = swe_pomerania.1.a_skattekop_tt
+				every_owned_location = {
 					limit = {
-						owner ?= root
+						area = area:pomerania_area
 						NOT = { has_location_modifier = swe_pomeranian_emancipation }
 					}
-					add_location_modifier = { modifier = swe_pomeranian_emancipation months = -1 }
+					add_location_modifier = { modifier = swe_pomeranian_emancipation years = 25 }
+					change_prosperity = prosperity_weak_bonus
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+					if = {
+						limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
+						add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 15 }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { societal_value:serfdom_vs_free_subjects >= 40 }
+			custom_tooltip = {
+				text = swe_pomerania.1.a_free_tt
+				every_owned_location = {
+					limit = {
+						area = area:pomerania_area
+						NOT = { has_location_modifier = swe_pomeranian_emancipation }
+					}
+					add_location_modifier = { modifier = swe_pomeranian_emancipation years = 25 }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+					if = {
+						limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
+						add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 20 }
+					}
+				}
+			}
+			add_prestige = prestige_weak_bonus
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_pomerania.1.a_tt
+				every_owned_location = {
+					limit = {
+						area = area:pomerania_area
+						NOT = { has_location_modifier = swe_pomeranian_emancipation }
+					}
+					add_location_modifier = { modifier = swe_pomeranian_emancipation years = 25 }
 					if = {
 						limit = { NOT = { has_location_modifier = swe_pomeranian_estates_protest } }
 						add_location_modifier = { modifier = swe_pomeranian_estates_protest years = 20 }
@@ -63,29 +185,377 @@ swe_pomerania.1 = {
 				}
 			}
 		}
+		if = {
+			limit = {
+				exists = international_organization:hre
+				NOT = { is_leader_of_international_organization = international_organization:hre }
+				any_owned_location = {
+					area = area:pomerania_area
+					is_owned_by_international_organization = international_organization:hre
+				}
+			}
+			custom_tooltip = {
+				text = swe_pomerania.1.a_hre_tt
+				every_owned_location = {
+					limit = {
+						area = area:pomerania_area
+						is_owned_by_international_organization = international_organization:hre
+					}
+					international_organization:hre = {
+						remove_location_from_international_organization = prev
+					}
+				}
+			}
+			international_organization:hre ?= {
+				if = {
+					limit = {
+						exists = leader_country
+						leader_country = { NOT = { this = root } }
+					}
+					leader_country = {
+						add_opinion = { target = root modifier = claimed_our_land }
+					}
+				}
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_minor_move_to_right }
 	}
 
 	option = {
 		name = swe_pomerania.1.b
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 25
 		}
 
 		custom_tooltip = {
 			text = swe_pomerania.1.b_tt
-			area:pomerania_area = {
-				every_location_in_area = {
+			every_owned_location = {
+				limit = {
+					area = area:pomerania_area
+					NOT = { has_location_modifier = swe_pomeranian_estates }
+				}
+				add_location_modifier = { modifier = swe_pomeranian_estates years = 25 }
+			}
+		}
+		if = {
+			limit = {
+				exists = international_organization:hre
+				NOT = { is_leader_of_international_organization = international_organization:hre }
+				any_owned_location = {
+					area = area:pomerania_area
+					is_owned_by_international_organization = international_organization:hre
+				}
+			}
+			international_organization:hre ?= {
+				if = {
 					limit = {
-						owner ?= root
-						NOT = { has_location_modifier = swe_pomeranian_estates }
+						exists = leader_country
+						leader_country = { NOT = { this = root } }
 					}
-					add_location_modifier = { modifier = swe_pomeranian_estates years = modifier_duration_years_very_long }
+					leader_country = {
+						add_opinion = { target = root modifier = opinion_pleased }
+					}
 				}
 			}
 		}
+		if = {
+			limit = {
+				OR = {
+					has_policy = swe_skattekop
+					societal_value:serfdom_vs_free_subjects >= 40
+				}
+			}
+			custom_tooltip = {
+				text = swe_pomerania.1.b_free_tt
+				every_owned_location = {
+					limit = { area = area:pomerania_area }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
+				}
+			}
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_tiny_move_to_left }
+		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	# Under Reduktionen: reclaim Pomeranian Crown domains under royal bailiffs without leaving the Empire
+	option = {
+		name = swe_pomerania.1.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = {
+				exists = international_organization:hre
+				NOT = { is_leader_of_international_organization = international_organization:hre }
+				any_owned_location = {
+					area = area:pomerania_area
+					is_owned_by_international_organization = international_organization:hre
+				}
+			}
+			international_organization:hre ?= {
+				if = {
+					limit = {
+						exists = leader_country
+						leader_country = { NOT = { this = root } }
+					}
+					leader_country = {
+						add_opinion = { target = root modifier = opinion_pleased }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Stralsund and the University of Greifswald (founded 1456). After taking Swedish Pomerania in 1648, Sweden confirmed
+# Stralsund's Hanseatic civic liberties and patronised Greifswald as the realm's oldest university (Backhaus; Seth).
+# Uses location:wolgast for Greifswald, which has no separate tile in vanilla definitions.txt; era-neutral desc.
+swe_pomerania.2 = {
+	type = country_event
+	title = swe_pomerania.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_pomerania.2.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_pomerania.2.desc_hansa_broken
+			}
+			triggered_desc = {
+				trigger = { has_variable = swe_dominium_maris_baltici_claimed }
+				desc = swe_pomerania.2.desc_dominium
+			}
+			triggered_desc = {
+				desc = swe_pomerania.2.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_pomerania.2.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1456.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_pomerania_2
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:stralsund
+		owns = location:wolgast
+		current_date >= 1456.1.1
+	}
+
+	image = "gfx/interface/illustrations/events/tc_pomeranian_coast.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
+	}
+
+	option = {
+		name = swe_pomerania.2.a
+		historical_option = yes
+		ai_chance = {
+			base = 75
+		}
+
+		change_gold_effect = { scale = -4 }
+		location:stralsund = {
+			add_location_modifier = { modifier = swe_stralsund_liberties years = 25 }
+		}
+		location:wolgast = {
+			add_location_modifier = { modifier = swe_greifswald_patronage years = 25 }
+		}
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_pomerania.2.a_protectorate_tt
+			location:stralsund = {
+				change_prosperity = prosperity_weak_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			location:stralsund.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_stralsund_liberties_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_pomerania.2.a_dominium_tt
+			add_prestige = prestige_mild_bonus
+			culture = {
+				add_cultural_tradition = cultural_tradition_weak_bonus
+			}
+		}
+		if = {
+			limit = { location:stralsund = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_pomerania.2.a_stralsund_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:stralsund value = pop_satisfaction_mild_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_pomerania.2.a_stralsund_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:stralsund value = pop_satisfaction_mild_bonus }
+			}
+		}
+		if = {
+			limit = { location:wolgast = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_pomerania.2.a_wolgast_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:wolgast value = pop_satisfaction_mild_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_pomerania.2.a_wolgast_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:wolgast value = pop_satisfaction_mild_bonus }
+			}
+		}
+	}
+
+	option = {
+		name = swe_pomerania.2.b
+		ai_chance = {
+			base = 25
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_army_tradition = army_tradition_weak_bonus
+		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_pomerania.2.b_dominium_tt
+			add_navy_tradition = navy_tradition_weak_bonus
+		}
+		location:stralsund = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			}
+		}
+		location:wolgast = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_pomeranian_garrison years = 20 }
+			}
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			if = {
+				limit = {
+					has_country_modifier = swe_hansa_broken
+					location:stralsund = {
+						owner ?= root
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+					}
+				}
+				custom_tooltip = swe_pomerania.2.b_evict_tt
+				location:stralsund = {
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:stralsund.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_weak_penalty
+						months = 240
+						key = swe_stralsund_garrison_hsa_mp
+					}
+				}
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
+			}
+		}
+		if = {
+			limit = { location:stralsund = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_pomerania.2.b_stralsund_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:stralsund value = pop_satisfaction_mild_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_pomerania.2.b_stralsund_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:stralsund value = pop_satisfaction_mild_penalty }
+			}
+		}
+		if = {
+			limit = { location:wolgast = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_pomerania.2.b_wolgast_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:wolgast value = pop_satisfaction_mild_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_pomerania.2.b_wolgast_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:wolgast value = pop_satisfaction_mild_penalty }
+			}
+		}
 	}
 }

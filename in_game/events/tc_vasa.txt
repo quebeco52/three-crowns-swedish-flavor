@@ -23,13 +23,9 @@ swe_vasa.1 = {
 		NOT = { exists = character:swe_gustav_vasa }
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_rydboholm.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		swe_select_or_create_gustav_vasa = yes
 	}
 
@@ -44,11 +40,45 @@ swe_vasa.1 = {
 swe_vasa.2 = {
 	type = country_event
 	title = swe_vasa.2.title
-	desc = swe_vasa.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					union ?= {
+						NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
+					}
+				}
+				desc = swe_vasa.2.desc_union
+			}
+			triggered_desc = {
+				trigger = {
+					ruler ?= { NOT = { culture = culture:swedish } }
+				}
+				desc = swe_vasa.2.desc_foreign
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_konungabalken }
+				desc = swe_vasa.2.desc_konungabalken
+			}
+			triggered_desc = {
+				desc = swe_vasa.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_vasa.2.historical_info
 
 	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital ?= {
+			OR = {
+				region = region:scandinavian_region
+				region = region:baltic_region
+				region = region:north_german_region
+			}
+		}
+	}
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
@@ -76,13 +106,9 @@ swe_vasa.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_vasa_crown.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
 		swe_select_vasa_candidate = yes
 		ruler ?= { save_scope_as = swe_old_ruler }
 	}
@@ -102,9 +128,9 @@ swe_vasa.2 = {
 			base = 90
 		}
 
-		# The candidate can hold an older faith if the realm converted after he was made, and under vanilla's
-		# heir_same_religion his children then can't inherit. Converted before the crowning so the heir is valid, and
-		# directly, since change_religion_for_ruler_and_family needs country = ROOT.
+		# The candidate or his family can hold an older faith if the realm converted after they were made, and under
+		# vanilla's heir_same_religion old-faith children can't inherit. Converted before crowning so heirs are valid,
+		# and directly, since change_religion_for_ruler_and_family needs country = ROOT.
 		if = {
 			limit = {
 				government_type = government_type:monarchy
@@ -112,16 +138,32 @@ swe_vasa.2 = {
 				scope:swe_vasa_candidate ?= {
 					is_alive = yes
 					is_ruler = no
-					religion != root.religion
+					OR = {
+						religion != root.religion
+						any_descendant = {
+							is_alive = yes
+							owner ?= root
+							religion != root.religion
+						}
+						any_spouse = {
+							is_alive = yes
+							owner ?= root
+							religion != root.religion
+						}
+					}
 				}
 			}
 			hidden_effect = {
 				scope:swe_vasa_candidate = {
-					change_character_religion = root.religion
+					if = {
+						limit = { religion != root.religion }
+						change_character_religion = root.religion
+					}
 					every_descendant = {
 						limit = {
 							is_alive = yes
 							owner ?= root
+							religion != root.religion
 						}
 						change_character_religion = root.religion
 					}
@@ -129,6 +171,7 @@ swe_vasa.2 = {
 						limit = {
 							is_alive = yes
 							owner ?= root
+							religion != root.religion
 						}
 						change_character_religion = root.religion
 					}
@@ -136,36 +179,46 @@ swe_vasa.2 = {
 			}
 			custom_tooltip = swe_vasa.2.a.religion_tt
 		}
+		# Guard crowning and usurpation penalties against mid-popup candidate death or republic switch while preserving
+		# Historical Events panel preview (where immediate has not run and scope:swe_vasa_candidate does not yet exist).
 		if = {
 			limit = {
-				government_type = government_type:monarchy
-				exists = scope:swe_vasa_candidate
-				scope:swe_vasa_candidate ?= {
-					is_alive = yes
-					is_ruler = no
+				OR = {
+					NOT = { exists = scope:swe_vasa_candidate }
+					AND = {
+						government_type = government_type:monarchy
+						scope:swe_vasa_candidate ?= {
+							is_alive = yes
+							is_ruler = no
+						}
+					}
 				}
 			}
-			set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
-		}
-		# Unions start federal, so without seniority the effect breaks the union and gives every partner
-		# cb_claim_throne (unionevents.100), which its own tooltip leaves out
-		if = {
-			limit = {
-				union ?= {
-					NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
-				}
+			if = {
+				limit = { exists = scope:swe_vasa_candidate }
+				set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
 			}
-			custom_tooltip = swe_vasa.2.a.union_tt
-		}
-		add_stability = stability_mild_penalty
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		# Under Konungabalken the election is lawful; without it the new king is a usurper
-		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_konungabalken }
-			custom_tooltip = swe_vasa.2.a.lawful_tt
-		}
-		else = {
-			add_legitimacy = legitimacy_mild_penalty
+			# Unions start federal, so without seniority the effect breaks the union and gives every partner
+			# cb_claim_throne (unionevents.100), which its own tooltip leaves out
+			if = {
+				limit = {
+					union ?= {
+						NOT = { country_has_special_status = { type = special_status:senior_partner country = root } }
+					}
+				}
+				custom_tooltip = swe_vasa.2.a.union_tt
+			}
+			add_stability = stability_severe_penalty
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			# Under Konungabalken the election is lawful, softening the dynastic shock; without it the new king is a usurper
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_konungabalken }
+				add_legitimacy = legitimacy_weak_penalty
+				custom_tooltip = swe_vasa.2.a.lawful_tt
+			}
+			else = {
+				add_legitimacy = legitimacy_severe_penalty
+			}
 		}
 	}
 
@@ -182,7 +235,16 @@ swe_vasa.2 = {
 			base = 10
 		}
 
-		add_legitimacy = legitimacy_mild_bonus
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_severe_bonus
+		}
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		hidden_effect = {
+			set_variable = swe_vasa_refused
+		}
 	}
 }

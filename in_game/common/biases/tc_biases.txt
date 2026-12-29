@@ -1,4 +1,4 @@
-﻿# Norway's opinion of Sweden after swe_union.1. Same values as vanilla opinion_liberated_us
+﻿# Norway's opinion of Sweden after swe_council.7. Same values as vanilla opinion_liberated_us
 # and severe_penalty (03_opinion_from_events.txt).
 swe_nor_own_king_granted = {
 	value = 50
@@ -27,5 +27,27 @@ swe_baltic_licences = {
 # opinion_restrict_nobles.
 swe_scanian_governor_resented = {
 	value = -25
+	yearly_decay = 2
+}
+
+# Northern Norway's ruler's opinion of us after swe_norway.6 (Treaty of Strömstad and the Lapp Codicil).
+swe_stromstad_treaty = {
+	value = 25
+	yearly_decay = 1
+}
+
+swe_stromstad_refused = {
+	value = -25
+	yearly_decay = 2
+}
+
+# Russia's opinion of us after swe_russia.4 (Ryssgården and the mutual trading yards of Stolbovo and Kardis).
+swe_trading_yards_opened = {
+	value = 25
+	yearly_decay = 1
+}
+
+swe_trading_yards_closed = {
+	value = -20
 	yearly_decay = 2
 }

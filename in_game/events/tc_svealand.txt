@@ -2,80 +2,13 @@
 
 # Svealand, which Sweden holds from 1337.
 
-# Enköping's Twentieth-Day Market. Gustav Vasa confirmed the town's privileges in 1521 but banned bargaining on the ice
-# (Upplandsmuseet report 2006:24, citing Ljung 1963).
-swe_svealand.1 = {
-	type = country_event
-	title = swe_svealand.1.title
-	desc = swe_svealand.1.desc
-	outcome = neutral
-	historical_info = swe_svealand.1.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1519.1.1
-		to = 1560.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_1
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:enkoping
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
-	}
-
-	option = {
-		name = swe_svealand.1.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		change_gold_effect = { scale = 1 }
-		location:enkoping = {
-			add_location_modifier = { modifier = swe_enkoping_ice_ban years = 15 }
-		}
-		custom_tooltip = {
-			text = swe_svealand.1.a_tt
-			swe_town_pop_satisfaction_in = { location = location:enkoping value = pop_satisfaction_weak_bonus }
-			swe_pop_satisfaction_in = { location = location:enkoping type = peasants value = pop_satisfaction_weak_penalty }
-		}
-	}
-
-	option = {
-		name = swe_svealand.1.b
-		ai_chance = {
-			base = 25
-		}
-
-		location:enkoping = {
-			add_location_modifier = { modifier = swe_enkoping_ice_market years = 50 }
-		}
-		custom_tooltip = {
-			text = swe_svealand.1.b_tt
-			swe_pop_satisfaction_in = { location = location:enkoping type = peasants value = pop_satisfaction_weak_bonus }
-			swe_town_pop_satisfaction_in = { location = location:enkoping value = pop_satisfaction_weak_penalty }
-		}
-	}
-}
-
 # The flood of 1661, when about 3,000 men dug through at Södertälje to drain Mälaren (Sjöfartsverket PM 2013). The cut
 # fell into disrepair, so its modifier runs out. Vanilla's canals need predefined locations, so there is no map canal.
 swe_svealand.2 = {
 	type = country_event
 	title = swe_svealand.2.title
 	desc = swe_svealand.2.desc
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_svealand.2.historical_info
 
 	fire_only_once = yes
@@ -84,7 +17,7 @@ swe_svealand.2 = {
 		tag = SCA
 		from = 1659.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_2
+		monthly_chance = 0 # Fired by tc_pulse_svealand_2
 	}
 
 	trigger = {
@@ -93,7 +26,7 @@ swe_svealand.2 = {
 	}
 
 	illustration_tags = {
-		10 = regular
+		10 = angry
 		10 = exterior
 	}
 
@@ -117,6 +50,7 @@ swe_svealand.2 = {
 			text = swe_svealand.2.a_tt
 			every_owned_location = {
 				limit = {
+					NOT = { this = location:kastelholm }
 					OR = {
 						province_definition = province_definition:uppland_province
 						province_definition = province_definition:sodermanland_province
@@ -180,6 +114,17 @@ swe_svealand.3 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					owns = location:riga
+					has_policy = swe_bergskollegium
+				}
+				desc = swe_svealand.3.desc_riga_bergskollegium
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_bergskollegium }
+				desc = swe_svealand.3.desc_bergskollegium
+			}
+			triggered_desc = {
 				trigger = { owns = location:riga }
 				desc = swe_svealand.3.desc_riga
 			}
@@ -197,12 +142,26 @@ swe_svealand.3 = {
 		tag = SCA
 		from = 1652.1.1
 		to = 1700.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_3
+		monthly_chance = 0 # Fired by tc_pulse_svealand_3 and on_building_built
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		owns = location:strangnas
+		OR = {
+			location:strangnas = { swe_is_urban_trigger = yes }
+			has_embraced_institution = institution:manufactories
+			has_policy = swe_bergskollegium
+			custom_tooltip = {
+				text = swe_svealand.3.ironworks_tt
+				any_owned_location = {
+					OR = {
+						has_building_with_at_least_one_level = tools_workshop
+						has_building_with_at_least_one_level = iron_foundry
+					}
+				}
+			}
+		}
 	}
 
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_tools.dds"
@@ -214,7 +173,16 @@ swe_svealand.3 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -4 }
+		if = {
+			limit = { has_policy = swe_bergskollegium }
+			change_gold_effect = { scale = -1 }
+			location:strangnas = {
+				change_development = development_weak_bonus
+			}
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		# His smiths were immigrants. The migration's owner is Riga's owner, so Sweden needn't hold Riga. Urban
 		# Strängnäs draws Baltic German burghers from Riga; rural Strängnäs adds Baltic German labourers directly, since
 		# south_livonia_province holds almost no Baltic German labourers.
@@ -277,6 +245,21 @@ swe_svealand.3 = {
 				}
 			}
 		}
+		if = {
+			limit = {
+				location:strangnas = { swe_is_urban_trigger = yes }
+			}
+			custom_tooltip = {
+				text = swe_svealand.3.a_sat_urban_tt
+				swe_pop_satisfaction_in = { location = location:strangnas type = burghers value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_svealand.3.a_sat_rural_tt
+				swe_pop_satisfaction_in = { location = location:strangnas type = laborers value = pop_satisfaction_weak_penalty }
+			}
+		}
 	}
 
 	option = {
@@ -285,332 +268,176 @@ swe_svealand.3 = {
 			base = 25
 		}
 
-		custom_tooltip = {
-			text = swe_svealand.3.b_tt
-			swe_town_pop_satisfaction_in = { location = location:strangnas value = pop_satisfaction_weak_bonus }
+		location:strangnas = {
+			change_prosperity = prosperity_weak_bonus
 		}
-	}
-}
-
-# Uppsala Cathedral, begun in the 1270s and consecrated by Archbishop Olof Larsson in June 1435, still without its
-# towers (SBL; Sundquist 1962; Bengtsson 2011). No royal money is attested after Magnus Eriksson's letters of 1331 and
-# 1338 (DS 2875, 3384), so the cathedral stands either way and paying is the unhistorical option.
-swe_svealand.4 = {
-	type = country_event
-	title = swe_svealand.4.title
-	desc = swe_svealand.4.desc
-	outcome = neutral
-	historical_info = swe_svealand.4.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1433.6.1
-		to = 1447.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_4
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:uppsala
-		religion = religion:catholic
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_svealand.4.a
-		ai_chance = {
-			base = 40
-		}
-
-		change_gold_effect = { scale = -5 }
-		location:uppsala = {
-			create_art = {
-				quality = 85
-				type = work_of_art_type:monument
-				key = swe_uppsala_domkyrka
+		if = {
+			limit = {
+				location:strangnas = { swe_is_urban_trigger = yes }
+			}
+			custom_tooltip = {
+				text = swe_svealand.3.b_urban_tt
+				swe_pop_satisfaction_in = { location = location:strangnas type = burghers value = pop_satisfaction_weak_bonus }
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
-	}
-
-	option = {
-		name = swe_svealand.4.b
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		location:uppsala = {
-			create_art = {
-				quality = 65
-				type = work_of_art_type:monument
-				key = swe_uppsala_domkyrka
+		else = {
+			custom_tooltip = {
+				text = swe_svealand.3.b_rural_tt
+				swe_pop_satisfaction_in = { location = location:strangnas type = laborers value = pop_satisfaction_weak_bonus }
 			}
 		}
 	}
 }
 
-# Uppsala's new charter. After the church meeting of 1593 asked for it, Duke Karl and the council named professors and
-# sealed the university's privileges in 1595 (uu.se; Annerstedt, Upsala universitets historia I). Option a builds the
-# university if Uppsala has none (an event's construct_building ignores town rank), or else pays the chairs, and sets
-# swe_uppsala_charter for the clergy literacy in swe_uppsala_mote. The chairs are paid in an else branch, not a second
-# has_building check, since has_building is true from the day construction starts.
-swe_svealand.5 = {
+# swe_svealand.5 and .6 moved to swe_uppsala_charter_decision and swe_gripsholm_decision (tc_decisions.txt).
+
+# Duke Karl, the later Karl IX, charters the market at Tingvalla as Karlstad (March 1584), the first town of Värmland.
+# Fired via tc_on_location_founded_town when Tingvalla is founded as a town, with an already-urban fallback pulse in
+# tc_event_pulses.txt.
+swe_svealand.8 = {
 	type = country_event
-	title = swe_svealand.5.title
+	title = swe_svealand.8.title
 	desc = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					location:uppsala = { has_building = building_type:university }
+					location:tingvalla = {
+						is_port = no
+						has_max_town_rights = no
+						NOR = {
+							has_town_rights = town_rights_type:swe_uppstad_rights
+							has_town_rights = town_rights_type:market_charter
+							has_town_rights = town_rights_type:royal_market_rights
+							has_town_rights = town_rights_type:swedish_city_rights
+							has_town_rights = town_rights_type:free_town_charter
+						}
+					}
 				}
-				desc = swe_svealand.5.desc
+				desc = swe_svealand.8.desc
 			}
 			triggered_desc = {
-				desc = swe_svealand.5.desc_found
+				desc = swe_svealand.8.desc_chartered
 			}
 		}
 	}
 	outcome = neutral
-	historical_info = swe_svealand.5.historical_info
+	historical_info = swe_svealand.8.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1540.1.1
-		to = 1700.1.1 # Matches swe_church.1's window
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_5
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		religion = religion:lutheran
-		has_unlocked_estate_privilege_trigger = { type = swe_uppsala_mote }
-		owns = location:uppsala
-		controls = location:uppsala
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_svealand.5.a
-		historical_option = yes
-		ai_chance = {
-			base = 75
-		}
-
-		if = {
-			limit = {
-				NOT = {
-					location:uppsala = { has_building = building_type:university }
-				}
-			}
-			location:uppsala = {
-				construct_building = {
-					building_type = building_type:university
-					cost_multiplier = 0.50
-					cost_multiplier_reason = "academic_cheap_sponsorship"
-				}
-			}
-		}
-		else = {
-			location:uppsala = {
-				change_development = development_severe_bonus
-				change_prosperity = prosperity_severe_bonus
-			}
-			# The tithes of the chairs' parishes no longer reach the treasury
-			change_gold_effect = { scale = -3 }
-		}
-		add_research_progress = research_progress_mild_bonus
-		set_variable = swe_uppsala_charter
-		custom_tooltip = swe_svealand.5.a_tt
-	}
-
-	option = {
-		name = swe_svealand.5.b
-		ai_chance = {
-			base = 25
-		}
-
-		# The tithes stay with the Crown
-		change_gold_effect = { scale = 2 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
-	}
-}
-
-# Gripsholm, begun by Gustav Vasa in 1537 largely with brick from the Carthusian charterhouse at Mariefred, which the
-# Crown took in 1526 (Kungliga slotten; Sörmlands museum, Pax Mariae 2006). strangnas, the nearer location and
-# Mariefred's municipality, stands in. Needs a Protestant realm, since a Catholic one would still have monks there.
-# Option a reuses the monks' brick, at half the cost of new.
-swe_svealand.6 = {
-	type = country_event
-	title = swe_svealand.6.title
-	desc = swe_svealand.6.desc
-	outcome = neutral
-	historical_info = swe_svealand.6.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1535.1.1
-		to = 1580.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_6
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		government_type = government_type:monarchy
-		is_protestant = yes
-		owns = location:strangnas
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	option = {
-		name = swe_svealand.6.a
-		historical_option = yes
-		ai_chance = {
-			base = 70
-		}
-
-		change_gold_effect = { scale = -3 }
-		location:strangnas = {
-			create_art = {
-				quality = 65
-				type = work_of_art_type:palace
-				key = swe_gripsholm
-			}
-		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
-	}
-
-	option = {
-		name = swe_svealand.6.b
-		ai_chance = {
-			base = 20
-		}
-
-		change_gold_effect = { scale = -6 }
-		location:strangnas = {
-			create_art = {
-				quality = 65
-				type = work_of_art_type:palace
-				key = swe_gripsholm
-			}
-		}
-	}
-
-	option = {
-		name = swe_svealand.6.c
-		ai_chance = {
-			base = 10
-		}
-
-		add_prestige = prestige_weak_penalty
-	}
-}
-
-# Painted vaults. The vaults at Härkeberga, attributed to Albertus Pictor and dated to about the 1480s, were never
-# limewashed (Annerbäck, Stockholmskällan 2009; Historiska museet). Such work was paid for by a donor, often as
-# penance, so the unpaid option is the historical one. Härkeberga lies in enkoping. Values from vanilla's Elmelunde
-# frescoes (flavor_dan.67).
-swe_svealand.7 = {
-	type = country_event
-	title = swe_svealand.7.title
-	desc = swe_svealand.7.desc
-	outcome = neutral
-	historical_info = swe_svealand.7.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1478.1.1
-		to = 1509.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_svealand_7
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		religion = religion:catholic
-		owns = location:enkoping
+		owns = location:tingvalla
+		location:tingvalla = { swe_is_urban_trigger = yes }
 	}
 
 	illustration_tags = {
 		10 = happy
-		10 = interior
+		10 = exterior
 	}
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
+		set_global_variable = swe_svealand_8_fired
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
 	}
 
 	option = {
-		name = swe_svealand.7.a
+		name = {
+			text = swe_svealand.8.a
+			trigger = {
+				location:tingvalla = {
+					is_port = no
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_uppstad_rights
+						has_town_rights = town_rights_type:market_charter
+						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
+					}
+				}
+			}
+		}
+		name = {
+			text = swe_svealand.8.a_chartered
+			trigger = {
+				NOT = {
+					location:tingvalla = {
+						is_port = no
+						has_max_town_rights = no
+						NOR = {
+							has_town_rights = town_rights_type:swe_uppstad_rights
+							has_town_rights = town_rights_type:market_charter
+							has_town_rights = town_rights_type:royal_market_rights
+							has_town_rights = town_rights_type:swedish_city_rights
+							has_town_rights = town_rights_type:free_town_charter
+						}
+					}
+				}
+			}
+		}
 		historical_option = yes
 		ai_chance = {
 			base = 75
 		}
 
-		location:enkoping = {
-			create_art = {
-				quality = 60
-				type = work_of_art_type:painting
-				key = swe_harkeberga_valv
+		change_gold_effect = { scale = -2 }
+		location:tingvalla = {
+			rename_location = karlstad
+			if = {
+				limit = {
+					is_port = no
+					has_max_town_rights = no
+					NOR = {
+						has_town_rights = town_rights_type:swe_uppstad_rights
+						has_town_rights = town_rights_type:market_charter
+						has_town_rights = town_rights_type:royal_market_rights
+						has_town_rights = town_rights_type:swedish_city_rights
+						has_town_rights = town_rights_type:free_town_charter
+					}
+				}
+				grant_town_rights = town_rights_type:swe_uppstad_rights
 			}
+			else = {
+				change_prosperity = prosperity_weak_bonus
+			}
+			swe_grant_market = yes
+			change_development = development_mild_bonus
 		}
-		culture = {
-			add_cultural_tradition = cultural_tradition_weak_bonus
+		# The privilege letter of 15 March 1584 called out all Värmland to help build two bridges, so the anger
+		# stays in Värmland
+		custom_tooltip = {
+			text = swe_svealand.8.a_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:varmland_province }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
 		}
 	}
 
 	option = {
-		name = swe_svealand.7.b
+		name = swe_svealand.8.b
 		ai_chance = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = -3 }
-		location:enkoping = {
-			create_art = {
-				quality = 75
-				type = work_of_art_type:painting
-				key = swe_harkeberga_valv
+		location:tingvalla = {
+			change_prosperity = prosperity_mild_bonus
+			add_location_modifier = { modifier = swe_tingvalla_open_quays years = 25 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_svealand.8.b_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:varmland_province }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
 			}
 		}
-		culture = {
-			add_cultural_tradition = cultural_tradition_weak_bonus
-		}
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 }

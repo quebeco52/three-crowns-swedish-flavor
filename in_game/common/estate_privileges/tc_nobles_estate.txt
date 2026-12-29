@@ -11,7 +11,11 @@
 	allow = {
 		NOT = { has_unlocked_policy_trigger = { type = swe_riddarhuset } }
 		trigger_if = {
-			limit = { NOT = { has_estate_privilege = estate_privilege:swe_konungabalken } }
+			limit = {
+				NOT = { has_estate_privilege = estate_privilege:swe_konungabalken }
+				# Keep conciliar Sweden able to restore Konungabalken if vanilla DHEs strip it under absolutism
+				NOT = { has_unlocked_policy_trigger = { type = swe_riksradets_stadga } }
+			}
 			NOT = { has_advance = swedish_absolutism }
 		}
 	}

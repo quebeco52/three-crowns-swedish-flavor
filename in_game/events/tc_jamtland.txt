@@ -1,7 +1,7 @@
 ﻿namespace = swe_jamtland
 
 # Jämtland was Norwegian until Brömsebro (1645) and changed sides 13 times between 1563 and 1677. Both events fire on
-# ownership while Norwegian culture still dominates there, never by date.
+# ownership while Norwegian culture still dominates there.
 
 # Sweden takes over Jämtland. Sweden made Härnösand a superintendency (1647) and founded schools to draw the
 # Jämtlanders away from Trondheim. Idre and Särna, taken in a bloodless march in 1644, go with it through
@@ -19,7 +19,7 @@ swe_jamtland.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_jamtland_1
 	}
 
 	trigger = {
@@ -98,7 +98,7 @@ swe_jamtland.1 = {
 						dominant_culture ?= culture:norwegian
 						NOT = { has_location_modifier = swe_jamtland_tings }
 					}
-					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+					add_location_modifier = { modifier = swe_jamtland_tings years = 25 }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -109,7 +109,7 @@ swe_jamtland.1 = {
 		location:froso = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_jamtmarknaden } }
-				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
+				add_location_modifier = { modifier = swe_jamtmarknaden years = 25 }
 			}
 		}
 		# swe_jamtland.2 waits for this event, so their modifiers never pile up on each other
@@ -142,7 +142,7 @@ swe_jamtland.2 = {
 			}
 		}
 	}
-	outcome = neutral
+	outcome = negative
 	historical_info = swe_jamtland.2.historical_info
 
 	fire_only_once = yes
@@ -151,7 +151,7 @@ swe_jamtland.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_jamtland_2
+		monthly_chance = 0 # Fired by tc_pulse_jamtland_2
 	}
 
 	trigger = {
@@ -204,7 +204,7 @@ swe_jamtland.2 = {
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 		}
@@ -245,11 +245,8 @@ swe_jamtland.2 = {
 					remove_location_modifier = swe_forsvenskning
 				}
 				if = {
-					limit = {
-						dominant_culture ?= culture:norwegian
-						NOT = { has_location_modifier = swe_jamtland_tings }
-					}
-					add_location_modifier = { modifier = swe_jamtland_tings months = -1 }
+					limit = { dominant_culture ?= culture:norwegian }
+					add_location_modifier = { modifier = swe_jamtland_tings years = 25 mode = replace }
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
@@ -259,11 +256,8 @@ swe_jamtland.2 = {
 		}
 		location:froso = {
 			if = {
-				limit = {
-					owner ?= root
-					NOT = { has_location_modifier = swe_jamtmarknaden }
-				}
-				add_location_modifier = { modifier = swe_jamtmarknaden months = -1 }
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_jamtmarknaden years = 25 mode = replace }
 			}
 		}
 	}
@@ -284,7 +278,7 @@ swe_jamtland.2 = {
 				}
 				every_pop = {
 					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_severe_penalty
+					add_pop_satisfaction = pop_satisfaction_mild_penalty
 				}
 			}
 		}

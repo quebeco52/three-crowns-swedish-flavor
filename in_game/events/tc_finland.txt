@@ -8,7 +8,7 @@ swe_finland.1 = {
 	type = country_event
 	title = swe_finland.1.title
 	desc = swe_finland.1.desc
-	outcome = neutral
+	outcome = positive
 	historical_info = swe_finland.1.historical_info
 
 	fire_only_once = yes
@@ -17,24 +17,22 @@ swe_finland.1 = {
 		tag = SCA
 		from = 1362.2.1
 		to = 1837.1.1
-		monthly_chance = 2
+		monthly_chance = 1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		has_ruler = yes
 		has_estate_privilege = estate_privilege:swe_konungabalken
 		owns = location:uppsala
 		owns = location:abo
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_mora_stenar.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
 	option = {
@@ -48,8 +46,11 @@ swe_finland.1 = {
 			text = swe_finland.1.a_tt
 			every_owned_location = {
 				limit = { area = area:finland_area }
-				add_location_modifier = { modifier = swe_finland_at_mora years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_finland_at_mora years = 25 }
 			}
+		}
+		hidden_effect = {
+			set_variable = swe_finland_at_mora_right
 		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
@@ -71,6 +72,8 @@ swe_finland.1 = {
 				}
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_political_influence = political_influence_weak_bonus
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
 	}
 }

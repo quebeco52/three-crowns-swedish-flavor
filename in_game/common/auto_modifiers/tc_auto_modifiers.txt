@@ -1,0 +1,20 @@
+﻿# Country-scoped auto modifiers. Each scaling modifier uses a named script value in tc_script_values.txt
+# (inline `if` inside `scales_with` is rejected by the engine).
+
+# Activated by swe_baltic.7.b (swe_baltic_licents_adopted) when Sweden imposes the Baltic river licents.
+# Scales 1..5 with the five river mouths (Neva, Narva, Riga, Danzig, Stettin) held by us or our subjects,
+# matching the +5% ceiling of the retired static swe_baltic_licent_revenue modifier.
+swe_baltic_licent_auto = {
+	potential_trigger = {
+		has_or_had_tag = SWE
+		has_variable = swe_baltic_licents_adopted
+	}
+
+	limit = {
+		swe_baltic_river_mouths_controlled > 0
+	}
+
+	scales_with = swe_baltic_river_mouths_controlled
+
+	tax_income_efficiency = 0.01
+}

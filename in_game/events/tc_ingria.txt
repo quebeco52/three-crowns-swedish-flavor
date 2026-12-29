@@ -1,22 +1,91 @@
 ﻿namespace = swe_ingria
 
-# Kexholms län and Ingermanland, ceded by Russia at Stolbovo (1617). Under pressure to turn Lutheran, many Orthodox
-# Karelians and Ingrians left for Russia, and Lutheran Finns from Savolax and Äyräpää took over their farms. Fires
-# whenever a Lutheran Sweden holds Orthodox land there, not from 1617.
+# Kexholms län and Ingermanland, ceded by Russia at Stolbovo (1617). Under pressure to conform to the Swedish
+# church, many Orthodox Karelians and Ingrians left for Russia, and Finns from Savolax and Äyräpää took over their
+# farms. Fires whenever a Protestant or Catholic Sweden holds Orthodox land there, not from 1617.
 swe_ingria.1 = {
 	type = country_event
 	title = swe_ingria.1.title
 	desc = {
 		first_valid = {
-			# swe_orthodox_exodus sends settlers only from a Savolax we own
+			# swe_orthodox_exodus sends settlers only from a Savolax we own, and emigrates Orthodox only if a foreign Orthodox refuge exists
 			triggered_desc = {
 				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					exists = scope:swe_exodus_dest
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_uppsala_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					exists = scope:swe_exodus_dest
+				}
+				desc = swe_ingria.1.desc_uppsala
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_uppsala_no_exodus_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+				}
+				desc = swe_ingria.1.desc_uppsala_no_exodus
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					exists = scope:swe_exodus_dest
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_collegium_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					exists = scope:swe_exodus_dest
+				}
+				desc = swe_ingria.1.desc_collegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_collegium_no_exodus_savolax
+			}
+			triggered_desc = {
+				trigger = {
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+				desc = swe_ingria.1.desc_collegium_no_exodus
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_exodus_dest
 					any_owned_location = { province_definition = province_definition:savolax_province }
 				}
 				desc = swe_ingria.1.desc_savolax
 			}
 			triggered_desc = {
+				trigger = {
+					exists = scope:swe_exodus_dest
+				}
 				desc = swe_ingria.1.desc
+			}
+			triggered_desc = {
+				trigger = {
+					any_owned_location = { province_definition = province_definition:savolax_province }
+				}
+				desc = swe_ingria.1.desc_no_exodus_savolax
+			}
+			triggered_desc = {
+				desc = swe_ingria.1.desc_no_exodus
 			}
 		}
 	}
@@ -29,12 +98,15 @@ swe_ingria.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_ingria_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		religion = religion:lutheran
+		OR = {
+			is_protestant = yes
+			religion = religion:catholic
+		}
 		custom_tooltip = {
 			text = swe_ingria.1.orthodox_tt
 			any_owned_location = {
@@ -52,6 +124,44 @@ swe_ingria.1 = {
 
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+		# Prefer Moscow if outside our realm and Orthodox; otherwise pick another foreign Orthodox Russian/Ruthenian capital
+		if = {
+			limit = {
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					religion = religion:orthodox
+				}
+			}
+			location:moscow = { save_scope_as = swe_exodus_dest }
+		}
+		else = {
+			random_country = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					religion = religion:orthodox
+					capital ?= { region = region:russian_region }
+				}
+				capital ?= { save_scope_as = swe_exodus_dest }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:swe_exodus_dest } }
+			random_country = {
+				limit = {
+					country_exists = this
+					exists = capital
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					religion = religion:orthodox
+					OR = {
+						capital ?= { region = region:ruthenia_region }
+						culture ?= { has_culture_group = culture_group:russian_group }
+					}
+				}
+				capital ?= { save_scope_as = swe_exodus_dest }
+			}
+		}
 	}
 
 	option = {
@@ -61,24 +171,66 @@ swe_ingria.1 = {
 			base = 75
 		}
 
-		custom_tooltip = {
-			text = swe_ingria.1.a_tt
-			every_owned_location = {
-				limit = {
-					swe_kexholm_ingria_trigger = yes
-					dominant_religion ?= religion:orthodox
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			custom_tooltip = {
+				text = swe_ingria.1.a_uppsala_tt
+				every_owned_location = {
+					limit = {
+						swe_kexholm_ingria_trigger = yes
+						dominant_religion ?= religion:orthodox
+					}
+					add_location_modifier = { modifier = swe_lutheran_parishes years = 25 }
 				}
-				add_location_modifier = { modifier = swe_lutheran_parishes years = 20 }
+			}
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+			custom_tooltip = {
+				text = swe_ingria.1.a_collegium_tt
+				every_owned_location = {
+					limit = {
+						swe_kexholm_ingria_trigger = yes
+						dominant_religion ?= religion:orthodox
+					}
+					add_location_modifier = { modifier = swe_lutheran_parishes years = 25 }
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_ingria.1.a_tt
+				every_owned_location = {
+					limit = {
+						swe_kexholm_ingria_trigger = yes
+						dominant_religion ?= religion:orthodox
+					}
+					add_location_modifier = { modifier = swe_lutheran_parishes years = 20 }
+				}
 			}
 		}
 		swe_orthodox_exodus = { province = korela_province }
 		swe_orthodox_exodus = { province = lopskaya_province }
 		swe_orthodox_exodus = { province = vodskaya_province }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
-		# The lords who held estates in Ingria lost the peasants who left
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		# The size D009's flavor_gra.7 uses for re-converting Córdoba
-		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		if = {
+			limit = {
+				OR = {
+					has_estate_privilege = estate_privilege:swe_uppsala_mote
+					has_estate_privilege = estate_privilege:swe_collegium_regium
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			# The lords who held estates in Ingria lost the peasants who left
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+			# The lords who held estates in Ingria lost the peasants who left
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			# The size D009's flavor_gra.7 uses for re-converting Córdoba
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		}
 	}
 
 	option = {
@@ -88,7 +240,148 @@ swe_ingria.1 = {
 		}
 
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_uppsala_mote }
+			custom_tooltip = swe_ingria.1.b_uppsala_tt
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_weak_penalty
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:swe_collegium_regium }
+			custom_tooltip = swe_ingria.1.b_collegium_tt
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+			add_stability = stability_weak_penalty
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		}
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+	}
+}
+
+# Nöteborg and the Neva mouth. Nöteborg (oreshek, 1323) locked Lake Ladoga's outlet into the Neva, while Sweden
+# built Nyenskans (1611) and chartered the merchant town of Nyen (1632) at the river's mouth, or else parcelled
+# Ingrian land out as noble frontier fiefs (Bonsdorff; Kepsu; SBL). Fires on direct ownership for any faith.
+swe_ingria.2 = {
+	type = country_event
+	title = swe_ingria.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					location:oreshek = { has_fort = yes }
+				}
+				desc = swe_ingria.2.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+				}
+				desc = swe_ingria.2.desc_unfortified_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					location:oreshek = { has_fort = yes }
+				}
+				desc = swe_ingria.2.desc
+			}
+			triggered_desc = {
+				desc = swe_ingria.2.desc_unfortified
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_ingria.2.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_ingria_2
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:oreshek
+		owns = location:neva
+		controls = location:oreshek
+		controls = location:neva
+	}
+
+	image = "gfx/interface/illustrations/events/tc_neva_fortress.dds"
+
+	# Hold the Nöteborg river lock and charter Nyen's wharves
+	option = {
+		name = swe_ingria.2.a
+		historical_option = yes
+		ai_chance = {
+			base = 70
+		}
+
+		change_gold_effect = { scale = -3 }
+		location:oreshek = {
+			if = {
+				limit = { has_fort = yes }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+			}
+		}
+		location:neva = {
+			change_development = development_mild_bonus
+			change_prosperity = prosperity_weak_bonus
+			add_location_modifier = { modifier = swe_nyen_wharves years = 20 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	# Parcel the Neva hinterland out as noble frontier fiefs
+	option = {
+		name = swe_ingria.2.b
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
+		ai_chance = {
+			base = 30
+		}
+
+		add_army_tradition = army_tradition_weak_bonus
+		custom_tooltip = {
+			text = swe_ingria.2.b_tt
+			every_owned_location = {
+				limit = { province_definition = province_definition:lopskaya_province }
+				add_location_modifier = { modifier = swe_ingrian_fiefs years = 30 }
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	# Under Reduktionen: keep the Neva under royal bailiffs without funding new wharves
+	option = {
+		name = swe_ingria.2.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 30
+		}
+
+		change_gold_effect = { scale = 1 }
+		location:oreshek = {
+			if = {
+				limit = { has_fort = yes }
+				add_location_modifier = { modifier = swe_olofsborg_fort years = 10 }
+			}
+			else = {
+				add_location_modifier = { modifier = swe_olofsborg_line years = 10 }
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
 	}
 }

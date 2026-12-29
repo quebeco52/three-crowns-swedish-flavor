@@ -6,7 +6,8 @@
 # The council of Bremen. Westphalia (1648) gave Sweden the duchy of Bremen without saying whether the city, free since
 # the Linz diploma of 1646, went with it. The city swore homage to the king as duke in 1654 and gave up its immediacy
 # at Habenhausen in 1666 until the end of the century, but was never brought into the duchy (Lundqvist 1893; Eichberg
-# 1975; en.wiki Swedish wars on Bremen). swe_germany.3 covers the rival town Sweden built at the mouth of the river.
+# 1975; en.wiki Swedish wars on Bremen). Option c covers Carlsburg (1672-83), the rival outport Henrik Horn laid out
+# at the mouth of the Geeste when Bremen resisted Swedish authority.
 swe_germany.1 = {
 	type = country_event
 	title = swe_germany.1.title
@@ -14,13 +15,102 @@ swe_germany.1 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:gestenthorpe
 					exists = international_organization:hre
 					trigger_if = {
 						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_protectorate_geeste
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:gestenthorpe
+				}
+				desc = swe_germany.1.desc_protectorate_geeste
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_germany.1.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:gestenthorpe
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_hansa_broken_geeste
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_hre_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:gestenthorpe
+				}
+				desc = swe_germany.1.desc_hansa_broken_geeste
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_germany.1.desc_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:gestenthorpe
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.1.desc_geeste
+			}
+			triggered_desc = {
+				trigger = {
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:bremen = { is_owned_by_international_organization = international_organization:hre }
 						NOT = { is_leader_of_international_organization = international_organization:hre }
 					}
 				}
 				desc = swe_germany.1.desc
+			}
+			triggered_desc = {
+				trigger = { owns = location:gestenthorpe }
+				desc = swe_germany.1.desc_hanseatic_geeste
 			}
 			triggered_desc = {
 				desc = swe_germany.1.desc_hanseatic
@@ -36,25 +126,31 @@ swe_germany.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_germany_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		at_war = no
 		owns = location:bremen
 		location:bremen = {
 			swe_is_urban_trigger = yes
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_pomeranian_coast.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
 	}
 
 	# The homage of 1654
@@ -62,29 +158,117 @@ swe_germany.1 = {
 		name = swe_germany.1.a
 		historical_option = yes
 		ai_chance = {
-			base = 60
+			base = 50
 		}
 
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_weak_bonus
 		location:bremen = {
-			add_location_modifier = { modifier = swe_bremen_homage years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_bremen_homage years = 25 }
 		}
 		custom_tooltip = {
 			text = swe_germany.1.a_tt
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_penalty }
 		}
+		international_organization:hre ?= {
+			if = {
+				limit = {
+					exists = leader_country
+					location:bremen = { is_owned_by_international_organization = international_organization:hre }
+					leader_country = { NOT = { this = root } }
+				}
+				leader_country = {
+					add_opinion = { target = root modifier = claimed_our_land }
+				}
+			}
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			if = {
+				limit = {
+					has_country_modifier = swe_hansa_broken
+					location:bremen = {
+						owner ?= root
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+					}
+				}
+				custom_tooltip = swe_germany.1.a_evict_tt
+				location:bremen = {
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:bremen.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_bremen_homage_hsa_mp
+					}
+				}
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
+			}
+		}
 	}
 
-	# The city's freedoms, which it has kept under every lord
+	# The city's Imperial and Hanseatic liberties
 	option = {
 		name = swe_germany.1.b
 		ai_chance = {
-			base = 40
+			base = 30
 		}
 
 		location:bremen = {
-			if = {
-				limit = { NOT = { has_location_modifier = swe_baltic_town_privileges } }
-				add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+			add_location_modifier = { modifier = swe_bremen_liberties years = 25 }
+			change_prosperity = prosperity_weak_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_germany.1.b_protectorate_tt
+			location:bremen = {
+				change_prosperity = prosperity_weak_bonus
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			location:bremen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_bremen_liberties_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
 		custom_tooltip = {
@@ -92,161 +276,543 @@ swe_germany.1 = {
 			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_bonus }
 		}
 	}
+
+	# Bypass Bremen: lay out Carlsburg on the Geeste (1672)
+	option = {
+		name = swe_germany.1.c
+		trigger = {
+			owns = location:gestenthorpe
+		}
+		ai_chance = {
+			base = 20
+		}
+
+		change_gold_effect = { scale = -2 }
+		location:gestenthorpe = {
+			rename_location = carlsburg
+			add_location_modifier = { modifier = swe_carlsburg years = 25 }
+		}
+		location:bremen = {
+			change_prosperity = prosperity_weak_penalty
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			location:bremen.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_penalty
+					months = 240
+					key = swe_carlsburg_hsa_mp
+				}
+			}
+		}
+		custom_tooltip = {
+			text = swe_germany.1.a_tt
+			swe_pop_satisfaction_in = { location = location:bremen type = burghers value = pop_satisfaction_weak_penalty }
+		}
+	}
 }
 
 # The Franconian sees. Gustav II Adolf's army stormed the Marienberg above Würzburg in October 1631. In June 1633, after
 # the army mutinied for its arrears, Oxenstierna granted Bernhard of Saxe-Weimar the sees of Würzburg and Bamberg as the
-# Duchy of Franconia, a fief of the Swedish crown, lost after Nördlingen in 1634 (Roberts; NDB; ADB). NDB alone leaves
-# the fortresses out of the grant, so just Königshofen is held back here. The duchy is a modifier, not a vassal.
+# Duchy of Franconia, a fief of the Swedish crown, lost after Nördlingen in 1634 (Roberts; NDB; ADB). Fired during
+# wartime occupation by tc_on_location_spoils on on_siege_won / on_location_occupied, matching tc_spoils.
 swe_germany.2 = {
 	type = country_event
 	title = swe_germany.2.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { owns = location:bamberg }
-				desc = swe_germany.2.desc
-			}
-			triggered_desc = {
-				desc = swe_germany.2.desc_wurzburg
-			}
-		}
-	}
+	desc = swe_germany.2.desc
 	outcome = neutral
 	historical_info = swe_germany.2.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
-		owns = location:wurzburg
+		is_protestant = yes
+		exists = scope:target
+		trigger_if = {
+			limit = { exists = scope:target }
+			scope:target = location:wurzburg
+			NOT = { owns = location:wurzburg }
+			scope:target.controller ?= root
+			scope:target.owner ?= { is_at_war_with = root }
+			scope:target = { dominant_religion ?= religion:catholic }
+		}
 	}
 
 	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
-		ruler_or_regent ?= { save_scope_as = target_character }
-	}
-
-	# The letter of donation, June 1633
-	option = {
-		name = swe_germany.2.a
-		historical_option = yes
-		ai_chance = {
-			base = 60
-		}
-
-		change_gold_effect = { scale = 4 }
-		custom_tooltip = {
-			text = swe_germany.2.a_tt
-			every_owned_location = {
-				limit = { swe_franconia_trigger = yes }
-				if = {
-					limit = { NOT = { has_location_modifier = swe_war_contributions } }
-					add_location_modifier = { modifier = swe_war_contributions years = 10 }
-				}
-				# The crown kept the fortress of Königshofen out of the duchy
-				if = {
-					limit = {
-						NOT = { this = location:konigshofen }
-						NOT = { has_location_modifier = swe_franconian_duchy }
-					}
-					add_location_modifier = { modifier = swe_franconian_duchy years = 20 }
-				}
-			}
-		}
-	}
-
-	# The king's own government, October 1631
-	option = {
-		name = swe_germany.2.b
-		ai_chance = {
-			base = 40
-		}
-
-		custom_tooltip = {
-			text = swe_germany.2.b_tt
-			every_owned_location = {
-				limit = {
-					swe_franconia_trigger = yes
-					NOT = { has_location_modifier = swe_franconian_government }
-				}
-				add_location_modifier = { modifier = swe_franconian_government years = 20 }
-			}
-		}
-		# The officers stay unpaid
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
-	}
-}
-
-# The mouth of the Geeste. Having failed to take Bremen in 1666, Sweden tried to win the quarrel with trade: Henrik Horn
-# broke ground for Carlsburg in 1672, but the settlers didn't come, and Karl XI's economies had the works pulled down
-# from 1683 (Eichberg 1975; en.wiki Carlsburg, Weser). Needs Bremen outside our realm, since the town was built to take
-# its trade. The Swedish name sits on the carlsburg key, so it shows only once the town is founded.
-swe_germany.3 = {
-	type = country_event
-	title = swe_germany.3.title
-	desc = swe_germany.3.desc
-	outcome = neutral
-	historical_info = swe_germany.3.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		owns = location:gestenthorpe
-		NOT = { location:bremen.owner ?= { swe_is_swedish_realm_trigger = yes } }
-	}
-
-	illustration_tags = {
-		10 = regular
+		10 = armed
 		10 = exterior
 	}
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
+		scope:target ?= {
+			save_scope_as = swe_wurzburg
+			owner ?= { save_scope_as = swe_wurzburg_owner }
+		}
 	}
 
-	# Carlsburg, 1672
+	# The letter of donation, June 1633: Bernhard of Saxe-Weimar and the officers' arrears
 	option = {
-		name = swe_germany.3.a
+		name = swe_germany.2.a
 		historical_option = yes
 		ai_chance = {
-			base = 60
+			base = 55
 		}
 
-		change_gold_effect = { scale = -4 }
-		# Renamed first and the modifier added after, in the same scope
-		location:gestenthorpe = {
-			rename_location = carlsburg
-			add_location_modifier = { modifier = swe_carlsburg years = modifier_duration_years_very_long }
+		change_gold_effect = { scale = 2 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		scope:swe_wurzburg ?= {
+			change_prosperity = prosperity_severe_penalty
+		}
+		scope:swe_wurzburg_owner ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = claimed_our_land }
+			}
 		}
 	}
 
-	# The marsh, as Karl XI's economies left it from 1683
+	# The king's own government, October 1631: direct occupation revenues for the Crown
+	option = {
+		name = swe_germany.2.b
+		ai_chance = {
+			base = 45
+		}
+
+		change_gold_effect = { scale = 4 }
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		# The officers stay unpaid for their arrears
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		scope:swe_wurzburg ?= {
+			change_prosperity = prosperity_weak_penalty
+		}
+		scope:swe_wurzburg_owner ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = opinion_displeased }
+			}
+		}
+	}
+}
+
+# The Head of the Hansa, a milestone on taking Lübeck: fired by swe_head_of_the_hansa_decision once our realm
+# holds Lübeck (directly or via subjects). For two centuries Sweden struggled against Lübeck's Hanseatic grip on
+# Baltic trade — from Stockholm's German councillors and Gustav Vasa's 1523 debt through the Count's Feud
+# (1534-36), which broke Lübeck's monopoly in northern waters (Roberts; Svalenius; Dollinger). Evicts HSA's
+# buildings from Lübeck or charters the entrepôt under the Crown, with a fallback for Lübeck's council if HSA is gone.
+swe_germany.3 = {
+	type = country_event
+	title = swe_germany.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
+								}
+							}
+						}
+					}
+					has_estate_privilege = estate_privilege:swe_tyska_radet
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.3.desc_hsa_radet
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
+								}
+							}
+						}
+					}
+					has_estate_privilege = estate_privilege:swe_tyska_radet
+				}
+				desc = swe_germany.3.desc_hsa_radet_no_hre
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
+								}
+							}
+						}
+					}
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.3.desc_hsa
+			}
+			triggered_desc = {
+				trigger = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
+								}
+							}
+						}
+					}
+				}
+				desc = swe_germany.3.desc_hsa_no_hre
+			}
+			triggered_desc = {
+				trigger = {
+					exists = international_organization:hre
+					trigger_if = {
+						limit = { exists = international_organization:hre }
+						location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+						NOT = { is_leader_of_international_organization = international_organization:hre }
+					}
+				}
+				desc = swe_germany.3.desc_hre
+			}
+			triggered_desc = {
+				desc = swe_germany.3.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_germany.3.historical_info
+
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital ?= {
+			OR = {
+				region = region:scandinavian_region
+				region = region:north_german_region
+				region = region:baltic_region
+			}
+		}
+	}
+	trigger = {
+		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		at_war = no
+		location:lubeck.owner ?= { swe_is_swedish_realm_trigger = yes }
+		location:lubeck = {
+			controller ?= owner
+			swe_is_urban_trigger = yes
+		}
+	}
+
+	image = "gfx/interface/illustrations/events/tc_lubeck_hansa.dds"
+
+	immediate = {
+		set_variable = swe_head_of_the_hansa_claimed
+		ruler_or_regent ?= { save_scope_as = target_character }
+		if = {
+			limit = {
+				c:HSA ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				OR = {
+					c:HSA.capital ?= location:lubeck
+					location:lubeck = {
+						any_buildings_in_location = {
+							owner ?= c:HSA
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+					}
+				}
+			}
+			c:HSA = { save_scope_as = swe_hansa }
+		}
+	}
+
+	# Evict the Hansa from Lübeck and bring the Trave trade under Swedish royal customs
+	option = {
+		name = {
+			text = swe_germany.3.a
+			trigger = {
+				c:HSA ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				OR = {
+					c:HSA.capital ?= location:lubeck
+					location:lubeck = {
+						any_buildings_in_location = {
+							owner ?= c:HSA
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+					}
+				}
+			}
+		}
+		name = {
+			text = swe_germany.3.a_no_hsa
+			trigger = {
+				NAND = {
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					OR = {
+						c:HSA.capital ?= location:lubeck
+						location:lubeck = {
+							any_buildings_in_location = {
+								owner ?= c:HSA
+								building_level > 0
+								OR = {
+									building_type = building_type:hanseatic_town_hall
+									building_type = building_type:hanseatic_kontor
+									building_type = building_type:merchant_guild_chapel
+									building_type = building_type:hanseatic_shipwright_guild
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = 3 }
+		add_country_modifier = {
+			modifier = swe_hansa_broken
+			years = modifier_duration_years_very_long
+			mode = add_and_extend
+		}
+		location:lubeck = {
+			if = {
+				limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+				add_location_modifier = {
+					modifier = swe_lubeck_royal_customs
+					years = modifier_duration_years_very_long
+				}
+				change_prosperity = prosperity_mild_penalty
+			}
+		}
+		if = {
+			limit = {
+				scope:swe_hansa ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+			}
+			location:lubeck = {
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:lubeck.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_severe_penalty
+						months = 240
+						key = swe_lubeck_hansa_evicted_mp
+					}
+				}
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
+				}
+			}
+		}
+		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
+		if = {
+			limit = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_germany.3.a_tt
+			location:lubeck = {
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
+				}
+			}
+		}
+		international_organization:hre ?= {
+			if = {
+				limit = {
+					exists = leader_country
+					location:lubeck = { is_owned_by_international_organization = international_organization:hre }
+					leader_country = { NOT = { this = root } }
+				}
+				leader_country = {
+					add_opinion = { target = root modifier = claimed_our_land }
+				}
+			}
+		}
+	}
+
+	# Charter the Hanseatic entrepôt under the Swedish Crown
 	option = {
 		name = swe_germany.3.b
 		ai_chance = {
-			base = 40
+			base = 45
+		}
+
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = {
+			modifier = swe_hanseatic_protectorate
+			years = modifier_duration_years_very_long
+			mode = add_and_extend
+		}
+		location:lubeck = {
+			if = {
+				limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+				add_location_modifier = {
+					modifier = swe_lubeck_chartered_entrepot
+					years = modifier_duration_years_very_long
+				}
+				change_prosperity = prosperity_mild_bonus
+			}
+		}
+		if = {
+			limit = {
+				scope:swe_hansa ?= {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+			}
+			location:lubeck.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_lubeck_hansa_chartered_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = swe_allows_hsa }
+			}
+			if = {
+				limit = { NOT = { is_at_war_with = scope:swe_hansa } }
+				add_favors = { target = scope:swe_hansa value = 15 }
+			}
+		}
+		if = {
+			limit = {
+				current_age_or_later = { age = age_4_reformation }
+			}
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		custom_tooltip = {
+			text = swe_germany.3.b_tt
+			location:lubeck = {
+				if = {
+					limit = { owner ?= { swe_is_swedish_realm_trigger = yes } }
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
 		}
 	}
 }

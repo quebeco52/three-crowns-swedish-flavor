@@ -17,3 +17,64 @@ swe_german_burgher_lead = {
 		subtract = pop_size
 	}
 }
+
+# Country scope. Counts (0..5) how many of the five Baltic river mouths (Neva, Narva, Riga, Danzig, Stettin)
+# are held by us or our subjects. Used by swe_baltic_licent_auto (tc_auto_modifiers.txt).
+swe_baltic_river_mouths_controlled = {
+	value = 0
+	if = {
+		limit = {
+			location:neva.owner ?= {
+				OR = {
+					this = root
+					top_overlord ?= { this = root }
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			location:narva.owner ?= {
+				OR = {
+					this = root
+					top_overlord ?= { this = root }
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			location:riga.owner ?= {
+				OR = {
+					this = root
+					top_overlord ?= { this = root }
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			location:gdansk.owner ?= {
+				OR = {
+					this = root
+					top_overlord ?= { this = root }
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			location:stettin.owner ?= {
+				OR = {
+					this = root
+					top_overlord ?= { this = root }
+				}
+			}
+		}
+		add = 1
+	}
+}

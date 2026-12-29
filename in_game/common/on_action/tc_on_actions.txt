@@ -15,8 +15,12 @@ on_location_changed_rank = {
 	on_actions = { tc_on_location_founded_town }
 }
 
+on_new_age = {
+	on_actions = { tc_yearly_kronans_jord_init }
+}
+
 yearly_country_pulse = {
-	on_actions = { tc_yearly_country_pulse }
+	on_actions = { tc_yearly_country_pulse tc_yearly_kronans_jord_init tc_yearly_reduktion_fief_cleanup }
 }
 
 on_siege_won = {
@@ -31,18 +35,135 @@ on_ending_war = {
 	on_actions = { tc_on_ending_war_fanikor }
 }
 
+on_building_built = {
+	on_actions = { tc_on_building_built_fasttrack }
+}
+
+on_siege_lost = {
+	on_actions = { tc_on_siege_lost_kalmar }
+}
+
+on_colonial_charter_finished = {
+	on_actions = { tc_on_colonial_charter_finished_fasttrack tc_on_colonial_charter_finished_soderkompaniet }
+}
+
+on_government_type_change = {
+	on_actions = { tc_on_republic_transition }
+}
+
+on_losing_war = {
+	on_actions = { tc_on_losing_war_reckoning }
+}
+
 # Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
 # The cheap outer trigger follows vanilla's advice in country_yearly.txt.
 tc_yearly_country_pulse = {
 	trigger = {
 		has_or_had_tag = SWE
 		exists = character:swe_gustav_vasa
+		character:swe_gustav_vasa = { is_alive = yes }
 	}
 
 	effect = {
 		random = {
 			chance = 33
 			swe_gustav_vasa_sons = yes
+		}
+	}
+}
+
+# Auto-adopts swe_kronogods into swe_kronans_jord_law once the Age of Reformation begins,
+# so the law does not open empty. Runs on both on_new_age and yearly_country_pulse (for existing saves / change_age).
+tc_yearly_kronans_jord_init = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_variable = swe_kronans_jord_initialized }
+		NOT = { has_law = swe_kronans_jord_law }
+	}
+
+	effect = {
+		set_variable = swe_kronans_jord_initialized
+		add_policy = policy:swe_kronogods
+	}
+}
+
+# Safeguard: vanilla flavor_swe.13 removes a random current reform without filtering locked reforms.
+# Re-adds slot-neutral swe_regeringsformen if swe_regeringsform was enacted and the reform is missing.
+# Hooked via monthly_country_pulse in tc_event_pulses.txt (identifier kept for test compatibility).
+tc_yearly_regeringsform_guard = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_variable = swe_regeringsform
+		NOT = { has_reform = government_reform:swe_regeringsformen }
+	}
+
+	effect = {
+		add_reform = government_reform:swe_regeringsformen
+	}
+}
+
+# Safeguard: if Jönköping was not owned when swe_reduktion activated, strip swe_visingsborg_county once
+# recovered while swe_reduktion remains enacted. Hooked via monthly_country_pulse in tc_event_pulses.txt.
+tc_monthly_reduktion_visingsborg_cleanup = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_policy = swe_reduktion
+		location:jonkoping = {
+			owner ?= root
+			has_location_modifier = swe_visingsborg_county
+		}
+	}
+
+	effect = {
+		location:jonkoping = {
+			remove_location_modifier = swe_visingsborg_county
+		}
+	}
+}
+
+# Safeguard: if locations with timed noble-fief modifiers are acquired or annexed after swe_reduktion
+# activated, sweep them yearly while swe_reduktion remains enacted.
+tc_yearly_reduktion_fief_cleanup = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_policy = swe_reduktion
+		any_owned_location = {
+			OR = {
+				has_location_modifier = swe_osterbotten_fiefs
+				has_location_modifier = swe_ingrian_fiefs
+				has_location_modifier = swe_baltic_privileges
+				has_location_modifier = swe_pomeranian_estates
+			}
+		}
+	}
+
+	effect = {
+		every_owned_location = {
+			limit = {
+				OR = {
+					has_location_modifier = swe_osterbotten_fiefs
+					has_location_modifier = swe_ingrian_fiefs
+					has_location_modifier = swe_baltic_privileges
+					has_location_modifier = swe_pomeranian_estates
+				}
+			}
+			if = {
+				limit = { has_location_modifier = swe_osterbotten_fiefs }
+				remove_location_modifier = swe_osterbotten_fiefs
+			}
+			if = {
+				limit = { has_location_modifier = swe_ingrian_fiefs }
+				remove_location_modifier = swe_ingrian_fiefs
+			}
+			if = {
+				limit = { has_location_modifier = swe_baltic_privileges }
+				remove_location_modifier = swe_baltic_privileges
+			}
+			if = {
+				limit = { has_location_modifier = swe_pomeranian_estates }
+				remove_location_modifier = swe_pomeranian_estates
+			}
 		}
 	}
 }
@@ -68,9 +189,11 @@ tc_on_new_ruler = {
 		}
 	}
 
-	events = {
-		delay = { days = { 60 120 } }
-		swe_eriksgata.1
+	effect = {
+		trigger_event_silently = {
+			id = swe_eriksgata.1
+			days = { 60 120 }
+		}
 	}
 }
 
@@ -96,20 +219,25 @@ tc_on_new_ruler_finland = {
 		}
 	}
 
-	events = {
-		delay = { days = { 10 25 } }
-		swe_finland.1
+	effect = {
+		trigger_event_silently = {
+			id = swe_finland.1
+			days = { 10 25 }
+		}
 	}
 }
 
-# Town-founding events: fires the matching Swedish founding event early when Sweden upgrades one of
-# its historical town sites from rural_settlement to town/city, keeping dated pulses as rural fallbacks.
+# Town-founding events: fires the matching Swedish charter event when Sweden upgrades one of its historical
+# town sites from rural_settlement to town/city. Five charters (Karlstad, Vasa, Sundsvall, Växjö, Torneå)
+# have no DHE blocks and also have already-urban fallback pulses in tc_event_pulses.txt (coordinated via
+# global variables set in each event's immediate); Helsingfors and Borås keep dated pulses as rural
+# fallbacks and keep their minimum date gates (Helsingfors from 1500, Borås from 1550).
 # root = location, scope:old_rank = location_rank, scope:actor = country.
 tc_on_location_founded_town = {
 	trigger = {
 		scope:old_rank ?= location_rank:rural_settlement
-		swe_is_urban_trigger = yes
 		owner ?= { has_or_had_tag = SWE }
+		swe_is_urban_trigger = yes
 		trigger_if = {
 			limit = { exists = scope:actor }
 			scope:actor = { has_or_had_tag = SWE }
@@ -119,8 +247,6 @@ tc_on_location_founded_town = {
 			this = location:tingvalla
 			this = location:korsholm
 			this = location:selanger
-			this = location:froso
-			this = location:koppo
 			this = location:skene
 			this = location:vaxjo
 			this = location:tornea
@@ -129,11 +255,14 @@ tc_on_location_founded_town = {
 
 	effect = {
 		if = {
-			limit = { this = location:helsinge }
+			limit = {
+				this = location:helsinge
+				current_date >= 1500.1.1
+			}
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.1 } }
-					trigger_event_silently = { id = swe_towns.1 }
+					limit = { NOT = { dynamic_historical_event_fired = swe_finland_west.8 } }
+					trigger_event_silently = { id = swe_finland_west.8 }
 				}
 			}
 		}
@@ -141,8 +270,8 @@ tc_on_location_founded_town = {
 			limit = { this = location:tingvalla }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.2 } }
-					trigger_event_silently = { id = swe_towns.2 }
+					limit = { NOT = { has_global_variable = swe_svealand_8_fired } }
+					trigger_event_silently = { id = swe_svealand.8 }
 				}
 			}
 		}
@@ -150,8 +279,8 @@ tc_on_location_founded_town = {
 			limit = { this = location:korsholm }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.3 } }
-					trigger_event_silently = { id = swe_towns.3 }
+					limit = { NOT = { has_global_variable = swe_finland_west_9_fired } }
+					trigger_event_silently = { id = swe_finland_west.9 }
 				}
 			}
 		}
@@ -159,35 +288,20 @@ tc_on_location_founded_town = {
 			limit = { this = location:selanger }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.4 } }
-					trigger_event_silently = { id = swe_towns.4 }
+					limit = { NOT = { has_global_variable = swe_norrland_8_fired } }
+					trigger_event_silently = { id = swe_norrland.8 }
 				}
 			}
 		}
 		else_if = {
-			limit = { this = location:froso }
-			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.6 } }
-					trigger_event_silently = { id = swe_towns.6 }
-				}
+			limit = {
+				this = location:skene
+				current_date >= 1550.1.1
 			}
-		}
-		else_if = {
-			limit = { this = location:koppo }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.7 } }
-					trigger_event_silently = { id = swe_towns.7 }
-				}
-			}
-		}
-		else_if = {
-			limit = { this = location:skene }
-			owner ?= {
-				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_towns.8 } }
-					trigger_event_silently = { id = swe_towns.8 }
+					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.4 } }
+					trigger_event_silently = { id = swe_gotaland.4 }
 				}
 			}
 		}
@@ -195,7 +309,7 @@ tc_on_location_founded_town = {
 			limit = { this = location:vaxjo }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_gotaland.13 } }
+					limit = { NOT = { has_global_variable = swe_gotaland_13_fired } }
 					trigger_event_silently = { id = swe_gotaland.13 }
 				}
 			}
@@ -204,7 +318,7 @@ tc_on_location_founded_town = {
 			limit = { this = location:tornea }
 			owner ?= {
 				if = {
-					limit = { NOT = { dynamic_historical_event_fired = swe_lappmark.7 } }
+					limit = { NOT = { has_global_variable = swe_lappmark_7_fired } }
 					trigger_event_silently = { id = swe_lappmark.7 }
 				}
 			}
@@ -241,9 +355,11 @@ tc_on_new_ruler_regalia = {
 		}
 	}
 
-	events = {
-		delay = { days = { 30 60 } }
-		swe_stockholm.6
+	effect = {
+		trigger_event_silently = {
+			id = swe_stockholm.6
+			days = { 80 120 }
+		}
 	}
 }
 
@@ -253,13 +369,17 @@ tc_on_ruler_death_delayed = {
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
+		current_age_or_later = { age = age_5_absolutism }
 		previous_ruler ?= { is_alive = no }
 		owns = location:stockholm
 		controls = location:stockholm
+		location:stockholm = {
+			has_building_with_at_least_one_level = swe_tre_kronor
+		}
 	}
 
 	random_events = {
-		chance_to_happen = 25
+		chance_to_happen = 45
 		100 = swe_stockholm.1
 	}
 }
@@ -285,15 +405,19 @@ tc_on_ruler_death_funeral = {
 		}
 	}
 
-	events = {
-		delay = { days = { 30 60 } }
-		swe_stockholm.2
+	effect = {
+		trigger_event_silently = {
+			id = swe_stockholm.2
+			days = { 30 60 }
+		}
 	}
 }
 
-# Wartime spoils: Swedish armies occupying Catholic seats with famous libraries (swe_spoils.1)
-# or Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2). Mirrors vanilla's
+# Wartime spoils: Swedish armies occupying rival-faith Christian seats with famous libraries (swe_spoils.1),
+# Prague / Helsingør for the bronzes of Adriaen de Vries (swe_spoils.2), Würzburg for the Franconian sees
+# (swe_germany.2), or Kraków / Warsaw during the Polish Deluge (swe_spoils.3). Mirrors vanilla's
 # on_milanese_library_occupied and war_of_religions.18.
+# swe_spoils.2, swe_germany.2 and swe_spoils.3 are staggered by 5-10 days so no two events pop on one day.
 # root = country (occupier), scope:target = occupied location.
 tc_on_location_spoils = {
 	trigger = {
@@ -301,11 +425,53 @@ tc_on_location_spoils = {
 		exists = scope:target
 		NOT = { owns = scope:target }
 		scope:target.owner ?= { is_at_war_with = root }
+		scope:target = {
+			OR = {
+				swe_spoils_library_trigger = yes
+				this = location:helsingor
+				this = location:krakow
+				this = location:warsaw
+			}
+		}
 	}
 
-	events = {
-		swe_spoils.1
-		swe_spoils.2
+	effect = {
+		if = {
+			limit = { scope:target = { swe_spoils_library_trigger = yes } }
+			trigger_event_silently = { id = swe_spoils.1 }
+		}
+		if = {
+			limit = {
+				NOT = { exists = work_of_art:swe_de_vries_bronzes }
+				OR = {
+					scope:target = location:helsingor
+					scope:target = location:prague
+				}
+			}
+			trigger_event_silently = {
+				id = swe_spoils.2
+				days = { 5 10 }
+			}
+		}
+		if = {
+			limit = { scope:target = location:wurzburg }
+			trigger_event_silently = {
+				id = swe_germany.2
+				days = { 5 10 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					scope:target = location:krakow
+					scope:target = location:warsaw
+				}
+			}
+			trigger_event_silently = {
+				id = swe_spoils.3
+				days = { 5 10 }
+			}
+		}
 	}
 }
 
@@ -317,6 +483,7 @@ tc_on_ending_war_fanikor = {
 		current_date >= 1542.1.1
 		current_date < 1637.1.1
 		has_advance = recruitment_law_advance
+		NOT = { dynamic_historical_event_fired = swe_council.6 }
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 
@@ -335,11 +502,315 @@ tc_on_ending_war_fanikor_delayed = {
 		current_date >= 1542.1.1
 		current_date < 1637.1.1
 		has_advance = recruitment_law_advance
+		NOT = { dynamic_historical_event_fired = swe_council.6 }
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 
 	events = {
 		swe_council.6
+	}
+}
+
+# Building completions: fast-track Rademacher's Eskilstuna works (swe_svealand.3, 1652-1700) on Swedish
+# tools_workshop / iron_foundry completion (respecting 6m spacing CD via delayed on_action), and Sveaborg's
+# doctrine event (swe_finland_west.11) when swe_sveaborg finishes in helsinge.
+# root = building.
+tc_on_building_built_fasttrack = {
+	trigger = {
+		root.owner ?= { has_or_had_tag = SWE }
+		OR = {
+			building_type = building_type:tools_workshop
+			building_type = building_type:iron_foundry
+			AND = {
+				root.location ?= { this = location:helsinge }
+				building_type = building_type:swe_sveaborg
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					building_type = building_type:tools_workshop
+					building_type = building_type:iron_foundry
+				}
+				current_date >= 1652.1.1
+				current_date < 1700.1.1
+				root.owner ?= {
+					owns = location:strangnas
+					NOT = { dynamic_historical_event_fired = swe_svealand.3 }
+					NOT = { has_variable = swe_pulse_spacing_cd }
+				}
+			}
+			root.owner ?= {
+				trigger_event_silently = {
+					on_action = tc_on_svealand_3_delayed
+					days = { 10 30 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				root.location ?= { this = location:helsinge }
+				building_type = building_type:swe_sveaborg
+				root.owner ?= {
+					owns = location:helsinge
+					NOT = { dynamic_historical_event_fired = swe_finland_west.11 }
+				}
+			}
+			root.owner ?= {
+				trigger_event_silently = {
+					id = swe_finland_west.11
+					days = { 10 30 }
+				}
+			}
+		}
+	}
+}
+
+tc_on_svealand_3_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1652.1.1
+		current_date < 1700.1.1
+		owns = location:strangnas
+		NOT = { dynamic_historical_event_fired = swe_svealand.3 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_svealand.3 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_svealand.3 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+# Kalmar falls to siege (swe_gotaland.9): fast-tracks the move to Kvarnholmen (1580-1700) when Kalmar is taken.
+# Cooldowns are applied inside swe_gotaland.9's immediate once the delayed event actually fires.
+# root = country (defender), scope:target = location.
+tc_on_siege_lost_kalmar = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1580.1.1
+		current_date < 1700.1.1
+		scope:target ?= location:kalmar
+		owns = location:kalmar
+		location:kalmar = { swe_is_urban_trigger = yes }
+		NOT = { dynamic_historical_event_fired = swe_gotaland.9 }
+	}
+
+	effect = {
+		set_variable = { name = swe_kalmar_besieged value = yes months = 6 }
+		trigger_event_silently = {
+			id = swe_gotaland.9
+			days = { 10 30 }
+		}
+	}
+}
+
+# Eastern & Lappmark charter completions: fast-track Olofsborg (swe_finland_east.1, 1470-1650) on
+# Savolax/Karelia charters and Nasafjäll (swe_lappmark.6, 1635-1750) on Lappmark charters, setting 6m/12m
+# cooldowns only after the delayed event actually fires.
+# root = country, scope:target = province, scope:actor = country.
+tc_on_colonial_charter_finished_fasttrack = {
+	trigger = {
+		has_or_had_tag = SWE
+		exists = scope:target
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		scope:target = {
+			OR = {
+				province_definition = province_definition:savolax_province
+				area = area:karelia_area
+				swe_lappmarks_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				current_date >= 1470.1.1
+				current_date < 1650.1.1
+				scope:target = {
+					OR = {
+						province_definition = province_definition:savolax_province
+						area = area:karelia_area
+					}
+				}
+				owns = location:olofsborg
+				controls = location:olofsborg
+				province_definition:korela_province = {
+					any_location_in_province_definition = {
+						has_owner = yes
+						owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+					}
+				}
+				NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
+			}
+			trigger_event_silently = {
+				on_action = tc_on_finland_east_1_delayed
+				days = { 10 30 }
+			}
+		}
+		else_if = {
+			limit = {
+				current_date >= 1635.1.1
+				current_date < 1750.1.1
+				scope:target = { swe_lappmarks_trigger = yes }
+				owns = location:silbojock
+				OR = {
+					NOT = { dynamic_historical_event_fired = flavor_swe.39 }
+					location:silbojock = { raw_material = goods:silver }
+				}
+				NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
+			}
+			trigger_event_silently = {
+				on_action = tc_on_lappmark_6_delayed
+				days = { 10 30 }
+			}
+		}
+	}
+}
+
+tc_on_finland_east_1_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1470.1.1
+		current_date < 1650.1.1
+		owns = location:olofsborg
+		controls = location:olofsborg
+		NOT = { dynamic_historical_event_fired = swe_finland_east.1 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_finland_east.1 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_finland_east.1 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+tc_on_lappmark_6_delayed = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_date >= 1635.1.1
+		current_date < 1750.1.1
+		owns = location:silbojock
+		NOT = { dynamic_historical_event_fired = swe_lappmark.6 }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+	}
+
+	effect = {
+		trigger_event_silently = { id = swe_lappmark.6 }
+		if = {
+			limit = { dynamic_historical_event_fired = swe_lappmark.6 }
+			set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+		}
+	}
+}
+
+# Söderkompaniet (swe_stockholm.8): dedicated child action exempt from swe_pulse_spacing_cd and outer
+# exists = scope:target (EU5 1.4 passes no scope:target on Colonial Nation charter resolutions).
+# Saves scope:target.province_definition when present so transfers to a Colonial Nation during the 15-45d
+# delay still resolve to the right province.
+# root = country, scope:target = province (optional), scope:actor = country.
+tc_on_colonial_charter_finished_soderkompaniet = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		NOT = { has_global_variable = swe_stockholm_8_fired }
+		NOT = { has_variable = swe_stockholm_8_fired }
+		OR = {
+			AND = {
+				exists = scope:target
+				scope:target = {
+					any_location_in_province = { NOT = { continent = continent:europe } }
+				}
+			}
+			AND = {
+				NOT = { exists = scope:target }
+				OR = {
+					any_owned_location = { NOT = { continent = continent:europe } }
+					any_subject_or_below = {
+						any_owned_location = { NOT = { continent = continent:europe } }
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = {
+					any_location_in_province = { NOT = { continent = continent:europe } }
+				}
+			}
+			scope:target.province_definition = { save_scope_as = swe_charter_province_def }
+		}
+		trigger_event_silently = {
+			id = swe_stockholm.8
+			days = { 15 45 }
+		}
+	}
+}
+
+# Riksföreståndarskapet (swe_council.11): fires 15-45 days after Sweden flips to a Republic.
+# root = country, scope:from = old government_type, scope:to = new government_type.
+tc_on_republic_transition = {
+	trigger = {
+		has_or_had_tag = SWE
+		game_is_initialized = yes
+		trigger_if = {
+			limit = { exists = scope:to }
+			scope:to = government_type:republic
+		}
+		trigger_else = {
+			government_type = government_type:republic
+		}
+		trigger_if = {
+			limit = { exists = scope:from }
+			scope:from != government_type:republic
+		}
+		NOT = { dynamic_historical_event_fired = swe_council.11 }
+	}
+
+	effect = {
+		trigger_event_silently = {
+			id = swe_council.11
+			days = { 15 45 }
+		}
+	}
+}
+
+# Reckoning After Defeat (swe_council.13): fires 15-45 days after Sweden loses a war in Age 4+.
+# Cooldown is applied inside swe_council.13's immediate once the delayed event actually fires.
+# root = country, scope:winner = country, scope:loser = country, scope:war = war.
+tc_on_losing_war_reckoning = {
+	trigger = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_4_reformation }
+		trigger_if = {
+			limit = { exists = scope:loser }
+			scope:loser = root
+		}
+		NOT = { dynamic_historical_event_fired = swe_council.13 }
+	}
+
+	effect = {
+		trigger_event_silently = {
+			id = swe_council.13
+			days = { 15 45 }
+		}
 	}
 }
 
@@ -399,6 +870,32 @@ tc_on_game_start = {
 			if = {
 				limit = { raw_material = goods:lumber }
 				change_raw_material = goods:millet
+			}
+		}
+		# Lake Mälaren's non-coastal shore locations: Stockholm and Södertälje already carry vanilla's
+		# coastal modifier, while Enköping, Strängnäs, Västerås and Arboga sit on the lake without it.
+		location:enkoping ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:strangnas ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:vasteras ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
+			}
+		}
+		location:arboga ?= {
+			if = {
+				limit = { NOT = { has_location_modifier = swe_malaren_shore } }
+				add_location_modifier = { modifier = swe_malaren_shore months = -1 }
 			}
 		}
 		# Färnebo härad was Filipstads bergslag, with the iron mines of Persberg, Nordmark and Långban.
@@ -474,6 +971,17 @@ tc_on_game_start = {
 			if = {
 				limit = { NOT = { has_location_modifier = swe_western_gate } }
 				add_location_modifier = { modifier = swe_western_gate months = -1 }
+			}
+		}
+		# The Hanseatic Kontor at Bryggen in Bergen controlled northern Norway's stockfish trade from the
+		# 14th century until 1754 (Helle; Nedkvitne). swe_norway.5 lets Sweden either confirm or end it.
+		if = {
+			limit = { current_date < 1754.1.1 }
+			location:bergen ?= {
+				if = {
+					limit = { NOT = { has_location_modifier = swe_bryggen_monopoly } }
+					add_location_modifier = { modifier = swe_bryggen_monopoly months = -1 }
+				}
 			}
 		}
 		# Half the mayors and councillors of a Swedish town had to be Germans, a rule written into
@@ -556,6 +1064,19 @@ tc_on_game_start = {
 				}
 			}
 		}
+		# Uppsala cathedral, begun in the 1270s under Parisian master mason Étienne de Bonneuil (contracted
+		# 1287), seat of Sweden's archbishops and royal coronation church (sv.wiki Uppsala domkyrka).
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_uppsala_domkyrka } }
+			location:uppsala ?= {
+				create_art = {
+					type = work_of_art_type:monument
+					quality = 65
+					key = swe_uppsala_domkyrka
+					date = 1287.1.1
+				}
+			}
+		}
 		# Åbo cathedral, consecrated by Bishop Magnus on 17 June 1300 (en.wiki Turku Cathedral).
 		if = {
 			limit = { NOT = { exists = work_of_art:swe_abo_domkyrka } }
@@ -565,6 +1086,19 @@ tc_on_game_start = {
 					quality = 50
 					key = swe_abo_domkyrka
 					date = 1300.6.17
+				}
+			}
+		}
+		# Lund cathedral, consecrated by Archbishop Eskil on 1 September 1145 as the Romanesque seat of the
+		# archbishops of Lund and primate church of Scandinavia (en.wiki Lund Cathedral).
+		if = {
+			limit = { NOT = { exists = work_of_art:swe_lunds_domkyrka } }
+			location:lund ?= {
+				create_art = {
+					type = work_of_art_type:monument
+					quality = 65
+					key = swe_lunds_domkyrka
+					date = 1145.9.1
 				}
 			}
 		}

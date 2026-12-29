@@ -2,10 +2,10 @@
 
 # A market for a location: a market village while it is rural, a marketplace level once it is a town or city,
 # as market villages are rural buildings and marketplaces town ones. Set as a level like vanilla's banking.1,
-# not constructed. Location scope. Used by swe_gotaland.13-15 and swe_towns.8.
+# not constructed. Location scope. Used by swe_gotaland.4, swe_gotaland.13 and swe_svealand.8.
 swe_grant_market = {
 	if = {
-		limit = { location_rank = location_rank:rural_settlement }
+		limit = { location_rank ?= location_rank:rural_settlement }
 		change_building_level_in_location = {
 			building = building_type:market_village
 			value = 1
@@ -23,7 +23,7 @@ swe_grant_market = {
 
 # Moves town/craft pops from one of our locations to another: burghers when both ends are urban (town+),
 # otherwise laborers, since rural tiles hold almost no burghers and burghers sent there vanish within a month.
-# Country scope; $from$ and $to$ are locations. Used by swe_towns.1, swe_gotaland.11, .13, .15 and swe_karlskrona_decision.
+# Country scope; $from$ and $to$ are locations. Used by swe_finland_west.8, swe_gotaland.11, .13 and swe_karlskrona_decision.
 swe_move_town_pops = {
 	if = {
 		limit = {
@@ -58,9 +58,8 @@ swe_move_town_pops = {
 }
 
 # Changes the satisfaction of one pop type in one location, if we own it, so that anger stays where it belongs. Country
-# scope; $location$ is a location, $type$ a pop type key, $value$ a pop satisfaction value. Used by swe_baltic.1, .2,
-# swe_gotaland.2, .6, .13-15, swe_finland_west.5, swe_germany.1, swe_norrland.2, .3, swe_lappmark.7, swe_towns.6 and
-# swe_svealand.1.
+# scope; $location$ is a location, $type$ a pop type key, $value$ a pop satisfaction value. Used by swe_gotaland.6,
+# .13, .18, swe_finland_west.5, swe_germany.1, swe_norrland.2, .3, .6, swe_lappmark.7 and swe_svealand.3.
 swe_pop_satisfaction_in = {
 	$location$ = {
 		if = {
@@ -74,9 +73,8 @@ swe_pop_satisfaction_in = {
 }
 
 # Changes satisfaction of burghers when the location is urban (town+), or laborers when rural, if we own it.
-# Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by swe_towns.1, .5, .7, swe_scania.6,
-# .7, swe_svealand.1, .3, swe_norrland.2, .6, swe_finland_west.7, swe_lappmark.8, swe_finland_east.6, .8,
-# swe_gotaland.14 and swe_russia.3.
+# Country scope; $location$ is a location, $value$ a pop satisfaction value. Used by swe_baltic.1, .2, .6, swe_scania.6,
+# swe_karlskrona_decision, swe_finland_west.5, .6, .8 and swe_russia.3.
 swe_town_pop_satisfaction_in = {
 	$location$ = {
 		if = {

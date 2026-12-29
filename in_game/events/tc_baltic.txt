@@ -11,7 +11,33 @@
 swe_baltic.1 = {
 	type = country_event
 	title = swe_baltic.1.title
-	desc = swe_baltic.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					societal_value:serfdom_vs_free_subjects >= 40
+				}
+				desc = swe_baltic.1.desc_reduktion_free
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion }
+				desc = swe_baltic.1.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_policy = swe_skattekop
+						societal_value:serfdom_vs_free_subjects >= 40
+					}
+				}
+				desc = swe_baltic.1.desc_free
+			}
+			triggered_desc = {
+				desc = swe_baltic.1.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.1.historical_info
 
@@ -21,7 +47,7 @@ swe_baltic.1 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_baltic_1
 	}
 
 	trigger = {
@@ -39,18 +65,18 @@ swe_baltic.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_reval_toompea.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
 	option = {
 		name = swe_baltic.1.a
 		historical_option = yes
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 75
 		}
@@ -63,29 +89,60 @@ swe_baltic.1 = {
 					NOT = { this = location:tallinn }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
-				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_baltic_privileges years = 30 }
 			}
 		}
 		# Reval was a Hanseatic town under Lübeck law: its council, not the knighthood, kept the privileges
 		location:tallinn = {
 			if = {
 				limit = {
+					owner ?= root
 					NOT = { has_location_modifier = swe_baltic_town_privileges }
 					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
 				}
 				if = {
 					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
 				}
 				else = {
-					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_policy = swe_skattekop
+					societal_value:serfdom_vs_free_subjects >= 40
+				}
+			}
+			custom_tooltip = {
+				text = swe_baltic.1.a_free_tt
+				every_owned_location = {
+					limit = {
+						swe_estonia_trigger = yes
+						NOT = { this = location:tallinn }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-		custom_tooltip = {
-			text = swe_baltic.1.a_reval_tt
-			swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:tallinn = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 
@@ -95,24 +152,121 @@ swe_baltic.1 = {
 			base = 25
 		}
 
-		custom_tooltip = {
-			text = swe_baltic.1.b_tt
-			every_owned_location = {
-				limit = {
-					swe_estonia_trigger = yes
-					NOT = { has_location_modifier = swe_swedish_law }
+		change_gold_effect = { scale = 2 }
+		if = {
+			limit = { government_type = government_type:monarchy }
+			add_legitimacy = legitimacy_weak_bonus
+		}
+		else = {
+			add_prestige = prestige_weak_bonus
+		}
+		if = {
+			limit = {
+				OR = {
+					has_policy = swe_skattekop
+					societal_value:serfdom_vs_free_subjects >= 40
 				}
-				add_location_modifier = { modifier = swe_swedish_law years = 20 }
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+			}
+			custom_tooltip = {
+				text = swe_baltic.1.b_free_tt
+				every_owned_location = {
+					limit = {
+						swe_estonia_trigger = yes
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					change_prosperity = prosperity_weak_bonus
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.1.b_tt
+				every_owned_location = {
+					limit = {
+						swe_estonia_trigger = yes
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { location:tallinn = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.1.b_reval_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.1.b_reval_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_penalty }
+			}
+		}
+	}
+
+	# Under Reduktionen: reclaim the rural manors on Crown leases while confirming Reval's Lübeck charter
+	option = {
+		name = swe_baltic.1.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 50
+		}
+
+		change_gold_effect = { scale = -1 }
+		add_stability = stability_weak_bonus
 		custom_tooltip = {
-			text = swe_baltic.1.b_reval_tt
-			swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_penalty }
+			text = swe_baltic.1.c_tt
+			every_owned_location = {
+				limit = {
+					swe_estonia_trigger = yes
+					NOT = { this = location:tallinn }
+				}
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:tallinn = {
+			if = {
+				limit = {
+					owner ?= root
+					NOT = { has_location_modifier = swe_baltic_town_privileges }
+					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+				}
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+				}
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { location:tallinn = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.1.a_reval_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:tallinn value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }
@@ -123,7 +277,83 @@ swe_baltic.1 = {
 swe_baltic.2 = {
 	type = country_event
 	title = swe_baltic.2.title
-	desc = swe_baltic.2.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					has_country_modifier = swe_hanseatic_protectorate
+				}
+				desc = swe_baltic.2.desc_reduktion_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					has_country_modifier = swe_hansa_broken
+				}
+				desc = swe_baltic.2.desc_reduktion_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					has_policy = swe_reduktion
+					societal_value:serfdom_vs_free_subjects >= 40
+				}
+				desc = swe_baltic.2.desc_reduktion_free
+			}
+			triggered_desc = {
+				trigger = { has_policy = swe_reduktion }
+				desc = swe_baltic.2.desc_reduktion
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hanseatic_protectorate
+					owns = location:tartu
+				}
+				desc = swe_baltic.2.desc_tartu_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_baltic.2.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = {
+					has_country_modifier = swe_hansa_broken
+					owns = location:tartu
+				}
+				desc = swe_baltic.2.desc_tartu_hansa_broken
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_baltic.2.desc_hansa_broken
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:tartu
+					OR = {
+						has_policy = swe_skattekop
+						societal_value:serfdom_vs_free_subjects >= 40
+					}
+				}
+				desc = swe_baltic.2.desc_tartu_free
+			}
+			triggered_desc = {
+				trigger = { owns = location:tartu }
+				desc = swe_baltic.2.desc_tartu
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_policy = swe_skattekop
+						societal_value:serfdom_vs_free_subjects >= 40
+					}
+				}
+				desc = swe_baltic.2.desc_free
+			}
+			triggered_desc = {
+				desc = swe_baltic.2.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.2.historical_info
 
@@ -133,7 +363,7 @@ swe_baltic.2 = {
 		tag = SCA
 		from = 1337.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_baltic_2
 	}
 
 	trigger = {
@@ -151,22 +381,35 @@ swe_baltic.2 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_riga_capitulation.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
+		c:HSA ?= {
+			if = {
+				limit = {
+					country_exists = this
+					NOT = { swe_is_swedish_realm_trigger = yes }
+				}
+				save_scope_as = swe_hansa
+			}
+		}
 	}
 
 	option = {
 		name = swe_baltic.2.a
 		historical_option = yes
+		trigger = {
+			NOT = { has_policy = swe_reduktion }
+		}
 		ai_chance = {
 			base = 75
 		}
 
+		if = {
+			limit = { owns = location:tartu }
+			change_gold_effect = { scale = -3 }
+		}
 		custom_tooltip = {
 			text = swe_baltic.2.a_tt
 			every_owned_location = {
@@ -175,28 +418,100 @@ swe_baltic.2 = {
 					NOT = { this = location:riga }
 					NOT = { has_location_modifier = swe_baltic_privileges }
 				}
-				add_location_modifier = { modifier = swe_baltic_privileges years = modifier_duration_years_very_long }
+				add_location_modifier = { modifier = swe_baltic_privileges years = 30 }
 			}
 		}
 		location:riga = {
 			if = {
-				limit = {
-					NOT = { has_location_modifier = swe_baltic_town_privileges }
-					NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_riga_licent }
+					remove_location_modifier = swe_riga_licent
 				}
 				if = {
-					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_baltic_town_privileges years = modifier_duration_years_very_long }
+					limit = { has_location_modifier = swe_riga_licent_rural }
+					remove_location_modifier = swe_riga_licent_rural
 				}
-				else = {
-					add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = modifier_duration_years_very_long }
+				if = {
+					limit = {
+						NOT = { has_location_modifier = swe_baltic_town_privileges }
+						NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+					}
+					if = {
+						limit = { swe_is_urban_trigger = yes }
+						add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
+					}
+					else = {
+						add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { owns = location:tartu }
+			location:tartu = {
+				add_location_modifier = { modifier = swe_dorpat_academy years = 25 }
+			}
+		}
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.2.a_protectorate_tt
+			location:riga = {
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			location:riga.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_riga_charter_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_policy = swe_skattekop
+					societal_value:serfdom_vs_free_subjects >= 40
+				}
+			}
+			custom_tooltip = {
+				text = swe_baltic.2.a_free_tt
+				every_owned_location = {
+					limit = {
+						swe_livonia_trigger = yes
+						NOT = { this = location:riga }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
-		custom_tooltip = {
-			text = swe_baltic.2.a_riga_tt
-			swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+		if = {
+			limit = { location:riga = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 
@@ -206,53 +521,272 @@ swe_baltic.2 = {
 			base = 25
 		}
 
-		custom_tooltip = {
-			text = swe_baltic.2.b_tt
-			every_owned_location = {
-				limit = {
-					swe_livonia_trigger = yes
-					NOT = { has_location_modifier = swe_swedish_law }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			custom_tooltip = swe_baltic.2.b_kommerskollegium_tt
+			change_gold_effect = { scale = 3 }
+		}
+		else = {
+			change_gold_effect = { scale = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_policy = swe_skattekop
+					societal_value:serfdom_vs_free_subjects >= 40
 				}
-				add_location_modifier = { modifier = swe_swedish_law years = 20 }
-				every_pop = {
-					limit = { pop_type = pop_type:peasants }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+			}
+			custom_tooltip = {
+				text = swe_baltic.2.b_free_tt
+				every_owned_location = {
+					limit = {
+						swe_livonia_trigger = yes
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					change_prosperity = prosperity_weak_bonus
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.b_tt
+				every_owned_location = {
+					limit = {
+						swe_livonia_trigger = yes
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}
 		location:riga = {
 			if = {
-				limit = {
-					NOT = { has_location_modifier = swe_riga_licent }
-					NOT = { has_location_modifier = swe_riga_licent_rural }
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_baltic_town_privileges }
+					remove_location_modifier = swe_baltic_town_privileges
 				}
 				if = {
-					limit = { swe_is_urban_trigger = yes }
-					add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+					limit = { has_location_modifier = swe_baltic_town_privileges_rural }
+					remove_location_modifier = swe_baltic_town_privileges_rural
 				}
-				else = {
-					add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+				if = {
+					limit = {
+						NOT = { has_location_modifier = swe_riga_licent }
+						NOT = { has_location_modifier = swe_riga_licent_rural }
+					}
+					if = {
+						limit = { swe_is_urban_trigger = yes }
+						add_location_modifier = { modifier = swe_riga_licent years = 25 }
+					}
+					else = {
+						add_location_modifier = { modifier = swe_riga_licent_rural years = 25 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			if = {
+				limit = {
+					has_country_modifier = swe_hansa_broken
+					location:riga = {
+						owner ?= root
+						any_buildings_in_location = {
+							owner ?= scope:swe_hansa
+							building_level > 0
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+					}
+				}
+				custom_tooltip = swe_baltic.2.b_evict_tt
+				location:riga = {
+					every_buildings_in_location = {
+						limit = {
+							owner ?= scope:swe_hansa
+							OR = {
+								building_type = building_type:hanseatic_town_hall
+								building_type = building_type:hanseatic_kontor
+								building_type = building_type:merchant_guild_chapel
+								building_type = building_type:hanseatic_shipwright_guild
+							}
+						}
+						save_temporary_scope_as = target_building
+						prev = {
+							destroy_building_forcefully = scope:target_building
+						}
+					}
+				}
+			}
+			if = {
+				limit = { scope:swe_hansa ?= { country_exists = this } }
+				location:riga.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_riga_licent_hsa_mp
+					}
+				}
+				scope:swe_hansa = {
+					add_opinion = { target = root modifier = swe_denies_hsa }
 				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		custom_tooltip = {
-			text = swe_baltic.2.b_riga_tt
-			swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
+		if = {
+			limit = { location:riga = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.2.b_riga_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.b_riga_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_penalty }
+			}
+		}
+	}
+
+	# Under Reduktionen: enforce Swedish law on the Livonian barons while sparing Riga's Hanseatic charter
+	option = {
+		name = swe_baltic.2.c
+		trigger = {
+			has_policy = swe_reduktion
+		}
+		ai_chance = {
+			base = 50
+		}
+
+		if = {
+			limit = { societal_value:serfdom_vs_free_subjects >= 40 }
+			custom_tooltip = {
+				text = swe_baltic.2.c_free_tt
+				every_owned_location = {
+					limit = {
+						swe_livonia_trigger = yes
+						NOT = { this = location:riga }
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					change_prosperity = prosperity_weak_bonus
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_mild_bonus
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.c_tt
+				every_owned_location = {
+					limit = {
+						swe_livonia_trigger = yes
+						NOT = { this = location:riga }
+						NOT = { has_location_modifier = swe_swedish_law }
+					}
+					add_location_modifier = { modifier = swe_swedish_law years = 20 }
+					every_pop = {
+						limit = { pop_type = pop_type:peasants }
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+				}
+			}
+		}
+		location:riga = {
+			if = {
+				limit = { owner ?= root }
+				if = {
+					limit = { has_location_modifier = swe_riga_licent }
+					remove_location_modifier = swe_riga_licent
+				}
+				if = {
+					limit = { has_location_modifier = swe_riga_licent_rural }
+					remove_location_modifier = swe_riga_licent_rural
+				}
+				if = {
+					limit = {
+						NOT = { has_location_modifier = swe_baltic_town_privileges }
+						NOT = { has_location_modifier = swe_baltic_town_privileges_rural }
+					}
+					if = {
+						limit = { swe_is_urban_trigger = yes }
+						add_location_modifier = { modifier = swe_baltic_town_privileges years = 25 }
+					}
+					else = {
+						add_location_modifier = { modifier = swe_baltic_town_privileges_rural years = 25 }
+					}
+				}
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.2.c_protectorate_tt
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { scope:swe_hansa ?= { country_exists = this } }
+			location:riga.market ?= {
+				add_merchant_power = {
+					country = scope:swe_hansa
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_riga_charter_hsa_mp
+				}
+			}
+			scope:swe_hansa = {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { location:riga = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.2.a_riga_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:riga value = pop_satisfaction_weak_bonus }
+			}
 		}
 	}
 }
 
 # The Russian staple. Stolbovo (1617) cut Russia off from the Baltic, and Sweden tried to draw Russia's trade with the
 # West through Narva, Nyen and Reval; Narva became the main one. Fired by swe_russian_staple_decision so owning Reval
-# alone does not lock out Narva or Nyen. Each of the three we hold gets swe_russian_transit and the chosen staple
-# swe_russian_staple. Both last even if Russia returns to the Baltic, since a location modifier can't check that later.
+# alone does not lock out Narva or Nyen. Each of the three we hold gets swe_russian_transit and the chosen staple its
+# own modifier (swe_russian_staple_narva / _nyen / _reval). All last even if Russia returns to the Baltic.
 swe_baltic.4 = {
 	type = country_event
 	title = swe_baltic.4.title
 	desc = {
 		# Each option needs its port, so the text names only the ports we hold
 		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = scope:swe_russian_hinterland } }
+				desc = swe_baltic.4.desc_owned
+			}
 			triggered_desc = {
 				trigger = {
 					owns = location:narva
@@ -306,8 +840,12 @@ swe_baltic.4 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		current_age_or_later = {
-			age = age_4_reformation
+			age = age_3_discovery
 		}
 		OR = {
 			owns = location:narva
@@ -317,13 +855,9 @@ swe_baltic.4 = {
 		swe_russia_shut_out_trigger = yes
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_russian_staple.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
 		set_variable = swe_russian_staple_chosen
 		# Picks Novgorod's owner outside our realm, otherwise Moscow's, for the event text
 		if = {
@@ -332,8 +866,11 @@ swe_baltic.4 = {
 			}
 			location:novgorod.owner = { save_scope_as = swe_russian_hinterland }
 		}
-		else = {
-			location:moscow.owner ?= { save_scope_as = swe_russian_hinterland }
+		else_if = {
+			limit = {
+				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_hinterland }
 		}
 		# The same whichever town becomes the staple
 		every_owned_location = {
@@ -345,7 +882,7 @@ swe_baltic.4 = {
 		}
 	}
 
-	# Narva
+	# Narva: overland border road and eastern transit customs
 	option = {
 		name = swe_baltic.4.a
 		historical_option = yes
@@ -358,8 +895,35 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:narva = {
-			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_narva years = modifier_duration_years_very_long }
+				if = {
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_mild_bonus
+						months = 240
+						key = swe_narva_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
+					}
+				}
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:neva = {
@@ -374,10 +938,27 @@ swe_baltic.4 = {
 				change_prosperity = prosperity_weak_penalty
 			}
 		}
+		# If Sweden also holds Ivangorod across the river, unite both banks under Narva's staple customs (1645-46)
+		if = {
+			limit = {
+				owns = location:narva
+				owns = location:ivangorod
+			}
+			custom_tooltip = swe_baltic.4.a_ivangorod_tt
+			location:narva = { change_development = development_weak_bonus }
+			location:ivangorod = {
+				change_integration_progress = integration_progress_mild_bonus
+				change_prosperity = prosperity_weak_penalty
+			}
+		}
+		change_gold_effect = { scale = 1 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		hidden_effect = {
+			set_variable = swe_staple_is_narva
+		}
 	}
 
-	# Nyen
+	# Nyen: Crown fortress-port at the mouth of the Neva
 	option = {
 		name = swe_baltic.4.b
 		trigger = {
@@ -389,8 +970,35 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:neva = {
-			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_nyen years = modifier_duration_years_very_long }
+				if = {
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_mild_bonus
+						months = 240
+						key = swe_nyen_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
+					}
+				}
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:narva = {
@@ -405,10 +1013,13 @@ swe_baltic.4 = {
 				change_prosperity = prosperity_weak_penalty
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_weak_bonus
+		hidden_effect = {
+			set_variable = swe_staple_is_nyen
+		}
 	}
 
-	# Reval
+	# Reval: established Hanseatic merchant guilds
 	option = {
 		name = swe_baltic.4.c
 		trigger = {
@@ -420,8 +1031,35 @@ swe_baltic.4 = {
 
 		custom_tooltip = swe_baltic.4.transit_tt
 		location:tallinn = {
-			add_location_modifier = { modifier = swe_russian_staple years = modifier_duration_years_very_long }
-			change_prosperity = prosperity_mild_bonus
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_russian_staple_reval years = modifier_duration_years_very_long }
+				if = {
+					limit = { root = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy } }
+					custom_tooltip = swe_baltic.4.kommerskollegium_tt
+					change_prosperity = prosperity_severe_bonus
+				}
+				else = {
+					change_prosperity = prosperity_mild_bonus
+				}
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_mild_bonus
+						months = 240
+						key = swe_reval_staple_mp
+					}
+					if = {
+						limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_weak_penalty
+							months = 240
+							key = swe_russian_staple_shutout_mp
+						}
+					}
+				}
+			}
 		}
 		# The ports passed over lose the cargo that now goes to the staple
 		location:narva = {
@@ -436,157 +1074,9 @@ swe_baltic.4 = {
 				change_prosperity = prosperity_weak_penalty
 			}
 		}
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-	}
-}
-
-# Courland. Sweden took the licent at Windau and Libau under the Truce of Altmark, against dukes who kept their dues
-# low to draw trade, and Karl XII occupied the duchy in 1701, when its estates paid heavy contributions to his army
-# (Jakovļeva; Rystad). Its knighthood never capitulated to Sweden, so there are no privileges to confirm. Requires a
-# Courland harbour for the toll options, and the description says whether we also hold Mitau.
-swe_baltic.5 = {
-	type = country_event
-	title = swe_baltic.5.title
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					owns = location:jelgava
-					OR = {
-						owns = location:ventspils
-						owns = location:grobina
-					}
-				}
-				desc = swe_baltic.5.desc
-			}
-			triggered_desc = {
-				desc = swe_baltic.5.desc_harbours_only
-			}
-		}
-	}
-	outcome = neutral
-	historical_info = swe_baltic.5.historical_info
-
-	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
-
-	trigger = {
-		has_or_had_tag = SWE
-		OR = {
-			owns = location:ventspils
-			owns = location:grobina
-		}
-	}
-
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
-
-	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
-	}
-
-	# Contributions, as under Karl XII
-	option = {
-		name = swe_baltic.5.a
-		historical_option = yes
-		ai_chance = {
-			base = 40
-		}
-
-		change_gold_effect = { scale = 4 }
-		custom_tooltip = {
-			text = swe_baltic.5.a_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_trigger = yes
-					NOT = { has_location_modifier = swe_war_contributions }
-				}
-				add_location_modifier = { modifier = swe_war_contributions years = 10 }
-			}
-		}
-	}
-
-	# The licent, as in the 1630s
-	option = {
-		name = swe_baltic.5.b
-		trigger = {
-			OR = {
-				owns = location:ventspils
-				owns = location:grobina
-			}
-		}
-		ai_chance = {
-			base = 35
-		}
-
-		change_gold_effect = { scale = 1 }
-		custom_tooltip = {
-			text = swe_baltic.5.b_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_harbour_trigger = yes
-				}
-				if = {
-					limit = { swe_is_urban_trigger = yes }
-					if = {
-						limit = {
-							NOT = { has_location_modifier = swe_riga_licent }
-							NOT = { has_location_modifier = swe_riga_licent_rural }
-						}
-						add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
-					}
-					every_pop = {
-						limit = { pop_type = pop_type:burghers }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
-				}
-				else = {
-					if = {
-						limit = {
-							NOT = { has_location_modifier = swe_riga_licent }
-							NOT = { has_location_modifier = swe_riga_licent_rural }
-						}
-						add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
-					}
-					every_pop = {
-						limit = { pop_type = pop_type:laborers }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
-					}
-				}
-			}
-		}
-	}
-
-	# The dukes' low dues
-	option = {
-		name = swe_baltic.5.c
-		trigger = {
-			OR = {
-				owns = location:ventspils
-				owns = location:grobina
-			}
-		}
-		ai_chance = {
-			base = 25
-		}
-
-		custom_tooltip = {
-			text = swe_baltic.5.c_tt
-			every_owned_location = {
-				limit = {
-					swe_courland_harbour_trigger = yes
-					NOT = { has_location_modifier = swe_courland_low_dues }
-				}
-				add_location_modifier = { modifier = swe_courland_low_dues years = modifier_duration_years_very_long }
-			}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = {
+			set_variable = swe_staple_is_reval
 		}
 	}
 }
@@ -598,7 +1088,53 @@ swe_baltic.5 = {
 swe_baltic.6 = {
 	type = country_event
 	title = swe_baltic.6.title
-	desc = swe_baltic.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = swe_novgorod_moscow_claimed
+					location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+					location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+				}
+				desc = swe_baltic.6.desc_moscow_kommerskollegium
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = swe_novgorod_moscow_claimed
+					location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+					location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+				}
+				desc = swe_baltic.6.desc_moscow
+			}
+			triggered_desc = {
+				trigger = {
+					has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_baltic.6.desc_kommerskollegium_staple
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_baltic.6.desc_staple
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_baltic.6.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_baltic.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_baltic.6.historical_info
 
@@ -606,9 +1142,9 @@ swe_baltic.6 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1337.1.1
+		from = 1637.1.1
 		to = 1837.1.1
-		monthly_chance = 15
+		monthly_chance = 0 # Fired by tc_pulse_baltic_6
 	}
 
 	trigger = {
@@ -635,22 +1171,64 @@ swe_baltic.6 = {
 		}
 
 		# The hostel, and the two years free of toll
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			change_gold_effect = { scale = -1 }
+		}
+		else = {
+			change_gold_effect = { scale = -2 }
+		}
 		location:narva = {
-			add_location_modifier = { modifier = swe_julfa_factory years = 30 }
-			# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
 			if = {
-				limit = { swe_is_urban_trigger = yes }
-				custom_tooltip = {
-					text = swe_baltic.6.a_tt
-					add_pop = {
-						culture = culture:armenian_culture
-						religion = religion:miaphysite
-						type = pop_type:burghers
-						size = 0.03
+				limit = { owner ?= root }
+				if = {
+					limit = {
+						root = {
+							OR = {
+								has_variable = swe_staple_is_narva
+								location:narva = { has_location_modifier = swe_russian_staple_narva }
+							}
+						}
+					}
+					add_location_modifier = { modifier = swe_julfa_factory years = 25 }
+					change_prosperity = prosperity_weak_bonus
+				}
+				else = {
+					add_location_modifier = { modifier = swe_julfa_factory years = 20 }
+				}
+				if = {
+					limit = {
+						root = {
+							has_variable = swe_novgorod_moscow_claimed
+							location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+							location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
+					}
+					change_prosperity = prosperity_weak_bonus
+				}
+				# Burghers added to a rural tile melt within a month, so only add them when Narva is a town or city
+				if = {
+					limit = { swe_is_urban_trigger = yes }
+					custom_tooltip = {
+						text = swe_baltic.6.a_tt
+						add_pop = {
+							culture = culture:armenian_culture
+							religion = religion:miaphysite
+							type = pop_type:burghers
+							size = 0.03
+						}
 					}
 				}
 			}
+		}
+		if = {
+			limit = {
+				has_variable = swe_novgorod_moscow_claimed
+				location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
+				location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes }
+			}
+			custom_tooltip = swe_baltic.6.a_moscow_tt
+			add_prestige = prestige_weak_bonus
 		}
 	}
 
@@ -660,7 +1238,21 @@ swe_baltic.6 = {
 			base = 40
 		}
 
+		add_prestige = prestige_weak_penalty
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		if = {
+			limit = { location:narva = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_baltic.6.b_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:narva value = pop_satisfaction_mild_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_baltic.6.b_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:narva value = pop_satisfaction_mild_bonus }
+			}
+		}
 	}
 }
 
@@ -672,7 +1264,60 @@ swe_baltic.6 = {
 swe_baltic.7 = {
 	type = country_event
 	title = swe_baltic.7.title
-	desc = swe_baltic.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					location:bregne = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_karlskrona_varv
+					}
+					location:helsinge = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_sveaborg
+					}
+				}
+				desc = swe_baltic.7.desc_fortresses
+			}
+			triggered_desc = {
+				trigger = {
+					location:helsinge = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_sveaborg
+					}
+				}
+				desc = swe_baltic.7.desc_sveaborg
+			}
+			triggered_desc = {
+				trigger = {
+					location:bregne = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+						has_building_with_at_least_one_level = swe_karlskrona_varv
+					}
+				}
+				desc = swe_baltic.7.desc_karlskrona
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_baltic.7.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_baltic.7.desc_fri_seglation
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+				desc = swe_baltic.7.desc_amiralitetskollegium
+			}
+			triggered_desc = {
+				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				desc = swe_baltic.7.desc_kommerskollegium
+			}
+			triggered_desc = {
+				desc = swe_baltic.7.desc
+			}
+		}
+	}
 	outcome = positive
 	historical_info = swe_baltic.7.historical_info
 
@@ -691,6 +1336,10 @@ swe_baltic.7 = {
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_baltic.7.neva_tt
 			location:neva.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -732,18 +1381,20 @@ swe_baltic.7 = {
 					swe_baltic_port_no_rival_trigger = yes
 				}
 			}
+			area:western_baltic_sea = {
+				any_adjacent_ports_to_area = {
+					count = all
+					swe_baltic_port_no_rival_trigger = yes
+				}
+			}
 		}
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_dominium_maris_baltici.dds"
 
 	immediate = {
 		set_variable = swe_dominium_maris_baltici_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_government_estate_effect = yes
 	}
 
 	# The sea closed to foreign warships, as under Roskilde's third article in 1658
@@ -755,10 +1406,49 @@ swe_baltic.7 = {
 
 		add_prestige = prestige_severe_bonus
 		add_navy_tradition = navy_tradition_extreme_bonus
-		# Vanilla's own modifier from flavor_dan.68
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_baltic.7.a_amiralitetskollegium_tt
+			add_navy_tradition = navy_tradition_mild_bonus
+		}
+		if = {
+			limit = {
+				location:bregne = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_karlskrona_varv
+				}
+				location:helsinge = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_sveaborg
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_fortresses_tt
+			add_prestige = prestige_mild_bonus
+			add_navy_tradition = navy_tradition_weak_bonus
+		}
+		else_if = {
+			limit = {
+				location:bregne = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_karlskrona_varv
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_karlskrona_tt
+			add_prestige = prestige_weak_bonus
+		}
+		else_if = {
+			limit = {
+				location:helsinge = {
+					owner ?= { swe_is_swedish_realm_trigger = yes }
+					has_building_with_at_least_one_level = swe_sveaborg
+				}
+			}
+			custom_tooltip = swe_baltic.7.a_sveaborg_tt
+			add_prestige = prestige_weak_bonus
+		}
 		add_country_modifier = {
-			modifier = dan_dominium_maris_baltici
-			years = 10
+			modifier = swe_dominium_maris_baltici
+			years = modifier_duration_years_very_long
 			mode = add_and_extend
 		}
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
@@ -784,8 +1474,19 @@ swe_baltic.7 = {
 		}
 
 		add_prestige = prestige_mild_bonus
-		# The first yield for the war-chest; the Licent below is the lasting revenue
-		change_gold_effect = { scale = 4 }
+		# The first yield for the war-chest; swe_baltic_licent_auto scales with the five river mouths we hold
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+			custom_tooltip = swe_baltic.7.b_kommerskollegium_tt
+			change_gold_effect = { scale = 6 }
+		}
+		else = {
+			change_gold_effect = { scale = 4 }
+		}
+		custom_tooltip = {
+			text = swe_baltic.7.b_licent_auto_tt
+			set_variable = { name = swe_baltic_licents_adopted value = yes years = 50 }
+		}
 		# The trade axis exists only from the Age of Reformation (1537), and this can fire earlier
 		if = {
 			limit = {
@@ -824,6 +1525,18 @@ swe_baltic.7 = {
 		add_prestige = prestige_mild_bonus
 		add_country_modifier = { modifier = swe_open_baltic_trade years = 20 }
 		if = {
+			limit = { has_country_modifier = swe_hanseatic_protectorate }
+			custom_tooltip = swe_baltic.7.c_protectorate_tt
+			change_gold_effect = { scale = 2 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = swe_baltic.7.c_fri_seglation_tt
+			add_stability = stability_weak_bonus
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
+		if = {
 			limit = {
 				current_age_or_later = { age = age_4_reformation }
 			}
@@ -838,6 +1551,266 @@ swe_baltic.7 = {
 					target = root
 					modifier = opinion_pleased
 				}
+			}
+		}
+	}
+}
+
+# The Crown Across the Sea: state-driven Polish-Swedish dynastic and Baltic rivalry fault line (1560-1660).
+# Bridges the Reformation settlement (swe_church.1) and the Deluge (swe_spoils.3) without hard-coding Sigismund:
+# fires whenever a Polish/Commonwealth power shares our dynasty or clashes with our eastern Baltic reach.
+swe_baltic.8 = {
+	type = country_event
+	title = swe_baltic.8.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:swe_polish_rival ?= { in_union_with = root }
+				}
+				desc = swe_baltic.8.desc_union
+			}
+			triggered_desc = {
+				trigger = {
+					government_type = government_type:monarchy
+					scope:swe_polish_rival ?= {
+						government_type = government_type:monarchy
+						same_dynasty_as = { target = root }
+					}
+				}
+				desc = swe_baltic.8.desc_dynasty
+			}
+			triggered_desc = {
+				desc = swe_baltic.8.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_baltic.8.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1560.1.1
+		to = 1660.1.1
+		monthly_chance = 0 # Fired by tc_pulse_baltic_8
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		custom_tooltip = {
+			text = swe_baltic.8.rival_tt
+			any_country = {
+				country_exists = this
+				OR = {
+					has_or_had_tag = POL
+					has_or_had_tag = PLC
+				}
+				is_subject = no
+				NOT = { this = root }
+				NOT = { swe_is_swedish_realm_trigger = yes }
+				NOT = { is_at_war_with = root }
+				OR = {
+					in_union_with = root
+					AND = {
+						government_type = government_type:monarchy
+						root = { government_type = government_type:monarchy }
+						same_dynasty_as = { target = root }
+					}
+					AND = {
+						NOT = { is_allied_with = { target = root } }
+						OR = {
+							is_rival_of = root
+							AND = {
+								any_owned_location = {
+									OR = {
+										area = area:baltic_area
+										area = area:prussia_area
+									}
+								}
+								root = {
+									any_owned_location = {
+										OR = {
+											area = area:baltic_area
+											area = area:prussia_area
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	image = "gfx/interface/illustrations/events/tc_vasa_vistula.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		random_country = {
+			limit = {
+				country_exists = this
+				OR = {
+					has_or_had_tag = POL
+					has_or_had_tag = PLC
+				}
+				is_subject = no
+				NOT = { this = root }
+				NOT = { swe_is_swedish_realm_trigger = yes }
+				NOT = { is_at_war_with = root }
+				OR = {
+					in_union_with = root
+					AND = {
+						government_type = government_type:monarchy
+						root = { government_type = government_type:monarchy }
+						same_dynasty_as = { target = root }
+					}
+					AND = {
+						NOT = { is_allied_with = { target = root } }
+						OR = {
+							is_rival_of = root
+							AND = {
+								any_owned_location = {
+									OR = {
+										area = area:baltic_area
+										area = area:prussia_area
+									}
+								}
+								root = {
+									any_owned_location = {
+										OR = {
+											area = area:baltic_area
+											area = area:prussia_area
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			save_scope_as = swe_polish_rival
+			ruler_or_regent ?= {
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+					save_scope_as = swe_polish_ruler
+				}
+			}
+		}
+	}
+
+	# Press the northern claim and put the realm on a Baltic war-footing
+	option = {
+		name = {
+			text = swe_baltic.8.a_union
+			trigger = {
+				scope:swe_polish_rival ?= { in_union_with = root }
+			}
+		}
+		name = {
+			text = swe_baltic.8.a
+			trigger = {
+				NOT = { scope:swe_polish_rival ?= { in_union_with = root } }
+			}
+		}
+		historical_option = yes
+		ai_chance = {
+			base = 50
+		}
+
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = swe_baltic_war_footing years = 15 }
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		if = {
+			limit = {
+				scope:swe_polish_rival ?= { country_exists = this }
+			}
+			if = {
+				limit = { scope:swe_polish_rival = { in_union_with = root } }
+				scope:swe_polish_rival = {
+					add_opinion = { target = root modifier = opinion_mildly_displeased }
+				}
+			}
+			else = {
+				scope:swe_polish_rival = {
+					add_opinion = { target = root modifier = opinion_insulted }
+				}
+			}
+		}
+	}
+
+	# Bind the estates to Sweden's own settlement (Stångebro and Linköping precedent)
+	option = {
+		name = swe_baltic.8.b
+		ai_chance = {
+			base = 30
+		}
+
+		add_stability = stability_mild_bonus
+		add_political_influence = political_influence_weak_bonus
+		add_prestige = prestige_weak_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+	}
+
+	# Negotiate a Baltic truce and open the eastern ports (Altmark / Stuhmsdorf track)
+	option = {
+		name = {
+			text = swe_baltic.8.c_union
+			trigger = {
+				scope:swe_polish_rival ?= { in_union_with = root }
+			}
+		}
+		name = {
+			text = swe_baltic.8.c
+			trigger = {
+				NOT = { scope:swe_polish_rival ?= { in_union_with = root } }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_mild_penalty
+		add_army_tradition = army_tradition_weak_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		if = {
+			limit = {
+				scope:swe_polish_rival ?= {
+					country_exists = this
+					NOT = { in_union_with = root }
+					NOT = { is_at_war_with = root }
+				}
+			}
+			add_truce_with = {
+				target = scope:swe_polish_rival
+				mutual = yes
+				years = 5
+			}
+		}
+		if = {
+			limit = {
+				scope:swe_polish_rival ?= { country_exists = this }
+			}
+			scope:swe_polish_rival = {
+				add_opinion = { target = root modifier = opinion_pleased }
 			}
 		}
 	}

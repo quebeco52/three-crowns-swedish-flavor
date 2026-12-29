@@ -12,6 +12,17 @@ swe_russia.1 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					religion = religion:orthodox
+					exists = scope:swe_moscow_holder
+				}
+				desc = swe_russia.1.desc_orthodox_subject
+			}
+			triggered_desc = {
+				trigger = { religion = religion:orthodox }
+				desc = swe_russia.1.desc_orthodox
+			}
+			triggered_desc = {
 				trigger = { exists = scope:swe_moscow_holder }
 				desc = swe_russia.1.desc_subject
 			}
@@ -38,7 +49,10 @@ swe_russia.1 = {
 
 	trigger = {
 		has_or_had_tag = SWE
-		NOT = { religion = religion:orthodox }
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		custom_tooltip = {
 			text = swe_russia.1.novgorod_tt
 			location:novgorod.owner ?= { swe_is_swedish_realm_trigger = yes }
@@ -49,15 +63,11 @@ swe_russia.1 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = armed
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_novgorod_moscow.dds"
 
 	immediate = {
 		set_variable = swe_novgorod_moscow_claimed
 		ruler_or_regent ?= { save_scope_as = target_character }
-		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
 		# A subject holding either city, saved once if it holds both
 		location:moscow.owner ?= {
 			if = {
@@ -77,6 +87,55 @@ swe_russia.1 = {
 		# The gold of options a and b follows Moscow's own wealth, as in vanilla's conquest_mission_events.4
 		location:moscow = {
 			province = { save_scope_as = swe_moscow_province }
+		}
+		# Second portrait: Moscow's subject ruler if distinct from ours, else Russia or Muscovy's ruler if still extant
+		if = {
+			limit = {
+				exists = scope:swe_moscow_holder
+				scope:swe_moscow_holder = {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			scope:swe_moscow_holder = {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
+		}
+		else_if = {
+			limit = {
+				country_exists = c:RUS
+				c:RUS ?= {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			c:RUS ?= {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
+		}
+		else_if = {
+			limit = {
+				country_exists = c:MOS
+				c:MOS ?= {
+					ruler_or_regent ?= {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+				}
+			}
+			c:MOS ?= {
+				ruler_or_regent ?= { save_scope_as = swe_moscow_ruler }
+			}
 		}
 	}
 
@@ -109,22 +168,33 @@ swe_russia.1 = {
 			}
 		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_insulted
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_plus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_insulted
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_plus
+				}
 			}
+		}
+		if = {
+			limit = { religion = religion:orthodox }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		}
 		custom_tooltip = {
 			text = swe_russia.1.a_tt
-			every_owned_location = {
-				limit = { region = region:russian_region }
-				every_pop = {
-					limit = { religion = religion:orthodox }
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+			region:russian_region = {
+				every_location_in_region = {
+					limit = {
+						owner ?= { swe_is_swedish_realm_trigger = yes }
+					}
+					every_pop = {
+						limit = { religion = religion:orthodox }
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -146,63 +216,114 @@ swe_russia.1 = {
 			}
 		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_displeased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_weak_plus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_displeased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_weak_plus
+				}
 			}
 		}
 		custom_tooltip = {
 			text = swe_russia.1.b_tt
-			location:moscow = {
-				every_pop = {
-					limit = { pop_type = pop_type:burghers }
-					add_pop_satisfaction = pop_satisfaction_mild_penalty
+			if = {
+				limit = { location:moscow.owner ?= { swe_is_swedish_realm_trigger = yes } }
+				location:moscow = {
+					every_pop = {
+						limit = { pop_type = pop_type:burghers }
+						add_pop_satisfaction = pop_satisfaction_mild_penalty
+					}
 				}
 			}
 		}
 	}
 
-	# The churches left alone, as St Sophia was in 1611-17
+	# The churches left alone, as St Sophia was in 1611-17 (or honoured in full communion if Sweden is Orthodox)
 	option = {
-		name = swe_russia.1.c
+		name = {
+			text = swe_russia.1.c_orthodox
+			trigger = { religion = religion:orthodox }
+		}
+		name = {
+			text = swe_russia.1.c
+			trigger = { NOT = { religion = religion:orthodox } }
+		}
 		ai_chance = {
 			base = 30
 		}
 
-		add_prestige = prestige_mild_bonus
-		add_stability = stability_mild_bonus
-		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+		if = {
+			limit = { religion = religion:orthodox }
+			add_prestige = prestige_severe_bonus
+			add_stability = stability_mild_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_left }
+		}
+		else = {
+			add_prestige = prestige_mild_bonus
+			add_stability = stability_mild_bonus
+			change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+		}
 		scope:swe_moscow_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_minus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_minus
+				}
 			}
 		}
 		scope:swe_novgorod_holder ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
-			}
 			if = {
-				limit = { is_subject_of = root }
-				add_liberty_desire = liberty_desire_mild_minus
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
+				if = {
+					limit = { is_subject_of = root }
+					add_liberty_desire = liberty_desire_mild_minus
+				}
 			}
 		}
-		custom_tooltip = {
-			text = swe_russia.1.c_tt
-			every_owned_location = {
-				limit = { region = region:russian_region }
-				every_pop = {
-					limit = { religion = religion:orthodox }
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+		if = {
+			limit = { religion = religion:orthodox }
+			custom_tooltip = {
+				text = swe_russia.1.c_orthodox_tt
+				region:russian_region = {
+					every_location_in_region = {
+						limit = {
+							owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
+						every_pop = {
+							limit = { religion = religion:orthodox }
+							add_pop_satisfaction = pop_satisfaction_mild_bonus
+						}
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_russia.1.c_tt
+				region:russian_region = {
+					every_location_in_region = {
+						limit = {
+							owner ?= { swe_is_swedish_realm_trigger = yes }
+						}
+						every_pop = {
+							limit = { religion = religion:orthodox }
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
+					}
 				}
 			}
 		}
@@ -227,13 +348,16 @@ swe_russia.2 = {
 		tag = SCA
 		from = 1478.1.1
 		to = 1631.3.1
-		monthly_chance = 1 # Mostly fired by tc_pulse_russia_2
+		monthly_chance = 0 # Fired by tc_pulse_russia_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		location:novgorod = { is_capital = no }
 		location:novgorod.owner ?= {
 			NOT = { this = root }
@@ -267,7 +391,12 @@ swe_russia.2 = {
 		}
 
 		if = {
-			limit = { exists = scope:swe_tsar }
+			limit = {
+				scope:swe_tsar ?= {
+					country_exists = this
+					NOT = { is_at_war_with = root }
+				}
+			}
 			add_truce_with = {
 				target = scope:swe_tsar
 				mutual = yes
@@ -276,9 +405,12 @@ swe_russia.2 = {
 		}
 		add_prestige = prestige_mild_penalty
 		scope:swe_tsar ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_pleased
+			if = {
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_pleased
+				}
 			}
 		}
 	}
@@ -292,42 +424,85 @@ swe_russia.2 = {
 
 		add_prestige = prestige_mild_bonus
 		scope:swe_tsar ?= {
-			add_opinion = {
-				target = root
-				modifier = opinion_insulted
-			}
-			add_casus_belli = {
-				target = root
-				type = casus_belli:cb_insulted_us
+			if = {
+				limit = { country_exists = this }
+				add_opinion = {
+					target = root
+					modifier = opinion_insulted
+				}
+				if = {
+					limit = { NOT = { is_at_war_with = root } }
+					add_casus_belli = {
+						target = root
+						type = casus_belli:cb_insulted_us
+					}
+				}
 			}
 		}
 	}
 }
 
-# The Dvina mouth. Archangel (1584) became Russia's gate to western Europe, and Sweden wanted that trade through its own
-# ports (en.wiki Treaty of Teusina; Nyström 1937). In 1701 seven ships under Carl Henrik von Löwe sailed to destroy the
-# port, but two ran aground under the new fort of Novodvinsk (de.wiki Angriff auf Archangelsk). Option b's licent at
-# Archangel is our inference from the Baltic licent, not history.
+# The Dvina mouth: fired by swe_dvina_mouth_decision. Archangel (1584) became Russia's gate to western Europe, and
+# Sweden wanted that trade through its own ports (en.wiki Treaty of Teusina; Nyström 1937). In 1701 seven ships under
+# Carl Henrik von Löwe sailed to destroy the port, but two ran aground under the new fort of Novodvinsk (de.wiki Angriff
+# auf Archangelsk).
 swe_russia.3 = {
 	type = country_event
 	title = swe_russia.3.title
-	desc = swe_russia.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					owns = location:narva
+					OR = {
+						has_variable = swe_staple_is_narva
+						location:narva = { has_location_modifier = swe_russian_staple_narva }
+					}
+				}
+				desc = swe_russia.3.desc_staple_narva
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:neva
+					OR = {
+						has_variable = swe_staple_is_nyen
+						location:neva = { has_location_modifier = swe_russian_staple_nyen }
+					}
+				}
+				desc = swe_russia.3.desc_staple_nyen
+			}
+			triggered_desc = {
+				trigger = {
+					owns = location:tallinn
+					OR = {
+						has_variable = swe_staple_is_reval
+						location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+					}
+				}
+				desc = swe_russia.3.desc_staple_reval
+			}
+			triggered_desc = {
+				trigger = { NOT = { exists = scope:swe_russian_hinterland } }
+				desc = swe_russia.3.desc_owned
+			}
+			triggered_desc = {
+				desc = swe_russia.3.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_russia.3.historical_info
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = SWE
-		tag = SCA
-		from = 1337.1.1
-		to = 1837.1.1
-		monthly_chance = 15
-	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
 		current_age_or_later = {
-			age = age_4_reformation
+			age = age_3_discovery
 		}
 		owns = location:arkhangelsk
 		OR = {
@@ -353,13 +528,10 @@ swe_russia.3 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = exterior
-	}
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_fur.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		set_variable = swe_dvina_mouth_settled
 		# The same "Russia" as swe_baltic.4
 		if = {
 			limit = {
@@ -367,8 +539,11 @@ swe_russia.3 = {
 			}
 			location:novgorod.owner = { save_scope_as = swe_russian_hinterland }
 		}
-		else = {
-			location:moscow.owner ?= { save_scope_as = swe_russian_hinterland }
+		else_if = {
+			limit = {
+				location:moscow.owner ?= { NOT = { swe_is_swedish_realm_trigger = yes } }
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_hinterland }
 		}
 	}
 
@@ -377,12 +552,28 @@ swe_russia.3 = {
 		name = swe_russia.3.a
 		historical_option = yes
 		ai_chance = {
-			base = 40
+			base = 60
 		}
 
 		location:arkhangelsk = {
 			add_location_modifier = { modifier = swe_dvina_closed years = 20 }
 			change_prosperity = prosperity_weak_penalty
+			if = {
+				limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+				market ?= {
+					add_merchant_power = {
+						country = scope:swe_russian_hinterland
+						power = merchant_power_mild_penalty
+						months = 240
+						key = swe_dvina_closed_mp
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+			custom_tooltip = swe_russia.3.a_amiralitetskollegium_tt
+			add_navy_tradition = navy_tradition_mild_bonus
 		}
 		custom_tooltip = {
 			text = swe_russia.3.a_tt
@@ -394,28 +585,99 @@ swe_russia.3 = {
 				add_location_modifier = { modifier = swe_white_sea_cargo years = 20 }
 			}
 		}
-	}
-
-	# The licent, as at Riga and in Prussia
-	option = {
-		name = swe_russia.3.b
-		ai_chance = {
-			base = 35
-		}
-
-		change_gold_effect = { scale = 2 }
-		location:arkhangelsk = {
-			if = {
-				limit = { swe_is_urban_trigger = yes }
-				add_location_modifier = { modifier = swe_riga_licent years = modifier_duration_years_very_long }
+		# Follow-through to the Russian staple chosen in swe_baltic.4 if we still own it
+		if = {
+			limit = {
+				owns = location:narva
+				OR = {
+					has_variable = swe_staple_is_narva
+					location:narva = { has_location_modifier = swe_russian_staple_narva }
+				}
 			}
-			else = {
-				add_location_modifier = { modifier = swe_riga_licent_rural years = modifier_duration_years_very_long }
+			location:narva = {
+				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
 			}
 		}
-		custom_tooltip = {
-			text = swe_russia.3.b_tt
-			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_penalty }
+		else_if = {
+			limit = {
+				owns = location:neva
+				OR = {
+					has_variable = swe_staple_is_nyen
+					location:neva = { has_location_modifier = swe_russian_staple_nyen }
+				}
+			}
+			location:neva = {
+				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				owns = location:tallinn
+				OR = {
+					has_variable = swe_staple_is_reval
+					location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+				}
+			}
+			location:tallinn = {
+				change_prosperity = prosperity_weak_bonus
+				market ?= {
+					add_merchant_power = {
+						country = root
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_white_sea_diverted_mp
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:narva }
+			location:narva.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:neva }
+			location:neva.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
+			}
+		}
+		else_if = {
+			limit = { owns = location:tallinn }
+			location:tallinn.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_white_sea_diverted_mp
+				}
+			}
 		}
 	}
 
@@ -423,15 +685,418 @@ swe_russia.3 = {
 	option = {
 		name = swe_russia.3.c
 		ai_chance = {
-			base = 25
+			base = 40
 		}
 
 		location:arkhangelsk = {
 			add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
 		}
+		if = {
+			limit = { location:arkhangelsk = { swe_is_urban_trigger = yes } }
+			custom_tooltip = {
+				text = swe_russia.3.c_urban_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_russia.3.c_rural_tt
+				swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+			}
+		}
+	}
+}
+
+# Ryssgården and the mutual trading yards. At Stolbovo (1617) and Kardis (1661) Sweden and Russia guaranteed
+# reciprocal merchant yards: Ryssgården at Slussen in Stockholm for Russian merchants, and Swedish yards in Novgorod,
+# Pskov and Moscow (Kotilaine 2005; Stockholmskällan; SBL). Fires at peace with an independent Russian realm.
+swe_russia.4 = {
+	type = country_event
+	title = swe_russia.4.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					capital ?= { this = location:stockholm }
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_staples_one
+			}
+			triggered_desc = {
+				trigger = {
+					capital ?= { this = location:stockholm }
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+				}
+				desc = swe_russia.4.desc_one
+			}
+			triggered_desc = {
+				trigger = {
+					capital ?= { this = location:stockholm }
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_staples
+			}
+			triggered_desc = {
+				trigger = {
+					capital ?= { this = location:stockholm }
+				}
+				desc = swe_russia.4.desc
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_capital_staples_one
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:swe_russian_partner
+					exists = scope:swe_russian_yard_city
+					NOT = {
+						scope:swe_russian_partner = {
+							owns = location:moscow
+							owns = location:novgorod
+						}
+					}
+				}
+				desc = swe_russia.4.desc_capital_one
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_russia.4.desc_capital_staples
+			}
+			triggered_desc = {
+				desc = swe_russia.4.desc_capital
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_russia.4.historical_info
+	image = "gfx/interface/illustrations/events/tc_ryssgarden.dds"
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1615.1.1
+		to = 1760.1.1
+		monthly_chance = 0 # Fired by tc_pulse_russia_4
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		is_subject = no
+		NOT = {
+			union ?= { country_has_special_status = { type = special_status:junior_partner country = root } }
+		}
+		capital ?= {
+			owner ?= root
+			controller ?= root
+			swe_is_urban_trigger = yes
+		}
 		custom_tooltip = {
-			text = swe_russia.3.c_tt
-			swe_town_pop_satisfaction_in = { location = location:arkhangelsk value = pop_satisfaction_weak_bonus }
+			text = swe_russia.4.partner_tt
+			OR = {
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+				location:novgorod.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+		if = {
+			limit = {
+				location:moscow.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+			location:moscow.owner = { save_scope_as = swe_russian_partner }
+			location:moscow = { save_scope_as = swe_russian_yard_city }
+		}
+		else_if = {
+			limit = {
+				location:novgorod.owner ?= {
+					NOT = { swe_is_swedish_realm_trigger = yes }
+					NOT = { in_union_with = root }
+					is_subject = no
+					culture ?= { has_culture_group = culture_group:russian_group }
+					NOT = { is_at_war_with = root }
+				}
+			}
+			location:novgorod.owner = { save_scope_as = swe_russian_partner }
+			location:novgorod = { save_scope_as = swe_russian_yard_city }
+		}
+		scope:swe_russian_partner ?= {
+			ruler_or_regent ?= {
+				if = {
+					limit = {
+						trigger_if = {
+							limit = { exists = scope:target_character }
+							NOT = { this = scope:target_character }
+						}
+					}
+					save_scope_as = swe_russian_ruler
+				}
+			}
+		}
+	}
+
+	# Open Ryssgården in our capital (at Slussen in Stockholm) and reciprocal Swedish yards in the east
+	option = {
+		name = {
+			text = swe_russia.4.a
+			trigger = { capital ?= { this = location:stockholm } }
+		}
+		name = {
+			text = swe_russia.4.a_capital
+			trigger = { NOT = { capital ?= { this = location:stockholm } } }
+		}
+		historical_option = yes
+		ai_chance = {
+			base = 65
+		}
+
+		capital ?= {
+			add_location_modifier = { modifier = swe_ryssgarden years = 25 }
+		}
+		if = {
+			limit = {
+				exists = scope:swe_russian_partner
+				capital ?= { swe_is_urban_trigger = yes }
+			}
+			capital ?= {
+				add_pop = {
+					culture = scope:swe_russian_partner.culture
+					religion = scope:swe_russian_partner.religion
+					type = pop_type:burghers
+					size = 0.05
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_russia.4.a_dominium_tt
+			add_prestige = prestige_weak_bonus
+			if = {
+				limit = {
+					scope:swe_russian_partner ?= {
+						country_exists = this
+						NOT = { is_at_war_with = root }
+					}
+				}
+				add_favors = { target = scope:swe_russian_partner value = 15 }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:swe_russian_partner ?= {
+					country_exists = this
+					NOT = { is_at_war_with = root }
+				}
+			}
+			add_favors = { target = scope:swe_russian_partner value = 10 }
+		}
+		scope:swe_russian_partner ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_trading_yards_opened }
+			}
+		}
+		if = {
+			limit = { exists = scope:swe_russian_yard_city }
+			scope:swe_russian_yard_city.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_weak_bonus
+					months = 240
+					key = swe_swedish_yards_russia_mp
+				}
+			}
+		}
+		if = {
+			limit = { scope:swe_russian_partner ?= { country_exists = this } }
+			capital ?= {
+				market ?= {
+					add_merchant_power = {
+						country = scope:swe_russian_partner
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_ryssgarden_yard_mp
+					}
+				}
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		}
+	}
+
+	# Confine Russian merchants to the eastern border staples (or refuse the capital yard if we hold none)
+	option = {
+		name = {
+			text = swe_russia.4.b
+			trigger = {
+				OR = {
+					owns = location:vyborg
+					owns = location:narva
+					owns = location:neva
+					owns = location:tallinn
+				}
+			}
+		}
+		name = {
+			text = swe_russia.4.b_no_staples
+			trigger = {
+				NOT = {
+					OR = {
+						owns = location:vyborg
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+
+		if = {
+			limit = { has_variable = swe_dominium_maris_baltici_claimed }
+			custom_tooltip = swe_russia.4.b_dominium_tt
+			change_gold_effect = { scale = 3 }
+		}
+		else = {
+			change_gold_effect = { scale = 2 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:swe_russian_partner ?= {
+			if = {
+				limit = { country_exists = this }
+				add_opinion = { target = root modifier = swe_trading_yards_closed }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owns = location:vyborg
+					owns = location:narva
+					owns = location:neva
+					owns = location:tallinn
+				}
+			}
+			custom_tooltip = {
+				text = swe_russia.4.b_tt
+				every_owned_location = {
+					limit = {
+						OR = {
+							this = location:vyborg
+							this = location:narva
+							this = location:neva
+							this = location:tallinn
+						}
+					}
+					add_location_modifier = { modifier = swe_eastern_staple_guard years = 15 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				owns = location:narva
+				OR = {
+					has_variable = swe_staple_is_narva
+					location:narva = { has_location_modifier = swe_russian_staple_narva }
+				}
+			}
+			location:narva = { change_prosperity = prosperity_weak_bonus }
+		}
+		else_if = {
+			limit = {
+				owns = location:neva
+				OR = {
+					has_variable = swe_staple_is_nyen
+					location:neva = { has_location_modifier = swe_russian_staple_nyen }
+				}
+			}
+			location:neva = { change_prosperity = prosperity_weak_bonus }
+		}
+		else_if = {
+			limit = {
+				owns = location:tallinn
+				OR = {
+					has_variable = swe_staple_is_reval
+					location:tallinn = { has_location_modifier = swe_russian_staple_reval }
+				}
+			}
+			location:tallinn = { change_prosperity = prosperity_weak_bonus }
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
 		}
 	}
 }
