@@ -29,7 +29,7 @@
 
  swe_pa_chancery_ledgers: "Print the Chancery Ledgers"
  swe_pa_chancery_ledgers_simple: "Open State Ledgers"
- swe_pa_chancery_ledgers_desc: "Invoking [ShowPolicyName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the assembly print the exchange-office accounts and treasury books for public scrutiny."
+ swe_pa_chancery_ledgers_desc: "Invoking [ShowEstatePrivilegeName('swe_tryckfrihet')], the [ShowEstateTypeName('burghers_estate')] demand that the assembly print the exchange-office accounts and treasury books for public scrutiny."
 
  swe_pa_birkarl_trade: "Confirm the Birkarl Circuits"
  swe_pa_birkarl_trade_simple: "Confirm Birkarl Rights"

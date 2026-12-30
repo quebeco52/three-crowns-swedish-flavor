@@ -1025,13 +1025,13 @@ swe_stockholm.10 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					has_policy = swe_tryckfrihet
+					has_estate_privilege = estate_privilege:swe_tryckfrihet
 					has_policy = swe_goticism
 				}
 				desc = swe_stockholm.10.desc_tryckfrihet_goticism
 			}
 			triggered_desc = {
-				trigger = { has_policy = swe_tryckfrihet }
+				trigger = { has_estate_privilege = estate_privilege:swe_tryckfrihet }
 				desc = swe_stockholm.10.desc_tryckfrihet
 			}
 			triggered_desc = {
@@ -1081,7 +1081,7 @@ swe_stockholm.10 = {
 		add_country_modifier = { modifier = swe_svenska_akademien years = 30 }
 		add_research_progress = research_progress_mild_bonus
 		if = {
-			limit = { has_policy = swe_tryckfrihet }
+			limit = { has_estate_privilege = estate_privilege:swe_tryckfrihet }
 			custom_tooltip = swe_stockholm.10.a_tryckfrihet_tt
 			culture = {
 				add_cultural_influence = cultural_influence_weak_bonus

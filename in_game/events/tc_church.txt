@@ -479,7 +479,7 @@ swe_church.5 = {
 				trigger = {
 					current_age = age_6_revolutions
 					OR = {
-						has_policy = swe_tryckfrihet
+						has_estate_privilege = estate_privilege:swe_tryckfrihet
 						any_owned_location = { has_town_rights = town_rights_type:swe_frihamn_rights }
 					}
 				}
@@ -512,7 +512,7 @@ swe_church.5 = {
 			AND = {
 				current_age = age_6_revolutions
 				OR = {
-					has_policy = swe_tryckfrihet
+					has_estate_privilege = estate_privilege:swe_tryckfrihet
 					custom_tooltip = {
 						text = swe_church.5.frihamn_tt
 						any_owned_location = { has_town_rights = town_rights_type:swe_frihamn_rights }

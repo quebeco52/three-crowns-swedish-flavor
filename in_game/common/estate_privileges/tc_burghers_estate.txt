@@ -200,3 +200,32 @@ swe_tyska_radet = {
 		global_burghers_estate_power = 0.05
 	}
 }
+
+# Tryckfrihetsförordningen: the Freedom of the Press Act of 1766 wrote the principle of public access
+# to official records (offentlighetsprincipen) into Swedish fundamental law. Layered on top of vanilla's
+# free_press policy as an Age 6 Burghers privilege (avoiding a REPLACE: on local_newspaper and keeping
+# vanilla flavor_swe.59 working cleanly); auto-revokes if the Crown returns to press censorship.
+swe_tryckfrihet = {
+	estate = burghers_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		current_age_or_later = { age = age_6_revolutions }
+	}
+
+	allow = {
+		has_policy = free_press
+		modifier:has_a_parliamentary_system = yes
+		NOT = { parliament_type = parliament_type:autocratic_parliament }
+		has_embraced_institution = institution:enlightenment
+	}
+
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_burghers_estate_power = 0.1
+		legislative_efficiency = 0.1
+		estate_enrichment = -0.1
+		counter_espionage = -0.15
+		monthly_towards_liberalism = societal_value_tiny_monthly_move
+	}
+}

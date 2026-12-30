@@ -360,7 +360,7 @@ swe_pa_chancery_ledgers = {
 
 	potential = {
 		has_or_had_tag = SWE
-		has_policy = swe_tryckfrihet
+		has_estate_privilege = estate_privilege:swe_tryckfrihet
 	}
 
 	on_accept = {

@@ -10,6 +10,6 @@
  subunit_nickname_swe_gula_brigaden: "Gula brigaden"
  subunit_nickname_swe_bla_brigaden: "Blå brigaden"
 
- # Swedish regent title (tc_regent_names.txt; _female inherited by country_flavor_regent_female)
+ # Swedish regent title (tc_regent_names.txt; invoked via replace/tc_replace_l_english.yml)
  country_flavor_regent_swe_riksforestandare: "Riksföreståndare"
- country_flavor_regent_swe_riksforestandare_female: "Riksföreståndare"
+ country_flavor_regent_default: "Regent"

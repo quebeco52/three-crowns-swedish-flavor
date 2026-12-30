@@ -1,30 +1,11 @@
-﻿# Swedish regent title (Riksföreståndare). Vanilla's country_flavor_regent in
-# customizable_localization/country_ranks.txt evaluates first-valid with a fallback = yes
-# entry, so INJECT: would sit after the fallback; this replaces the 32-line block verbatim
-# with the Swedish entry inserted above Republic Administrator. Re-sync after game patches.
+﻿# Swedish regent title (Riksföreståndare). Invoked from main_menu/localization/english/replace/tc_replace_l_english.yml
+# (overriding only vanilla's fallback keys country_flavor_regent and country_flavor_regent_female) so vanilla's
+# country_flavor_regent block in country_ranks.txt never needs REPLACE: (keeping compatibility with overhauls like M&T).
+# Non-Swedish monarchies/theocracies fall back cleanly to "Regent"; PAP/SCO/republics keep their vanilla entries.
 
-REPLACE:country_flavor_regent = {
+tc_swedish_regent_name = {
 	type = country
 
-	text = {
-		localization_key = country_flavor_regent_head_of_the_papal_conclave
-		trigger = {
-			tag = PAP
-			government_type = government_type:theocracy
-		}
-	}
-
-	text = {
-		localization_key = country_flavor_regent_guardian
-		trigger = {
-			OR = {
-				tag = SCO
-				culture = culture:scottish
-			}
-		}
-	}
-
-	# Three Crowns: Riksföreståndare for Swedish regents (monarchies and republics alike)
 	text = {
 		localization_key = country_flavor_regent_swe_riksforestandare
 		trigger = {
@@ -36,14 +17,7 @@ REPLACE:country_flavor_regent = {
 	}
 
 	text = {
-		localization_key = country_flavor_regent_administrator
-		trigger = {
-			government_type = government_type:republic
-		}
-	}
-
-	text = {
-		localization_key = country_flavor_regent
+		localization_key = country_flavor_regent_default
 		fallback = yes
 	}
 }

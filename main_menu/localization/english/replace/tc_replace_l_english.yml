@@ -1,0 +1,7 @@
+﻿l_english:
+ # Redirect vanilla Swedish parliament name (culture:swedish -> country_flavor_parliament_riksdag)
+ # and fallback regent title (country_flavor_regent[_female]) to mod customizable_localization
+ # without REPLACE:ing vanilla country_flavor_parliament or country_flavor_regent.
+ country_flavor_parliament_riksdag: "[ROOT.GetCountry.Custom('tc_swedish_parliament_name')]"
+ country_flavor_regent: "[ROOT.GetCountry.Custom('tc_swedish_regent_name')]"
+ country_flavor_regent_female: "[ROOT.GetCountry.Custom('tc_swedish_regent_name')]"
