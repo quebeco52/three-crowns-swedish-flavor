@@ -14,13 +14,15 @@ swe_vasa.1 = {
 		tag = SCA
 		from = 1513.1.1
 		to = 1515.1.1
-		monthly_chance = 20
+		monthly_chance = 0 # Fired by tc_pulse_vasa_1
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		NOT = { exists = character:swe_gustav_vasa }
+		NOT = { dynamic_historical_event_fired = swe_vasa.2 }
+		NOT = { swe_is_vasa_dynasty_trigger = yes }
 	}
 
 	image = "gfx/interface/illustrations/events/tc_rydboholm.dds"
@@ -35,8 +37,9 @@ swe_vasa.1 = {
 	}
 }
 
-# The estates offer the crown to the House of Vasa, to Gustav if he can take it, otherwise to another Vasa
-# (swe_select_vasa_candidate). Nothing keeps Gustav alive until then.
+# The estates offer the crown to the House of Vasa (1400-1550): before 1525 on a real dynastic or
+# political opening (dynamic Vasa lord), and unconditionally from 1525 with Gustav Vasa (falling back
+# to another Vasa if he died or became ineligible). Nothing keeps Gustav alive until then.
 swe_vasa.2 = {
 	type = country_event
 	title = swe_vasa.2.title
@@ -82,26 +85,35 @@ swe_vasa.2 = {
 	dynamic_historical_event = {
 		tag = SWE
 		tag = SCA
-		from = 1521.6.1
-		to = 1545.1.1
-		monthly_chance = 3
+		from = 1400.1.1
+		to = 1550.1.1
+		monthly_chance = 0 # Fired by tc_pulse_vasa_2
 	}
 
 	trigger = {
 		has_or_had_tag = SWE
+		is_subject = no
 		government_type = government_type:monarchy
 		has_ruler = yes
 		# Not if a Vasa already holds the crown
-		trigger_if = {
-			limit = { exists = global_var:swe_vasa_house }
-			# ?= because triggers are evaluated in full: during a regency a plain ruler scope logs an error
-			ruler ?= {
-				NOT = { dynasty ?= global_var:swe_vasa_house }
+		NOT = { swe_is_vasa_dynasty_trigger = yes }
+		# Before 1525, require a real dynastic or political opening; from 1525 onward,
+		# open unconditionally so the real Gustav Vasa still gets his offer
+		OR = {
+			current_date >= 1525.1.1
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
 			}
-		}
-		trigger_else = {
-			ruler ?= {
-				NOT = { dynasty ?= { dynasty_name = Vasa } }
+			ruler ?= { NOT = { culture = culture:swedish } }
+			legitimacy < 50
+			stability < -20
+			AND = {
+				has_heir = no
+				ruler ?= { age_in_years >= 40 }
+			}
+			AND = {
+				has_estate_privilege = estate_privilege:swe_konungabalken
+				estate_satisfaction:nobles_estate < 0.30
 			}
 		}
 	}
@@ -196,7 +208,18 @@ swe_vasa.2 = {
 			}
 			if = {
 				limit = { exists = scope:swe_vasa_candidate }
+				hidden_effect = {
+					scope:swe_vasa_candidate = {
+						if = {
+							limit = { NOT = { owner ?= root } }
+							move_country = root
+						}
+					}
+				}
 				set_new_ruler_with_union_if_senior = { character = scope:swe_vasa_candidate }
+				hidden_effect = {
+					set_variable = { name = swe_vasa_founder value = scope:swe_vasa_candidate }
+				}
 			}
 			# Unions start federal, so without seniority the effect breaks the union and gives every partner
 			# cb_claim_throne (unionevents.100), which its own tooltip leaves out

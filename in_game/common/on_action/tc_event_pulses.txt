@@ -100,6 +100,8 @@ tc_monthly_country_pulse = {
 		tc_pulse_svealand_2
 		tc_pulse_svealand_3
 		tc_pulse_svealand_8
+		tc_pulse_vasa_1
+		tc_pulse_vasa_2
 	}
 }
 
@@ -2044,6 +2046,52 @@ tc_pulse_lappmark_7 = {
 				limit = { has_global_variable = swe_lappmark_7_fired }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+# Uncooled dynastic pulses (exempt from regional/spacing cooldowns; outside the DHE queue so vanilla SWE DHEs are never starved)
+tc_pulse_vasa_1 = {
+	trigger = {
+		current_date >= 1513.1.1
+		current_date < 1515.1.1
+		government_type = government_type:monarchy
+		NOT = { exists = character:swe_gustav_vasa }
+		NOT = { dynamic_historical_event_fired = swe_vasa.1 }
+		NOT = { dynamic_historical_event_fired = swe_vasa.2 }
+		NOT = { swe_is_vasa_dynasty_trigger = yes }
+	}
+	effect = {
+		random = {
+			chance = 20
+			trigger_event_silently = { id = swe_vasa.1 }
+		}
+	}
+}
+
+tc_pulse_vasa_2 = {
+	trigger = {
+		current_date >= 1400.1.1
+		current_date < 1550.1.1
+		is_subject = no
+		government_type = government_type:monarchy
+		has_ruler = yes
+		NOT = { dynamic_historical_event_fired = swe_vasa.2 }
+		NOT = { swe_is_vasa_dynasty_trigger = yes }
+	}
+	effect = {
+		if = {
+			limit = { current_date >= 1525.1.1 }
+			random = {
+				chance = 4
+				trigger_event_silently = { id = swe_vasa.2 }
+			}
+		}
+		else = {
+			random = {
+				chance = 2
+				trigger_event_silently = { id = swe_vasa.2 }
 			}
 		}
 	}

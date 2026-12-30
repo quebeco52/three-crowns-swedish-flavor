@@ -169,10 +169,20 @@ swe_is_vasa_dynasty_trigger = {
 	trigger_if = {
 		limit = { exists = global_var:swe_vasa_house }
 		OR = {
-			ruler ?= { dynasty ?= global_var:swe_vasa_house }
+			ruler ?= {
+				OR = {
+					dynasty ?= global_var:swe_vasa_house
+					dynasty ?= { dynasty_name = Vasa }
+				}
+			}
 			AND = {
 				has_regent = yes
-				heir ?= { dynasty ?= global_var:swe_vasa_house }
+				heir ?= {
+					OR = {
+						dynasty ?= global_var:swe_vasa_house
+						dynasty ?= { dynasty_name = Vasa }
+					}
+				}
 			}
 		}
 	}

@@ -55,19 +55,25 @@ on_losing_war = {
 	on_actions = { tc_on_losing_war_reckoning }
 }
 
-# Gustav Vasa's line: a third a year while he has fewer than two living sons (swe_gustav_vasa_sons).
+# Founding Vasa monarch's line: a third a year while the crowned founder has fewer than two living sons
+# (swe_vasa_founder_sons), and clears var:swe_vasa_founder once the founder dies.
 # The cheap outer trigger follows vanilla's advice in country_yearly.txt.
 tc_yearly_country_pulse = {
 	trigger = {
 		has_or_had_tag = SWE
-		exists = character:swe_gustav_vasa
-		character:swe_gustav_vasa = { is_alive = yes }
+		has_variable = swe_vasa_founder
 	}
 
 	effect = {
-		random = {
-			chance = 33
-			swe_gustav_vasa_sons = yes
+		if = {
+			limit = { NOT = { var:swe_vasa_founder ?= { is_alive = yes } } }
+			remove_variable = swe_vasa_founder
+		}
+		else = {
+			random = {
+				chance = 33
+				swe_vasa_founder_sons = yes
+			}
 		}
 	}
 }

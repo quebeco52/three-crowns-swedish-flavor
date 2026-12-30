@@ -70,23 +70,29 @@ swe_select_or_create_gustav_vasa = {
 }
 
 # Saves the man the estates put forward for the crown (swe_vasa.2) as scope:swe_vasa_candidate.
-# The crown goes to the House of Vasa, not to Gustav in person: Gustav if he can take it,
-# otherwise the eldest grown man of the house in the country, who keeps his own stats, otherwise
-# a new lord of the house with good stats. Only Gustav has fixed traits.
+# If Gustav Vasa already arrived via swe_vasa.1 and is an adult (age 16+), puts him forward.
+# From 1521.5.12 (Gustav's 25th birthday) until 1555, creates Gustav if swe_vasa.1 never fired.
+# Before then (or if Gustav died or became ineligible), picks the eldest eligible living Vasa in court
+# or generates a grown lord of the house with good stats.
 swe_select_vasa_candidate = {
 	if = {
-		# swe_vasa.1 never fired, so Gustav enters here
-		limit = { NOT = { exists = character:swe_gustav_vasa } }
+		# From 1521.5.12 onward, swe_vasa.1 may never have fired, so Gustav enters here
+		limit = {
+			current_date >= 1521.5.12
+			current_date < 1555.1.1
+			NOT = { exists = character:swe_gustav_vasa }
+		}
 		swe_select_or_create_gustav_vasa = yes
 		scope:swe_gustav_vasa = { save_scope_as = swe_vasa_candidate }
 	}
 	else_if = {
 		limit = {
+			exists = character:swe_gustav_vasa
 			character:swe_gustav_vasa = {
 				is_alive = yes
 				is_ruler = no
 				owner ?= root
-				age_in_years >= 25
+				is_adult = yes
 				NOT = { has_estate = estate_type:clergy_estate }
 				modifier:blocked_from_being_ruler = no
 			}
@@ -147,15 +153,26 @@ swe_select_vasa_candidate = {
 	}
 }
 
-# Gustav's wife conceives through the game's own pregnancy, so the child's sex, stats and name are the game's.
-# Only while he rules and has fewer than two living sons, and only with a living wife under vanilla's
-# MAX_PREGNANCY_AGE; it never makes a wife, and no other Vasa gets it. The mod's only nudge towards an heir.
+# The founding Vasa monarch's wife conceives through the game's own pregnancy, so the child's sex,
+# stats and name are the game's. Applies only to the crowned founder saved in var:swe_vasa_founder
+# (whether an early Vasa lord or Gustav Vasa) while he rules, is 30 or older, has fewer than two
+# living sons, and has a living wife under vanilla's MAX_PREGNANCY_AGE; never creates a wife.
 # Run yearly from tc_yearly_country_pulse. Same effect as vanilla's flavor_por.2001.a.
-swe_gustav_vasa_sons = {
+swe_vasa_founder_sons = {
 	if = {
 		limit = {
-			ruler ?= character:swe_gustav_vasa
-			character:swe_gustav_vasa = {
+			has_variable = swe_vasa_founder
+			NOT = { var:swe_vasa_founder ?= { is_alive = yes } }
+		}
+		remove_variable = swe_vasa_founder
+	}
+	else_if = {
+		limit = {
+			has_variable = swe_vasa_founder
+			ruler ?= var:swe_vasa_founder
+			var:swe_vasa_founder ?= {
+				is_alive = yes
+				is_female = no
 				age_in_years >= 30
 				NOT = {
 					any_child = {
@@ -172,7 +189,7 @@ swe_gustav_vasa_sons = {
 				}
 			}
 		}
-		character:swe_gustav_vasa = {
+		var:swe_vasa_founder = {
 			random_spouse = {
 				limit = {
 					is_alive = yes
@@ -180,9 +197,9 @@ swe_gustav_vasa_sons = {
 					age_in_years < 40
 					is_pregnant = no
 				}
-				save_scope_as = swe_gustav_vasa_wife
+				save_scope_as = swe_vasa_founder_wife
 			}
-			impregnate = scope:swe_gustav_vasa_wife
+			impregnate = scope:swe_vasa_founder_wife
 		}
 	}
 }
