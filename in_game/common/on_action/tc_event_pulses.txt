@@ -9,7 +9,7 @@
 # 6-month cross-bucket spacing floor (swe_pulse_spacing_cd); urgent, major, wartime and racing pulses are exempt.
 
 monthly_country_pulse = {
-	on_actions = { tc_monthly_country_pulse tc_yearly_regeringsform_guard tc_monthly_reduktion_visingsborg_cleanup }
+	on_actions = { tc_monthly_country_pulse tc_yearly_regeringsform_guard tc_monthly_reduktion_visingsborg_cleanup tc_monthly_tyska_radet_cleanup }
 }
 
 tc_monthly_country_pulse = {
@@ -151,6 +151,7 @@ tc_pulse_baltic_6 = {
 	trigger = {
 		current_date >= 1637.1.1
 		current_date < 1837.1.1
+		current_age_or_later = { age = age_5_absolutism }
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_baltic.6 }
@@ -1563,6 +1564,7 @@ tc_pulse_norway_6 = {
 	trigger = {
 		current_date >= 1749.1.1
 		current_date < 1820.1.1
+		is_subject = no
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_norway.6 }
@@ -1690,6 +1692,8 @@ tc_pulse_russia_2 = {
 	trigger = {
 		current_date >= 1478.1.1
 		current_date < 1631.3.1
+		government_type = government_type:monarchy
+		is_subject = no
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_russia.2 }
@@ -1711,6 +1715,7 @@ tc_pulse_russia_4 = {
 	trigger = {
 		current_date >= 1615.1.1
 		current_date < 1760.1.1
+		is_subject = no
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_russia.4 }
@@ -1794,6 +1799,8 @@ tc_pulse_scania_9 = {
 	trigger = {
 		current_date >= 1337.1.1
 		current_date < 1837.1.1
+		is_subject = no
+		at_war = no
 		NOT = { has_variable = swe_conquest_event_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_scania.9 }
@@ -2079,6 +2086,37 @@ tc_pulse_vasa_2 = {
 		has_ruler = yes
 		NOT = { dynamic_historical_event_fired = swe_vasa.2 }
 		NOT = { swe_is_vasa_dynasty_trigger = yes }
+		trigger_if = {
+			limit = { exists = global_var:swe_vasa_house }
+			NOT = {
+				heir ?= {
+					OR = {
+						dynasty ?= global_var:swe_vasa_house
+						dynasty ?= { dynasty_name = Vasa }
+					}
+				}
+			}
+		}
+		trigger_else = {
+			NOT = { heir ?= { dynasty ?= { dynasty_name = Vasa } } }
+		}
+		OR = {
+			current_date >= 1525.1.1
+			union ?= {
+				country_has_special_status = { type = special_status:junior_partner country = root }
+			}
+			ruler ?= { NOT = { culture = culture:swedish } }
+			legitimacy < 50
+			stability < -20
+			AND = {
+				has_heir = no
+				ruler ?= { age_in_years >= 40 }
+			}
+			AND = {
+				has_estate_privilege = estate_privilege:swe_konungabalken
+				estate_satisfaction:nobles_estate < 0.30
+			}
+		}
 	}
 	effect = {
 		if = {

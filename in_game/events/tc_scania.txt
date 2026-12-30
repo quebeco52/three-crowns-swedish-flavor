@@ -607,7 +607,10 @@ swe_scania.9 = {
 
 		change_gold_effect = { scale = 3 }
 		location:helsingborg = {
-			add_location_modifier = { modifier = swe_helsingborg_shore_customs years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_helsingborg_shore_customs years = 25 }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {

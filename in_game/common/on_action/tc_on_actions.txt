@@ -128,6 +128,22 @@ tc_monthly_reduktion_visingsborg_cleanup = {
 	}
 }
 
+# Safeguard: if both Stockholm and Kalmar are lost before swe_svenska_radman_decision runs, the monthly
+# allow check auto-revokes swe_tyska_radet without locking it. Lock it once gone so an unrevocable
+# starting penalty privilege does not linger in the Burghers privilege picker upon reconquest.
+# Hooked via monthly_country_pulse in tc_event_pulses.txt.
+tc_monthly_tyska_radet_cleanup = {
+	trigger = {
+		has_or_had_tag = SWE
+		has_unlocked_estate_privilege_trigger = { type = swe_tyska_radet }
+		NOT = { has_estate_privilege = estate_privilege:swe_tyska_radet }
+	}
+
+	effect = {
+		lock_estate_privilege_effect = { type = swe_tyska_radet }
+	}
+}
+
 # Safeguard: if locations with timed noble-fief modifiers are acquired or annexed after swe_reduktion
 # activated, sweep them yearly while swe_reduktion remains enacted.
 tc_yearly_reduktion_fief_cleanup = {

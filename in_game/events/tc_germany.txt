@@ -164,7 +164,10 @@ swe_germany.1 = {
 		change_gold_effect = { scale = 2 }
 		add_prestige = prestige_weak_bonus
 		location:bremen = {
-			add_location_modifier = { modifier = swe_bremen_homage years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_bremen_homage years = 25 }
+			}
 		}
 		custom_tooltip = {
 			text = swe_germany.1.a_tt
@@ -245,15 +248,21 @@ swe_germany.1 = {
 		}
 
 		location:bremen = {
-			add_location_modifier = { modifier = swe_bremen_liberties years = 25 }
-			change_prosperity = prosperity_weak_bonus
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_bremen_liberties years = 25 }
+				change_prosperity = prosperity_weak_bonus
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { has_country_modifier = swe_hanseatic_protectorate }
 			custom_tooltip = swe_germany.1.b_protectorate_tt
 			location:bremen = {
-				change_prosperity = prosperity_weak_bonus
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
 			}
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
@@ -289,11 +298,17 @@ swe_germany.1 = {
 
 		change_gold_effect = { scale = -2 }
 		location:gestenthorpe = {
-			rename_location = carlsburg
-			add_location_modifier = { modifier = swe_carlsburg years = 25 }
+			if = {
+				limit = { owner ?= root }
+				rename_location = carlsburg
+				add_location_modifier = { modifier = swe_carlsburg years = 25 }
+			}
 		}
 		location:bremen = {
-			change_prosperity = prosperity_weak_penalty
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_penalty
+			}
 		}
 		if = {
 			limit = { scope:swe_hansa ?= { country_exists = this } }

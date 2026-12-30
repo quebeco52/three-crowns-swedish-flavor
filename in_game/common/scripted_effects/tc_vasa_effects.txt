@@ -91,7 +91,9 @@ swe_select_vasa_candidate = {
 			character:swe_gustav_vasa = {
 				is_alive = yes
 				is_ruler = no
-				owner ?= root
+				is_regent = no
+				is_consort = no
+				NOT = { any_spouse = { is_ruler = yes } }
 				is_adult = yes
 				NOT = { has_estate = estate_type:clergy_estate }
 				modifier:blocked_from_being_ruler = no
@@ -106,7 +108,10 @@ swe_select_vasa_candidate = {
 				any_character = {
 					is_alive = yes
 					owner ?= root
-					dynasty ?= scope:swe_vasa_house
+					OR = {
+						dynasty ?= scope:swe_vasa_house
+						dynasty ?= { dynasty_name = Vasa }
+					}
 					is_female = no
 					is_ruler = no
 					age_in_years >= 25
@@ -118,7 +123,10 @@ swe_select_vasa_candidate = {
 				limit = {
 					is_alive = yes
 					owner ?= root
-					dynasty ?= scope:swe_vasa_house
+					OR = {
+						dynasty ?= scope:swe_vasa_house
+						dynasty ?= { dynasty_name = Vasa }
+					}
 					is_female = no
 					is_ruler = no
 					age_in_years >= 25
@@ -141,10 +149,10 @@ swe_select_vasa_candidate = {
 				female = no
 				min_age = 25
 				max_age = 40
-				# Below Gustav's stats, well above a typical ruler's
-				adm = { 60 80 }
-				dip = { 60 80 }
-				mil = { 60 80 }
+				# Strong stats (210-250 total) so an early Vasa founder rivals Gustav
+				adm = { 80 90 }
+				dip = { 60 70 }
+				mil = { 70 90 }
 				# Same as Gustav, since the line now rests on this man
 				fertility = 100
 				save_scope_as = swe_vasa_candidate
@@ -168,6 +176,7 @@ swe_vasa_founder_sons = {
 	}
 	else_if = {
 		limit = {
+			government_type = government_type:monarchy
 			has_variable = swe_vasa_founder
 			ruler ?= var:swe_vasa_founder
 			var:swe_vasa_founder ?= {

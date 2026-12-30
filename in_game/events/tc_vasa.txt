@@ -95,8 +95,22 @@ swe_vasa.2 = {
 		is_subject = no
 		government_type = government_type:monarchy
 		has_ruler = yes
-		# Not if a Vasa already holds the crown
+		# Not if a Vasa already holds the crown or stands as heir
 		NOT = { swe_is_vasa_dynasty_trigger = yes }
+		trigger_if = {
+			limit = { exists = global_var:swe_vasa_house }
+			NOT = {
+				heir ?= {
+					OR = {
+						dynasty ?= global_var:swe_vasa_house
+						dynasty ?= { dynasty_name = Vasa }
+					}
+				}
+			}
+		}
+		trigger_else = {
+			NOT = { heir ?= { dynasty ?= { dynasty_name = Vasa } } }
+		}
 		# Before 1525, require a real dynastic or political opening; from 1525 onward,
 		# open unconditionally so the real Gustav Vasa still gets his offer
 		OR = {
@@ -140,57 +154,6 @@ swe_vasa.2 = {
 			base = 90
 		}
 
-		# The candidate or his family can hold an older faith if the realm converted after they were made, and under
-		# vanilla's heir_same_religion old-faith children can't inherit. Converted before crowning so heirs are valid,
-		# and directly, since change_religion_for_ruler_and_family needs country = ROOT.
-		if = {
-			limit = {
-				government_type = government_type:monarchy
-				exists = scope:swe_vasa_candidate
-				scope:swe_vasa_candidate ?= {
-					is_alive = yes
-					is_ruler = no
-					OR = {
-						religion != root.religion
-						any_descendant = {
-							is_alive = yes
-							owner ?= root
-							religion != root.religion
-						}
-						any_spouse = {
-							is_alive = yes
-							owner ?= root
-							religion != root.religion
-						}
-					}
-				}
-			}
-			hidden_effect = {
-				scope:swe_vasa_candidate = {
-					if = {
-						limit = { religion != root.religion }
-						change_character_religion = root.religion
-					}
-					every_descendant = {
-						limit = {
-							is_alive = yes
-							owner ?= root
-							religion != root.religion
-						}
-						change_character_religion = root.religion
-					}
-					every_spouse = {
-						limit = {
-							is_alive = yes
-							owner ?= root
-							religion != root.religion
-						}
-						change_character_religion = root.religion
-					}
-				}
-			}
-			custom_tooltip = swe_vasa.2.a.religion_tt
-		}
 		# Guard crowning and usurpation penalties against mid-popup candidate death or republic switch while preserving
 		# Historical Events panel preview (where immediate has not run and scope:swe_vasa_candidate does not yet exist).
 		if = {
@@ -208,11 +171,86 @@ swe_vasa.2 = {
 			}
 			if = {
 				limit = { exists = scope:swe_vasa_candidate }
+				# Repatriate candidate and any non-ruling spouse/descendants sharing his prior foreign court before
+				# religion conversion and crowning so old-faith heirs come home and inherit under heir_same_religion.
+				if = {
+					limit = {
+						scope:swe_vasa_candidate ?= {
+							OR = {
+								religion != root.religion
+								any_descendant = {
+									is_alive = yes
+									religion != root.religion
+									OR = {
+										owner ?= root
+										AND = {
+											is_ruler = no
+											is_regent = no
+											owner ?= scope:swe_vasa_candidate.owner
+										}
+									}
+								}
+								any_spouse = {
+									is_alive = yes
+									religion != root.religion
+									OR = {
+										owner ?= root
+										AND = {
+											is_ruler = no
+											is_regent = no
+											owner ?= scope:swe_vasa_candidate.owner
+										}
+									}
+								}
+							}
+						}
+					}
+					custom_tooltip = swe_vasa.2.a.religion_tt
+				}
 				hidden_effect = {
 					scope:swe_vasa_candidate = {
 						if = {
 							limit = { NOT = { owner ?= root } }
+							owner ?= { save_temporary_scope_as = swe_vasa_old_court }
+							every_spouse = {
+								limit = {
+									is_alive = yes
+									is_ruler = no
+									is_regent = no
+									owner ?= scope:swe_vasa_old_court
+								}
+								move_country = root
+							}
+							every_descendant = {
+								limit = {
+									is_alive = yes
+									is_ruler = no
+									is_regent = no
+									owner ?= scope:swe_vasa_old_court
+								}
+								move_country = root
+							}
 							move_country = root
+						}
+						if = {
+							limit = { religion != root.religion }
+							change_character_religion = root.religion
+						}
+						every_descendant = {
+							limit = {
+								is_alive = yes
+								owner ?= root
+								religion != root.religion
+							}
+							change_character_religion = root.religion
+						}
+						every_spouse = {
+							limit = {
+								is_alive = yes
+								owner ?= root
+								religion != root.religion
+							}
+							change_character_religion = root.religion
 						}
 					}
 				}
@@ -248,11 +286,11 @@ swe_vasa.2 = {
 	option = {
 		name = {
 			text = swe_vasa.2.b
-			trigger = { exists = scope:swe_old_ruler }
+			trigger = { scope:swe_old_ruler ?= { is_alive = yes } }
 		}
 		name = {
 			text = swe_vasa.2.b_preview
-			trigger = { NOT = { exists = scope:swe_old_ruler } }
+			trigger = { NOT = { scope:swe_old_ruler ?= { is_alive = yes } } }
 		}
 		ai_chance = {
 			base = 10

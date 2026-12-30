@@ -79,13 +79,15 @@ swe_forsvenskning = {
 
 # Added for 20 years by swe_baltic.1 and .2 to our locations in Estonia, Rotalia and Livonia. swe_forsvenskning
 # without the assimilation: Sweden brought its law and governors to the Baltic provinces but never tried to make
-# Swedes of the Estonians or Latvians.
+# Swedes of the Estonians or Latvians. Estate-targeted unrest reflects Baltic German noble and council resistance
+# without dragging peasant equilibrium below Option A's serfdom confirmation.
 swe_swedish_law = {
 	game_data = {
 		category = location
 	}
-	local_unrest = 0.1
 	local_crown_estate_power = 0.1
+	local_nobles_estate_unrest = 0.1
+	local_burghers_estate_unrest = 0.05
 }
 
 # Added by swe_ingria.1 for 20 years to the Orthodox locations of Kexholm and Ingria. Conversion from vanilla's

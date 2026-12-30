@@ -1079,6 +1079,25 @@ swe_baltic.4 = {
 			set_variable = swe_staple_is_reval
 		}
 	}
+
+	# Fallback if the last qualifying staple port is lost while the event is open
+	option = {
+		name = swe_baltic.4.d
+		trigger = {
+			NOR = {
+				owns = location:narva
+				owns = location:neva
+				owns = location:tallinn
+			}
+		}
+		ai_chance = {
+			base = 1
+		}
+
+		hidden_effect = {
+			remove_variable = swe_russian_staple_chosen
+		}
+	}
 }
 
 # Silk from Isfahan. Karl XI sent Ludvig Fabritius to the Shah to draw the Persian silk trade through Russia to Narva,

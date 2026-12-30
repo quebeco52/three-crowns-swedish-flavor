@@ -346,6 +346,7 @@ swe_svealand.8 = {
 			text = swe_svealand.8.a
 			trigger = {
 				location:tingvalla = {
+					swe_is_urban_trigger = yes
 					is_port = no
 					has_max_town_rights = no
 					NOR = {
@@ -363,6 +364,7 @@ swe_svealand.8 = {
 			trigger = {
 				NOT = {
 					location:tingvalla = {
+						swe_is_urban_trigger = yes
 						is_port = no
 						has_max_town_rights = no
 						NOR = {
@@ -383,26 +385,30 @@ swe_svealand.8 = {
 
 		change_gold_effect = { scale = -2 }
 		location:tingvalla = {
-			rename_location = karlstad
 			if = {
-				limit = {
-					is_port = no
-					has_max_town_rights = no
-					NOR = {
-						has_town_rights = town_rights_type:swe_uppstad_rights
-						has_town_rights = town_rights_type:market_charter
-						has_town_rights = town_rights_type:royal_market_rights
-						has_town_rights = town_rights_type:swedish_city_rights
-						has_town_rights = town_rights_type:free_town_charter
+				limit = { owner ?= root }
+				rename_location = karlstad
+				if = {
+					limit = {
+						swe_is_urban_trigger = yes
+						is_port = no
+						has_max_town_rights = no
+						NOR = {
+							has_town_rights = town_rights_type:swe_uppstad_rights
+							has_town_rights = town_rights_type:market_charter
+							has_town_rights = town_rights_type:royal_market_rights
+							has_town_rights = town_rights_type:swedish_city_rights
+							has_town_rights = town_rights_type:free_town_charter
+						}
 					}
+					grant_town_rights = town_rights_type:swe_uppstad_rights
 				}
-				grant_town_rights = town_rights_type:swe_uppstad_rights
+				else = {
+					change_prosperity = prosperity_weak_bonus
+				}
+				swe_grant_market = yes
+				change_development = development_mild_bonus
 			}
-			else = {
-				change_prosperity = prosperity_weak_bonus
-			}
-			swe_grant_market = yes
-			change_development = development_mild_bonus
 		}
 		# The privilege letter of 15 March 1584 called out all Värmland to help build two bridges, so the anger
 		# stays in Värmland

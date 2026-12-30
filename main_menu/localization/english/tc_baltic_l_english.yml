@@ -118,6 +118,8 @@
  swe_baltic.4.b.entry: "Nyen became the staple of the Russian trade."
  swe_baltic.4.c: "Make [ShowLocationNameWithNoTooltip('tallinn')] the staple."
  swe_baltic.4.c.entry: "Reval became the staple of the Russian trade."
+ swe_baltic.4.d: "We hold no eastern port to name."
+ swe_baltic.4.d.entry: "No Russian staple was named."
 
  swe_russian_staple_decision.title: "$swe_baltic.4.title$"
  swe_russian_staple_decision.desc: "Summon the eastern port councils to designate a single Baltic staple for Russian transit cargo, directing customs, warehousing and foreign shipping under Crown charter."
