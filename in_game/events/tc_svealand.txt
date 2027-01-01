@@ -99,7 +99,10 @@ swe_svealand.2 = {
 				}
 			}
 			location:sodertalje = {
-				change_prosperity = prosperity_mild_penalty
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_mild_penalty
+				}
 			}
 		}
 	}
@@ -302,6 +305,7 @@ swe_svealand.8 = {
 			triggered_desc = {
 				trigger = {
 					location:tingvalla = {
+						swe_is_urban_trigger = yes
 						is_port = no
 						has_max_town_rights = no
 						NOR = {
@@ -383,7 +387,10 @@ swe_svealand.8 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { owns = location:tingvalla }
+			change_gold_effect = { scale = -2 }
+		}
 		location:tingvalla = {
 			if = {
 				limit = { owner ?= root }
@@ -431,8 +438,11 @@ swe_svealand.8 = {
 		}
 
 		location:tingvalla = {
-			change_prosperity = prosperity_mild_bonus
-			add_location_modifier = { modifier = swe_tingvalla_open_quays years = 25 }
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_mild_bonus
+				add_location_modifier = { modifier = swe_tingvalla_open_quays years = 25 }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = {

@@ -129,42 +129,45 @@ swe_ostergotland.2 = {
 				}
 			}
 		}
-		custom_tooltip = {
-			text = swe_ostergotland.2.a_tt
-			location:vadstena = {
-				found_religious_order = {
-					type = religious_order_type:monastic_order_type
-					calling = calling:contemplatives_calling
-					religion = religion:catholic
+		if = {
+			limit = { owns = location:vadstena }
+			custom_tooltip = {
+				text = swe_ostergotland.2.a_tt
+				location:vadstena = {
+					found_religious_order = {
+						type = religious_order_type:monastic_order_type
+						calling = calling:contemplatives_calling
+						religion = religion:catholic
+					}
+					random_religious_order_in_location = { save_scope_as = swe_bridgettine_order }
+					set_variable = { name = recent_order_service value = yes days = 1825 }
 				}
-				random_religious_order_in_location = { save_scope_as = swe_bridgettine_order }
-				set_variable = { name = recent_order_service value = yes days = 1825 }
+				if = {
+					limit = { exists = scope:swe_bridgettine_order }
+					scope:swe_bridgettine_order = { set_religious_order_zeal = 50 }
+					create_character = {
+						female = yes
+						min_age = 30
+						max_age = 50
+						culture = root.culture
+						religion = religion:catholic
+						estate = estate_type:clergy_estate
+						birth_location = location:vadstena
+						religious_order = scope:swe_bridgettine_order
+						script = swe_vadstena_abbess
+						save_scope_as = swe_vadstena_abbess
+					}
+					scope:swe_bridgettine_order = { set_head_character = scope:swe_vadstena_abbess }
+				}
 			}
 			if = {
-				limit = { exists = scope:swe_bridgettine_order }
-				scope:swe_bridgettine_order = { set_religious_order_zeal = 50 }
-				create_character = {
-					female = yes
-					min_age = 30
-					max_age = 50
-					culture = root.culture
-					religion = religion:catholic
-					estate = estate_type:clergy_estate
-					birth_location = location:vadstena
-					religious_order = scope:swe_bridgettine_order
-					script = swe_vadstena_abbess
-					save_scope_as = swe_vadstena_abbess
-				}
-				scope:swe_bridgettine_order = { set_head_character = scope:swe_vadstena_abbess }
-			}
-		}
-		if = {
-			limit = { NOT = { exists = work_of_art:swe_vadstena_klosterkyrka } }
-			location:vadstena = {
-				create_art = {
-					type = work_of_art_type:monument
-					quality = 60
-					key = swe_vadstena_klosterkyrka
+				limit = { NOT = { exists = work_of_art:swe_vadstena_klosterkyrka } }
+				location:vadstena = {
+					create_art = {
+						type = work_of_art_type:monument
+						quality = 60
+						key = swe_vadstena_klosterkyrka
+					}
 				}
 			}
 		}

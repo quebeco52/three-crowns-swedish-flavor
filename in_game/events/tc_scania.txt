@@ -419,7 +419,10 @@ swe_scania.8 = {
 
 		scope:swe_scania ?= {
 			if = {
-				limit = { country_exists = this }
+				limit = {
+					country_exists = this
+					is_subject_of = root
+				}
 				add_opinion = { target = root modifier = opinion_granted_country_privileges }
 				add_country_modifier = { modifier = swe_scanian_privileges years = 20 }
 			}
@@ -435,7 +438,12 @@ swe_scania.8 = {
 
 		# Guarded because the Historical Events panel previews options without running immediate
 		if = {
-			limit = { scope:swe_scania ?= { country_exists = this } }
+			limit = {
+				scope:swe_scania ?= {
+					country_exists = this
+					is_subject_of = root
+				}
+			}
 			add_gold = {
 				value = scope:swe_scania.monthly_income_trade_and_tax
 				multiply = 3
@@ -443,7 +451,10 @@ swe_scania.8 = {
 		}
 		scope:swe_scania ?= {
 			if = {
-				limit = { country_exists = this }
+				limit = {
+					country_exists = this
+					is_subject_of = root
+				}
 				add_country_modifier = { modifier = swe_scanian_pledge years = 10 }
 				add_liberty_desire = liberty_desire_weak_plus
 				add_opinion = { target = root modifier = opinion_displeased }
@@ -466,7 +477,10 @@ swe_scania.8 = {
 
 		scope:swe_scania ?= {
 			if = {
-				limit = { country_exists = this }
+				limit = {
+					country_exists = this
+					is_subject_of = root
+				}
 				add_country_modifier = { modifier = swe_scanian_governor years = 10 }
 				add_liberty_desire = liberty_desire_mild_plus
 				add_opinion = { target = root modifier = swe_scanian_governor_resented }

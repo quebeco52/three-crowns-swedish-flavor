@@ -585,10 +585,13 @@ swe_stockholm.7 = {
 		if = {
 			limit = { has_policy = swe_goticism }
 			location:stockholm = {
-				create_art = {
-					quality = 70
-					type = work_of_art_type:chronicle
-					key = swe_konungens_kronika
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 70
+						type = work_of_art_type:chronicle
+						key = swe_konungens_kronika
+					}
 				}
 			}
 			add_prestige = prestige_mild_bonus
@@ -598,10 +601,13 @@ swe_stockholm.7 = {
 		}
 		else = {
 			location:stockholm = {
-				create_art = {
-					quality = 55
-					type = work_of_art_type:chronicle
-					key = swe_konungens_kronika
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 55
+						type = work_of_art_type:chronicle
+						key = swe_konungens_kronika
+					}
 				}
 			}
 		}
@@ -654,19 +660,25 @@ swe_stockholm.7 = {
 				}
 			}
 			location:stockholm = {
-				create_art = {
-					quality = 80
-					type = work_of_art_type:chronicle
-					key = swe_svenska_kronika
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 80
+						type = work_of_art_type:chronicle
+						key = swe_svenska_kronika
+					}
 				}
 			}
 		}
 		else = {
 			location:stockholm = {
-				create_art = {
-					quality = 75
-					type = work_of_art_type:chronicle
-					key = swe_svenska_kronika
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 75
+						type = work_of_art_type:chronicle
+						key = swe_svenska_kronika
+					}
 				}
 			}
 		}

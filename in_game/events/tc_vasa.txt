@@ -142,11 +142,11 @@ swe_vasa.2 = {
 	option = {
 		name = {
 			text = swe_vasa.2.a
-			trigger = { exists = scope:swe_vasa_candidate }
+			trigger = { scope:swe_vasa_candidate ?= { is_alive = yes } }
 		}
 		name = {
 			text = swe_vasa.2.a_preview
-			trigger = { NOT = { exists = scope:swe_vasa_candidate } }
+			trigger = { NOT = { scope:swe_vasa_candidate ?= { is_alive = yes } } }
 		}
 		historical_option = yes
 		# High, as the event fires once: a refusal here ends the Vasa line for the whole game
@@ -165,13 +165,17 @@ swe_vasa.2 = {
 						scope:swe_vasa_candidate ?= {
 							is_alive = yes
 							is_ruler = no
+							is_regent = no
+							is_consort = no
+							is_heir = no
+							NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 						}
 					}
 				}
 			}
 			if = {
 				limit = { exists = scope:swe_vasa_candidate }
-				# Repatriate candidate and any non-ruling spouse/descendants sharing his prior foreign court before
+				# Repatriate candidate and any non-ruling spouse/Vasa descendants sharing his prior foreign court before
 				# religion conversion and crowning so old-faith heirs come home and inherit under heir_same_religion.
 				if = {
 					limit = {
@@ -181,12 +185,17 @@ swe_vasa.2 = {
 								any_descendant = {
 									is_alive = yes
 									religion != root.religion
+									dynasty ?= scope:swe_vasa_candidate.dynasty
 									OR = {
 										owner ?= root
 										AND = {
+											exists = scope:swe_vasa_candidate.owner
+											owner ?= scope:swe_vasa_candidate.owner
 											is_ruler = no
 											is_regent = no
-											owner ?= scope:swe_vasa_candidate.owner
+											is_consort = no
+											is_heir = no
+											NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 										}
 									}
 								}
@@ -196,9 +205,13 @@ swe_vasa.2 = {
 									OR = {
 										owner ?= root
 										AND = {
+											exists = scope:swe_vasa_candidate.owner
+											owner ?= scope:swe_vasa_candidate.owner
 											is_ruler = no
 											is_regent = no
-											owner ?= scope:swe_vasa_candidate.owner
+											is_consort = no
+											is_heir = no
+											NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 										}
 									}
 								}
@@ -211,24 +224,34 @@ swe_vasa.2 = {
 					scope:swe_vasa_candidate = {
 						if = {
 							limit = { NOT = { owner ?= root } }
-							owner ?= { save_temporary_scope_as = swe_vasa_old_court }
-							every_spouse = {
-								limit = {
-									is_alive = yes
-									is_ruler = no
-									is_regent = no
-									owner ?= scope:swe_vasa_old_court
+							if = {
+								limit = { exists = owner }
+								owner = { save_temporary_scope_as = swe_vasa_old_court }
+								every_spouse = {
+									limit = {
+										is_alive = yes
+										is_ruler = no
+										is_regent = no
+										is_consort = no
+										is_heir = no
+										NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
+										owner ?= scope:swe_vasa_old_court
+									}
+									move_country = root
 								}
-								move_country = root
-							}
-							every_descendant = {
-								limit = {
-									is_alive = yes
-									is_ruler = no
-									is_regent = no
-									owner ?= scope:swe_vasa_old_court
+								every_descendant = {
+									limit = {
+										is_alive = yes
+										is_ruler = no
+										is_regent = no
+										is_consort = no
+										is_heir = no
+										NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
+										dynasty ?= scope:swe_vasa_candidate.dynasty
+										owner ?= scope:swe_vasa_old_court
+									}
+									move_country = root
 								}
-								move_country = root
 							}
 							move_country = root
 						}
@@ -240,6 +263,7 @@ swe_vasa.2 = {
 							limit = {
 								is_alive = yes
 								owner ?= root
+								dynasty ?= scope:swe_vasa_candidate.dynasty
 								religion != root.religion
 							}
 							change_character_religion = root.religion

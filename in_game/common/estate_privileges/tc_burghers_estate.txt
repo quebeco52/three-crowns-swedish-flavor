@@ -170,10 +170,7 @@ swe_tyska_radet = {
 	}
 
 	allow = {
-		OR = {
-			owns = location:stockholm
-			owns = location:kalmar
-		}
+		owns = location:stockholm
 	}
 
 	can_revoke = {

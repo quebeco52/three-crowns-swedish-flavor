@@ -16,13 +16,6 @@ swe_select_or_create_vasa_house = {
 				limit = { dynasty ?= { dynasty_name = Vasa } }
 				dynasty = { save_scope_as = swe_vasa_house }
 			}
-			every_character = {
-				limit = {
-					dynasty ?= { dynasty_name = Vasa }
-					NOT = { dynasty ?= scope:swe_vasa_house }
-				}
-				change_dynasty = scope:swe_vasa_house
-			}
 		}
 		else = {
 			# Same key as the name pool, so vanilla's Vasa arms apply (like vanilla's dynasty:Rodriguez)
@@ -33,6 +26,14 @@ swe_select_or_create_vasa_house = {
 			dynasty:Vasa = { save_scope_as = swe_vasa_house }
 		}
 		set_global_variable = { name = swe_vasa_house value = scope:swe_vasa_house }
+	}
+	# Consolidate any later pool-generated Vasa nobles in court into the single House of Vasa
+	every_character = {
+		limit = {
+			dynasty ?= { dynasty_name = Vasa }
+			NOT = { dynasty ?= scope:swe_vasa_house }
+		}
+		change_dynasty = scope:swe_vasa_house
 	}
 }
 
@@ -93,7 +94,8 @@ swe_select_vasa_candidate = {
 				is_ruler = no
 				is_regent = no
 				is_consort = no
-				NOT = { any_spouse = { is_ruler = yes } }
+				is_heir = no
+				NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 				is_adult = yes
 				NOT = { has_estate = estate_type:clergy_estate }
 				modifier:blocked_from_being_ruler = no
@@ -114,6 +116,10 @@ swe_select_vasa_candidate = {
 					}
 					is_female = no
 					is_ruler = no
+					is_regent = no
+					is_consort = no
+					is_heir = no
+					NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 					age_in_years >= 25
 					NOT = { has_estate = estate_type:clergy_estate }
 					modifier:blocked_from_being_ruler = no
@@ -129,6 +135,10 @@ swe_select_vasa_candidate = {
 					}
 					is_female = no
 					is_ruler = no
+					is_regent = no
+					is_consort = no
+					is_heir = no
+					NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
 					age_in_years >= 25
 					NOT = { has_estate = estate_type:clergy_estate }
 					modifier:blocked_from_being_ruler = no

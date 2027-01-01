@@ -11,7 +11,7 @@
  STATIC_MODIFIER_DESC_swe_riga_licent_rural: "Royal tollmen levy duty on every vessel loading timber, grain or flax from the harbour, filling the treasury while narrowing what traders can carry here."
 
  STATIC_MODIFIER_NAME_swe_swedish_law: "Swedish Law"
- STATIC_MODIFIER_DESC_swe_swedish_law: "The governor and the judges here answer to the Crown and judge by Swedish law. The lords, who used to answer to no one, resent it."
+ STATIC_MODIFIER_DESC_swe_swedish_law: "The governor and the judges here answer to the Crown and judge by Swedish law. The lords and the town councils, who used to answer to no one, resent it."
  STATIC_MODIFIER_NAME_swe_dorpat_academy: "The Dorpat Academy"
  STATIC_MODIFIER_DESC_swe_dorpat_academy: "Royal endowments sustain lecture halls and scholarship at Dorpat, training clergy, jurists and clerks for the Baltic provinces."
  swe_riga_charter_hsa_mp: "Riga Hanseatic Charter"
@@ -102,6 +102,7 @@
  swe_baltic.4.desc_narva_only: "$swe_baltic.4.desc_start$ The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] ask the Crown to make [ShowLocationName('narva')] the staple of the Russian trade, where every cargo from the east must be landed and sold."
  swe_baltic.4.desc_neva_only: "$swe_baltic.4.desc_start$ The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] ask the Crown to make [ShowLocationName('neva')] the staple of the Russian trade, where every cargo from the east must be landed and sold."
  swe_baltic.4.desc_tallinn_only: "$swe_baltic.4.desc_start$ The [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] ask the Crown to make [ShowLocationName('tallinn')] the staple of the Russian trade, where every cargo from the east must be landed and sold."
+ swe_baltic.4.desc_none: "Since the eastern port councils were summoned, the ports on the Gulf of Finland have slipped from our grasp. Without [ShowLocationName('narva')], [ShowLocationName('neva')] or [ShowLocationName('tallinn')] in our hands, no staple can be named."
  swe_baltic.4.desc_owned: "With [ShowLocationName('novgorod')] and [ShowLocationName('moscow')] already in our grasp, the furs, hemp, flax, leather and grain of the Russian interior must pass to the West through our own eastern harbours. Foreign factors are already crowding our quays to bid for them, and the [ROOT.GetCountry.GetGovernment.GetEstateName('burghers_estate')] ask the Crown to name one port on the Gulf of Finland the staple of the Russian trade, where every eastern cargo must be landed and sold."
  swe_baltic.4.desc_start: "[swe_russian_hinterland.GetName] no longer holds a single port on the Baltic Sea. Sledges and river barges loaded with Russian furs, hemp, flax, leather and grain must now find their way to the West across our border, and foreign factors are already crowding our eastern quays to bid for them."
  swe_baltic.4.desc_narva: "[ShowLocationName('narva')] on its border river, where the overland road from Russia first meets the sea"

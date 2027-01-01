@@ -134,64 +134,70 @@ swe_spoils.1 = {
 		scope:swe_spoils_library ?= {
 			if = {
 				limit = {
-					any_work_of_art_in_location = {
-						is_art_destroyed = no
-						swe_written_work_trigger = yes
-					}
+					controller ?= root
+					NOT = { owner ?= root }
 				}
 				if = {
-					limit = { root = { owns = location:uppsala } }
-					custom_tooltip = {
-						text = swe_spoils.1.a_books_tt
-						every_work_of_art_in_location = {
-							limit = {
-								is_art_destroyed = no
-								swe_written_work_trigger = yes
+					limit = {
+						any_work_of_art_in_location = {
+							is_art_destroyed = no
+							swe_written_work_trigger = yes
+						}
+					}
+					if = {
+						limit = { root = { owns = location:uppsala } }
+						custom_tooltip = {
+							text = swe_spoils.1.a_books_tt
+							every_work_of_art_in_location = {
+								limit = {
+									is_art_destroyed = no
+									swe_written_work_trigger = yes
+								}
+								move_art_and_owner = { location = location:uppsala country = root }
 							}
-							move_art_and_owner = { location = location:uppsala country = root }
+						}
+					}
+					else_if = {
+						limit = { root = { exists = capital } }
+						custom_tooltip = {
+							text = swe_spoils.1.a_books_capital_tt
+							every_work_of_art_in_location = {
+								limit = {
+									is_art_destroyed = no
+									swe_written_work_trigger = yes
+								}
+								move_art_and_owner = { location = root.capital country = root }
+							}
 						}
 					}
 				}
-				else_if = {
-					limit = { root = { exists = capital } }
-					custom_tooltip = {
-						text = swe_spoils.1.a_books_capital_tt
-						every_work_of_art_in_location = {
-							limit = {
-								is_art_destroyed = no
-								swe_written_work_trigger = yes
-							}
-							move_art_and_owner = { location = root.capital country = root }
-						}
-					}
-				}
-			}
-			change_prosperity = prosperity_weak_penalty
-			if = {
-				limit = {
-					swe_is_urban_trigger = yes
-					any_pop = {
-						pop_type = pop_type:clergy
-						religion = scope:swe_spoils_library.dominant_religion
-					}
-				}
-				custom_tooltip = {
-					text = swe_spoils.1.a_clergy_tt
-					every_pop = {
-						limit = {
+				change_prosperity = prosperity_weak_penalty
+				if = {
+					limit = {
+						swe_is_urban_trigger = yes
+						any_pop = {
 							pop_type = pop_type:clergy
 							religion = scope:swe_spoils_library.dominant_religion
 						}
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
+					custom_tooltip = {
+						text = swe_spoils.1.a_clergy_tt
+						every_pop = {
+							limit = {
+								pop_type = pop_type:clergy
+								religion = scope:swe_spoils_library.dominant_religion
+							}
+							add_pop_satisfaction = pop_satisfaction_weak_penalty
+						}
 					}
 				}
-			}
-			else = {
-				custom_tooltip = {
-					text = swe_spoils.1.a_catholic_tt
-					every_pop = {
-						limit = { religion = scope:swe_spoils_library.dominant_religion }
-						add_pop_satisfaction = pop_satisfaction_weak_penalty
+				else = {
+					custom_tooltip = {
+						text = swe_spoils.1.a_catholic_tt
+						every_pop = {
+							limit = { religion = scope:swe_spoils_library.dominant_religion }
+							add_pop_satisfaction = pop_satisfaction_weak_penalty
+						}
 					}
 				}
 			}
@@ -403,11 +409,17 @@ swe_spoils.2 = {
 			}
 		}
 		scope:swe_spoils_bronzes ?= {
-			change_prosperity = prosperity_weak_penalty
-			custom_tooltip = {
-				text = swe_spoils.2.a_tt
-				every_pop = {
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
+			if = {
+				limit = {
+					controller ?= root
+					NOT = { owner ?= root }
+				}
+				change_prosperity = prosperity_weak_penalty
+				custom_tooltip = {
+					text = swe_spoils.2.a_tt
+					every_pop = {
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
+					}
 				}
 			}
 		}
@@ -536,23 +548,13 @@ swe_spoils.3 = {
 		scope:swe_potop_city ?= {
 			if = {
 				limit = {
-					root = { exists = capital }
-					any_work_of_art_in_location = {
-						is_art_destroyed = no
-						work_of_art_is_imperial_regalia = no
-						NOR = {
-							work_of_art_type = work_of_art_type:oral_traditions
-							work_of_art_type = work_of_art_type:mansion
-							work_of_art_type = work_of_art_type:monument
-							work_of_art_type = work_of_art_type:palace
-							work_of_art_type = work_of_art_type:temple_tower
-						}
-					}
+					controller ?= root
+					NOT = { owner ?= root }
 				}
-				custom_tooltip = {
-					text = swe_spoils.3.a_art_tt
-					ordered_work_of_art_in_location = {
-						limit = {
+				if = {
+					limit = {
+						root = { exists = capital }
+						any_work_of_art_in_location = {
 							is_art_destroyed = no
 							work_of_art_is_imperial_regalia = no
 							NOR = {
@@ -563,14 +565,30 @@ swe_spoils.3 = {
 								work_of_art_type = work_of_art_type:temple_tower
 							}
 						}
-						order_by = art_quality
-						max = 2
-						check_range_bounds = no
-						move_art_and_owner = { location = root.capital country = root }
+					}
+					custom_tooltip = {
+						text = swe_spoils.3.a_art_tt
+						ordered_work_of_art_in_location = {
+							limit = {
+								is_art_destroyed = no
+								work_of_art_is_imperial_regalia = no
+								NOR = {
+									work_of_art_type = work_of_art_type:oral_traditions
+									work_of_art_type = work_of_art_type:mansion
+									work_of_art_type = work_of_art_type:monument
+									work_of_art_type = work_of_art_type:palace
+									work_of_art_type = work_of_art_type:temple_tower
+								}
+							}
+							order_by = art_quality
+							max = 2
+							check_range_bounds = no
+							move_art_and_owner = { location = root.capital country = root }
+						}
 					}
 				}
+				change_prosperity = prosperity_severe_penalty
 			}
-			change_prosperity = prosperity_severe_penalty
 		}
 		if = {
 			limit = { exists = scope:swe_potop_province }

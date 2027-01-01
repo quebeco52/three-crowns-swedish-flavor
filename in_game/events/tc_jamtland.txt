@@ -108,7 +108,10 @@ swe_jamtland.1 = {
 		}
 		location:froso = {
 			if = {
-				limit = { NOT = { has_location_modifier = swe_jamtmarknaden } }
+				limit = {
+					owner ?= root
+					NOT = { has_location_modifier = swe_jamtmarknaden }
+				}
 				add_location_modifier = { modifier = swe_jamtmarknaden years = 25 }
 			}
 		}

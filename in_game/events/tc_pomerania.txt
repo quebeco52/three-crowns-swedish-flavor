@@ -390,16 +390,25 @@ swe_pomerania.2 = {
 
 		change_gold_effect = { scale = -4 }
 		location:stralsund = {
-			add_location_modifier = { modifier = swe_stralsund_liberties years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_stralsund_liberties years = 25 }
+			}
 		}
 		location:wolgast = {
-			add_location_modifier = { modifier = swe_greifswald_patronage years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_greifswald_patronage years = 25 }
+			}
 		}
 		if = {
 			limit = { has_country_modifier = swe_hanseatic_protectorate }
 			custom_tooltip = swe_pomerania.2.a_protectorate_tt
 			location:stralsund = {
-				change_prosperity = prosperity_weak_bonus
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
 			}
 			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}

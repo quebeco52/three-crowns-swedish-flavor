@@ -5,7 +5,6 @@
  swe_svenska_radman_decision.historical_info: "Magnus Eriksson's town law of around 1350 laid down that half the mayors and councillors of a Swedish town should be Germans, a sign of how many German merchants had settled in Stockholm, Kalmar and other towns since the 13th century. In 1471, after Sten Sture's victory over Christian I at Brunkeberg, the rule was struck out and the town councils were closed to the foreign-born. German merchants went on trading in Stockholm, but they no longer governed it."
  swe_svenska_radman_decision.a: "Only Swedes on the council."
  swe_svenska_radman_decision.majority_tt: "German [ShowEstateTypeName('burghers_estate')] are a minority in [ShowLocationName('stockholm')]."
- swe_svenska_radman_decision.majority_kalmar_tt: "German [ShowEstateTypeName('burghers_estate')] are a minority in [ShowLocationName('kalmar')]."
  swe_svenska_radman_hsa_mp: "German Councillors Removed"
 
  swe_council.1.title: "The Käpplinge Murders"

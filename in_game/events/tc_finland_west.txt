@@ -1003,16 +1003,16 @@ swe_finland_west.11 = {
 		}
 
 		if = {
-			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
-			custom_tooltip = swe_finland_west.11.a_krigskollegium_tt
-			change_gold_effect = { scale = -2 }
-		}
-		else = {
-			change_gold_effect = { scale = -3 }
-		}
-		location:helsinge = {
+			limit = { owns = location:helsinge }
 			if = {
-				limit = { owner ?= root }
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_krigskollegium_bureaucracy }
+				custom_tooltip = swe_finland_west.11.a_krigskollegium_tt
+				change_gold_effect = { scale = -2 }
+			}
+			else = {
+				change_gold_effect = { scale = -3 }
+			}
+			location:helsinge = {
 				add_location_modifier = { modifier = swe_sveaborg_bastion years = 25 }
 			}
 		}
@@ -1028,16 +1028,16 @@ swe_finland_west.11 = {
 		}
 
 		if = {
-			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
-			custom_tooltip = swe_finland_west.11.b_amiralitetskollegium_tt
-			change_gold_effect = { scale = -2 }
-		}
-		else = {
-			change_gold_effect = { scale = -3 }
-		}
-		location:helsinge = {
+			limit = { owns = location:helsinge }
 			if = {
-				limit = { owner ?= root }
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_amiralitetskollegium_bureaucracy }
+				custom_tooltip = swe_finland_west.11.b_amiralitetskollegium_tt
+				change_gold_effect = { scale = -2 }
+			}
+			else = {
+				change_gold_effect = { scale = -3 }
+			}
+			location:helsinge = {
 				add_location_modifier = { modifier = swe_sveaborg_galley_base years = 25 }
 			}
 		}

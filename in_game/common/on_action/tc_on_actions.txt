@@ -128,9 +128,9 @@ tc_monthly_reduktion_visingsborg_cleanup = {
 	}
 }
 
-# Safeguard: if both Stockholm and Kalmar are lost before swe_svenska_radman_decision runs, the monthly
-# allow check auto-revokes swe_tyska_radet without locking it. Lock it once gone so an unrevocable
-# starting penalty privilege does not linger in the Burghers privilege picker upon reconquest.
+# Safeguard: if Stockholm is lost before swe_svenska_radman_decision runs, the monthly allow check
+# auto-revokes swe_tyska_radet without locking it. Lock it once gone so an unrevocable starting penalty
+# privilege does not linger in the Burghers privilege picker upon reconquest.
 # Hooked via monthly_country_pulse in tc_event_pulses.txt.
 tc_monthly_tyska_radet_cleanup = {
 	trigger = {

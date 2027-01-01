@@ -371,13 +371,16 @@ swe_norway.5 = {
 
 		change_gold_effect = { scale = 3 }
 		location:bergen = {
-			change_development = development_weak_bonus
 			if = {
-				limit = { has_location_modifier = swe_bryggen_monopoly }
-				custom_tooltip = swe_norway.5.a_keep_tt
-			}
-			else = {
-				add_location_modifier = { modifier = swe_bryggen_monopoly months = -1 }
+				limit = { owner ?= root }
+				change_development = development_weak_bonus
+				if = {
+					limit = { has_location_modifier = swe_bryggen_monopoly }
+					custom_tooltip = swe_norway.5.a_keep_tt
+				}
+				else = {
+					add_location_modifier = { modifier = swe_bryggen_monopoly months = -1 }
+				}
 			}
 		}
 		if = {

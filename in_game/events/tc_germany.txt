@@ -383,7 +383,13 @@ swe_germany.2 = {
 		add_prestige = prestige_mild_penalty
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
 		scope:swe_wurzburg ?= {
-			change_prosperity = prosperity_severe_penalty
+			if = {
+				limit = {
+					controller ?= root
+					NOT = { owner ?= root }
+				}
+				change_prosperity = prosperity_severe_penalty
+			}
 		}
 		scope:swe_wurzburg_owner ?= {
 			if = {
@@ -406,7 +412,13 @@ swe_germany.2 = {
 		# The officers stay unpaid for their arrears
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
 		scope:swe_wurzburg ?= {
-			change_prosperity = prosperity_weak_penalty
+			if = {
+				limit = {
+					controller ?= root
+					NOT = { owner ?= root }
+				}
+				change_prosperity = prosperity_weak_penalty
+			}
 		}
 		scope:swe_wurzburg_owner ?= {
 			if = {

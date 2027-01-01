@@ -784,6 +784,16 @@ swe_baltic.4 = {
 		# Each option needs its port, so the text names only the ports we hold
 		first_valid = {
 			triggered_desc = {
+				trigger = {
+					NOR = {
+						owns = location:narva
+						owns = location:neva
+						owns = location:tallinn
+					}
+				}
+				desc = swe_baltic.4.desc_none
+			}
+			triggered_desc = {
 				trigger = { NOT = { exists = scope:swe_russian_hinterland } }
 				desc = swe_baltic.4.desc_owned
 			}
@@ -836,8 +846,6 @@ swe_baltic.4 = {
 	outcome = positive
 	historical_info = swe_baltic.4.historical_info
 
-	fire_only_once = yes
-
 	trigger = {
 		has_or_had_tag = SWE
 		is_subject = no
@@ -872,14 +880,6 @@ swe_baltic.4 = {
 			}
 			location:moscow.owner = { save_scope_as = swe_russian_hinterland }
 		}
-		# The same whichever town becomes the staple
-		every_owned_location = {
-			limit = {
-				swe_russian_transit_port_trigger = yes
-				NOT = { has_location_modifier = swe_russian_transit }
-			}
-			add_location_modifier = { modifier = swe_russian_transit years = modifier_duration_years_very_long }
-		}
 	}
 
 	# Narva: overland border road and eastern transit customs
@@ -893,7 +893,16 @@ swe_baltic.4 = {
 			base = 50
 		}
 
-		custom_tooltip = swe_baltic.4.transit_tt
+		custom_tooltip = {
+			text = swe_baltic.4.transit_tt
+			every_owned_location = {
+				limit = {
+					swe_russian_transit_port_trigger = yes
+					NOT = { has_location_modifier = swe_russian_transit }
+				}
+				add_location_modifier = { modifier = swe_russian_transit years = modifier_duration_years_very_long }
+			}
+		}
 		location:narva = {
 			if = {
 				limit = { owner ?= root }
@@ -968,7 +977,16 @@ swe_baltic.4 = {
 			base = 25
 		}
 
-		custom_tooltip = swe_baltic.4.transit_tt
+		custom_tooltip = {
+			text = swe_baltic.4.transit_tt
+			every_owned_location = {
+				limit = {
+					swe_russian_transit_port_trigger = yes
+					NOT = { has_location_modifier = swe_russian_transit }
+				}
+				add_location_modifier = { modifier = swe_russian_transit years = modifier_duration_years_very_long }
+			}
+		}
 		location:neva = {
 			if = {
 				limit = { owner ?= root }
@@ -1029,7 +1047,16 @@ swe_baltic.4 = {
 			base = 25
 		}
 
-		custom_tooltip = swe_baltic.4.transit_tt
+		custom_tooltip = {
+			text = swe_baltic.4.transit_tt
+			every_owned_location = {
+				limit = {
+					swe_russian_transit_port_trigger = yes
+					NOT = { has_location_modifier = swe_russian_transit }
+				}
+				add_location_modifier = { modifier = swe_russian_transit years = modifier_duration_years_very_long }
+			}
+		}
 		location:tallinn = {
 			if = {
 				limit = { owner ?= root }

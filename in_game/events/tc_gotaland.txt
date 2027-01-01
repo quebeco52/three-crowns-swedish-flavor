@@ -616,7 +616,10 @@ swe_gotaland.8 = {
 
 		if = {
 			limit = {
-				location:konghalla = { has_town_rights = town_rights_type:swe_frihamn_rights }
+				location:konghalla = {
+					owner ?= root
+					has_town_rights = town_rights_type:swe_frihamn_rights
+				}
 			}
 			location:konghalla = {
 				change_prosperity = prosperity_mild_bonus
@@ -639,6 +642,7 @@ swe_gotaland.8 = {
 		else_if = {
 			limit = {
 				location:konghalla = {
+					owner ?= root
 					swe_is_urban_trigger = yes
 					is_port = yes
 					has_max_town_rights = no
@@ -668,7 +672,10 @@ swe_gotaland.8 = {
 		}
 		else = {
 			location:konghalla = {
-				add_location_modifier = { modifier = swe_marstrand_porto_franco years = 19 }
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_marstrand_porto_franco years = 19 }
+				}
 			}
 			if = {
 				limit = {

@@ -462,10 +462,13 @@ swe_finland_east.5 = {
 			limit = { has_policy = swe_goticism }
 			custom_tooltip = swe_finland_east.5.a_goticism_tt
 			location:kajana = {
-				create_art = {
-					quality = 80
-					type = work_of_art_type:chronicle
-					key = swe_scondia_illustrata
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 80
+						type = work_of_art_type:chronicle
+						key = swe_scondia_illustrata
+					}
 				}
 			}
 			culture = {
@@ -474,10 +477,13 @@ swe_finland_east.5 = {
 		}
 		else = {
 			location:kajana = {
-				create_art = {
-					quality = 70
-					type = work_of_art_type:chronicle
-					key = swe_scondia_illustrata
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 70
+						type = work_of_art_type:chronicle
+						key = swe_scondia_illustrata
+					}
 				}
 			}
 		}
@@ -493,7 +499,10 @@ swe_finland_east.5 = {
 		}
 
 		location:uppsala = {
-			change_prosperity = prosperity_weak_bonus
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
 		}
 		add_research_progress = research_progress_mild_bonus
 		if = {
