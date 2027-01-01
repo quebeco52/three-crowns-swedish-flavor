@@ -35,6 +35,8 @@ tc_monthly_country_pulse = {
 		tc_pulse_council_14
 		tc_pulse_dalarna_1
 		tc_pulse_dalarna_2
+		tc_pulse_denmark_3
+		tc_pulse_denmark_4
 		tc_pulse_finland_east_1
 		# _3 before _2 so _3 sets its fired flag before _2 can roll in the same month
 		tc_pulse_finland_east_3
@@ -514,11 +516,11 @@ tc_pulse_council_10 = {
 	}
 }
 
-# Repeatable Estates-vs-Crown loop (1437-1750); swe_council.12 sets 25y swe_council_remonstrance_cd in immediate.
+# Repeatable Estates-vs-Crown loop (1437-1837); swe_council.12 sets 25y swe_council_remonstrance_cd in immediate.
 tc_pulse_council_12 = {
 	trigger = {
 		current_date >= 1437.1.1
-		current_date < 1750.1.1
+		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { has_variable = swe_council_remonstrance_cd }
@@ -610,6 +612,50 @@ tc_pulse_dalarna_2 = {
 			if = {
 				limit = { dynamic_historical_event_fired = swe_dalarna.2 }
 				set_variable = { name = swe_regional_pulse_cd value = yes months = 12 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_denmark_3 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_denmark.3 }
+		at_war = no
+	}
+	effect = {
+		random = {
+			chance = 5
+			trigger_event_silently = { id = swe_denmark.3 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_denmark.3 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
+				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
+			}
+		}
+	}
+}
+
+tc_pulse_denmark_4 = {
+	trigger = {
+		current_date >= 1337.1.1
+		current_date < 1837.1.1
+		NOT = { has_variable = swe_conquest_event_cd }
+		NOT = { has_variable = swe_pulse_spacing_cd }
+		NOT = { dynamic_historical_event_fired = swe_denmark.4 }
+		at_war = no
+	}
+	effect = {
+		random = {
+			chance = 5
+			trigger_event_silently = { id = swe_denmark.4 }
+			if = {
+				limit = { dynamic_historical_event_fired = swe_denmark.4 }
+				set_variable = { name = swe_conquest_event_cd value = yes months = 18 }
 				set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }
 			}
 		}
@@ -813,12 +859,13 @@ tc_pulse_finland_west_4 = {
 tc_pulse_finland_west_5 = {
 	trigger = {
 		current_date >= 1614.1.1
-		current_date < 1700.1.1
+		current_date < 1837.1.1
 		NOT = { has_variable = swe_regional_pulse_cd }
 		NOT = { has_variable = swe_pulse_spacing_cd }
 		NOT = { dynamic_historical_event_fired = swe_finland_west.5 }
 		OR = {
 			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			has_estate_privilege = estate_privilege:swe_fri_seglation
 			societal_value:mercantilism_vs_free_trade < -10
 			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 		}
@@ -1004,6 +1051,7 @@ tc_pulse_gotaland_6 = {
 		NOT = { dynamic_historical_event_fired = swe_gotaland.6 }
 		OR = {
 			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			has_estate_privilege = estate_privilege:swe_fri_seglation
 			societal_value:mercantilism_vs_free_trade < -10
 			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 		}

@@ -392,6 +392,10 @@ swe_finland_west.5 = {
 				desc = swe_finland_west.5.desc_bothnian
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_finland_west.5.desc_fri_seglation
+			}
+			triggered_desc = {
 				trigger = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
 				desc = swe_finland_west.5.desc_kommerskollegium
 			}
@@ -408,7 +412,7 @@ swe_finland_west.5 = {
 		tag = SWE
 		tag = SCA
 		from = 1614.1.1
-		to = 1700.1.1
+		to = 1837.1.1
 		monthly_chance = 0 # Fired by tc_pulse_finland_west_5
 	}
 
@@ -423,6 +427,7 @@ swe_finland_west.5 = {
 		}
 		OR = {
 			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			has_estate_privilege = estate_privilege:swe_fri_seglation
 			societal_value:mercantilism_vs_free_trade < -10
 			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 		}
@@ -502,6 +507,17 @@ swe_finland_west.5 = {
 			swe_pop_satisfaction_in = { location = location:ekenas type = peasants value = pop_satisfaction_mild_bonus }
 			swe_pop_satisfaction_in = { location = location:sjundea type = peasants value = pop_satisfaction_mild_bonus }
 			swe_town_pop_satisfaction_in = { location = location:abo value = pop_satisfaction_weak_penalty }
+		}
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = swe_finland_west.5.b_fri_seglation_tt
+			location:abo = {
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		}
 	}
 }

@@ -528,7 +528,7 @@ swe_church.5 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+	image = "gfx/interface/illustrations/events/tc_liberty_conscience.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
@@ -549,6 +549,14 @@ swe_church.5 = {
 			}
 		}
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_minor_move_to_right }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_tryckfrihet }
+			custom_tooltip = swe_church.5.a_tryckfrihet_tt
+			add_research_progress = research_progress_weak_bonus
+			culture = {
+				add_cultural_influence = cultural_influence_weak_bonus
+			}
+		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -600,7 +608,7 @@ swe_church.6 = {
 		religion.group = religion_group:christian
 	}
 
-	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+	image = "gfx/interface/illustrations/events/tc_liberty_conscience.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

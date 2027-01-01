@@ -50,3 +50,11 @@
  swe_pa_fri_seglation: "Open the Foreign Voyages"
  swe_pa_fri_seglation_simple: "Expand Free Shipping"
  swe_pa_fri_seglation_desc: "The [ShowEstateTypeName('burghers_estate')] urge the estates in assembly to lower harbour tolls and uphold direct foreign sailing for coastal and free-port merchants, freeing timber, tar and iron cargoes from staple restraint."
+
+ swe_pa_cathedral_tithes: "Confirm the Cathedral Prebends"
+ swe_pa_cathedral_tithes_simple: "Confirm Chapter Tithes"
+ swe_pa_cathedral_tithes_desc: "The [ShowEstateTypeName('clergy_estate')] ask the estates in assembly to confirm the bishops' tithes, cathedral prebends and tax-exempt church farms across the dioceses against Crown encroachments."
+
+ swe_pa_parish_husforhor: "Fund Parish Catechesis and Schools"
+ swe_pa_parish_husforhor_simple: "Fund Parish Schools"
+ swe_pa_parish_husforhor_desc: "The [ShowEstateTypeName('clergy_estate')] ask the estates in assembly to endow parish schoolmasters, household reading examinations and diocesan primers so every parishioner may read the catechism and scripture."

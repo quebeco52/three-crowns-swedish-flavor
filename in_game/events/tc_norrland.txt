@@ -615,7 +615,7 @@ swe_norrland.9 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/situation/little_ice_age.dds"
+	image = "gfx/interface/illustrations/events/tc_great_frosts.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

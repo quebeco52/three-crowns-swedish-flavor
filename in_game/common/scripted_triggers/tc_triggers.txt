@@ -213,3 +213,16 @@ swe_at_war_with_christian_european_or_hre_trigger = {
 		}
 	}
 }
+
+# Location scope. Jutland and Funen (denmark_area outside Zealand and Slesvig; includes sonderjylland_province
+# for Ribe and South Jutland). Used by swe_denmark.4.
+swe_jutland_funen_trigger = {
+	OR = {
+		province_definition = province_definition:funen_province
+		province_definition = province_definition:norrejylland_province
+		province_definition = province_definition:eastern_jutland_province
+		province_definition = province_definition:western_jutland_province
+		province_definition = province_definition:vendsyssel_thy_province
+		province_definition = province_definition:sonderjylland_province
+	}
+}

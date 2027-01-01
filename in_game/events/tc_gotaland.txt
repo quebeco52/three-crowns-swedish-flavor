@@ -376,7 +376,17 @@ swe_gotaland.4 = {
 swe_gotaland.6 = {
 	type = country_event
 	title = swe_gotaland.6.title
-	desc = swe_gotaland.6.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				desc = swe_gotaland.6.desc_fri_seglation
+			}
+			triggered_desc = {
+				desc = swe_gotaland.6.desc
+			}
+		}
+	}
 	outcome = neutral
 	historical_info = swe_gotaland.6.historical_info
 
@@ -403,6 +413,7 @@ swe_gotaland.6 = {
 		}
 		OR = {
 			has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+			has_estate_privilege = estate_privilege:swe_fri_seglation
 			societal_value:mercantilism_vs_free_trade < -10
 			has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy
 		}
@@ -449,14 +460,30 @@ swe_gotaland.6 = {
 			base = 25
 		}
 
-		custom_tooltip = {
-			text = swe_gotaland.6.b_tt
-			every_owned_location = {
-				limit = {
-					province_definition = province_definition:gotland_province
-					NOT = { this = location:visby }
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+			custom_tooltip = {
+				text = swe_gotaland.6.b_fri_seglation_tt
+				every_owned_location = {
+					limit = {
+						province_definition = province_definition:gotland_province
+						NOT = { this = location:visby }
+					}
+					add_location_modifier = { modifier = swe_gotland_harbours_open years = 15 }
 				}
-				add_location_modifier = { modifier = swe_gotland_harbours_open years = 10 }
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+		else = {
+			custom_tooltip = {
+				text = swe_gotaland.6.b_tt
+				every_owned_location = {
+					limit = {
+						province_definition = province_definition:gotland_province
+						NOT = { this = location:visby }
+					}
+					add_location_modifier = { modifier = swe_gotland_harbours_open years = 10 }
+				}
 			}
 		}
 		custom_tooltip = {
@@ -599,13 +626,10 @@ swe_gotaland.8 = {
 		location:konghalla = { swe_is_urban_trigger = yes }
 	}
 
-	illustration_tags = {
-		10 = happy
-		10 = exterior
-	}
+	image = "gfx/interface/illustrations/events/tc_marstrand_freeport.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = target_character }
 	}
 
 	option = {
@@ -808,7 +832,7 @@ swe_gotaland.9 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+	image = "gfx/interface/illustrations/events/tc_kalmar_fire.dds"
 
 	immediate = {
 		set_variable = { name = swe_pulse_spacing_cd value = yes months = 6 }

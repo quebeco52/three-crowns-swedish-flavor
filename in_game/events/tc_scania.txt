@@ -194,7 +194,7 @@ swe_scania.6 = {
 		}
 	}
 
-	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+	image = "gfx/interface/illustrations/events/tc_malmo_plot.dds"
 
 	option = {
 		name = swe_scania.6.a
@@ -376,13 +376,9 @@ swe_scania.8 = {
 		}
 	}
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
+	image = "gfx/interface/illustrations/events/tc_scanian_homage.dds"
 
 	immediate = {
-		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
 		ruler_or_regent ?= { save_scope_as = target_character }
 		c:SKE ?= {
 			save_scope_as = swe_scania

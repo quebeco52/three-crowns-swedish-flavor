@@ -275,3 +275,366 @@ swe_denmark.2 = {
 		}
 	}
 }
+
+# The Sound Under One Crown: fires on direct ownership of both shores of the Øresund (Helsingør, Helsingborg and
+# Malmö), distinct from swe_scania.9 (foreign Sound Toll holder) and swe_denmark.2 (Copenhagen milestone). When
+# Karl X Gustav took Kronborg in September 1658, fear of a Swedish mare clausum drew the Dutch fleet to the Sound.
+swe_denmark.3 = {
+	type = country_event
+	title = swe_denmark.3.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_estate_privilege = estate_privilege:swe_fri_seglation
+						has_country_modifier = swe_hanseatic_protectorate
+					}
+				}
+				desc = swe_denmark.3.desc_free_trade
+			}
+			triggered_desc = {
+				desc = swe_denmark.3.desc
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = swe_denmark.3.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_denmark_3
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:helsingor
+		owns = location:helsingborg
+		owns = location:malmo
+		controls = location:helsingor
+		controls = location:helsingborg
+	}
+
+	image = "gfx/interface/illustrations/events/tc_sound_both_shores.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	# Levy Crown tolls from both Kronborg and Helsingborg
+	option = {
+		name = swe_denmark.3.a
+		historical_option = yes
+		ai_chance = {
+			base = 60
+		}
+
+		if = {
+			limit = {
+				OR = {
+					owns = location:helsingor
+					owns = location:helsingborg
+				}
+			}
+			change_gold_effect = { scale = 3 }
+		}
+		location:helsingor = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_sound_double_toll years = 25 }
+			}
+		}
+		location:helsingborg = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_sound_double_toll years = 25 }
+			}
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_left }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		if = {
+			limit = {
+				OR = {
+					location:amsterdam.owner ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					location:london.owner ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = swe_denmark.3.a_traders_tt
+				location:amsterdam.owner ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				location:london.owner ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+							NOT = { is_in_list = swe_sound_traders }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				c:HSA ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+							NOT = { is_in_list = swe_sound_traders }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				every_in_list = {
+					list = swe_sound_traders
+					save_temporary_scope_as = swe_trader
+					add_opinion = { target = root modifier = opinion_displeased }
+					if = {
+						limit = { root = { owns = location:helsingor } }
+						location:helsingor.market ?= {
+							add_merchant_power = {
+								country = scope:swe_trader
+								power = merchant_power_weak_penalty
+								months = 180
+								key = swe_sound_double_toll_mp
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Keep the Sound open under regulated Swedish dues
+	option = {
+		name = swe_denmark.3.b
+		ai_chance = {
+			base = 40
+		}
+
+		if = {
+			limit = {
+				OR = {
+					owns = location:helsingor
+					owns = location:helsingborg
+				}
+				OR = {
+					has_estate_privilege = estate_privilege:swe_fri_seglation
+					has_country_modifier = swe_hanseatic_protectorate
+				}
+			}
+			custom_tooltip = swe_denmark.3.b_free_trade_tt
+			location:helsingor = {
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_sound_open_passage years = 25 }
+					change_prosperity = prosperity_mild_bonus
+				}
+			}
+			location:helsingborg = {
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_sound_open_passage years = 25 }
+					change_prosperity = prosperity_mild_bonus
+				}
+			}
+		}
+		else = {
+			location:helsingor = {
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_sound_open_passage years = 25 }
+					change_prosperity = prosperity_weak_bonus
+				}
+			}
+			location:helsingborg = {
+				if = {
+					limit = { owner ?= root }
+					add_location_modifier = { modifier = swe_sound_open_passage years = 25 }
+					change_prosperity = prosperity_weak_bonus
+				}
+			}
+		}
+		if = {
+			limit = { current_age_or_later = { age = age_4_reformation } }
+			change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = {
+				OR = {
+					location:amsterdam.owner ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					location:london.owner ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+					c:HSA ?= {
+						country_exists = this
+						NOT = { swe_is_swedish_realm_trigger = yes }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = swe_denmark.3.b_traders_tt
+				location:amsterdam.owner ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				location:london.owner ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+							NOT = { is_in_list = swe_sound_traders }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				c:HSA ?= {
+					if = {
+						limit = {
+							country_exists = this
+							NOT = { swe_is_swedish_realm_trigger = yes }
+							NOT = { is_in_list = swe_sound_traders }
+						}
+						add_to_temporary_list = swe_sound_traders
+					}
+				}
+				every_in_list = {
+					list = swe_sound_traders
+					add_opinion = { target = root modifier = opinion_pleased }
+				}
+			}
+		}
+	}
+}
+
+# The Landsting of Jutland and Funen: fires on direct ownership of Viborg and Odense (pushing across the Belts
+# beyond Zealand). During the Torstenson War (1644) and the March Across the Belts (1658), Jutland's great cattle
+# road (Oksevejen) and the provincial assemblies at Viborg and Odense stood apart from Copenhagen.
+swe_denmark.4 = {
+	type = country_event
+	title = swe_denmark.4.title
+	desc = swe_denmark.4.desc
+	outcome = neutral
+	historical_info = swe_denmark.4.historical_info
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1337.1.1
+		to = 1837.1.1
+		monthly_chance = 0 # Fired by tc_pulse_denmark_4
+	}
+
+	trigger = {
+		has_or_had_tag = SWE
+		at_war = no
+		owns = location:odense
+		owns = location:viborg
+		controls = location:odense
+		controls = location:viborg
+	}
+
+	image = "gfx/interface/illustrations/events/tc_jutland_landsting.dds"
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = target_character }
+	}
+
+	# Tax the cattle road and quarter garrisons across the peninsula
+	option = {
+		name = swe_denmark.4.a
+		ai_chance = {
+			base = 45
+		}
+
+		if = {
+			limit = {
+				any_owned_location = { swe_jutland_funen_trigger = yes }
+			}
+			change_gold_effect = { scale = 3 }
+		}
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		custom_tooltip = {
+			text = swe_denmark.4.a_tt
+			every_owned_location = {
+				limit = { swe_jutland_funen_trigger = yes }
+				add_location_modifier = { modifier = swe_jutland_cattle_toll years = 15 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_penalty
+				}
+			}
+		}
+	}
+
+	# Confirm the provincial assemblies of Viborg and Odense
+	option = {
+		name = swe_denmark.4.b
+		historical_option = yes
+		ai_chance = {
+			base = 55
+		}
+
+		custom_tooltip = {
+			text = swe_denmark.4.b_tt
+			every_owned_location = {
+				limit = { swe_jutland_funen_trigger = yes }
+				add_location_modifier = { modifier = swe_jutland_landsting years = 25 }
+				every_pop = {
+					limit = { pop_type = pop_type:peasants }
+					add_pop_satisfaction = pop_satisfaction_weak_bonus
+				}
+			}
+		}
+		location:viborg = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		location:odense = {
+			if = {
+				limit = { owner ?= root }
+				change_prosperity = prosperity_weak_bonus
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+}

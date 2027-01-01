@@ -302,6 +302,14 @@ swe_norway.5 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { has_country_modifier = swe_hanseatic_protectorate }
+				desc = swe_norway.5.desc_protectorate
+			}
+			triggered_desc = {
+				trigger = { has_country_modifier = swe_hansa_broken }
+				desc = swe_norway.5.desc_hansa_broken
+			}
+			triggered_desc = {
 				trigger = {
 					c:HSA ?= {
 						country_exists = this
@@ -383,6 +391,14 @@ swe_norway.5 = {
 				}
 			}
 			if = {
+				limit = { has_country_modifier = swe_hanseatic_protectorate }
+				custom_tooltip = swe_norway.5.a_protectorate_tt
+				location:bergen = {
+					change_prosperity = prosperity_weak_bonus
+				}
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			}
+			if = {
 				limit = {
 					scope:swe_hansa ?= { country_exists = this }
 				}
@@ -436,6 +452,14 @@ swe_norway.5 = {
 				add_location_modifier = { modifier = swe_bergen_burghers years = 30 }
 				change_prosperity = prosperity_weak_penalty
 			}
+		}
+		if = {
+			limit = {
+				owns = location:bergen
+				has_country_modifier = swe_hansa_broken
+			}
+			custom_tooltip = swe_norway.5.b_broken_tt
+			change_gold_effect = { scale = 2 }
 		}
 		if = {
 			limit = {

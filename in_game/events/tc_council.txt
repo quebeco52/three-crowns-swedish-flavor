@@ -244,7 +244,7 @@ swe_council.6 = {
 		NOT = { has_unlocked_policy_trigger = { type = swe_landskapsfanikor } }
 	}
 
-	image = "gfx/interface/illustrations/institutions/pike_and_shot.dds"
+	image = "gfx/interface/illustrations/events/tc_landskapsfanikor.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }
@@ -900,7 +900,7 @@ swe_council.11 = {
 	}
 }
 
-# The Council's Remonstrance (repeatable, 1437-1750). Fires on purely domestic Swedish constitutional state:
+# The Council's Remonstrance (repeatable, 1437-1837). Fires on purely domestic Swedish constitutional state:
 # a council regency (swe_council_regency), junior partner status in any union, or keeping elective Konungabalken
 # into Age 4+. 25-year cooldown (swe_council_remonstrance_cd); fired by tc_pulse_council_12.
 swe_council.12 = {
@@ -939,6 +939,10 @@ swe_council.12 = {
 				desc = swe_council.12.desc_non_vasa
 			}
 			triggered_desc = {
+				trigger = { has_estate_privilege = estate_privilege:swe_tryckfrihet }
+				desc = swe_council.12.desc_tryckfrihet
+			}
+			triggered_desc = {
 				desc = swe_council.12.desc
 			}
 		}
@@ -950,7 +954,7 @@ swe_council.12 = {
 		has_or_had_tag = SWE
 		government_type = government_type:monarchy
 		current_date >= 1437.1.1
-		current_date < 1750.1.1
+		current_date < 1837.1.1
 		NOT = { has_variable = swe_council_remonstrance_cd }
 		OR = {
 			AND = {
@@ -1008,8 +1012,16 @@ swe_council.12 = {
 		}
 
 		add_political_influence = political_influence_weak_bonus
+		if = {
+			limit = { has_estate_privilege = estate_privilege:swe_tryckfrihet }
+			custom_tooltip = swe_council.12.b_tryckfrihet_tt
+			add_prestige = prestige_weak_bonus
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		}
+		else = {
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
 	}
@@ -1275,7 +1287,7 @@ swe_council.14 = {
 		swe_at_war_with_christian_european_or_hre_trigger = yes
 	}
 
-	image = "gfx/interface/illustrations/situation/war_of_religions.dds"
+	image = "gfx/interface/illustrations/events/tc_german_war_chest.dds"
 
 	immediate = {
 		ruler_or_regent ?= { save_scope_as = target_character }

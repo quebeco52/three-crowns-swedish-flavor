@@ -72,6 +72,7 @@
  swe_church.5.a: "Draft an edict of toleration."
  swe_church.5.a.entry: "We ordered a formal edict of toleration drafted."
  swe_church.5.a_tt: "The draft edict will return to our council for promulgation within a year."
+ swe_church.5.a_tryckfrihet_tt: "Under [ShowEstatePrivilegeName('swe_tryckfrihet')], open pamphlets spread the debate across the realm, advancing scholarship and cultural influence."
  swe_church.5.b: "Uphold confessional uniformity."
  swe_church.5.b.entry: "We rejected the petitions and upheld confessional uniformity."
 

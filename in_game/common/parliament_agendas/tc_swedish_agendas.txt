@@ -656,3 +656,111 @@ swe_pa_fri_seglation = {
 	}
 	chance = 10
 }
+
+# 14. Clergy estate (Ages 1-3 & Catholic path): confirm cathedral chapter prebends and bishop's tithes (biskopstionde).
+swe_pa_cathedral_tithes = {
+	type = country
+	estate = clergy_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		OR = {
+			religion = religion:catholic
+			NOT = { current_age_or_later = { age = age_4_reformation } }
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		change_societal_value = {
+			type = spiritualist_vs_humanist
+			value = societal_value_tiny_move_to_left
+		}
+		change_societal_value = {
+			type = centralization_vs_decentralization
+			value = societal_value_tiny_move_to_right
+		}
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}
+
+# 15. Clergy estate (Ages 4-6): fund parish catechesis, husförhör examinations, and glebe schoolmasters.
+swe_pa_parish_husforhor = {
+	type = country
+	estate = clergy_estate
+
+	potential = {
+		has_or_had_tag = SWE
+		religion.group = religion_group:christian
+		current_age_or_later = { age = age_4_reformation }
+		OR = {
+			has_policy = swe_kyrkolagen
+			has_policy = swe_katolsk_skolordning
+			has_estate_privilege = estate_privilege:swe_uppsala_mote
+			has_estate_privilege = estate_privilege:swe_collegium_regium
+			has_reform = government_reform:swe_age_of_freedom
+		}
+	}
+
+	on_accept = {
+		change_gold_effect = { scale = -1.5 }
+		change_societal_value = {
+			type = traditionalist_vs_innovative
+			value = societal_value_tiny_move_to_right
+		}
+		change_societal_value = {
+			type = spiritualist_vs_humanist
+			value = societal_value_tiny_move_to_left
+		}
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_bonus
+		}
+	}
+
+	can_bribe = {
+		can_bribe_default_trigger = yes
+	}
+	on_bribe = {
+		on_bribe_default_effect = yes
+	}
+
+	ai_will_do = {
+		add = {
+			value = 10
+			desc = BASE_VALUE
+		}
+		subtract = {
+			if = {
+				limit = { num_loans >= 3 }
+				value = 10
+			}
+		}
+	}
+	chance = 10
+}

@@ -1613,3 +1613,51 @@ swe_abo_cathedral_seminary = {
 	local_pop_promotion_speed_modifier = 0.10
 	local_monthly_literacy = 0.04
 }
+
+# Added to helsingor and helsingborg for 25 years by swe_denmark.3.a when Sweden levies Crown tolls from both
+# shores of the Sound. local_crown_estate_power (#260) keeps the icon green over the burgher/prosperity drag.
+swe_sound_double_toll = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.20
+	local_burghers_estate_power = -0.15
+	local_monthly_prosperity = -0.001
+	local_maritime_presence = 0.10
+	local_merchant_power = 0.15
+}
+
+# Added to helsingor and helsingborg for 25 years by swe_denmark.3.b when Sweden keeps the Sound open under
+# regulated staple dues. local_monthly_prosperity (#665) sets a green icon.
+swe_sound_open_passage = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.001
+	local_maritime_presence = 0.05
+	local_merchant_capacity_modifier = 0.15
+	local_market_access = 0.05
+}
+
+# Added to owned Jutland/Funen locations for 15 years by swe_denmark.4.a when Sweden taxes the cattle road
+# and quarters garrisons across the peninsula. local_crown_estate_power (#260) keeps the icon green.
+swe_jutland_cattle_toll = {
+	game_data = {
+		category = location
+	}
+	local_crown_estate_power = 0.15
+	local_defensive = 0.10
+	local_unrest = 0.05
+}
+
+# Added to owned Jutland/Funen locations for 25 years by swe_denmark.4.b when Sweden confirms the provincial
+# landsting assemblies at Viborg and Odense. local_monthly_prosperity (#665) sorts ahead of local_max_control (#673).
+swe_jutland_landsting = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.001
+	local_max_control = -0.05
+	local_market_access = 0.05
+	local_integration_speed = 0.10
+}
