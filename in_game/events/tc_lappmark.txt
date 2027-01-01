@@ -77,7 +77,10 @@ swe_lappmark.1 = {
 
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:abo = {
-			add_location_modifier = { modifier = swe_abo_diocese_north years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_abo_diocese_north years = 25 }
+			}
 		}
 	}
 }
@@ -518,75 +521,78 @@ swe_lappmark.6 = {
 			base = 75
 		}
 
-		swe_open_silbojock = yes
-		location:silbojock = {
-			add_location_modifier = { modifier = swe_silbojock_forced_ore years = 15 }
-		}
-		custom_tooltip = {
-			text = swe_lappmark.6.a_tt
-			every_owned_location = {
-				limit = { province_definition = province_definition:pite_lappmark_province }
-				add_location_modifier = { modifier = swe_silver_road years = 10 }
-			}
-		}
-		# The decree of 1640 moved lappbyar from Ume and Lule Lappmark to Arjeplog as carriers. Arjeplog may not be
-		# ours, so they move to the mine. Falls back to peasants if Sámi have already assimilated.
 		if = {
-			limit = {
-				any_owned_location = {
-					province_definition = province_definition:ume_lappmark_province
-					any_pop = { culture = culture:sapmi }
+			limit = { owns = location:silbojock }
+			swe_open_silbojock = yes
+			location:silbojock = {
+				add_location_modifier = { modifier = swe_silbojock_forced_ore years = 15 }
+			}
+			custom_tooltip = {
+				text = swe_lappmark.6.a_tt
+				every_owned_location = {
+					limit = { province_definition = province_definition:pite_lappmark_province }
+					add_location_modifier = { modifier = swe_silver_road years = 10 }
 				}
 			}
-			add_migration = {
-				owner = this
-				from = province_definition:ume_lappmark_province
-				to_location = location:silbojock
-				culture = culture:sapmi
-				amount = 0.01
-				months = 24
-			}
-		}
-		else_if = {
-			limit = {
-				any_owned_location = { province_definition = province_definition:ume_lappmark_province }
-			}
-			add_migration = {
-				owner = this
-				from = province_definition:ume_lappmark_province
-				to_location = location:silbojock
-				type = pop_type:peasants
-				amount = 0.01
-				months = 24
-			}
-		}
-		if = {
-			limit = {
-				any_owned_location = {
-					province_definition = province_definition:lule_lappmark_province
-					any_pop = { culture = culture:sapmi }
+			# The decree of 1640 moved lappbyar from Ume and Lule Lappmark to Arjeplog as carriers. Arjeplog may not be
+			# ours, so they move to the mine. Falls back to peasants if Sámi have already assimilated.
+			if = {
+				limit = {
+					any_owned_location = {
+						province_definition = province_definition:ume_lappmark_province
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+				add_migration = {
+					owner = this
+					from = province_definition:ume_lappmark_province
+					to_location = location:silbojock
+					culture = culture:sapmi
+					amount = 0.01
+					months = 24
 				}
 			}
-			add_migration = {
-				owner = this
-				from = province_definition:lule_lappmark_province
-				to_location = location:silbojock
-				culture = culture:sapmi
-				amount = 0.01
-				months = 24
+			else_if = {
+				limit = {
+					any_owned_location = { province_definition = province_definition:ume_lappmark_province }
+				}
+				add_migration = {
+					owner = this
+					from = province_definition:ume_lappmark_province
+					to_location = location:silbojock
+					type = pop_type:peasants
+					amount = 0.01
+					months = 24
+				}
 			}
-		}
-		else_if = {
-			limit = {
-				any_owned_location = { province_definition = province_definition:lule_lappmark_province }
+			if = {
+				limit = {
+					any_owned_location = {
+						province_definition = province_definition:lule_lappmark_province
+						any_pop = { culture = culture:sapmi }
+					}
+				}
+				add_migration = {
+					owner = this
+					from = province_definition:lule_lappmark_province
+					to_location = location:silbojock
+					culture = culture:sapmi
+					amount = 0.01
+					months = 24
+				}
 			}
-			add_migration = {
-				owner = this
-				from = province_definition:lule_lappmark_province
-				to_location = location:silbojock
-				type = pop_type:peasants
-				amount = 0.01
-				months = 24
+			else_if = {
+				limit = {
+					any_owned_location = { province_definition = province_definition:lule_lappmark_province }
+				}
+				add_migration = {
+					owner = this
+					from = province_definition:lule_lappmark_province
+					to_location = location:silbojock
+					type = pop_type:peasants
+					amount = 0.01
+					months = 24
+				}
 			}
 		}
 	}
@@ -598,18 +604,21 @@ swe_lappmark.6 = {
 		}
 
 		if = {
-			limit = { has_policy = swe_bergskollegium }
-			change_gold_effect = { scale = -2 }
-		}
-		else = {
-			change_gold_effect = { scale = -4 }
-		}
-		swe_open_silbojock = yes
-		location:silbojock = {
-			add_location_modifier = { modifier = swe_silbojock_free_smelting years = 15 }
+			limit = { owns = location:silbojock }
 			if = {
-				limit = { root = { has_policy = swe_bergskollegium } }
-				change_prosperity = prosperity_weak_bonus
+				limit = { has_policy = swe_bergskollegium }
+				change_gold_effect = { scale = -2 }
+			}
+			else = {
+				change_gold_effect = { scale = -4 }
+			}
+			swe_open_silbojock = yes
+			location:silbojock = {
+				add_location_modifier = { modifier = swe_silbojock_free_smelting years = 15 }
+				if = {
+					limit = { root = { has_policy = swe_bergskollegium } }
+					change_prosperity = prosperity_weak_bonus
+				}
 			}
 		}
 	}
@@ -679,21 +688,24 @@ swe_lappmark.7 = {
 		}
 
 		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
-			change_gold_effect = { scale = 4 }
-			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-		}
-		else_if = {
-			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
-			change_gold_effect = { scale = 3 }
-			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
-		}
-		else = {
-			change_gold_effect = { scale = 3 }
-		}
-		add_prestige = prestige_weak_bonus
-		location:tornea = {
-			add_location_modifier = { modifier = swe_tornea_crown_town months = -1 }
+			limit = { owns = location:tornea }
+			if = {
+				limit = { has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget }
+				change_gold_effect = { scale = 4 }
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			}
+			else_if = {
+				limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				change_gold_effect = { scale = 3 }
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+			}
+			else = {
+				change_gold_effect = { scale = 3 }
+			}
+			add_prestige = prestige_weak_bonus
+			location:tornea = {
+				add_location_modifier = { modifier = swe_tornea_crown_town months = -1 }
+			}
 		}
 		custom_tooltip = {
 			text = swe_lappmark.7.a_tt
@@ -709,26 +721,29 @@ swe_lappmark.7 = {
 		}
 
 		if = {
-			limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
-			change_gold_effect = { scale = -1 }
-			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
-		}
-		else = {
-			change_gold_effect = { scale = -2 }
-		}
-		add_prestige = prestige_weak_penalty
-		location:tornea = {
-			add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
+			limit = { owns = location:tornea }
 			if = {
-				limit = {
-					root = {
-						OR = {
-							has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
-							has_estate_privilege = estate_privilege:swe_fri_seglation
+				limit = { has_estate_privilege = estate_privilege:swe_fri_seglation }
+				change_gold_effect = { scale = -1 }
+				add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+			}
+			else = {
+				change_gold_effect = { scale = -2 }
+			}
+			add_prestige = prestige_weak_penalty
+			location:tornea = {
+				add_location_modifier = { modifier = swe_tornea_trade_district months = -1 }
+				if = {
+					limit = {
+						root = {
+							OR = {
+								has_estate_privilege = estate_privilege:swe_bottniska_handelstvanget
+								has_estate_privilege = estate_privilege:swe_fri_seglation
+							}
 						}
 					}
+					change_prosperity = prosperity_weak_bonus
 				}
-				change_prosperity = prosperity_weak_bonus
 			}
 		}
 		custom_tooltip = {

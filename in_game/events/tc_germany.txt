@@ -209,6 +209,7 @@ swe_germany.1 = {
 					every_buildings_in_location = {
 						limit = {
 							owner ?= scope:swe_hansa
+							building_level > 0
 							OR = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
@@ -296,10 +297,10 @@ swe_germany.1 = {
 			base = 20
 		}
 
-		change_gold_effect = { scale = -2 }
-		location:gestenthorpe = {
-			if = {
-				limit = { owner ?= root }
+		if = {
+			limit = { owns = location:gestenthorpe }
+			change_gold_effect = { scale = -2 }
+			location:gestenthorpe = {
 				rename_location = carlsburg
 				add_location_modifier = { modifier = swe_carlsburg years = 25 }
 			}
@@ -711,6 +712,7 @@ swe_germany.3 = {
 					every_buildings_in_location = {
 						limit = {
 							owner ?= scope:swe_hansa
+							building_level > 0
 							OR = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor

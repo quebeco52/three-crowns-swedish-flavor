@@ -148,6 +148,24 @@ swe_vasa.2 = {
 			text = swe_vasa.2.a_preview
 			trigger = { NOT = { scope:swe_vasa_candidate ?= { is_alive = yes } } }
 		}
+		# Hide the crowning option if the candidate died/became ineligible or Sweden left monarchy mid-popup,
+		# while preserving Historical Events panel preview (where scope:swe_vasa_candidate does not yet exist).
+		trigger = {
+			OR = {
+				NOT = { exists = scope:swe_vasa_candidate }
+				AND = {
+					government_type = government_type:monarchy
+					scope:swe_vasa_candidate ?= {
+						is_alive = yes
+						is_ruler = no
+						is_regent = no
+						is_consort = no
+						is_heir = no
+						NOT = { any_spouse = { OR = { is_ruler = yes is_heir = yes } } }
+					}
+				}
+			}
+		}
 		historical_option = yes
 		# High, as the event fires once: a refusal here ends the Vasa line for the whole game
 		ai_chance = {

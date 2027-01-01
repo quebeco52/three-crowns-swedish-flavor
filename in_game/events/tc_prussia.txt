@@ -156,6 +156,7 @@ swe_prussia.1 = {
 					every_buildings_in_location = {
 						limit = {
 							owner ?= scope:swe_hansa
+							building_level > 0
 							OR = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor

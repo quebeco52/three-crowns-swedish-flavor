@@ -129,14 +129,16 @@ swe_spoils.1 = {
 			base = 60
 		}
 
-		change_gold_effect = { scale = -4 }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
-		scope:swe_spoils_library ?= {
-			if = {
-				limit = {
+		if = {
+			limit = {
+				scope:swe_spoils_library ?= {
 					controller ?= root
 					NOT = { owner ?= root }
 				}
+			}
+			change_gold_effect = { scale = -4 }
+			scope:swe_spoils_library = {
 				if = {
 					limit = {
 						any_work_of_art_in_location = {
@@ -158,7 +160,7 @@ swe_spoils.1 = {
 						}
 					}
 					else_if = {
-						limit = { root = { exists = capital } }
+						limit = { root = { capital ?= { owner ?= root } } }
 						custom_tooltip = {
 							text = swe_spoils.1.a_books_capital_tt
 							every_work_of_art_in_location = {
@@ -201,37 +203,17 @@ swe_spoils.1 = {
 					}
 				}
 			}
-		}
-		if = {
-			limit = { owns = location:uppsala }
-			location:uppsala = {
-				add_location_modifier = { modifier = swe_war_booty_library months = -1 }
-			}
 			if = {
-				limit = {
-					scope:swe_spoils_library ?= location:prague
-					NOT = { exists = work_of_art:swe_codex_argenteus }
-				}
+				limit = { owns = location:uppsala }
 				location:uppsala = {
-					create_art = {
-						quality = 85
-						type = work_of_art_type:scripture
-						key = swe_codex_argenteus
-						date = 520.1.1
-					}
-				}
-			}
-		}
-		else = {
-			capital ?= {
-				if = {
-					limit = { owner ?= root }
 					add_location_modifier = { modifier = swe_war_booty_library months = -1 }
-					if = {
-						limit = {
-							scope:swe_spoils_library ?= location:prague
-							NOT = { exists = work_of_art:swe_codex_argenteus }
-						}
+				}
+				if = {
+					limit = {
+						scope:swe_spoils_library ?= location:prague
+						NOT = { exists = work_of_art:swe_codex_argenteus }
+					}
+					location:uppsala = {
 						create_art = {
 							quality = 85
 							type = work_of_art_type:scripture
@@ -241,13 +223,33 @@ swe_spoils.1 = {
 					}
 				}
 			}
-		}
-		if = {
-			limit = { has_policy = swe_goticism }
-			custom_tooltip = swe_spoils.1.a_goticism_tt
-			add_prestige = prestige_mild_bonus
-			culture = {
-				add_cultural_tradition = cultural_tradition_weak_bonus
+			else = {
+				capital ?= {
+					if = {
+						limit = { owner ?= root }
+						add_location_modifier = { modifier = swe_war_booty_library months = -1 }
+						if = {
+							limit = {
+								scope:swe_spoils_library ?= location:prague
+								NOT = { exists = work_of_art:swe_codex_argenteus }
+							}
+							create_art = {
+								quality = 85
+								type = work_of_art_type:scripture
+								key = swe_codex_argenteus
+								date = 520.1.1
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_policy = swe_goticism }
+				custom_tooltip = swe_spoils.1.a_goticism_tt
+				add_prestige = prestige_mild_bonus
+				culture = {
+					add_cultural_tradition = cultural_tradition_weak_bonus
+				}
 			}
 		}
 		scope:swe_spoils_owner ?= {
@@ -301,29 +303,35 @@ swe_spoils.1 = {
 		scope:swe_spoils_library ?= {
 			if = {
 				limit = {
-					swe_is_urban_trigger = yes
-					any_pop = {
-						pop_type = pop_type:clergy
-						religion = scope:swe_spoils_library.dominant_religion
-					}
+					controller ?= root
+					NOT = { owner ?= root }
 				}
-				custom_tooltip = {
-					text = swe_spoils.1.b_tt
-					every_pop = {
-						limit = {
+				if = {
+					limit = {
+						swe_is_urban_trigger = yes
+						any_pop = {
 							pop_type = pop_type:clergy
 							religion = scope:swe_spoils_library.dominant_religion
 						}
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
+					custom_tooltip = {
+						text = swe_spoils.1.b_tt
+						every_pop = {
+							limit = {
+								pop_type = pop_type:clergy
+								religion = scope:swe_spoils_library.dominant_religion
+							}
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
 					}
 				}
-			}
-			else = {
-				custom_tooltip = {
-					text = swe_spoils.1.b_catholic_tt
-					every_pop = {
-						limit = { religion = scope:swe_spoils_library.dominant_religion }
-						add_pop_satisfaction = pop_satisfaction_weak_bonus
+				else = {
+					custom_tooltip = {
+						text = swe_spoils.1.b_catholic_tt
+						every_pop = {
+							limit = { religion = scope:swe_spoils_library.dominant_religion }
+							add_pop_satisfaction = pop_satisfaction_weak_bonus
+						}
 					}
 				}
 			}
@@ -399,21 +407,26 @@ swe_spoils.2 = {
 			base = 60
 		}
 
-		change_gold_effect = { scale = -4 }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
-		capital ?= {
-			create_art = {
-				quality = 80
-				type = work_of_art_type:statue
-				key = swe_de_vries_bronzes
-			}
-		}
-		scope:swe_spoils_bronzes ?= {
-			if = {
-				limit = {
+		if = {
+			limit = {
+				scope:swe_spoils_bronzes ?= {
 					controller ?= root
 					NOT = { owner ?= root }
 				}
+			}
+			change_gold_effect = { scale = -4 }
+			capital ?= {
+				if = {
+					limit = { owner ?= root }
+					create_art = {
+						quality = 80
+						type = work_of_art_type:statue
+						key = swe_de_vries_bronzes
+					}
+				}
+			}
+			scope:swe_spoils_bronzes = {
 				change_prosperity = prosperity_weak_penalty
 				custom_tooltip = {
 					text = swe_spoils.2.a_tt
@@ -447,10 +460,16 @@ swe_spoils.2 = {
 			}
 		}
 		scope:swe_spoils_bronzes ?= {
-			custom_tooltip = {
-				text = swe_spoils.2.b_tt
-				every_pop = {
-					add_pop_satisfaction = pop_satisfaction_weak_bonus
+			if = {
+				limit = {
+					controller ?= root
+					NOT = { owner ?= root }
+				}
+				custom_tooltip = {
+					text = swe_spoils.2.b_tt
+					every_pop = {
+						add_pop_satisfaction = pop_satisfaction_weak_bonus
+					}
 				}
 			}
 		}
@@ -545,15 +564,17 @@ swe_spoils.3 = {
 			}
 		}
 
-		scope:swe_potop_city ?= {
-			if = {
-				limit = {
+		if = {
+			limit = {
+				scope:swe_potop_city ?= {
 					controller ?= root
 					NOT = { owner ?= root }
 				}
+			}
+			scope:swe_potop_city = {
 				if = {
 					limit = {
-						root = { exists = capital }
+						root = { capital ?= { owner ?= root } }
 						any_work_of_art_in_location = {
 							is_art_destroyed = no
 							work_of_art_is_imperial_regalia = no
@@ -589,15 +610,15 @@ swe_spoils.3 = {
 				}
 				change_prosperity = prosperity_severe_penalty
 			}
-		}
-		if = {
-			limit = { exists = scope:swe_potop_province }
-			add_gold = {
-				value = scope:swe_potop_province.province_tax_base
-				multiply = 4
+			if = {
+				limit = { exists = scope:swe_potop_province }
+				add_gold = {
+					value = scope:swe_potop_province.province_tax_base
+					multiply = 4
+				}
 			}
+			add_army_tradition = army_tradition_mild_bonus
 		}
-		add_army_tradition = army_tradition_mild_bonus
 		add_prestige = prestige_mild_penalty
 		add_war_exhaustion = war_exhaustion_weak_penalty
 		if = {

@@ -556,16 +556,19 @@ swe_russia.3 = {
 		}
 
 		location:arkhangelsk = {
-			add_location_modifier = { modifier = swe_dvina_closed years = 20 }
-			change_prosperity = prosperity_weak_penalty
 			if = {
-				limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
-				market ?= {
-					add_merchant_power = {
-						country = scope:swe_russian_hinterland
-						power = merchant_power_mild_penalty
-						months = 240
-						key = swe_dvina_closed_mp
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_dvina_closed years = 20 }
+				change_prosperity = prosperity_weak_penalty
+				if = {
+					limit = { scope:swe_russian_hinterland ?= { country_exists = this } }
+					market ?= {
+						add_merchant_power = {
+							country = scope:swe_russian_hinterland
+							power = merchant_power_mild_penalty
+							months = 240
+							key = swe_dvina_closed_mp
+						}
 					}
 				}
 			}
@@ -689,7 +692,10 @@ swe_russia.3 = {
 		}
 
 		location:arkhangelsk = {
-			add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_white_sea_convoys years = 20 }
+			}
 		}
 		if = {
 			limit = { location:arkhangelsk = { swe_is_urban_trigger = yes } }
@@ -923,7 +929,7 @@ swe_russia.4 = {
 		}
 		if = {
 			limit = {
-				exists = scope:swe_russian_partner
+				scope:swe_russian_partner ?= { country_exists = this }
 				capital ?= { swe_is_urban_trigger = yes }
 			}
 			capital ?= {
@@ -965,7 +971,10 @@ swe_russia.4 = {
 			}
 		}
 		if = {
-			limit = { exists = scope:swe_russian_yard_city }
+			limit = {
+				scope:swe_russian_partner ?= { country_exists = this }
+				exists = scope:swe_russian_yard_city
+			}
 			scope:swe_russian_yard_city.market ?= {
 				add_merchant_power = {
 					country = root

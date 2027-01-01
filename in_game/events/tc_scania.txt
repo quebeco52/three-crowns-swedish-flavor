@@ -204,65 +204,68 @@ swe_scania.6 = {
 		}
 
 		if = {
-			limit = { has_variable = swe_scania_forsvenskning }
-			custom_tooltip = swe_scania.6.a_forsvenskning_tt
-			change_gold_effect = { scale = 3 }
-		}
-		else_if = {
-			limit = { has_variable = swe_scania_kept_law }
-			custom_tooltip = swe_scania.6.a_kept_law_tt
-			change_gold_effect = { scale = 2 }
-			add_prestige = prestige_weak_bonus
-		}
-		else = {
-			change_gold_effect = { scale = 2 }
-		}
-		if = {
-			limit = {
-				OR = {
-					has_variable = swe_three_crowns_claimed
-					has_variable = swe_crown_of_norway_claimed
-				}
-			}
-			custom_tooltip = swe_scania.6.a_nordic_tt
-			add_prestige = prestige_weak_bonus
-		}
-		if = {
-			limit = { location:malmo = { swe_is_urban_trigger = yes } }
-			location:malmo = {
-				add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
-			}
+			limit = { owns = location:malmo }
 			if = {
 				limit = { has_variable = swe_scania_forsvenskning }
-				custom_tooltip = {
-					text = swe_scania.6.a_urban_harsh_tt
-					swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+				custom_tooltip = swe_scania.6.a_forsvenskning_tt
+				change_gold_effect = { scale = 3 }
+			}
+			else_if = {
+				limit = { has_variable = swe_scania_kept_law }
+				custom_tooltip = swe_scania.6.a_kept_law_tt
+				change_gold_effect = { scale = 2 }
+				add_prestige = prestige_weak_bonus
+			}
+			else = {
+				change_gold_effect = { scale = 2 }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_variable = swe_three_crowns_claimed
+						has_variable = swe_crown_of_norway_claimed
+					}
+				}
+				custom_tooltip = swe_scania.6.a_nordic_tt
+				add_prestige = prestige_weak_bonus
+			}
+			if = {
+				limit = { location:malmo = { swe_is_urban_trigger = yes } }
+				location:malmo = {
+					add_location_modifier = { modifier = swe_malmo_plot_crushed years = 10 }
+				}
+				if = {
+					limit = { has_variable = swe_scania_forsvenskning }
+					custom_tooltip = {
+						text = swe_scania.6.a_urban_harsh_tt
+						swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+					}
+				}
+				else = {
+					custom_tooltip = {
+						text = swe_scania.6.a_urban_tt
+						swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
+					}
 				}
 			}
 			else = {
-				custom_tooltip = {
-					text = swe_scania.6.a_urban_tt
-					swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
+				location:malmo = {
+					change_prosperity = prosperity_weak_penalty
 				}
-			}
-		}
-		else = {
-			location:malmo = {
-				change_prosperity = prosperity_weak_penalty
-			}
-			if = {
-				limit = { has_variable = swe_scania_forsvenskning }
-				custom_tooltip = {
-					text = swe_scania.6.a_rural_harsh_tt
-					swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
-					swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_mild_penalty }
+				if = {
+					limit = { has_variable = swe_scania_forsvenskning }
+					custom_tooltip = {
+						text = swe_scania.6.a_rural_harsh_tt
+						swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_mild_penalty }
+						swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_mild_penalty }
+					}
 				}
-			}
-			else = {
-				custom_tooltip = {
-					text = swe_scania.6.a_rural_tt
-					swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
-					swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_weak_penalty }
+				else = {
+					custom_tooltip = {
+						text = swe_scania.6.a_rural_tt
+						swe_town_pop_satisfaction_in = { location = location:malmo value = pop_satisfaction_weak_penalty }
+						swe_pop_satisfaction_in = { location = location:malmo type = peasants value = pop_satisfaction_weak_penalty }
+					}
 				}
 			}
 		}
@@ -275,7 +278,10 @@ swe_scania.6 = {
 		}
 
 		location:malmo = {
-			add_location_modifier = { modifier = swe_malmo_mercy years = 10 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_malmo_mercy years = 10 }
+			}
 		}
 		if = {
 			limit = { has_variable = swe_scania_forsvenskning }
@@ -286,7 +292,10 @@ swe_scania.6 = {
 			limit = { has_variable = swe_scania_kept_law }
 			custom_tooltip = swe_scania.6.b_kept_law_tt
 			location:malmo = {
-				change_prosperity = prosperity_weak_bonus
+				if = {
+					limit = { owner ?= root }
+					change_prosperity = prosperity_weak_bonus
+				}
 			}
 		}
 		if = {
@@ -576,6 +585,7 @@ swe_scania.9 = {
 				scope:swe_sound_holder ?= {
 					country_exists = this
 					has_sound_tolls = yes
+					NOT = { is_at_war_with = root }
 				}
 			}
 			if = {
@@ -597,12 +607,15 @@ swe_scania.9 = {
 				add_opinion = { target = root modifier = opinion_displeased }
 			}
 		}
-		location:helsingborg.market ?= {
-			add_merchant_power = {
-				country = root
-				power = merchant_power_mild_bonus
-				months = 240
-				key = swe_sound_toll_exemption_mp
+		if = {
+			limit = { owns = location:helsingborg }
+			location:helsingborg.market ?= {
+				add_merchant_power = {
+					country = root
+					power = merchant_power_mild_bonus
+					months = 240
+					key = swe_sound_toll_exemption_mp
+				}
 			}
 		}
 		add_prestige = prestige_mild_bonus
@@ -619,10 +632,10 @@ swe_scania.9 = {
 			base = 30
 		}
 
-		change_gold_effect = { scale = 3 }
-		location:helsingborg = {
-			if = {
-				limit = { owner ?= root }
+		if = {
+			limit = { owns = location:helsingborg }
+			change_gold_effect = { scale = 3 }
+			location:helsingborg = {
 				add_location_modifier = { modifier = swe_helsingborg_shore_customs years = 25 }
 			}
 		}

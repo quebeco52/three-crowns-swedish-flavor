@@ -618,6 +618,7 @@ swe_baltic.2 = {
 					every_buildings_in_location = {
 						limit = {
 							owner ?= scope:swe_hansa
+							building_level > 0
 							OR = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor
@@ -1218,11 +1219,14 @@ swe_baltic.6 = {
 
 		# The hostel, and the two years free of toll
 		if = {
-			limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
-			change_gold_effect = { scale = -1 }
-		}
-		else = {
-			change_gold_effect = { scale = -2 }
+			limit = { owns = location:narva }
+			if = {
+				limit = { has_bureaucracy_of_type = bureaucracy_type:swe_kommerskollegium_bureaucracy }
+				change_gold_effect = { scale = -1 }
+			}
+			else = {
+				change_gold_effect = { scale = -2 }
+			}
 		}
 		location:narva = {
 			if = {

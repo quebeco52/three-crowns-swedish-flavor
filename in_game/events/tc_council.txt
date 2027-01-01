@@ -461,7 +461,10 @@ swe_council.7 = {
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
 		c:NOR ?= {
 			if = {
-				limit = { country_exists = this }
+				limit = {
+					country_exists = this
+					in_union_with = root
+				}
 				add_opinion = { target = root modifier = swe_nor_own_king_refused }
 				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 				add_stability = stability_severe_penalty

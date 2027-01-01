@@ -388,7 +388,15 @@ swe_pomerania.2 = {
 			base = 75
 		}
 
-		change_gold_effect = { scale = -4 }
+		if = {
+			limit = {
+				OR = {
+					owns = location:stralsund
+					owns = location:wolgast
+				}
+			}
+			change_gold_effect = { scale = -4 }
+		}
 		location:stralsund = {
 			if = {
 				limit = { owner ?= root }
@@ -511,6 +519,7 @@ swe_pomerania.2 = {
 					every_buildings_in_location = {
 						limit = {
 							owner ?= scope:swe_hansa
+							building_level > 0
 							OR = {
 								building_type = building_type:hanseatic_town_hall
 								building_type = building_type:hanseatic_kontor

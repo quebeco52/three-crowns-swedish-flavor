@@ -135,7 +135,10 @@ swe_dalarna.2 = {
 		}
 
 		location:falun = {
-			add_location_modifier = { modifier = swe_kopparberg_charter years = 25 }
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = swe_kopparberg_charter years = 25 }
+			}
 		}
 	}
 
@@ -145,21 +148,24 @@ swe_dalarna.2 = {
 			base = 25
 		}
 
-		change_gold_effect = { scale = 2 }
-		location:falun = {
-			add_location_modifier = { modifier = swe_kopparberg_bailiff years = 20 }
-		}
-		custom_tooltip = {
-			text = swe_dalarna.2.b_tt
+		if = {
+			limit = { owns = location:falun }
+			change_gold_effect = { scale = 2 }
 			location:falun = {
-				every_pop = {
-					limit = {
-						OR = {
-							pop_type = pop_type:peasants
-							pop_type = pop_type:laborers
+				add_location_modifier = { modifier = swe_kopparberg_bailiff years = 20 }
+			}
+			custom_tooltip = {
+				text = swe_dalarna.2.b_tt
+				location:falun = {
+					every_pop = {
+						limit = {
+							OR = {
+								pop_type = pop_type:peasants
+								pop_type = pop_type:laborers
+							}
 						}
+						add_pop_satisfaction = pop_satisfaction_weak_penalty
 					}
-					add_pop_satisfaction = pop_satisfaction_weak_penalty
 				}
 			}
 		}

@@ -294,6 +294,11 @@ swe_jamtland.2 = {
 				remove_location_modifier = swe_jamtmarknaden
 			}
 		}
-		change_gold_effect = { scale = 4 }
+		if = {
+			limit = {
+				any_owned_location = { swe_jamtland_lands_trigger = yes }
+			}
+			change_gold_effect = { scale = 4 }
+		}
 	}
 }

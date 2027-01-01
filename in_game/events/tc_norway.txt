@@ -369,10 +369,10 @@ swe_norway.5 = {
 			base = 55
 		}
 
-		change_gold_effect = { scale = 3 }
-		location:bergen = {
-			if = {
-				limit = { owner ?= root }
+		if = {
+			limit = { owns = location:bergen }
+			change_gold_effect = { scale = 3 }
+			location:bergen = {
 				change_development = development_weak_bonus
 				if = {
 					limit = { has_location_modifier = swe_bryggen_monopoly }
@@ -382,24 +382,24 @@ swe_norway.5 = {
 					add_location_modifier = { modifier = swe_bryggen_monopoly months = -1 }
 				}
 			}
-		}
-		if = {
-			limit = {
-				scope:swe_hansa ?= { country_exists = this }
-			}
 			if = {
-				limit = { NOT = { is_at_war_with = scope:swe_hansa } }
-				scope:swe_hansa = {
-					add_opinion = { target = root modifier = opinion_pleased }
+				limit = {
+					scope:swe_hansa ?= { country_exists = this }
 				}
-				add_favors = { target = scope:swe_hansa value = 10 }
-			}
-			location:bergen.market ?= {
-				add_merchant_power = {
-					country = scope:swe_hansa
-					power = merchant_power_weak_bonus
-					months = 240
-					key = swe_bryggen_kontor_confirmed_mp
+				if = {
+					limit = { NOT = { is_at_war_with = scope:swe_hansa } }
+					scope:swe_hansa = {
+						add_opinion = { target = root modifier = opinion_pleased }
+					}
+					add_favors = { target = scope:swe_hansa value = 10 }
+				}
+				location:bergen.market ?= {
+					add_merchant_power = {
+						country = scope:swe_hansa
+						power = merchant_power_weak_bonus
+						months = 240
+						key = swe_bryggen_kontor_confirmed_mp
+					}
 				}
 			}
 		}
@@ -439,25 +439,24 @@ swe_norway.5 = {
 		}
 		if = {
 			limit = {
+				owns = location:bergen
 				scope:swe_hansa ?= { country_exists = this }
 			}
 			location:bergen = {
-				if = {
-					limit = { owner ?= root }
-					every_buildings_in_location = {
-						limit = {
-							owner ?= scope:swe_hansa
-							OR = {
-								building_type = building_type:hanseatic_town_hall
-								building_type = building_type:hanseatic_kontor
-								building_type = building_type:merchant_guild_chapel
-								building_type = building_type:hanseatic_shipwright_guild
-							}
+				every_buildings_in_location = {
+					limit = {
+						owner ?= scope:swe_hansa
+						building_level > 0
+						OR = {
+							building_type = building_type:hanseatic_town_hall
+							building_type = building_type:hanseatic_kontor
+							building_type = building_type:merchant_guild_chapel
+							building_type = building_type:hanseatic_shipwright_guild
 						}
-						save_temporary_scope_as = target_building
-						prev = {
-							destroy_building_forcefully = scope:target_building
-						}
+					}
+					save_temporary_scope_as = target_building
+					prev = {
+						destroy_building_forcefully = scope:target_building
 					}
 				}
 			}

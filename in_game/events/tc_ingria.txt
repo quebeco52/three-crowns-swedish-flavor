@@ -322,20 +322,34 @@ swe_ingria.2 = {
 			base = 70
 		}
 
-		change_gold_effect = { scale = -3 }
+		if = {
+			limit = {
+				OR = {
+					owns = location:oreshek
+					owns = location:neva
+				}
+			}
+			change_gold_effect = { scale = -3 }
+		}
 		location:oreshek = {
 			if = {
-				limit = { has_fort = yes }
-				add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
-			}
-			else = {
-				add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+				limit = { owner ?= root }
+				if = {
+					limit = { has_fort = yes }
+					add_location_modifier = { modifier = swe_olofsborg_fort years = 20 }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_olofsborg_line years = 20 }
+				}
 			}
 		}
 		location:neva = {
-			change_development = development_mild_bonus
-			change_prosperity = prosperity_weak_bonus
-			add_location_modifier = { modifier = swe_nyen_wharves years = 20 }
+			if = {
+				limit = { owner ?= root }
+				change_development = development_mild_bonus
+				change_prosperity = prosperity_weak_bonus
+				add_location_modifier = { modifier = swe_nyen_wharves years = 20 }
+			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
@@ -375,11 +389,14 @@ swe_ingria.2 = {
 		change_gold_effect = { scale = 1 }
 		location:oreshek = {
 			if = {
-				limit = { has_fort = yes }
-				add_location_modifier = { modifier = swe_olofsborg_fort years = 10 }
-			}
-			else = {
-				add_location_modifier = { modifier = swe_olofsborg_line years = 10 }
+				limit = { owner ?= root }
+				if = {
+					limit = { has_fort = yes }
+					add_location_modifier = { modifier = swe_olofsborg_fort years = 10 }
+				}
+				else = {
+					add_location_modifier = { modifier = swe_olofsborg_line years = 10 }
+				}
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
